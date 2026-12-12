@@ -30,10 +30,40 @@ function RT:RequestRender(page)
     local busy=self.window.review:IsShown() or W.picker and W.picker.owner
     for _,f in ipairs(W.active) do if f.edit and f.edit:HasFocus() then busy=true;break end end
     if self.window.name.edit:HasFocus() then busy=true end
-    if busy then self.runtime.uiPending=true;self.window.refreshControl:Show();self:ShowError("r7_waiting_data") else self:Render() end
+    if busy then self.runtime.uiPending=true;self:RefreshStatus() else self:Render() end
 end
 function RT:RunRead(action,args)
-    local op,err=self:Run(action,args or {});if not op then self:ShowError(err) end;return op
+    local page=self.page
+    local op,err=self:Run(action,args or {},function(result) self:OperationFeedback(result,page,true) end)
+    if not op then self:ShowError(err) end;return op
+end
+-- A user action may start one read-only discovery per identity. The blocked
+-- operation is never queued or replayed; a fresh click/review is required.
+function RT:RequestActionConnection()
+    if not self.window or not self.window:IsShown() or self.runtime.connectionAttempt==self:Identity() then return end
+    if self.Broker.active or #self.Broker.queue>0 then return end
+    self.runtime.connectionAttempt=self:Identity();self:CheckConnection()
+end
+function RT:CheckConnection()
+    local op,err=self:ProbeModules()
+    if not op then self:ShowError(err);return nil,err end
+    self.runtime.uiError=nil;self:RefreshStatus();return op
+end
+function RT:CanPresentResult(page)
+    if not self.window or not self.window:IsShown() or page and page~=self.page then return false end
+    if self.window.review:IsShown() or W.picker and W.picker.owner or self.window.name.edit:HasFocus() then return false end
+    for _,f in ipairs(W.active) do if f.edit and f.edit:HasFocus() then return false end end
+    return true
+end
+function RT:ShowOperationResult(op)
+    if not op or op.sensitive then return end
+    self:ShowDetails((op.feature or op.action).."\n"..self:Text(op.state).."\n\n"..table.concat(op.lines or {},"\n"))
+end
+function RT:OperationFeedback(op,page,showResult)
+    if op.sensitive then return end
+    if op.state~="handler_complete" then self:ShowError(op.state);showResult=true end
+    if showResult and self:CanPresentResult(page) then self:ShowOperationResult(op) end
+    self:RefreshStatus()
 end
 function RT:NativeLink(command,label)
     return {command,label or command}

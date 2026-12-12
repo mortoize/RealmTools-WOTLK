@@ -104,6 +104,7 @@ end
 
 function B:Reset()
     self:Stop();RT.runtime.connection="unknown"
+    RT.runtime.gmMode=nil;RT.runtime.gmModePending=nil;RT.runtime.connectionAttempt=nil
     if self.active then self:Finish("session_changed") end
     for _,module in pairs(RT.modules) do module.presence="unknown";module.observedAt=nil end
 end

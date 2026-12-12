@@ -2,8 +2,8 @@ local _,ns=...
 local RT=ns.RT
 RT.messages.enUS["r7_gm_mode"]="GM mode"
 RT.messages.huHU["r7_gm_mode"]="GM mód"
-RT.messages.enUS["r7_gm_view_required"]="Enable the GM tools checkbox. Server permissions still apply."
-RT.messages.huHU["r7_gm_view_required"]="Kapcsold be a GM mód jelölőt. A szerver jogosultságellenőrzése továbbra is érvényes."
+RT.messages.enUS["r7_gm_view_required"]="Open the GM workspace with /mrealm gm. Server permissions still apply."
+RT.messages.huHU["r7_gm_view_required"]="Nyisd meg a GM felületet a /mrealm gm paranccsal. A szerver jogosultságellenőrzése továbbra is érvényes."
 RT.messages.enUS["r7_more"]="More"
 RT.messages.huHU["r7_more"]="Továbbiak"
 RT.messages.enUS["r7_quick"]="Quick actions"
@@ -112,8 +112,8 @@ RT.messages.enUS["r7_native"]="Native command"
 RT.messages.huHU["r7_native"]="Natív parancs"
 RT.messages.enUS["r7_general"]="General"
 RT.messages.huHU["r7_general"]="Általános"
-RT.messages.enUS["r7_gm_tip"]="Show GM workspaces only; this does not change server GM flags or permissions."
-RT.messages.huHU["r7_gm_tip"]="A GM-felületek láthatósága; a szerver GM-állapotát és jogosultságát nem módosítja."
+RT.messages.enUS["r7_gm_tip"]="Sends .gm on / .gm off. The checkmark follows successful server completion. This does not grant account permissions."
+RT.messages.huHU["r7_gm_tip"]="A .gm on / .gm off parancsot küldi. A pipa a sikeres szerveres végrehajtást követi. Accountjogosultságot nem ad."
 RT.messages.enUS["r7_profile"]="Profile"
 RT.messages.huHU["r7_profile"]="Profil"
 RT.messages.enUS["r7_actions"]="Actions"
@@ -156,3 +156,21 @@ RT.messages.enUS["r7_icon_dock_closed"]="Addon dock is closed; expand its launch
 RT.messages.huHU["r7_icon_dock_closed"]="Az addon-dock csukva van; nyisd ki az ikonsávját"
 RT.messages.enUS["r7_icon_hidden"]="Hidden in Realm Tools settings"
 RT.messages.huHU["r7_icon_hidden"]="Elrejtve a Realm Tools beállításában"
+
+RT.messages.enUS["flow_connect"]="Check connection"
+RT.messages.huHU["flow_connect"]="Kapcsolat ellenőrzése"
+
+RT.messages.enUS["flow_connected"]="Connected · recheck"
+RT.messages.huHU["flow_connected"]="Kapcsolódva · újra"
+
+RT.messages.enUS["flow_checking"]="Checking…"
+RT.messages.huHU["flow_checking"]="Ellenőrzés…"
+
+RT.messages.enUS["flow_result"]="Result"
+RT.messages.huHU["flow_result"]="Eredmény"
+
+RT.messages.enUS["connection_unknown"]="Connection is not verified. Check the connection, then start the action again. Nothing was changed."
+RT.messages.huHU["connection_unknown"]="A kapcsolat nincs ellenőrizve. Ellenőrizd a kapcsolatot, majd indítsd újra a műveletet. Nem történt módosítás."
+
+RT.messages.enUS["select_self"]="Clear your target or select your own character for this action."
+RT.messages.huHU["select_self"]="Ehhez a művelethez szüntesd meg a kijelölést, vagy jelöld ki a saját karakteredet."

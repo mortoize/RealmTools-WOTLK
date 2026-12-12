@@ -1,6 +1,6 @@
 # Feature coverage and evidence
 
-Version0.3.0-alpha3 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
+Version0.3.0-alpha4 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
 
 | Requirement | Evidence |
 |---|---|

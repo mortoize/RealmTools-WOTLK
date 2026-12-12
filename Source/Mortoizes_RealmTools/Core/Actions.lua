@@ -33,19 +33,30 @@ function RT:Execute(prepared,callback)
     if not action then return nil,"unreviewed" end
     if self.readOnly and prepared.mutates then return nil,"readonly" end
     if action.module and self.db.modules[action.module]==false then return nil,"disabled" end
+    if self.runtime.connection~="present" then
+        if self.RequestActionConnection then self:RequestActionConnection() end
+        return nil,"connection_unknown"
+    end
     prepared.callback=function(op)
         if op.complete then op.complete(op) end
         if callback then callback(op) end
     end
+    self.runtime.uiError=nil
     local submitted,err=self.Broker:Submit(prepared)
     if submitted and prepared.sensitive and self.ClearSensitiveDrafts then self:ClearSensitiveDrafts() end
-    if submitted then return submitted end
+    if submitted then
+        if submitted.state~="sent" and submitted.state~="pending" and submitted.state~="handler_complete" then return nil,submitted.state end
+        return submitted
+    end
     return nil,err
 end
 
 function RT:Run(id,args,callback)
     local prepared,err=self:Prepare(id,args)
-    if not prepared then return nil,err end
+    if not prepared then
+        if err=="module_note" and self.runtime.connection~="present" and self.RequestActionConnection then self:RequestActionConnection() end
+        return nil,err
+    end
     return self:Execute(prepared,callback)
 end
 

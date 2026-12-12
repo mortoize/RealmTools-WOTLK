@@ -19,15 +19,17 @@ class UILayoutTests(unittest.TestCase):
         self.assertEqual(self.r.db.window.width,930);self.assertEqual(f.body.GetWidth(f.body),730)
         self.assertIsNone(f.GetScript(f,'OnUpdate'));self.assertEqual(len(self.h.lua.globals().sent),0)
 
-    def test_player_gm_view_changes_menus_without_creating_rights_or_requests(self):
+    def test_player_gm_mode_caption_click_waits_for_server_and_does_not_grant_rights(self):
         self.r.Open(self.r,'overview');f=self.r.window
         self.assertFalse(f.moduleButtons.gm.IsShown(f.moduleButtons.gm));self.assertTrue(f.moduleButtons.bots.IsShown(f.moduleButtons.bots))
         self.assertEqual(f.gmCheck.check.kind,'CheckButton');self.assertFalse(f.gmCheck.check.GetChecked(f.gmCheck.check))
         f.gmCheck.check.SetChecked(f.gmCheck.check,True);f.gmCheck.check.GetScript(f.gmCheck.check,'OnClick')()
+        self.assertEqual(self.r.Broker.active.command,'gm on');self.h.reply()
         self.assertTrue(self.r.db.gmView);self.assertTrue(f.moduleButtons.gm.IsShown(f.moduleButtons.gm))
         self.r.Navigate(self.r,'gm','items');f.gmCheck.GetScript(f.gmCheck,'OnMouseDown')(f.gmCheck,'LeftButton')
+        self.assertEqual(self.r.Broker.active.command,'gm off');self.h.reply()
         self.assertFalse(self.r.db.gmView);self.assertEqual(self.r.uiModule,'bots');self.assertFalse(f.moduleButtons.ff.IsShown(f.moduleButtons.ff))
-        self.assertEqual(self.r.modules.gm.authority,'unknown');self.assertEqual(len(self.h.lua.globals().sent),0)
+        self.assertEqual(self.r.modules.gm.authority,'unknown');self.assertEqual(len(self.h.lua.globals().sent),2)
 
     def test_all_bot_subviews_are_reachable_and_drafts_survive_switching(self):
         self.r.Open(self.r,'playerbots');draft=self.r.runtime.drafts.playerbots;draft.strategy='frost'

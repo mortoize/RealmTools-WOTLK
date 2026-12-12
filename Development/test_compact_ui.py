@@ -26,17 +26,22 @@ class CompactUITests(unittest.TestCase):
         self.assertEqual(reused.GetFontString(reused).GetText(reused.GetFontString(reused)),'Again')
         self.assertEqual(len(self.h.lua.globals().sent),0)
 
-    def test_native_checkbox_toggles_both_ways_without_gm_command_or_authority(self):
+    def test_native_checkbox_sends_gm_on_off_and_checks_only_after_server_completion(self):
         self.r.Open(self.r,'playerbots');f=self.r.window;check=f.gmCheck.check
         self.assertEqual(check.kind,'CheckButton');self.assertTrue(check.isSkinned)
         self.assertEqual(check.GetCheckedTexture(check).GetTexture(check.GetCheckedTexture(check)),r'Interface\Buttons\UI-CheckBox-Check')
         check.SetChecked(check,True);check.GetScript(check,'OnClick')()
-        self.assertTrue(self.r.db.gmView);self.assertTrue(f.moduleButtons.ff.IsShown(f.moduleButtons.ff))
+        self.assertIsNotNone(self.r.Broker.active);self.assertEqual(self.r.Broker.active.command,'gm on')
+        self.assertFalse(check.GetChecked(check));self.assertTrue(check.disabled)
+        self.h.reply()
+        self.assertTrue(check.GetChecked(check));self.assertTrue(self.r.db.gmView)
         self.r.Navigate(self.r,'ff','apply')
         check.SetChecked(check,False);check.GetScript(check,'OnClick')()
-        self.assertFalse(self.r.db.gmView);self.assertEqual(self.r.uiModule,'bots')
+        self.assertEqual(self.r.Broker.active.command,'gm off');self.assertTrue(check.GetChecked(check))
+        self.h.reply()
+        self.assertFalse(check.GetChecked(check));self.assertFalse(self.r.db.gmView);self.assertEqual(self.r.uiModule,'bots')
         self.assertEqual(self.r.modules.gm.authority,'unknown')
-        self.assertEqual(len(self.h.lua.globals().sent),0);self.assertEqual(len(self.h.lua.globals().chat),0)
+        self.assertEqual(len(self.h.lua.globals().sent),2);self.assertEqual(len(self.h.lua.globals().chat),0)
 
     def test_gm_view_blocks_restricted_navigation_and_future_schema_stays_untouched(self):
         self.r.Open(self.r,'playerbots')

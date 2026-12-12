@@ -11,6 +11,27 @@ local menus={
 RT.uiMenus=menus
 local legacy={items={"gm","items"},level={"gm","character"},money={"gm","character"},skills={"gm","skills"},catalog={"gm","catalog"},native={"gm","native"},overview={"more","modules"},instancetools={"more","instances"},treasure={"more","treasure"},history={"history","history"}}
 local function at(f,p,x,y) f:ClearAllPoints();f:SetPoint("TOPLEFT",p,"TOPLEFT",x,y);return f end
+function RT:SetGMMode(enabled)
+ if self.runtime.gmModePending then self:RefreshGMMode();return end
+ if self.Broker.active or #self.Broker.queue>0 then self:ShowError("busy");self:RefreshGMMode();return end
+ self.runtime.gmModePending=true
+ local op,err=self:Run("gm.mode",{enabled=enabled and true or false},function(result)
+  self.runtime.gmModePending=nil
+  if result.state=="handler_complete" then
+   self.runtime.gmMode=enabled and true or false;self:SetGMView(enabled)
+  elseif result.state=="timeout" or result.state=="send_failed" or result.state=="session_changed" then self.runtime.gmMode=nil end
+  self:OperationFeedback(result,nil,result.state~="handler_complete");self:RefreshGMMode()
+ end)
+ if not op then self.runtime.gmModePending=nil;self:ShowError(err) end
+ self:RefreshGMMode()
+end
+function RT:RefreshGMMode()
+ if not self.window then return end
+ local f=self.window.gmCheck
+ f.check:SetChecked(self.runtime.gmMode==true);f.disabled=self.runtime.gmModePending and true or false
+ if f.disabled then f.check:Disable() else f.check:Enable() end
+ f.tooltip=self:Text("r7_gm_tip").."\n"..self:Text(self.runtime.gmModePending and "sent" or self.runtime.gmMode==nil and "unknown" or self.runtime.gmMode and "native_on" or "native_off")
+end
 function RT:SaveWindowGeometry()
  if self.readOnly or not self.window then return end
  local f=self.window;local d=self.db.window;d.width=math.floor(f:GetWidth());d.height=math.floor(f:GetHeight())
@@ -39,11 +60,17 @@ function RT:RefreshStatus()
  local active=self.Broker.active;local op=active or self.runtime.lastOperation
  local pb=self.modules.playerbots;local running=active or #self.Broker.queue>0 or pb:IsTeamActive(pb.teamJob) or pb.controlRun
  local text=self.runtime.uiError or (op and self:Text(op.state).." · "..(op.feature or op.action) or self:Text("idle"))
+ f.connectControl:SetText(self:Text(active and "flow_checking" or self.runtime.connection=="present" and "flow_connected" or "flow_connect"))
+ if active or #self.Broker.queue>0 then f.connectControl:Disable() else f.connectControl:Enable() end
+ local result=self.runtime.lastOperation
+ if result and not result.sensitive then f.resultControl:Show() else f.resultControl:Hide() end
+ f.stopControl:ClearAllPoints();f.stopControl:SetPoint("RIGHT",f.resultControl:IsShown() and f.resultControl or f.historyControl,"LEFT",-5,0)
+ self:RefreshGMMode()
  f.status:SetText(text);f.status.tooltip=text
  if running then f.stopControl:Show() else f.stopControl:Hide() end
- f.refreshControl:ClearAllPoints();f.refreshControl:SetPoint("RIGHT",running and f.stopControl or f.historyControl,"LEFT",-5,0)
+ f.refreshControl:ClearAllPoints();f.refreshControl:SetPoint("RIGHT",running and f.stopControl or f.resultControl:IsShown() and f.resultControl or f.historyControl,"LEFT",-5,0)
  if self.runtime.uiPending then f.refreshControl:Show() else f.refreshControl:Hide() end
- f.status:SetWidth(math.max(60,f:GetWidth()-120-(running and 105 or 0)-(self.runtime.uiPending and 110 or 0)))
+ f.status:SetWidth(math.max(60,f:GetWidth()-285-(result and not result.sensitive and 90 or 0)-(running and 105 or 0)-(self.runtime.uiPending and 110 or 0)))
  f.targetState:SetText(self:Text("selected")..": "..(UnitName("target") or "-"))
  if self:UseTargetMode() then
   local scope=self.runtime.targetScope or "named";local name=scope=="self" and UnitName("player") or scope=="selected" and UnitName("target")
@@ -52,11 +79,18 @@ function RT:RefreshStatus()
  end
 end
 function RT:ShowError(code)
- self.runtime.uiError=self:Text(code or "unknown");if self.window then self:RefreshStatus() else self:Print(self.runtime.uiError) end
+ self.runtime.uiError=self:Text(code or "unknown");self:Print(self.runtime.uiError)
+ if UIErrorsFrame then UIErrorsFrame:AddMessage(self.runtime.uiError,1,.3,.2,1) end
+ if self.window then self:RefreshStatus() end
 end
 function RT:Review(id,args)
  self.runtime.uiError=nil;args=args or {};args.name=args.name or self.window.name.edit:GetText()
- local op,err=self:Prepare(id,args);if not op then self:ShowError(err);return end
+ if self:UseTargetMode() then args.targetScope=self.runtime.targetScope or "named" end
+ local op,err=self:Prepare(id,args);if not op then
+  if err=="module_note" then self:RequestActionConnection() end
+  self:ShowError(err);return
+ end
+ if self.runtime.connection~="present" then self:RequestActionConnection();self:ShowError("connection_unknown");return end
  self.reviewOperation=op;self.reviewLocal=nil;self.window.review.send:Show()
  self:ShowReviewText(self:Text("review").."\n\n"..(op.feature or op.action).."\n"..(op.target and op.target.name or self:Text("scope")).."\n\n"..(op.reviewText or op.command)..(id=="ff.reserve" and "\n\n"..self:Text("ff_reserve_note") or ""));self.window.review:Show()
 end
@@ -86,7 +120,7 @@ function RT:CreateWindow()
  f.close=persistent("X",function() f:Hide() end,24);f.close:SetPoint("TOPRIGHT",-5,-4)
  f.helpControl=persistent("?",function() self:OpenHelp() end,24);f.helpControl:SetPoint("RIGHT",f.close,"LEFT",-4,0)
  f.optionsControl=persistent(self:Text("r7_settings"),function() self:OpenHelp("appearance") end,100);f.optionsControl:SetPoint("RIGHT",f.helpControl,"LEFT",-4,0)
- f.gmCheck=W:Check(f,self:Text("r7_gm_mode"),self.db.gmView,function(value) self:SetGMView(value) end,98);W:Persist();f.gmCheck:SetPoint("RIGHT",f.optionsControl,"LEFT",-12,0)
+ f.gmCheck=W:Check(f,self:Text("r7_gm_mode"),self.runtime.gmMode==true,function(value) self:SetGMMode(value) end,98);W:Persist();f.gmCheck:SetPoint("RIGHT",f.optionsControl,"LEFT",-12,0)
  f.gmCheck.tooltip=self:Text("r7_gm_tip")
  f.moduleBar=CreateFrame("Frame",nil,f);at(f.moduleBar,f,7,-34);f.moduleBar:SetHeight(29)
  for _,row in ipairs(top) do local id,key=row[1],row[2];local b=W:Button(f.moduleBar,key,function() local list=menus[id];local selected=self.db.ui.modules and self.db.ui.modules[id];self:Navigate(id,selected or list[1][1]) end,110);W:Persist();f.moduleButtons[id]=b end
@@ -117,14 +151,16 @@ function RT:CreateWindow()
  f.body=CreateFrame("Frame",nil,f.scroll);f.body:SetSize(700,400);f.scroll:SetScrollChild(f.body)
  f.status=f:CreateFontString(nil,"OVERLAY");W.Font(f.status);f.status:SetJustifyH("LEFT")
  f.historyControl=persistent(self:Text("history"),function() self:Navigate("history","history") end,95);f.historyControl:SetPoint("BOTTOMRIGHT",-20,5)
- f.stopControl=persistent(self:Text("stop_short"),function() self.Broker:Stop() end,100);f.stopControl:SetPoint("RIGHT",f.historyControl,"LEFT",-5,0)
+ f.resultControl=persistent(self:Text("flow_result"),function() self:ShowOperationResult(self.runtime.lastOperation) end,85);f.resultControl:SetPoint("RIGHT",f.historyControl,"LEFT",-5,0)
+ f.connectControl=persistent(self:Text("flow_connect"),function() self:CheckConnection() end,150);f.connectControl:SetPoint("BOTTOMLEFT",8,5)
+ f.stopControl=persistent(self:Text("stop_short"),function() self.Broker:Stop() end,100);f.stopControl:SetPoint("RIGHT",f.resultControl,"LEFT",-5,0)
  f.refreshControl=persistent(self:Text("r7_fresh"),function() self.runtime.uiPending=nil;self.runtime.uiError=nil;self:Render() end,105);f.refreshControl:SetPoint("RIGHT",f.stopControl,"LEFT",-5,0);f.refreshControl:Hide()
  local shade=CreateFrame("Button",nil,f);f.reviewShade=shade;shade:SetAllPoints(f);shade:SetFrameStrata("FULLSCREEN_DIALOG");shade:SetScript("OnClick",function() end);shade:Hide()
  local review=CreateFrame("Frame",nil,f);f.review=review;review:SetTemplate("Default");review:SetFrameStrata("FULLSCREEN_DIALOG");review:SetFrameLevel(shade:GetFrameLevel()+2);review:SetSize(560,330);review:SetPoint("CENTER");review:EnableMouse(true);review:SetBackdropBorderColor(unpack(self.gold))
  review.scroll=CreateFrame("ScrollFrame","RealmToolsReviewScroll",review,"UIPanelScrollFrameTemplate");review.scroll:SetPoint("TOPLEFT",14,-14);review.scroll:SetPoint("BOTTOMRIGHT",-32,54);self.E:GetModule("Skins"):HandleScrollBar(review.scroll.ScrollBar or _G.RealmToolsReviewScrollScrollBar)
  review.content=CreateFrame("Frame",nil,review.scroll);review.content:SetSize(500,260);review.scroll:SetScrollChild(review.content)
  review.text=review.content:CreateFontString(nil,"OVERLAY");W.Font(review.text);review.text:SetPoint("TOPLEFT");review.text:SetJustifyH("LEFT");review.text:SetJustifyV("TOP")
- review.send=W:Button(review,self:Text("execute"),function() local op,callback=self.reviewOperation,self.reviewLocal;self.reviewOperation=nil;self.reviewLocal=nil;review:Hide();if callback then callback() else local ok,err=self:Execute(op);if not ok then self:ShowError(err) end end end,170);review.send:SetPoint("BOTTOMRIGHT",-14,12);W:Persist()
+ review.send=W:Button(review,self:Text("execute"),function() local op,callback=self.reviewOperation,self.reviewLocal;self.reviewOperation=nil;self.reviewLocal=nil;review:Hide();if callback then callback() else local page=self.page;local ok,err=self:Execute(op,function(result) self:OperationFeedback(result,page,not result.mutates) end);if not ok then self:ShowError(err) end end end,170);review.send:SetPoint("BOTTOMRIGHT",-14,12);W:Persist()
  review.cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;self.reviewLocal=nil;review:Hide() end,120);review.cancel:SetPoint("RIGHT",review.send,"LEFT",-8,0);W:Persist()
  review:SetScript("OnShow",function() shade:Show() end);review:SetScript("OnHide",function() shade:Hide() end);review:Hide()
  f:SetScript("OnHide",function()
@@ -143,7 +179,7 @@ function RT:RefreshNavigation()
  for _,entry in ipairs(top) do local b=f.moduleButtons[entry[1]]
   if not entry[3] or self.db.gmView then b:SetText(self:Text(entry[2]));local width=entry[1]=="dm" and 132 or entry[1]=="ff" and 114 or entry[1]=="bots" and 108 or 80;b:SetSize(width,row);at(b,f.moduleBar,x,0);x=x+width+3;b:Show();W:Selected(b,self.uiModule==entry[1]) else b:Hide() end
  end
- f.gmCheck.check:SetChecked(self.db.gmView and true or false);f.gmCheck.label:SetText(self:Text("r7_gm_mode"));f.navigation={}
+ self:RefreshGMMode();f.gmCheck.label:SetText(self:Text("r7_gm_mode"));f.navigation={}
  local index=0
  for _,entry in ipairs(menus[self.uiModule] or {}) do if not entry[3] or self.db.gmView then
   index=index+1;local b=f.navSlots[index];local module,page=self.uiModule,entry[1];b:SetText(self:Text(entry[2]));b.tooltip=self:Text(entry[2]);b.callback=function() self:Navigate(module,page) end;at(b,f.navBody,0,-(index-1)*(row+3));b:SetSize(f.navBody:GetWidth()-4,row);b:Show();W:Selected(b,self.uiPage==page or module=="bots" and page=="roster" and (self.uiPage=="detail" or self.uiPage=="inspect" or self.uiPage=="invite" or self.uiPage=="control" or self.uiPage=="recruit"));f.navigation[page]=b
@@ -158,7 +194,7 @@ function RT:RefreshWindowStrings()
  local f=self.window
  f.scopeChoice.options={{"self",self:Text("r7_target_self")},{"selected",self:Text("r7_target_selected")},{"named",self:Text("r7_target_named")}}
  for _,entry in ipairs(f.scopeChoice.options) do if entry[1]==(self.runtime.targetScope or "named") then f.scopeChoice.menu:SetText(entry[2]) end end
- f.refreshControl:SetText(self:Text("r7_fresh"));f.gmCheck.tooltip=self:Text("r7_gm_tip")
+ f.resultControl:SetText(self:Text("flow_result"));f.refreshControl:SetText(self:Text("r7_fresh"));f.gmCheck.tooltip=self:Text("r7_gm_tip")
  f.useControl:SetText(self:Text("selected"));f.helpControl.tooltip=self:Text("help");f.optionsControl:SetText(self:Text("r7_settings"));f.historyControl:SetText(self:Text("history"));f.stopControl:SetText(self:Text("stop_short"));f.review.send:SetText(self:Text("execute"));f.review.cancel:SetText(self:Text("cancel"))
 end
 function RT:HasContext()
@@ -193,7 +229,7 @@ function RT:LayoutWindow(render)
   f.targetState:ClearAllPoints();f.targetState:SetPoint("LEFT",f.useControl,"RIGHT",8,0);f.targetState:SetWidth(math.max(50,f.context:GetWidth()-first-f.name:GetWidth()-f.useControl:GetWidth()-23));f.targetState:SetHeight(height);y=y+height+9
  else f.context:Hide() end
  f.scroll:ClearAllPoints();f.scroll:SetPoint("TOPLEFT",f,"TOPLEFT",left,-y);f.scroll:SetPoint("BOTTOMRIGHT",f,"BOTTOMRIGHT",-27,39);f.body:SetWidth(f:GetWidth()-left-32);f.viewportHeight=f:GetHeight()-y-39
- f.status:ClearAllPoints();f.status:SetPoint("BOTTOMLEFT",8,8);f.status:SetWidth(math.max(60,f:GetWidth()-245));f.status:SetHeight(height)
+ f.status:ClearAllPoints();f.status:SetPoint("LEFT",f.connectControl,"RIGHT",8,0);f.status:SetWidth(math.max(60,f:GetWidth()-245));f.status:SetHeight(height)
  local rw=math.min(560,f:GetWidth()-30);local rh=math.min(360,f:GetHeight()-30);f.review:SetSize(rw,rh);f.review.content:SetWidth(rw-50);f.review.text:SetWidth(rw-58)
  self.layingOut=nil;self:RefreshNavigation();self:RefreshStatus();if render then self:SaveWindowGeometry();if self.page then self:Render() end end
 end

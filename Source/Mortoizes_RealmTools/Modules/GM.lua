@@ -5,8 +5,16 @@ local GM={};RT:RegisterModule("gm",GM)
 GM.professions={{171,"Alchemy"},{164,"Blacksmithing"},{333,"Enchanting"},{202,"Engineering"},{182,"Herbalism"},{773,"Inscription"},{755,"Jewelcrafting"},{165,"Leatherworking"},{186,"Mining"},{393,"Skinning"},{197,"Tailoring"},{185,"Cooking"},{129,"First Aid"},{356,"Fishing"},{762,"Riding"}}
 
 local function named(a) return RT:CaptureTarget("named",a.name) end
-local function selected(a) return RT:CaptureTarget("selected",a.name) end
+local function selected(a)
+    if a.targetScope=="self" then return RT:CaptureTarget("self_selected") end
+    return RT:CaptureTarget("selected",a.name)
+end
 local function register(id,mutates,build) RT:RegisterAction("gm."..id,{module="gm",mutates=mutates,build=build}) end
+
+register("mode",true,function(a)
+    if type(a.enabled)~="boolean" then return nil,"native_invalid_arguments" end
+    return "gm "..(a.enabled and "on" or "off"),RT:CaptureTarget("self"),nil,{feature="gm.mode"}
+end)
 
 register("lookup_item",false,function(a)
     local q,err=V.Query(a.query);if not q then return nil,err end

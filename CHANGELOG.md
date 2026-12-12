@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0-alpha4
+
+Repaired cold action readiness: an always-visible connection control, one-time user-action discovery without replaying modifications, and explicit immediate submission failures. Added accessible latest native results, full failure responses and focus-safe read feedback. Explicit Self now supports selected-handler Money, Talent and Profession commands with exact actor/target snapshots rechecked before sending. GM mode now sends native gm on/off and updates its checkmark only after server completion; unknown, denied and timed-out states do not claim success or rights. Added cold-login UI event flows covering discovery, Money, Party5/Raid10/Raid25 and FastForward Preview -> Apply. Native acceptance remains separate; reported server-side errors are not claimed solved without their actual responses.
+
 ## 0.3.0-alpha3
 
 Fixed the original-ElvUI AceConfig group grammar error that prevented opening configuration: groups now use native InlineGroup without the unsupported dialogControl field. Gold section styling is leased only to own native widget instances and restored on shared-pool release; valid custom input focus and every operational callback remain. Added complete reviewed ElvUI Registry/Dialog tests for all own pages and ten locale rebuilds. The launcher initializes before options, recovers on the native world event if Minimap was late, and provides /mrealm minimap plus location/hidden-dock status. Dock geometry and foreign settings remain owned by the dock. The native alpha1 empty-button fix is retained.

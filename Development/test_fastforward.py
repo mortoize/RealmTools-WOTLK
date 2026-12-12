@@ -243,14 +243,14 @@ class FastForwardTests(unittest.TestCase):
 
     def test_send_failure_keeps_uncertain_record_and_does_not_retry(self):
         self.preview();self.h.lua.execute('SendAddonMessage=function() error("send failed") end')
-        op=self.dispatch('ff.apply',**self.args);key=self.r.runtime.ffSelectedKey
-        self.assertEqual(op.state,'send_failed');self.assertEqual(self.r.db.ffJobs[key].state,'uncertain')
+        op=self.prepare('ff.apply',**self.args);result=self.r.Execute(self.r,op);key=self.r.runtime.ffSelectedKey
+        self.assertEqual(result,(None,'send_failed'));self.assertEqual(op.state,'send_failed');self.assertEqual(self.r.db.ffJobs[key].state,'uncertain')
         self.assertIsNone(self.r.Broker.active)
         self.error('ff.apply','ff_preview_required',**self.args)
 
     def test_second_job_for_unresolved_character_is_blocked_at_dispatch(self):
-        self.apply();self.preview();op=self.dispatch('ff.apply',**self.args)
-        self.assertEqual(op.state,'ff_target_busy');self.assertEqual(len(list(self.r.db.ffJobs.keys())),1)
+        self.apply();self.preview();op=self.prepare('ff.apply',**self.args);result=self.r.Execute(self.r,op)
+        self.assertEqual(result,(None,'ff_target_busy'));self.assertEqual(op.state,'ff_target_busy');self.assertEqual(len(list(self.r.db.ffJobs.keys())),1)
 
     def test_full_or_corrupt_journal_never_evicts_records(self):
         self.preview();self.ff.Journal(self.ff);self.h.lua.execute('for i=1,32 do MortoizesRealmToolsDB.ffJobs["key-"..i]={abi=1,key="key-"..i,owner="owner",state="completed",expected={},guid=i} end')
