@@ -32,8 +32,10 @@ def prepare_invite_peer(lock,folder):
     package=folder/'RaidCooldowns.zip'
     if not package.exists():
         request=urllib.request.Request(peer['url'],headers={'User-Agent':'RealmTools-compatibility-CI'})
-        with urllib.request.urlopen(request,timeout=60) as response:data=response.read(24_000_001)
-        if len(data)>24_000_000:raise ValueError('invite peer installer limit exceeded')
+        # The reviewed MRC installer includes encounter data and is about46MB.
+        # Bound the download above its real size; the pinned hash stays authoritative.
+        with urllib.request.urlopen(request,timeout=60) as response:data=response.read(64_000_001)
+        if len(data)>64_000_000:raise ValueError('invite peer installer limit exceeded')
         package.write_bytes(data)
     digest=hashlib.sha256(package.read_bytes()).hexdigest()
     if digest!=peer['sha256']:raise ValueError('invite peer installer hash mismatch')
