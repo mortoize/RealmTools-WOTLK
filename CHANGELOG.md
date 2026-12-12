@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0-alpha2
+
+Addon-only R8: direct Apply/OK, automatic connection discovery, known/automatic Class-Spec choices, optional plan display, corrected ordered TalentSteps and account-level FF tracking. Uses existing GM commands. No new server commands, server patches or bundled C++ implementation. Reservation policy is maintained separately on the server.
+
 ## 0.3.0-alpha4
 
 Repaired cold action readiness: an always-visible connection control, one-time user-action discovery without replaying modifications, and explicit immediate submission failures. Added accessible latest native results, full failure responses and focus-safe read feedback. Explicit Self now supports selected-handler Money, Talent and Profession commands with exact actor/target snapshots rechecked before sending. GM mode now sends native gm on/off and updates its checkmark only after server completion; unknown, denied and timed-out states do not claim success or rights. Added cold-login UI event flows covering discovery, Money, Party5/Raid10/Raid25 and FastForward Preview -> Apply. Native acceptance remains separate; reported server-side errors are not claimed solved without their actual responses.

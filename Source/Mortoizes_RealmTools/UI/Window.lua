@@ -13,7 +13,6 @@ local legacy={items={"gm","items"},level={"gm","character"},money={"gm","charact
 local function at(f,p,x,y) f:ClearAllPoints();f:SetPoint("TOPLEFT",p,"TOPLEFT",x,y);return f end
 function RT:SetGMMode(enabled)
  if self.runtime.gmModePending then self:RefreshGMMode();return end
- if self.Broker.active or #self.Broker.queue>0 then self:ShowError("busy");self:RefreshGMMode();return end
  self.runtime.gmModePending=true
  local op,err=self:Run("gm.mode",{enabled=enabled and true or false},function(result)
   self.runtime.gmModePending=nil
@@ -59,7 +58,7 @@ function RT:RefreshStatus()
  local f=self.window;if not f then return end
  local active=self.Broker.active;local op=active or self.runtime.lastOperation
  local pb=self.modules.playerbots;local running=active or #self.Broker.queue>0 or pb:IsTeamActive(pb.teamJob) or pb.controlRun
- local text=self.runtime.uiError or (op and self:Text(op.state).." · "..(op.feature or op.action) or self:Text("idle"))
+ local text=self.runtime.uiError or (op and (op.businessState and self:Text("ff_"..op.businessState) or self:Text(op.state)).." · "..(op.feature or op.action) or self:Text("idle"))
  f.connectControl:SetText(self:Text(active and "flow_checking" or self.runtime.connection=="present" and "flow_connected" or "flow_connect"))
  if active or #self.Broker.queue>0 then f.connectControl:Disable() else f.connectControl:Enable() end
  local result=self.runtime.lastOperation
@@ -84,18 +83,10 @@ function RT:ShowError(code)
  if self.window then self:RefreshStatus() end
 end
 function RT:Review(id,args)
- self.runtime.uiError=nil;args=args or {};args.name=args.name or self.window.name.edit:GetText()
- if self:UseTargetMode() then args.targetScope=self.runtime.targetScope or "named" end
- local op,err=self:Prepare(id,args);if not op then
-  if err=="module_note" then self:RequestActionConnection() end
-  self:ShowError(err);return
- end
- if self.runtime.connection~="present" then self:RequestActionConnection();self:ShowError("connection_unknown");return end
- self.reviewOperation=op;self.reviewLocal=nil;self.window.review.send:Show()
- self:ShowReviewText(self:Text("review").."\n\n"..(op.feature or op.action).."\n"..(op.target and op.target.name or self:Text("scope")).."\n\n"..(op.reviewText or op.command)..(id=="ff.reserve" and "\n\n"..self:Text("ff_reserve_note") or ""));self.window.review:Show()
+ return self:Perform(id,args)
 end
 function RT:ReviewLocal(text,callback)
- self.reviewOperation=nil;self.reviewLocal=callback;self.window.review.send:Show();self:ShowReviewText(text);self.window.review:Show()
+ callback()
 end
 function RT:ShowDetails(text)
  self.reviewOperation=nil;self.reviewLocal=nil;self.window.review.send:Hide();self:ShowReviewText(text);self.window.review:Show()
@@ -138,6 +129,7 @@ function RT:CreateWindow()
    if f.ffChoice then f.ffChoice.options={};f.ffChoice.value=nil;f.ffChoice.menu:SetText(self:Text("unknown")) end
    if f.ffClassNote then f.ffClassNote.text:SetText("Class: ?") end
   end
+  if self.page=="fastforward" and not (draft and draft.mode=="reserve") then self.modules.fastforward:ScheduleLookup(value) end
  end,180);W:Persist()
  f.scopeChoice=W:InlineSelect(f.context,{{"self",self:Text("r7_target_self")},{"selected",self:Text("r7_target_selected")},{"named",self:Text("r7_target_named")}},self.runtime.targetScope or "named",function(value)
   self.runtime.targetScope=value
@@ -164,6 +156,7 @@ function RT:CreateWindow()
  review.cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;self.reviewLocal=nil;review:Hide() end,120);review.cancel:SetPoint("RIGHT",review.send,"LEFT",-8,0);W:Persist()
  review:SetScript("OnShow",function() shade:Show() end);review:SetScript("OnHide",function() shade:Hide() end);review:Hide()
  f:SetScript("OnHide",function()
+  self.modules.fastforward:StopFlow()
   f:SetScript("OnUpdate",nil);f.name.edit:ClearFocus();W:CloseSelect()
   for _,w in ipairs(W.active) do if w.edit then w.edit:ClearFocus() end;w:SetScript("OnUpdate",nil) end
   if self.ClearSensitiveDrafts then self:ClearSensitiveDrafts() end

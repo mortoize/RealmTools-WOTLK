@@ -10,7 +10,7 @@ def native_job(state='preview', request='', job=0, guid=42, **changes):
     value=dict(ok=state!='failed',requestId=request,jobId=job,status=state,
                characterGuid=guid,level=80,gear='pre-raid',raid='icc',role='heal',
                spec='paladin.holy',planHash='18446744073709551615',error='',errorCode='',
-               items=[dict(slot=0,item=12345,source=1)],talents=[dict(talent=1449,rank=5)],
+               items=[dict(slot=0,item=12345,source=1)],talents=[dict(talent=1449+i,rank=rank) for i in range(14) for rank in range(1,6)]+[dict(talent=1463,rank=1)],
                enhancements=[],statReady=False,stats={},notes='',itemJournal=[])
     value.update(changes)
     return json.dumps(value,ensure_ascii=True,separators=(',',':'))
@@ -20,7 +20,7 @@ class FastForwardTests(unittest.TestCase):
     def setUp(self):
         self.h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));self.r=self.h.rt
         self.h.connect();self.ff=self.r.modules.fastforward
-        self.args=dict(name='Tester',level=80,gear='pre-raid',role='heal',spec='holy')
+        self.args=dict(name='Tester',level=80,gear='pre-raid',role='heal',spec='holy',requirePreview=True)
 
     def specs(self,query='Tester'):
         self.ff.ReadSpecs(self.ff,query)
@@ -46,7 +46,7 @@ class FastForwardTests(unittest.TestCase):
         self.preview();op=self.dispatch('ff.apply',**self.args)
         key=self.r.runtime.ffSelectedKey
         self.h.reply(native_job(state,key,17,**changes))
-        return op,key,self.r.db.ffJobs[key]
+        return op,key,self.r.accountDB.ffJobs[key]
 
     def test_preview_json_false_does_not_authorize_apply(self):
         self.specs();self.dispatch('ff.preview',**self.args)
@@ -77,7 +77,7 @@ class FastForwardTests(unittest.TestCase):
         op=self.prepare('ff.apply',**self.args)
         self.assertIn('paladin.holy',op.reviewText);self.assertIn('12.25 / 17.00',op.reviewText);self.assertIn('12345',op.reviewText)
         self.assertIn(self.r.Text(self.r,'ff_plan_change_warning'),op.reviewText)
-        self.r.Open(self.r,'fastforward');draft=self.r.runtime.drafts.fastforward;draft.build='heal/holy';self.r.Render(self.r)
+        self.r.Open(self.r,'fastforward');draft=self.r.runtime.drafts.fastforward;draft.build='heal/holy';draft.showPlan=True;self.r.Render(self.r)
         draft.planTab='items';self.r.Render(self.r)
         labels=[w.text.GetText(w.text) for _,w in self.r.Widgets.active.items() if w.kind=='label']
         self.assertTrue(any('12345' in text for text in labels))
@@ -87,13 +87,13 @@ class FastForwardTests(unittest.TestCase):
         self.assertEqual(len(self.h.lua.globals().sent),2)
 
     def test_visible_preview_clock_expires_without_sending_or_rebuilding_and_releases_on_navigation(self):
-        self.preview();self.r.Open(self.r,'fastforward');self.r.runtime.drafts.fastforward.build='heal/holy';self.r.Render(self.r)
-        clock=next(w for _,w in self.r.Widgets.active.items() if w.GetScript(w,'OnUpdate'))
+        self.preview();self.r.Open(self.r,'fastforward');self.r.runtime.drafts.fastforward.build='heal/holy';self.r.runtime.drafts.fastforward.showPlan=True;self.r.Render(self.r)
+        clock=next(w for _,w in self.r.Widgets.active.items() if w.GetScript(w,'OnUpdate') and w.text and 'Tester' in w.text.GetText(w.text))
         self.assertFalse(self.r.window.ffApply.disabled)
         frame_count=len(self.h.lua.globals().frames);self.h.lua.globals().clock=31.1;clock.GetScript(clock,'OnUpdate')(clock)
         labels=[w.text.GetText(w.text) for _,w in self.r.Widgets.active.items() if w.kind=='label']
-        self.assertIn(self.r.Text(self.r,'ff_preview_required'),'\n'.join(labels));self.assertEqual(len(self.h.lua.globals().frames),frame_count)
-        self.assertTrue(self.r.window.ffApply.disabled)
+        self.assertIn(self.r.Text(self.r,'r8_plan_old'),'\n'.join(labels));self.assertEqual(len(self.h.lua.globals().frames),frame_count)
+        self.assertFalse(self.r.window.ffApply.disabled)
         self.assertEqual(len(self.h.lua.globals().sent),2);self.r.Render(self.r,'items');self.assertIsNone(clock.GetScript(clock,'OnUpdate'))
 
     def test_preview_age_profile_and_identity_are_rechecked_before_send(self):
@@ -107,18 +107,18 @@ class FastForwardTests(unittest.TestCase):
         self.dispatch('gm.pinfo',name='Tester');self.r.Execute(self.r,op)
         self.h.lua.globals().clock=31;count=len(self.h.lua.globals().sent);self.h.reply()
         self.assertEqual(op.state,'ff_preview_required');self.assertEqual(len(self.h.lua.globals().sent),count)
-        self.assertEqual(len(list(self.r.db.ffJobs.keys())),0)
-        self.r.runtime.ffSpecs.identity='other';self.error('ff.apply','ff_specs_required',**self.args)
+        self.assertEqual(len(list(self.r.accountDB.ffJobs.keys())),0)
+        self.r.runtime.ffPreview.identity='other';self.error('ff.apply','ff_preview_required',**self.args)
 
     def test_apply_records_before_wire_and_does_not_claim_completion(self):
         self.preview()
-        self.h.lua.execute('wireWithLedger=false;local send=SendAddonMessage;SendAddonMessage=function(...) wireWithLedger=next(MortoizesRealmToolsDB.ffJobs)~=nil;send(...) end')
+        self.h.lua.execute('wireWithLedger=false;local send=SendAddonMessage;SendAddonMessage=function(...) wireWithLedger=next(MortoizesRealmToolsAccountDB.ffJobs)~=nil;send(...) end')
         op=self.dispatch('ff.apply',**self.args);key=self.r.runtime.ffSelectedKey
         self.assertTrue(self.h.lua.globals().wireWithLedger)
         self.assertIn('--request-id '+key+' --format json',op.command)
-        self.assertEqual(self.r.db.ffJobs[key].state,'uncertain')
+        self.assertEqual(self.r.accountDB.ffJobs[key].state,'uncertain')
         self.h.reply(native_job('queued',key,17))
-        record=self.r.db.ffJobs[key]
+        record=self.r.accountDB.ffJobs[key]
         self.assertEqual(record.state,'queued');self.assertEqual(record.planHash,'18446744073709551615')
         self.assertIsNone(record.planChanged)
         self.error('ff.apply','ff_preview_required',**self.args)
@@ -134,24 +134,24 @@ class FastForwardTests(unittest.TestCase):
     def test_timeout_and_reload_preserve_id_without_automatic_retry(self):
         self.preview();self.dispatch('ff.apply',**self.args);key=self.r.runtime.ffSelectedKey
         self.h.lua.globals().clock=6;self.r.Broker.Tick(self.r.Broker)
-        self.assertEqual(self.r.db.ffJobs[key].state,'uncertain');count=len(self.h.lua.globals().sent)
+        self.assertEqual(self.r.accountDB.ffJobs[key].state,'uncertain');count=len(self.h.lua.globals().sent)
         def plain(value):return {k:plain(v) for k,v in value.items()} if lua_type(value)=='table' else value
-        reloaded=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'),saved=plain(self.r.db));reloaded.connect()
+        reloaded=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'),saved=plain(self.r.db),account_saved=plain(self.r.accountDB));reloaded.connect()
         reloaded.rt.Open(reloaded.rt,'fastforward')
         self.assertEqual(len(reloaded.lua.globals().sent),0);self.assertEqual(len(self.h.lua.globals().sent),count)
         self.assertIsNone(reloaded.rt.runtime.ffPreview)
         self.assertIsNone(reloaded.rt.Broker.driver.GetScript(reloaded.rt.Broker.driver,'OnUpdate'))
         reloaded.rt.Run(reloaded.rt,'ff.status',reloaded.table(key=key));reloaded.reply(native_job('completed',key,17))
-        self.assertEqual(reloaded.rt.db.ffJobs[key].state,'completed')
+        self.assertEqual(reloaded.rt.accountDB.ffJobs[key].state,'completed')
 
     def test_native_rejection_and_wrong_identity_remain_distinct(self):
         self.preview();self.dispatch('ff.apply',**self.args);key=self.r.runtime.ffSelectedKey
         self.h.reply('{"ok":false,"status":"busy","jobId":99,"message":"Other job","errorCode":"TARGET_BUSY"}')
-        record=self.r.db.ffJobs[key];self.assertEqual(record.state,'rejected');self.assertIsNone(record.jobId)
+        record=self.r.accountDB.ffJobs[key];self.assertEqual(record.state,'rejected');self.assertIsNone(record.jobId)
         self.dispatch('ff.status',key=key);self.h.reply(native_job('queued','other-key',99))
-        self.assertEqual(record.state,'uncertain');self.assertIsNone(record.jobId)
+        self.assertEqual(record.state,'rejected');self.assertIsNone(record.jobId)
         self.dispatch('ff.status',key=key);self.h.reply(native_job('queued',key,17,characterGuid=43))
-        self.assertEqual(record.state,'uncertain');self.assertEqual(record.guid,42)
+        self.assertEqual(record.state,'rejected');self.assertEqual(record.guid,42)
 
     def test_reservation_uses_account_and_class_then_binds_first_login(self):
         self.specs('paladin')
@@ -159,7 +159,7 @@ class FastForwardTests(unittest.TestCase):
         op=self.dispatch('ff.reserve',**args);key=self.r.runtime.ffSelectedKey
         self.assertIn('ff reserve MYACCOUNT --class paladin',op.command)
         self.h.reply(native_job('reserved',key,18,0,items=[],talents=[],planHash='0'))
-        record=self.r.db.ffJobs[key];self.assertEqual(record.state,'reserved');self.assertEqual(record.guid,0)
+        record=self.r.accountDB.ffJobs[key];self.assertEqual(record.state,'reserved');self.assertEqual(record.guid,0)
         self.dispatch('ff.status',key=key);self.h.reply(native_job('completed',key,18,99))
         self.assertEqual(record.guid,99);self.assertEqual(record.state,'completed');self.assertIsNone(record.planChanged)
         self.assertIsNone(record.account);self.assertIsNone(record.command);self.assertIsNone(record.name);self.assertIsNone(record.error)
@@ -173,14 +173,14 @@ class FastForwardTests(unittest.TestCase):
         self.assertEqual(len(self.h.lua.globals().sent),1)
 
     def test_mixed_class_spec_response_never_authorizes_a_profile(self):
-        self.ff.ReadSpecs(self.ff,'Tester')
+        self.ff.ReadSpecs(self.ff,'Otherchar')
         self.h.reply(['paladin: --role heal --spec holy (configured Playerbots PvE template 0)',
                       'priest: --role heal --spec holy (configured Playerbots PvE template 0)'])
-        self.error('ff.preview','invalid_spec',**self.args)
+        self.error('ff.preview','ff_resolving',**dict(self.args,name='Otherchar'))
         self.assertEqual(len(self.r.runtime.ffSpecs.entries),0)
 
     def test_cancel_requires_fresh_queued_status_and_tracks_native_result(self):
-        _,key,record=self.apply();self.h.lua.globals().clock=30.001
+        _,key,record=self.apply();self.h.lua.globals().clock=31
         self.error('ff.cancel','ff_status_required',key=key)
         self.dispatch('ff.status',key=key);self.h.reply(native_job('queued',key,17))
         self.dispatch('ff.cancel',key=key);self.assertEqual(record.state,'uncertain')
@@ -192,7 +192,7 @@ class FastForwardTests(unittest.TestCase):
         self.error('ff.cancel','ff_status_required',key=key)
         self.dispatch('ff.status',key='untracked');self.h.reply(native_job('queued','untracked',19))
         self.error('ff.cancel','ff_unknown_job',key='untracked')
-        self.assertEqual(record.state,'applying');self.assertIsNone(self.r.db.ffJobs.untracked)
+        self.assertEqual(record.state,'applying');self.assertIsNone(self.r.accountDB.ffJobs.untracked)
 
     def test_numeric_status_and_failed_expired_states_are_native_observations(self):
         _,key,record=self.apply()
@@ -230,7 +230,7 @@ class FastForwardTests(unittest.TestCase):
         self.assertEqual(len(list(self.ff.Journal(self.ff)[0].keys())),0)
         self.h.reply();self.r.Execute(self.r,second);key=self.r.runtime.ffSelectedKey
         self.h.reply(native_job('queued',key,17));count=len(self.h.lua.globals().sent)
-        self.assertEqual(len(list(self.r.db.ffJobs.keys())),1)
+        self.assertEqual(len(list(self.r.accountDB.ffJobs.keys())),1)
         self.assertEqual(first.state,'cancelled');self.assertEqual(len(self.h.lua.globals().sent),count)
 
     def test_queued_apply_uses_preview_only_once(self):
@@ -239,37 +239,36 @@ class FastForwardTests(unittest.TestCase):
         self.h.reply();key=self.r.runtime.ffSelectedKey;count=len(self.h.lua.globals().sent)
         self.h.reply(native_job('queued',key,17))
         self.assertEqual(one.state,'handler_complete');self.assertEqual(two.state,'ff_preview_required')
-        self.assertEqual(len(list(self.r.db.ffJobs.keys())),1);self.assertEqual(len(self.h.lua.globals().sent),count)
+        self.assertEqual(len(list(self.r.accountDB.ffJobs.keys())),1);self.assertEqual(len(self.h.lua.globals().sent),count)
 
     def test_send_failure_keeps_uncertain_record_and_does_not_retry(self):
         self.preview();self.h.lua.execute('SendAddonMessage=function() error("send failed") end')
         op=self.prepare('ff.apply',**self.args);result=self.r.Execute(self.r,op);key=self.r.runtime.ffSelectedKey
-        self.assertEqual(result,(None,'send_failed'));self.assertEqual(op.state,'send_failed');self.assertEqual(self.r.db.ffJobs[key].state,'uncertain')
+        self.assertEqual(result,(None,'send_failed'));self.assertEqual(op.state,'send_failed');self.assertEqual(self.r.accountDB.ffJobs[key].state,'uncertain')
         self.assertIsNone(self.r.Broker.active)
         self.error('ff.apply','ff_preview_required',**self.args)
 
     def test_second_job_for_unresolved_character_is_blocked_at_dispatch(self):
         self.apply();self.preview();op=self.prepare('ff.apply',**self.args);result=self.r.Execute(self.r,op)
-        self.assertEqual(result,(None,'ff_target_busy'));self.assertEqual(op.state,'ff_target_busy');self.assertEqual(len(list(self.r.db.ffJobs.keys())),1)
+        self.assertEqual(result,(None,'ff_target_busy'));self.assertEqual(op.state,'ff_target_busy');self.assertEqual(len(list(self.r.accountDB.ffJobs.keys())),1)
 
     def test_full_or_corrupt_journal_never_evicts_records(self):
-        self.preview();self.ff.Journal(self.ff);self.h.lua.execute('for i=1,32 do MortoizesRealmToolsDB.ffJobs["key-"..i]={abi=1,key="key-"..i,owner="owner",state="completed",expected={},guid=i} end')
-        self.error('ff.apply','ff_jobs_full',**self.args);self.assertEqual(len(list(self.r.db.ffJobs.keys())),32)
-        self.r.db.ffJobs['key-1'].abi=99
-        self.error('ff.apply','ff_storage_error',**self.args);self.assertEqual(self.r.db.ffJobs['key-1'].abi,99)
+        self.preview();self.ff.Journal(self.ff);self.h.lua.execute('for i=1,32 do MortoizesRealmToolsAccountDB.ffJobs["key-"..i]={abi=1,key="key-"..i,owner="owner",state="completed",expected={level=80,gear="pre-raid",role="heal",spec="paladin.holy",raid="icc"},guid=i} end')
+        self.error('ff.apply','ff_jobs_full',**self.args);self.assertEqual(len(list(self.r.accountDB.ffJobs.keys())),32)
+        self.r.accountDB.ffJobs['key-1'].abi=99
+        self.error('ff.apply','ff_storage_error',**self.args);self.assertEqual(self.r.accountDB.ffJobs['key-1'].abi,99)
 
     def test_forget_is_explicit_local_only_and_preserves_foreign_records(self):
         _,key,record=self.apply();count=len(self.h.lua.globals().sent)
-        self.ff.Forget(self.ff,key);self.assertIsNone(self.r.db.ffJobs[key]);self.assertEqual(len(self.h.lua.globals().sent),count)
-        self.r.db.ffJobs[key]=record;record.owner='someone-else'
-        self.assertEqual(self.ff.Forget(self.ff,key)[1],'ff_unknown_job');self.assertIsNotNone(self.r.db.ffJobs[key])
+        self.ff.Forget(self.ff,key);self.assertIsNone(self.r.accountDB.ffJobs[key]);self.assertEqual(len(self.h.lua.globals().sent),count)
+        self.r.accountDB.ffJobs[key]=record;record.realm='Otherrealm'
+        self.assertEqual(self.ff.Forget(self.ff,key)[1],'ff_unknown_job');self.assertIsNotNone(self.r.accountDB.ffJobs[key])
 
-    def test_forget_ui_requires_confirmation_and_sends_no_command(self):
+    def test_forget_ui_is_local_single_click_and_sends_no_command(self):
         _,key,_=self.apply();self.r.Open(self.r,'fastforward');self.r.Navigate(self.r,'ff','jobs');count=len(self.h.lua.globals().sent)
         button=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,'ff_forget'))
-        button.callback();self.assertTrue(self.r.window.review.IsShown(self.r.window.review));self.assertIsNotNone(self.r.db.ffJobs[key])
-        confirm=next(w for _,w in self.r.Widgets.persistent.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,'execute'))
-        confirm.callback();self.assertIsNone(self.r.db.ffJobs[key]);self.assertEqual(len(self.h.lua.globals().sent),count)
+        button.callback();self.assertFalse(self.r.window.review.IsShown(self.r.window.review))
+        self.assertIsNone(self.r.accountDB.ffJobs[key]);self.assertEqual(len(self.h.lua.globals().sent),count)
 
     def test_fastforward_ui_switches_class_dropdown_without_server_requests(self):
         self.r.Open(self.r,'fastforward');count=len(self.h.lua.globals().sent)

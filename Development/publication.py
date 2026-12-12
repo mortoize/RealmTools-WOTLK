@@ -32,7 +32,7 @@ def validate():
     if contract['dependencies']!=['ElvUI'] or metadata['Dependencies']!='ElvUI':raise ValueError('dependency drift')
     if re.findall(r'[^,\s]+',metadata.get('OptionalDeps',''))!=contract['optional_dependencies']:raise ValueError('optional dependency drift')
     if contract['character_saved_variables']!=[metadata['SavedVariablesPerCharacter']]:raise ValueError('storage drift')
-    if metadata.get('SavedVariables'):raise ValueError('unexpected account storage')
+    if re.findall(r'[^,\s]+',metadata.get('SavedVariables',''))!=contract['account_saved_variables']:raise ValueError('account storage drift')
     expected_mapping={'Mortoizes_RealmTools/Mortoizes_RealmTools.toc':'Source/Mortoizes_RealmTools/Mortoizes_RealmTools.toc','Mortoizes_RealmTools/LICENSE':'LICENSE'}
     payload={'Mortoizes_RealmTools/Mortoizes_RealmTools.toc':(source/'Mortoizes_RealmTools.toc').read_bytes()}
     for line in toc.splitlines():

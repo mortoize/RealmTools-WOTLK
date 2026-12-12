@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "reviewed_typed_native_grammars_and_legacy_forms_native_validation_authoritative",
-  "source_core_commit": "99a37536f0d4fde014fed8868197c0fc9fe50eed",
+  "source_core_commit": "6025dc86979916964ecfc71b388d29cfde2b83d8",
   "source_playerbots_commit": "2aef2d948a0d82fc90dd066b71a5ca5a7556d22b",
   "files": {
     "modules/mod-dungeon-master/src/scripts/dm_command_script.cpp": "9c0c7b38d3d693a0ab19d1abf8eab9bc227db306ea9507afe8205611a3cce76a",

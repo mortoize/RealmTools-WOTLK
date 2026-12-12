@@ -95,13 +95,13 @@ class ServerModuleTests(unittest.TestCase):
         self.r.Run(self.r,'dm.start',self.h.table(name='Tester',mode=0,tier=0));self.h.reply('Expedition 12 started for Tester.')
         self.assertTrue(self.r.db.dmActivity.active)
 
-    def test_npc_ui_keeps_native_text_prices_and_needs_explicit_review_then_click(self):
+    def test_npc_ui_keeps_native_text_prices_and_dispatches_original_option_on_click(self):
         self.h.lua.globals().gossipText='Reset cost: 50 gold. Confirm on the next page.';snapshot=self.capture()
         self.r.Open(self.r,'dungeonmaster');self.r.Navigate(self.r,'dm','npc')
         button=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)=='Begin a random expedition')
-        button.callback();self.assertEqual(len(self.h.lua.globals().gossipClicks),0)
-        self.assertIn('50 gold',self.r.window.review.text.GetText(self.r.window.review.text))
-        self.r.reviewLocal();self.assertEqual(list(self.h.lua.globals().gossipClicks.values()),[1])
+        self.assertIn('50 gold','\n'.join(w.text.GetText(w.text) for _,w in self.r.Widgets.active.items() if w.kind=='label'))
+        button.callback();self.assertEqual(list(self.h.lua.globals().gossipClicks.values()),[1])
+        self.assertFalse(self.r.window.review.IsShown(self.r.window.review))
         self.assertEqual(snapshot.options[1].text,'Begin a random expedition')
 
     def test_npc_capability_survives_denied_gm_status_and_treasure_usage_is_positive_evidence(self):

@@ -234,22 +234,22 @@ class RuntimeTests(unittest.TestCase):
         self.assertIn('--role heal --spec holy',op.command);self.assertIn('--raid icc --format json',op.command)
         self.error('ff.preview','invalid_role',name='Tester',level=80,gear='normal',role='healer',spec='holy')
         self.error('ff.preview','invalid_gear',name='Tester',level=60,gear='heroic',role='tank',spec='protection')
-        self.error('ff.apply','ff_preview_required',name='Tester',level=80,gear='pre-raid',role='heal',spec='holy')
+        self.assertIn('ff apply Tester',self.prepare('ff.apply',name='Tester',level=80,gear='pre-raid',role='heal',spec='holy').command)
 
     def test_fastforward_cannot_pair_holy_role_with_protection_spec(self):
         self.h.connect();ff=self.r.modules.fastforward;ff.ReadSpecs(ff,'Tester')
         self.h.reply(['paladin: --role heal --spec holy (configured Playerbots PvE template 0)','paladin: --role tank --spec protection (configured Playerbots PvE template 1)'])
         self.error('ff.preview','invalid_spec',name='Tester',level=80,gear='normal',role='heal',spec='protection')
         self.h.lua.globals().clock=61
-        self.error('ff.preview','ff_specs_required',name='Tester',level=80,gear='normal',role='heal',spec='holy')
+        self.assertIn('--spec holy',self.prepare('ff.preview',name='Tester',level=80,gear='normal',role='heal',spec='holy').command)
 
     def test_changing_character_invalidates_ff_selection_without_requests(self):
         self.h.connect();self.r.Open(self.r,'fastforward');ff=self.r.modules.fastforward
         ff.ReadSpecs(ff,'Tester');self.h.reply('paladin: --role heal --spec holy (configured Playerbots PvE template 0)')
-        self.r.Render(self.r,'fastforward');self.assertEqual(len(self.r.window.ffChoice.options),1)
-        self.r.Review(self.r,'dm.out',self.h.table());self.assertTrue(self.r.window.review.IsShown(self.r.window.review))
+        self.r.Render(self.r,'fastforward');self.assertEqual(len(self.r.window.ffChoice.options),3)
+        self.r.ShowDetails(self.r,'Read result');self.assertTrue(self.r.window.review.IsShown(self.r.window.review))
         self.r.window.name.edit.SetText(self.r.window.name.edit,'Other')
-        self.assertIsNone(self.r.runtime.ffSpecs);self.assertEqual(len(self.r.window.ffChoice.options),0)
+        self.assertEqual(len(self.r.window.ffChoice.options),0);self.assertIsNone(self.r.modules.fastforward.ClassForName(self.r.modules.fastforward,'Other'))
         self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(len(self.h.lua.globals().sent),1)
 
     def test_group_plan_preserves_unknown_roles_and_excess(self):
@@ -315,9 +315,10 @@ class RuntimeTests(unittest.TestCase):
 
     def test_empty_dropdown_clears_previous_pooled_selection(self):
         self.r.Open(self.r,'skills');self.r.Render(self.r,'fastforward')
+        self.r.window.name.edit.SetText(self.r.window.name.edit,'Unknownchar')
         selectors=[w for _,w in self.r.Widgets.active.items() if w.kind=='select']
         spec=next(w for w in selectors if len(w.options)==0)
-        self.assertEqual(spec.menu.nativeText,self.r.Text(self.r,'unknown'))
+        self.assertEqual(spec.menu.nativeText,self.r.Text(self.r,'ff_resolving'))
 
     def test_help_preserves_open_options_and_defers_in_combat(self):
         self.h.lua.globals().combat=True;self.r.OpenHelp(self.r)

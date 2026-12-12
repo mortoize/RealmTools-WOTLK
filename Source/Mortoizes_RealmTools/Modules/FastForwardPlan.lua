@@ -15,6 +15,7 @@ end
 function FF:PlanReview(mode,name,wanted,preview)
     local text=name.."\nLevel "..wanted.level.." · "..wanted.role.." / "..wanted.spec.." · "..wanted.gear.." · "..wanted.raid
     if mode=="reserve" then return text.."\n\n"..RT:Text("ff_reserve_note") end
+    if not preview then return text.."\n\n"..RT:Text("ff_apply_note") end
     text=text.."\n\n"..self:PlanText(preview.data).."\n\n"..RT:Text("ff_apply_note").."\n"..RT:Text("ff_plan_change_warning")
     for _,item in ipairs(preview.data.items) do text=text.."\n"..RT:Text("ff_equipment_slot").." "..item.slot..": "..item.item end
     return text

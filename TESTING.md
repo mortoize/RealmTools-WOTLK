@@ -1,6 +1,6 @@
 # Testing
 
-Python 3.11+ and `python -m pip install -r requirements-dev.txt` are sufficient. Tests explicitly import `lupa.lua51`, not the default modern Lua backend.
+Python 3.11+ and `python -m pip install -r requirements-dev.txt` are required. Tests run client Lua5.1 and archived JSON fixtures; no C++ compiler, server build or database is used.
 
 ```
 python Development/regression.py
@@ -23,3 +23,5 @@ R7 adds `test_compact_ui.py`: native GM checkbox both directions (native `gm on/
 Native options regression loads complete pinned AceConfigRegistry-3.0-ElvUI and AceConfigDialog-3.0-ElvUI from the reviewed ElvUI installer. The old group.dialogControl descriptor is a deliberate rejected negative control. The actual dialog feeds every own page through all ten locale rebuilds using explicit AceGUI/client primitive models, preserving input selection/search/module callbacks and restoring native InlineGroup border/OnRelease after own styling. This is native Lua producer validation, not live glyph/cursor acceptance. Launcher tests also cover options failure independence, late Minimap creation and explicit Show with hidden/visible dock status without moving its owner.
 
 Alpha4 adds `test_action_flow.py`: cold native event discovery without Harness.connect(), actual OnClick -> review -> Execute -> framed addon reply for GM Money, Party5/Raid10/Raid25 and FastForward Preview/Apply, exact packets, denied/timeout/local-send failures, no replay, module absence, explicit Self actor/target snapshots, focus/privacy boundaries and server-backed GM mode. These source-derived server replies are models, not recorded native mutation outcomes.
+
+R8 uses client-only archived JSON samples and sanitized historical blueprint facts. No native encoder or server build is bundled or executed. Automatic login/direct execution, original GM commands, FF TalentStep decoding, bounded tracking and storage migration are covered by the source/ZIP regressions. Native game acceptance is separate.

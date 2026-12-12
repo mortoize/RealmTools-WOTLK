@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source_manifest_sha256": "811774e434b963bd71a57d6ac99518ecd318196e98d9f5a7b6e5f7854d62b5b8",
-  "core_commit": "99a37536f0d4fde014fed8868197c0fc9fe50eed",
+  "core_commit": "6025dc86979916964ecfc71b388d29cfde2b83d8",
   "source_repository": "https://github.com/mortoize/azerothcore-wotlk",
   "core_registrations": 665,
   "module_registrations": 44,

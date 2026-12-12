@@ -8,11 +8,12 @@ RUNTIME = ROOT / 'Source/Mortoizes_RealmTools'
 
 
 class Harness:
-    def __init__(self, source=None, late=False, saved=None):
+    def __init__(self, source=None, late=False, saved=None, account_saved=None):
         self.source = Path(source) if source else RUNTIME
         self.lua = LuaRuntime(unpack_returned_tuples=True)
         self.lua.execute((Path(__file__).parent / 'Fixtures/native.lua').read_text(encoding='utf-8'))
         if saved is not None:self.lua.globals().MortoizesRealmToolsDB=self.lua.table_from(saved,recursive=True)
+        if account_saved is not None:self.lua.globals().MortoizesRealmToolsAccountDB=self.lua.table_from(account_saved,recursive=True)
         peer=os.environ.get('REALMTOOLS_ELVUI_SKINS')
         if peer:self.lua.execute(Path(peer).read_text(encoding='utf-8'))
         if late:self.lua.execute('ElvUI[1].initialized=true')

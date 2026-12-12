@@ -56,7 +56,7 @@ class CompactUITests(unittest.TestCase):
     def test_layout_migrates_once_keeps_recovery_and_respects_small_screen(self):
         h=Harness(saved={'schema':1,'gmView':True,'window':{'width':1380,'height':945,'x':8,'y':9},'ffSerial':14,'favorites':{'r6-0001':True}})
         r=h.rt;r.Open(r,'items');self.assertEqual(r.window.GetWidth(r.window),900)
-        self.assertEqual(r.db.ui.previousWindow.width,1380);self.assertEqual(r.db.ffSerial,14);self.assertTrue(r.db.favorites['r6-0001'])
+        self.assertEqual(r.db.ui.previousWindow.width,1380);self.assertEqual(r.accountDB.ffSerial,14);self.assertTrue(r.db.favorites['r6-0001'])
         r.window.SetSize(r.window,820,510);r.LayoutWindow(r,True);r.window.Hide(r.window);r.Open(r)
         self.assertEqual(r.window.GetWidth(r.window),820);self.assertEqual(r.db.ui.previousWindow.width,1380)
         h.lua.globals().UIParent.SetSize(h.lua.globals().UIParent,640,480);r.LayoutWindow(r,True)
@@ -174,7 +174,7 @@ class LauncherTests(unittest.TestCase):
         self.assertIsNotNone(r.launcher);self.assertTrue(r.launcher.IsShown(r.launcher))
         count=len(h.lua.globals().frames);driver.GetScript(driver,'OnEvent')(driver,'PLAYER_ENTERING_WORLD')
         self.assertEqual(len(h.lua.globals().frames),count);self.assertIsNone(r.launcher.GetScript(r.launcher,'OnUpdate'))
-        self.assertEqual(len(h.lua.globals().sent),0)
+        self.assertEqual(len(h.lua.globals().sent),1);self.assertEqual(r.Broker.active.action,'connection.ping')
 
     def test_show_icon_reports_native_dock_hidden_and_visible_without_moving_owner(self):
         self.r.db.ui.minimap.hide=True;self.r.UpdateLauncher(self.r)

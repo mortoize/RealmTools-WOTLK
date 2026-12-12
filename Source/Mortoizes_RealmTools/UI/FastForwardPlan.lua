@@ -9,9 +9,7 @@ function RT:RenderFastForwardPlan(d)
   local now=GetTime();if now<nextTick then return end;nextTick=now+1
   local role,spec=tostring(d.build or ""):match("^([^/]+)/(.+)$");local expected=preview.expected;local age=math.max(0,now-preview.at)
   local valid=RT.runtime.ffPreview==preview and preview.name==RT.window.name.edit:GetText() and expected.level==tonumber(d.level) and expected.gear==d.gear and expected.role==role and expected.spec:match("%.([%w%-]+)$")==spec and not preview.claimed and age<=30
-  local apply=RT.window.ffApply
-  if apply then if valid then apply:Enable() else apply:Disable() end;apply.tooltip=RT:Text(valid and "ff_preview_ready" or "ff_preview_required") end
-  clock.text:SetText(preview.name.." · "..string.format(RT:Text("observation_age"),math.floor(age)).." · "..RT:Text(valid and "ff_preview_ready" or "ff_preview_required"))
+  clock.text:SetText(preview.name.." · "..string.format(RT:Text("observation_age"),math.floor(age)).." · "..RT:Text(valid and "r8_plan_current" or "r8_plan_old"))
  end
  refresh();clock:SetScript("OnUpdate",refresh)
  if d.planTab=="summary" or d.planTab=="stats" then
@@ -24,7 +22,7 @@ function RT:RenderFastForwardPlan(d)
   local text="Item "..item.item;if type(GetItemInfo)=="function" then local name,link=GetItemInfo(item.item);text=link or name or text end
   rows[#rows+1]={text=self:Text("ff_equipment_slot").." "..item.slot.." · "..text,link="item:"..item.item}
  end
- elseif d.planTab=="talents" then for _,talent in ipairs(data.talents) do rows[#rows+1]={text="Talent "..talent.talent.." / "..talent.rank} end
+ elseif d.planTab=="talents" then for _,talent in ipairs(FF:TalentSummary(data.talents)) do rows[#rows+1]={text="Talent "..talent.talent.." / "..talent.rank} end
  else for _,e in ipairs(data.enhancements) do rows[#rows+1]={text=self:Text("ff_equipment_slot").." "..e.slot..": Enchantment "..e.enchantment..(e.gem>0 and " / Gem "..e.gem or "")} end end
  local list=self:Section(self:Text(d.planTab=="items" and "ff_plan_equipment" or d.planTab=="talents" and "ff_plan_talents" or "r7_details"))
  local limit=self:VisibleRows(320,6);local offset=tonumber(d.planOffset) or 0;if offset>=#rows then offset=0 end

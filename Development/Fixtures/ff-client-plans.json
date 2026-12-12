@@ -1,0 +1,696 @@
+{
+  "source_commit": "3a5f99bc03f170721eb0f792b7c1137dda1151da",
+  "scope": "Static client contract samples derived from sanitized historical blueprint facts, not recorded wire packets or native server execution.",
+  "plans": [
+    {
+      "blueprint_sha256": "d842373b6879114e283da04d163552fb354aca9a7562d2225640efd4192fafcc",
+      "items": [
+        {
+          "slot": 0,
+          "item": 50867,
+          "source": 16
+        },
+        {
+          "slot": 1,
+          "item": 50196,
+          "source": 2
+        },
+        {
+          "slot": 2,
+          "item": 50865,
+          "source": 16
+        },
+        {
+          "slot": 4,
+          "item": 50969,
+          "source": 16
+        },
+        {
+          "slot": 5,
+          "item": 50989,
+          "source": 16
+        },
+        {
+          "slot": 6,
+          "item": 49902,
+          "source": 8
+        },
+        {
+          "slot": 7,
+          "item": 40745,
+          "source": 16
+        },
+        {
+          "slot": 8,
+          "item": 40735,
+          "source": 16
+        },
+        {
+          "slot": 9,
+          "item": 50976,
+          "source": 16
+        },
+        {
+          "slot": 10,
+          "item": 40720,
+          "source": 16
+        },
+        {
+          "slot": 11,
+          "item": 40719,
+          "source": 16
+        },
+        {
+          "slot": 12,
+          "item": 50357,
+          "source": 16
+        },
+        {
+          "slot": 13,
+          "item": 48724,
+          "source": 16
+        },
+        {
+          "slot": 14,
+          "item": 50468,
+          "source": 16
+        },
+        {
+          "slot": 15,
+          "item": 37169,
+          "source": 2
+        },
+        {
+          "slot": 16,
+          "item": 40700,
+          "source": 16
+        },
+        {
+          "slot": 17,
+          "item": 40705,
+          "source": 16
+        }
+      ],
+      "talents": [
+        {
+          "talent": 1432,
+          "rank": 1
+        },
+        {
+          "talent": 1432,
+          "rank": 2
+        },
+        {
+          "talent": 1432,
+          "rank": 3
+        },
+        {
+          "talent": 1432,
+          "rank": 4
+        },
+        {
+          "talent": 1432,
+          "rank": 5
+        },
+        {
+          "talent": 1444,
+          "rank": 1
+        },
+        {
+          "talent": 1444,
+          "rank": 2
+        },
+        {
+          "talent": 1444,
+          "rank": 3
+        },
+        {
+          "talent": 1449,
+          "rank": 1
+        },
+        {
+          "talent": 1449,
+          "rank": 2
+        },
+        {
+          "talent": 1449,
+          "rank": 3
+        },
+        {
+          "talent": 1449,
+          "rank": 4
+        },
+        {
+          "talent": 1449,
+          "rank": 5
+        },
+        {
+          "talent": 1435,
+          "rank": 1
+        },
+        {
+          "talent": 1461,
+          "rank": 1
+        },
+        {
+          "talent": 1461,
+          "rank": 2
+        },
+        {
+          "talent": 1461,
+          "rank": 3
+        },
+        {
+          "talent": 1461,
+          "rank": 4
+        },
+        {
+          "talent": 1461,
+          "rank": 5
+        },
+        {
+          "talent": 1443,
+          "rank": 1
+        },
+        {
+          "talent": 1446,
+          "rank": 1
+        },
+        {
+          "talent": 1446,
+          "rank": 2
+        },
+        {
+          "talent": 1433,
+          "rank": 1
+        },
+        {
+          "talent": 1465,
+          "rank": 1
+        },
+        {
+          "talent": 1465,
+          "rank": 2
+        },
+        {
+          "talent": 1465,
+          "rank": 3
+        },
+        {
+          "talent": 1627,
+          "rank": 1
+        },
+        {
+          "talent": 1627,
+          "rank": 2
+        },
+        {
+          "talent": 1627,
+          "rank": 3
+        },
+        {
+          "talent": 1627,
+          "rank": 4
+        },
+        {
+          "talent": 1627,
+          "rank": 5
+        },
+        {
+          "talent": 1745,
+          "rank": 1
+        },
+        {
+          "talent": 1745,
+          "rank": 2
+        },
+        {
+          "talent": 1745,
+          "rank": 3
+        },
+        {
+          "talent": 1502,
+          "rank": 1
+        },
+        {
+          "talent": 1746,
+          "rank": 1
+        },
+        {
+          "talent": 1746,
+          "rank": 2
+        },
+        {
+          "talent": 1746,
+          "rank": 3
+        },
+        {
+          "talent": 1746,
+          "rank": 4
+        },
+        {
+          "talent": 1746,
+          "rank": 5
+        },
+        {
+          "talent": 1747,
+          "rank": 1
+        },
+        {
+          "talent": 2199,
+          "rank": 1
+        },
+        {
+          "talent": 2199,
+          "rank": 2
+        },
+        {
+          "talent": 2199,
+          "rank": 3
+        },
+        {
+          "talent": 2199,
+          "rank": 4
+        },
+        {
+          "talent": 2199,
+          "rank": 5
+        },
+        {
+          "talent": 2193,
+          "rank": 1
+        },
+        {
+          "talent": 2193,
+          "rank": 2
+        },
+        {
+          "talent": 2191,
+          "rank": 1
+        },
+        {
+          "talent": 2191,
+          "rank": 2
+        },
+        {
+          "talent": 2192,
+          "rank": 1
+        },
+        {
+          "talent": 1443,
+          "rank": 2
+        },
+        {
+          "talent": 1450,
+          "rank": 1
+        },
+        {
+          "talent": 1442,
+          "rank": 1
+        },
+        {
+          "talent": 1442,
+          "rank": 2
+        },
+        {
+          "talent": 1442,
+          "rank": 3
+        },
+        {
+          "talent": 1442,
+          "rank": 4
+        },
+        {
+          "talent": 1442,
+          "rank": 5
+        },
+        {
+          "talent": 1748,
+          "rank": 1
+        },
+        {
+          "talent": 1748,
+          "rank": 2
+        },
+        {
+          "talent": 1748,
+          "rank": 3
+        },
+        {
+          "talent": 1425,
+          "rank": 1
+        },
+        {
+          "talent": 1425,
+          "rank": 2
+        },
+        {
+          "talent": 2280,
+          "rank": 1
+        },
+        {
+          "talent": 1423,
+          "rank": 1
+        },
+        {
+          "talent": 1423,
+          "rank": 2
+        },
+        {
+          "talent": 1423,
+          "rank": 3
+        },
+        {
+          "talent": 1423,
+          "rank": 4
+        },
+        {
+          "talent": 2281,
+          "rank": 1
+        },
+        {
+          "talent": 2281,
+          "rank": 2
+        },
+        {
+          "talent": 1422,
+          "rank": 1
+        }
+      ],
+      "enhancements": [],
+      "planHash": "10453397884050266304",
+      "statReady": true,
+      "stats": {
+        "enemyLevel": 83,
+        "hitTarget": 0,
+        "expertiseTarget": 0,
+        "defenseTarget": 0,
+        "hit": 152,
+        "expertise": 0,
+        "defense": 0
+      }
+    },
+    {
+      "blueprint_sha256": "54832bd71c4a3b24fae785b58a0586c03827e48f450bf55954fc406a7f8331ac",
+      "items": [],
+      "talents": [
+        {
+          "talent": 1898,
+          "rank": 1
+        },
+        {
+          "talent": 1898,
+          "rank": 2
+        },
+        {
+          "talent": 1898,
+          "rank": 3
+        },
+        {
+          "talent": 1898,
+          "rank": 4
+        },
+        {
+          "talent": 1898,
+          "rank": 5
+        },
+        {
+          "talent": 346,
+          "rank": 1
+        },
+        {
+          "talent": 346,
+          "rank": 2
+        },
+        {
+          "talent": 346,
+          "rank": 3
+        },
+        {
+          "talent": 344,
+          "rank": 1
+        },
+        {
+          "talent": 344,
+          "rank": 2
+        },
+        {
+          "talent": 347,
+          "rank": 1
+        },
+        {
+          "talent": 347,
+          "rank": 2
+        },
+        {
+          "talent": 347,
+          "rank": 3
+        },
+        {
+          "talent": 348,
+          "rank": 1
+        },
+        {
+          "talent": 343,
+          "rank": 1
+        },
+        {
+          "talent": 343,
+          "rank": 2
+        },
+        {
+          "talent": 343,
+          "rank": 3
+        },
+        {
+          "talent": 341,
+          "rank": 1
+        },
+        {
+          "talent": 341,
+          "rank": 2
+        },
+        {
+          "talent": 341,
+          "rank": 3
+        },
+        {
+          "talent": 1201,
+          "rank": 1
+        },
+        {
+          "talent": 1201,
+          "rank": 2
+        },
+        {
+          "talent": 1201,
+          "rank": 3
+        },
+        {
+          "talent": 1201,
+          "rank": 4
+        },
+        {
+          "talent": 1201,
+          "rank": 5
+        },
+        {
+          "talent": 351,
+          "rank": 1
+        },
+        {
+          "talent": 1771,
+          "rank": 1
+        },
+        {
+          "talent": 1771,
+          "rank": 2
+        },
+        {
+          "talent": 1772,
+          "rank": 1
+        },
+        {
+          "talent": 1772,
+          "rank": 2
+        },
+        {
+          "talent": 1772,
+          "rank": 3
+        },
+        {
+          "talent": 322,
+          "rank": 1
+        },
+        {
+          "talent": 1773,
+          "rank": 1
+        },
+        {
+          "talent": 1773,
+          "rank": 2
+        },
+        {
+          "talent": 1773,
+          "rank": 3
+        },
+        {
+          "talent": 2235,
+          "rank": 1
+        },
+        {
+          "talent": 2235,
+          "rank": 2
+        },
+        {
+          "talent": 1896,
+          "rank": 1
+        },
+        {
+          "talent": 1896,
+          "rank": 2
+        },
+        {
+          "talent": 1896,
+          "rank": 3
+        },
+        {
+          "talent": 1894,
+          "rank": 1
+        },
+        {
+          "talent": 1895,
+          "rank": 1
+        },
+        {
+          "talent": 1895,
+          "rank": 2
+        },
+        {
+          "talent": 1895,
+          "rank": 3
+        },
+        {
+          "talent": 1774,
+          "rank": 1
+        },
+        {
+          "talent": 1202,
+          "rank": 1
+        },
+        {
+          "talent": 1202,
+          "rank": 2
+        },
+        {
+          "talent": 1202,
+          "rank": 3
+        },
+        {
+          "talent": 1202,
+          "rank": 4
+        },
+        {
+          "talent": 1202,
+          "rank": 5
+        },
+        {
+          "talent": 1897,
+          "rank": 1
+        },
+        {
+          "talent": 1858,
+          "rank": 1
+        },
+        {
+          "talent": 1858,
+          "rank": 2
+        },
+        {
+          "talent": 1858,
+          "rank": 3
+        },
+        {
+          "talent": 1894,
+          "rank": 2
+        },
+        {
+          "talent": 1901,
+          "rank": 1
+        },
+        {
+          "talent": 1901,
+          "rank": 2
+        },
+        {
+          "talent": 406,
+          "rank": 1
+        },
+        {
+          "talent": 406,
+          "rank": 2
+        },
+        {
+          "talent": 406,
+          "rank": 3
+        },
+        {
+          "talent": 401,
+          "rank": 1
+        },
+        {
+          "talent": 401,
+          "rank": 2
+        },
+        {
+          "talent": 401,
+          "rank": 3
+        },
+        {
+          "talent": 401,
+          "rank": 4
+        },
+        {
+          "talent": 401,
+          "rank": 5
+        },
+        {
+          "talent": 411,
+          "rank": 1
+        },
+        {
+          "talent": 411,
+          "rank": 2
+        },
+        {
+          "talent": 442,
+          "rank": 1
+        },
+        {
+          "talent": 361,
+          "rank": 1
+        },
+        {
+          "talent": 361,
+          "rank": 2
+        },
+        {
+          "talent": 361,
+          "rank": 3
+        }
+      ],
+      "enhancements": [],
+      "planHash": "12215496336736448173",
+      "statReady": true,
+      "stats": {
+        "enemyLevel": 83,
+        "hitTarget": 0,
+        "expertiseTarget": 0,
+        "defenseTarget": 0,
+        "hit": 0,
+        "expertise": 0,
+        "defense": 0
+      }
+    }
+  ]
+}

@@ -23,7 +23,7 @@ function RT:Prepare(id,args)
         if guard then return guard() end
         return true
     end
-    return {action=id,command=command,target=target,guard=preflight,mutates=action.mutates==true,identity=self:Identity(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete,feature=lifecycle and lifecycle.feature,sensitive=lifecycle and lifecycle.sensitive,reviewText=lifecycle and lifecycle.reviewText,output=lifecycle and lifecycle.output}
+    return {action=id,command=command,target=target,guard=preflight,background=action.discovery==true,mutates=action.mutates==true,identity=self:Identity(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete,feature=lifecycle and lifecycle.feature,sensitive=lifecycle and lifecycle.sensitive,reviewText=lifecycle and lifecycle.reviewText,output=lifecycle and lifecycle.output}
 end
 
 function RT:Execute(prepared,callback)
@@ -33,15 +33,11 @@ function RT:Execute(prepared,callback)
     if not action then return nil,"unreviewed" end
     if self.readOnly and prepared.mutates then return nil,"readonly" end
     if action.module and self.db.modules[action.module]==false then return nil,"disabled" end
-    if self.runtime.connection~="present" then
-        if self.RequestActionConnection then self:RequestActionConnection() end
-        return nil,"connection_unknown"
-    end
     prepared.callback=function(op)
         if op.complete then op.complete(op) end
         if callback then callback(op) end
     end
-    self.runtime.uiError=nil
+    if not prepared.background then self.runtime.uiError=nil end
     local submitted,err=self.Broker:Submit(prepared)
     if submitted and prepared.sensitive and self.ClearSensitiveDrafts then self:ClearSensitiveDrafts() end
     if submitted then

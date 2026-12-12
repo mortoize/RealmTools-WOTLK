@@ -34,7 +34,9 @@ function B:Submit(op)
     if #self.queue+(self.active and 1 or 0)>=self.maxQueue then return nil,"queue_full" end
     if self.issued>=65536 then return nil,"counter_exhausted" end
     op.identity=RT:Identity();op.state="pending";op.lines={};op.bytes=0
-    self.queue[#self.queue+1]=op;self:Pump();self:Wake();RT:Changed()
+    local index=#self.queue+1
+    if not op.background then for i,queued in ipairs(self.queue) do if queued.background then index=i;break end end end
+    table.insert(self.queue,index,op);self:Pump();self:Wake();RT:Changed()
     return op
 end
 
@@ -46,7 +48,6 @@ function B:Pump()
         local called,ok,reason=pcall(op.guard)
         if not called or not ok then self:Finish(called and (reason or "preflight_failed") or "preflight_failed");return end
     end
-    if not op.ping and RT.runtime.connection~="present" then self:Finish("connection_unknown");return end
     if self.issued>=65536 then self:Finish("counter_exhausted");return end
     self.issued=self.issued+1
     op.counter=string.format("%04x",(self.seed+self.issued)%65536)
@@ -68,7 +69,7 @@ function B:Receive(prefix,message,channel,sender)
     if #message<5 or message:sub(2,5)~=op.counter then return end
     local kind=message:sub(1,1)
     if kind=="a" then
-        op.acked=true
+        op.acked=true;RT.runtime.connection="present"
         if op.ping then RT.runtime.connection="present";self:Finish("handler_complete") end
     elseif op.acked and kind=="m" then
         local line=message:sub(6):gsub("||","|")
@@ -88,27 +89,29 @@ function B:Tick()
 end
 
 function B:Stop()
+    if RT.modules.fastforward.StopFlow then RT.modules.fastforward:StopFlow() end
     if RT.modules.playerbots.StopTeam then RT.modules.playerbots:StopTeam() end
     if RT.modules.playerbots.StopControls then RT.modules.playerbots:StopControls() end
     if RT.modules.playerbots.StopInvites then RT.modules.playerbots:StopInvites() end
     local queue=self.queue;self.queue={}
-    for _,op in ipairs(queue) do op.state="cancelled";if op.sensitive then op.command="<hidden>";op.reviewText="<hidden>" end;RT:Record(op,"cancelled") end
+    for _,op in ipairs(queue) do op.state="cancelled";if op.sensitive then op.command="<hidden>";op.reviewText="<hidden>" end;RT:Record(op,"cancelled");if op.callback then pcall(op.callback,op) end end
     self:Wake();RT:Changed()
 end
 function B:CancelQueued(operation)
     for i,op in ipairs(self.queue) do if op==operation then
-        table.remove(self.queue,i);op.state="cancelled";if op.sensitive then op.command="<hidden>";op.reviewText="<hidden>" end;RT:Record(op,"cancelled");self:Wake();return true
+        table.remove(self.queue,i);op.state="cancelled";if op.sensitive then op.command="<hidden>";op.reviewText="<hidden>" end;RT:Record(op,"cancelled");if op.callback then pcall(op.callback,op) end;self:Wake();return true
     end end
     return false
 end
 
 function B:Reset()
+    RT.modules.fastforward:ResetFlow()
     self:Stop();RT.runtime.connection="unknown"
-    RT.runtime.gmMode=nil;RT.runtime.gmModePending=nil;RT.runtime.connectionAttempt=nil
+    RT.runtime.gmMode=nil;RT.runtime.gmModePending=nil;RT.runtime.connectionAttempt=nil;RT.runtime.discoveryStarted=nil
     if self.active then self:Finish("session_changed") end
     for _,module in pairs(RT.modules) do module.presence="unknown";module.observedAt=nil end
 end
 
 function B:Ping(callback)
-    return self:Submit({action="connection.ping",command="",ping=true,callback=callback})
+    return self:Submit({action="connection.ping",command="",ping=true,background=true,callback=callback})
 end

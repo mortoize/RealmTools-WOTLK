@@ -9,13 +9,13 @@
 [![Issues](https://img.shields.io/github/issues/mortoize/RealmTools-WOTLK)](https://github.com/mortoize/RealmTools-WOTLK/issues)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-ffdd00)](https://buymeacoffee.com/mortoize)
 
-One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.3.0-alpha4** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
+One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.4.0-alpha2** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
 
 | Area | Available tools |
 |---|---|
 | GM | **709 reviewed native routes**: 665 Core + 44 module registrations, categorized search, typed forms, favorites and native help. Dedicated Item search/give/remove, Level/Talent, profession rank/current/max/recipes and guarded money workflows. |
 | Playerbots | Native roster and controls, existing/world-bot observations, linked-account and random-bot administration, editable **Party 5 / Raid 10 / Raid 25** composition and serial Class recruitment. Optional FastForward prepares only newly recruited bots. |
-| FastForward | Existing character name input; new-character account input and **Class dropdown**. Server role/Spec pairs, structured gear/Talent/cap preview, Apply, first-login reservation, Status, Cancel and reload recovery. |
+| FastForward | Existing character name input; new-character account input and **Class dropdown**. Local/automatic Class-Spec choices, direct Apply/Prepare, optional gear/Talent/cap plan, first-login reservation, expiry, bounded Status, Cancel and account-level recovery. |
 | Dungeon Master | All **13** reviewed commands, player in/out/leave, named GM travel, gear/session inspection and global status. The live NPC menu handles player expedition creation, difficulty, statistics and actual available choices. |
 | Other modules | Treasure's five real commands; live Instance Reset / VoA NPC menus with native prices and limits. Modules without a client-accessible operation get no invented API. |
 | Integrations | Optional **InspectData API 3** observations and inspect-queue handoff, separate native **GearLens GS/GLS**, optional **RaidCooldowns** invitation ownership. |
@@ -25,20 +25,20 @@ Download the **installer ZIP** from [Releases](https://github.com/mortoize/Realm
 
 1. Left-click the minimap icon or run `/mrealm` to open the last workspace without sending requests. Right-click opens ElvUI settings; there is no launcher menu.
 2. `/mrealm minimap` shows the icon. With an addon dock, look for the blue/gold wrench in its launcher tray; Settings reports the current icon location.
-3. Use the always-visible **Check connection / Kapcsolat ellenőrzése** button to verify the native connection and installed modules. Opening/navigating sends nothing. A first blocked action can start read-only discovery once; invoke the action again afterwards. Denied or missing evidence stays unknown.
+3. Login automatically checks the native connection and modules once. The **Check connection / Kapcsolat ellenőrzése** button refreshes it. Opening/navigating sends nothing; denied or missing evidence stays unknown. The first GM toggle needs no manual check.
 4. **GM mode / GM mód** sends `.gm on` / `.gm off`; the checkmark changes only after successful native completion. Until then the observed state is unknown/pending, never inferred from saved UI settings. This does not grant account permissions. `/mrealm gm` opens the GM workspace independently.
-5. Pick a module and a task in its short left navigation. Target controls appear when needed; type existing names or choose Self/Selected/Name without changing the native target. For Money, Talent points and Profession/Skill actions on yourself, choose Self with no target or your own character selected. A changed target invalidates the reviewed operation.
+5. Pick a module and task. Existing names are typed. The addon uses existing native GM commands and their target rules; no server extension is required. Apply/OK executes without a second review; destructive typed-confirmation fields remain.
 6. Check group-bot checkboxes before Follow/Stay/Flee. `/mrealm botbar` toggles an independent compact bar using those exact recipients.
 7. **Result / Eredmény** opens the latest non-private native response; a failed explicit action shows its actual server response immediately. Incoming results do not replace focused inputs or another review.
 8. `/mrealm help` opens the ElvUI manual; `/mrealm history` shows the last100 action states; `/mrealm stop` stops unsent work.
 
 Shortcuts: `/mrealm gm`, `bots`, `ff`, `dm`, `instances`, `treasure`, `modules`, `check`. Opening a page, selecting a result or preparing a composition never recruits, teaches or teleports by itself.
 
-FastForward requires a matching preview at most **30 seconds** old and current server Spec choices. New-character reservation waits for the first matching new character's login; **you create that character**. There is no complete gear preview before binding. Apply rebuilds the plan on the server: a changed returned hash is reported after acceptance and is not an atomic precondition or rollback. Cap checks do not prove bot AI or encounter readiness.
+FastForward uses the known Class/Spec catalog; typed existing names resolve automatically after a short pause. Spec determines role. **Apply/Prepare executes once**, without Read Specs or mandatory Preview. View plan is optional. A new-character reservation waits for the first matching new character login; **you create that character**. Its server deadline and waiting/completed/expired state remain visible across character changes. Apply rebuilds the native plan. Optional bot preparation retains internal single-use preview/GUID checks. Cap checks do not prove bot AI or encounter readiness.
 
 Team building includes existing humans and bots, preserves existing builds and equipment, and waits for native group membership plus fresh roster evidence after each Class request. Six role presets and editable quotas/Specs are starting points, not universally optimal raid compositions. A known active Dungeon Master run blocks the builder even after temporary exit. Native travel, loot and session rules still apply.
 
-After a timeout, use **Status** or team recovery; mutations are never retried automatically. Cancel needs a recently observed queued/reserved FF job. Forget removes only local tracking. At most **32** FF records are retained, without silent eviction. WoW saves these records during normal reload/logout; a crash before saving can lose recovery data. Stop cannot undo a sent command or accepted server job.
+FF follows accepted jobs with bounded read-only Status calls (at most5 per job/30 seconds); startup resumes at most4 recent jobs. Reservations stop polling after one observation. Timeout never retries a mutation. Cancel needs a recent queued/reserved result. Forget removes local tracking only. At most **32 account-level** FF records are retained without eviction. Legacy character journals migrate conservatively. WoW saves on normal reload/logout; a crash may lose unsaved data. Stop cannot undo an accepted server job.
 
 **Native boundaries:** direct money grants to other players and unsafe self-cap boundaries are blocked because of the reviewed server defect; use the money-mail form. Legacy FF `prep`/`prepfor` are disabled by the server; use preview/apply/reserve. NPC controls require the actual open conversation. Bot whisper replies lack request IDs and remain partial observations. InspectData, GearLens and RaidCooldowns keep their native responsibilities; no parallel inspect, score calculation, implicit invite takeover or foreign SavedVariables writes occur.
 

@@ -32,6 +32,37 @@ function RT:RequestRender(page)
     if self.window.name.edit:HasFocus() then busy=true end
     if busy then self.runtime.uiPending=true;self:RefreshStatus() else self:Render() end
 end
+local function copyIntent(value,depth)
+    if type(value)~="table" then return value end
+    if depth>6 then error("intent depth") end
+    local out={};local count=0
+    for k,v in pairs(value) do count=count+1;if count>128 then error("intent size") end;out[k]=copyIntent(v,depth+1) end
+    return out
+end
+function RT:Perform(action,args)
+    local ok,values=pcall(copyIntent,args or {},0)
+    if not ok then self:ShowError("native_invalid_arguments");return end
+    if self.window then
+        if self:UseTargetMode() then
+            local scope=self.runtime.targetScope or "named";values.targetScope=scope
+            values.name=scope=="self" and UnitName("player") or scope=="selected" and UnitName("target") or self.window.name.edit:GetText()
+        else values.name=values.name or self.window.name.edit:GetText() end
+    end
+    local prepared,err=self:Prepare(action,values)
+    if not prepared then
+        self:ShowError(err);return nil,err
+    end
+    local last=self.runtime.lastIntent;local signature=prepared.sensitive and action or prepared.command
+    if last and last.signature==signature and GetTime()-last.at<.35 then return last.operation end
+    local page=self.page
+    prepared.background=false
+    local op,errorCode=self:Execute(prepared,function(result)
+        if result.sensitive then self.runtime.lastIntent=nil end
+        self:OperationFeedback(result,page,not result.mutates)
+    end)
+    if not op then self:ShowError(errorCode);return nil,errorCode end
+    self.runtime.lastIntent={signature=signature,at=GetTime(),operation=op};return op
+end
 function RT:RunRead(action,args)
     local page=self.page
     local op,err=self:Run(action,args or {},function(result) self:OperationFeedback(result,page,true) end)

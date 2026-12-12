@@ -174,3 +174,44 @@ RT.messages.huHU["connection_unknown"]="A kapcsolat nincs ellenőrizve. Ellenőr
 
 RT.messages.enUS["select_self"]="Clear your target or select your own character for this action."
 RT.messages.huHU["select_self"]="Ehhez a művelethez szüntesd meg a kijelölést, vagy jelöld ki a saját karakteredet."
+
+RT.messages.enUS["ff_resolving"]="Resolving character…"
+RT.messages.huHU["ff_resolving"]="Karakter ellenőrzése…"
+
+RT.messages.enUS["r8_action_changed"]="The form or character changed. Start the action again."
+RT.messages.huHU["r8_action_changed"]="Megváltozott az űrlap vagy a karakter. Indítsd újra a műveletet."
+
+
+RT.messages.enUS["r8_self"]="My character"
+RT.messages.huHU["r8_self"]="Saját karakter"
+
+RT.messages.enUS["r8_prepare"]="Prepare character"
+RT.messages.huHU["r8_prepare"]="Előkészítés"
+
+RT.messages.enUS["r8_direct"]="Execute the selected action."
+RT.messages.huHU["r8_direct"]="A kiválasztott művelet végrehajtása."
+
+RT.messages.enUS["r8_optional_plan"]="View plan"
+RT.messages.huHU["r8_optional_plan"]="Terv megtekintése"
+
+RT.messages.enUS["r8_reserve_instructions"]="Create a NEW character of the selected Class on this account, then log in before the reservation expires."
+RT.messages.huHU["r8_reserve_instructions"]="Hozz létre egy ÚJ, a kiválasztott Classhoz tartozó karaktert ezen az accounton, majd lépj be vele a foglalás lejárta előtt."
+
+RT.messages.enUS["r8_expires"]="Time remaining"
+RT.messages.huHU["r8_expires"]="Hátralévő idő"
+
+RT.messages.enUS["r8_expiry_unknown"]="The server has not supplied an expiry time. Refresh Status for its current state."
+RT.messages.huHU["r8_expiry_unknown"]="A szerver nem közölt lejárati időt. Az aktuális állapotot a Status frissítésével ellenőrizheted."
+
+RT.messages.enUS["ff_reserved"]="Waiting for a new character"
+RT.messages.huHU["ff_reserved"]="Új karakterre vár"
+
+RT.messages.enUS["ff_relocating"]="Moving to the destination"
+RT.messages.huHU["ff_relocating"]="Áthelyezés a célhelyre"
+
+RT.messages.enUS.r8_class_unknown="Could not resolve this character. Check the name."
+RT.messages.huHU.r8_class_unknown="A karakter Classát nem sikerült feloldani. Ellenőrizd a nevet."
+RT.messages.enUS.r8_plan_current="Current optional plan"
+RT.messages.huHU.r8_plan_current="Friss, opcionális terv"
+RT.messages.enUS.r8_plan_old="Earlier plan; Apply asks the server for a current plan"
+RT.messages.huHU.r8_plan_old="Korábbi terv; az Alkalmazás friss szervertervvel dolgozik"

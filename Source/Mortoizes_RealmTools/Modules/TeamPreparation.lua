@@ -38,7 +38,7 @@ function PB:PrepareTeamBot(job)
     if not job.ffGuid then self:StopTeam("ff_failed");return end
     job.state="ff_specs";self:TeamWake();self:TeamNotify("team_ff_specs")
     local args={name=job.slot.member.name,level=job.plan.ff.level,gear=job.plan.ff.gear,role=roles[job.slot.role],spec=job.slot.spec}
-    job.ffArgs=args
+    args.requirePreview=true;job.ffArgs=args
     local op,err=FF:ReadSpecs(args.name,function(known)
         if self.teamJob~=job or job.state~="ff_specs" then return end
         if not self:TeamFFGuard(job) or known.class~=(job.slot.class=="dk" and "death-knight" or job.slot.class) then self:StopTeam("ff_failed");return end
@@ -47,7 +47,7 @@ function PB:PrepareTeamBot(job)
             -- The normal FF builder still requires the fresh exact target/profile preview.
             self:TeamFFOperation(job,"ff_apply","ff.apply",args,function(result)
                 job.ffKey=result.command:match(" %-%-request%-id ([%w_%-]+) %-%-format json$")
-                local record=job.ffKey and RT.db.ffJobs and RT.db.ffJobs[job.ffKey]
+                local record=job.ffKey and RT.accountDB.ffJobs and RT.accountDB.ffJobs[job.ffKey]
                 if not record or record.guid~=job.ffGuid then self:StopTeam("ff_uncertain");return end
                 job.ffDeadline=GetTime()+30;job.ffNextRead=GetTime()+2;job.ffReads=0;job.ffReadback=nil
                 self:CheckTeamPreparation(job,result)
@@ -59,14 +59,14 @@ function PB:PrepareTeamBot(job)
 end
 function PB:CheckTeamPreparation(job,response)
     if self.teamJob~=job or not self:IsTeamActive(job) then return end
-    local record=RT.db.ffJobs and RT.db.ffJobs[job.ffKey]
+    local record=RT.accountDB.ffJobs and RT.accountDB.ffJobs[job.ffKey]
     if not record or record.owner~=RT:Identity() or not self:TeamFFGuard(job) then self:StopTeam("ff_uncertain");return end
     if record.planChanged then self:StopTeam("ff_changed");return end
     if record.state=="completed" then
         local data=RT.JSON.Decode(table.concat(response.lines,"\n"))
         job.slot.preparation="completed";job.slot.statReady=type(data)=="table" and data.statReady or false
         job.slot.ffKey=job.ffKey;self:NextTeamStep(job)
-    elseif record.state=="queued" or record.state=="applying" then
+    elseif record.state=="queued" or record.state=="applying" or record.state=="relocating" then
         job.state="ff_waiting";self:TeamWake();self:TeamNotify("team_ff_waiting")
         if job.ffReads==0 then self:ReadTeamPreparation(job) end
     else self:StopTeam(record.state=="uncertain" and "ff_uncertain" or "ff_failed") end

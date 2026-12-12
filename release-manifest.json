@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.3.0-alpha4",
+  "version": "0.4.0-alpha2",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {
@@ -65,7 +65,10 @@
     "Mortoizes_RealmTools/UI/Options.lua": "Source/Mortoizes_RealmTools/UI/Options.lua",
     "Mortoizes_RealmTools/Help/Manual.lua": "Source/Mortoizes_RealmTools/Help/Manual.lua",
     "Mortoizes_RealmTools/Core/Initialize.lua": "Source/Mortoizes_RealmTools/Core/Initialize.lua",
-    "Mortoizes_RealmTools/Media/RealmTools.tga": "Source/Mortoizes_RealmTools/Media/RealmTools.tga"
+    "Mortoizes_RealmTools/Media/RealmTools.tga": "Source/Mortoizes_RealmTools/Media/RealmTools.tga",
+    "Mortoizes_RealmTools/Modules/FastForwardProtocol.lua": "Source/Mortoizes_RealmTools/Modules/FastForwardProtocol.lua",
+    "Mortoizes_RealmTools/Modules/FastForwardStorage.lua": "Source/Mortoizes_RealmTools/Modules/FastForwardStorage.lua",
+    "Mortoizes_RealmTools/Modules/FastForwardFlow.lua": "Source/Mortoizes_RealmTools/Modules/FastForwardFlow.lua"
   },
   "assets": [
     "Media/RealmTools.tga"

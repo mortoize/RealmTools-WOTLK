@@ -2,7 +2,7 @@
 
 ## 开始使用
 
-Mortoize's Realm Tools 0.3.0-alpha4：适用于原版 WotLK 3.3.5a/12340 的 900 x 560 ElvUI 紧凑工作窗口。/mrealm 或左键点击小地图图标可打开上次页面，不发送请求；右键打开 ElvUI 设置。GM mode 复选框发送 .gm on/off，仅在服务器成功执行后更改勾选状态，不授予账号权限。/mrealm gm 可单独打开工具。连接按钮检查服务器和模块；检查后需重新发起被阻止的操作。Result 显示服务器响应和错误。顶部选择模块，左侧选择任务。仅在需要时显示目标栏；已有名字手动输入，新角色 Class 从列表选择。More -> Modules 手动检测模块。/mrealm botbar 只控制明确勾选的队伍机器人。/mrealm help 打开手册；history/stop 仍可用。实际显示、光标、战斗和性能验收独立进行。
+Realm Tools 0.4.0-alpha2 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。
 
 ## GM功能
 
@@ -14,7 +14,7 @@ Playerbots分为控制、名单、组队、高级、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.3.0-alpha4 支持已有角色的预览和 Apply、新角色预约、Status 和 Cancel。先查询 Specs，再选择服务器提供的角色职责/Spec 组合。Apply 需要不超过 30 秒且配置一致的预览。新角色模式下输入账号名、从列表选择 Class 后预约（需要 Administrator 权限）。角色由你自行创建，首次登录时开始准备；此前无法完整预览装备。服务器接受 Apply 时会重新生成方案；哈希变化仅在接受后提示。请求 ID 会在重载后保留。Status 手动查询，超时不会自动重试。Cancel 只适用于最近确认的 queued/reserved 任务。删除本地记录不会取消服务器任务。账号名和完整响应不会保存。 结构化预览显示装备、Talents、强化及原生cap目标。可见时钟跟踪30秒有效期，修改字段需新的匹配预览。Cap不证明机器人AI就绪。
+FastForward 0.4.0-alpha2: FastForward：选择姓名、Level、装备和 Spec，再点击一次 Apply。自身 Class 本地已知，其他姓名在停止输入后自动查询。Spec 决定职责。Read Specs 和 Preview 不是前提，View plan 可选。新角色填写 account、Class/Spec，再点 Prepare。角色由你创建，首次符合条件的登录触发准备。预留、排队、移动、完成和失败状态分别显示。期限来自服务器，本地倒计时为零不证明已经过期。account 日志在切换角色后保留。状态查询次数有限，绝不重复 Apply。Cancel 需要近期 queued/reserved；Forget 只删除本地跟踪。机器人准备保留内部 GUID/Preview 检查。
 
 ## Dungeon Master与模块
 
@@ -22,4 +22,4 @@ Dungeon Master区分玩家传送/当前NPC对话与GM管理。In/Out保留远征
 
 ## 数据与恢复
 
-同一时间只有一条有限原生请求。处理器成功不证明世界效果；timeout不自动重试。Stop不撤销已接受的服务器任务。角色设置保存收藏、窗口、最多32条FF记录及一个组队恢复记录；草稿、响应与100条历史仅在RAM中。秘密输入被遮蔽，私密响应在60秒或关闭后清除，不进入普通导出。WoW正常保存前崩溃可能丢失恢复数据。旧inspect、部分回复和stat cap不是encounter就绪证明。保留原生数据所有权及其他插件SavedVariables。
+角色设置与本插件 account FF 日志（最多32条）分开保存。account 名、原始命令/回复和100条历史仅驻留 RAM。保留未来版本结构和冲突记录。正常 reload/logout 保存，崩溃可能丢失未保存内容。Stop 无法撤销已发送操作。私人结果60秒或关闭后清除。不修改其他 SavedVariables。原生界面、combat 和实际角色结果需要单独验收。

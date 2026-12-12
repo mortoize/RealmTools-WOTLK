@@ -2,7 +2,7 @@
 clock=0;money=10000;targetName="Tester";targetGUID="Player-1";combat=false
 sent={};chat={};frames={};UISpecialFrames={};SlashCmdList={};GameFontNormal={}
 function GetTime() return clock end
-function time() return 100000+clock end
+function time() return 100000+math.floor(clock) end
 function GetLocale() return "huHU" end
 function GetRealmName() return "Test Realm" end
 function UnitName(unit) if unit=="player" then return "Tester" end;if unit=="target" then return targetName end end

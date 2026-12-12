@@ -1,10 +1,10 @@
-# Implementation and acceptance: 0.3.0-alpha4
+# Implementation and acceptance: 0.4.0-alpha2
 
 R7 UI implementation, 2026-12-12: replaced the rejected oversized layout with the approved compact workspace across all modules. Native GM-mode checkbox, module/local navigation, contextual target row, custom native selectors, focus-safe asynchronous refresh, GUID-bound bot selection, team pages, FastForward pages/detail tabs, DM pages, own32px launcher and optional independent botbar are implemented. The current checkbox sends native `gm on/off`, confirms the checkmark only after handler completion, and does not create account permissions. `/mrealm gm` independently opens GM tools. Source/installer tests are distinct from native rendering/caret/combat/server/performance acceptance. See [the approved design](UI_REDESIGN_R7_HU.md).
 
-Alpha4 repairs cold connection handling, truthful synchronous Execute errors, visible native results, explicit Self snapshots for selected-handler GM commands, and server-backed GM mode. Modelled UI event tests exercise Money, Party5/Raid10/Raid25 and FF Preview -> Apply from a cold login. The user observed successful native alpha3 discovery; other native mutation errors remain unverified until the user tests alpha4 with exact native responses.
+R8 implements direct Apply/OK, automatic login connection/module discovery and GM mode without a manual check. Class/Spec choices are local or automatically resolved; Preview is optional. Native ordered TalentSteps, business envelopes, reservation metadata and bounded account-level tracking fix FF acceptance/recovery. Exact source/installer and native unit evidence is recorded separately from pending game acceptance. See R8_ACTION_WORKFLOWS_HU.md.
 
-The reviewed client-accessible surfaces are implemented. The alpha label records **pending native acceptance**, not an implementation switch disabling Apply or recruitment. The historical R6 inventory contained 708 routes; the fresh source audit adds `dm gear`, for **709** current routes. The 229 planned native scenarios are not retrospectively marked passed by offline tests.
+The reviewed client-accessible surfaces are implemented. The alpha label records **pending native acceptance**, not an implementation switch disabling Apply or recruitment. The historical R6 inventory contained 708 routes; the fresh source audit adds `dm gear`, for **709** current routes (665 Core +44 module routes, using existing native commands). The 229 planned native scenarios are not retrospectively marked passed by offline tests.
 
 | Contract | Implementation |
 |---|---|
@@ -15,12 +15,12 @@ The reviewed client-accessible surfaces are implemented. The alpha label records
 | Playerbots | Native roster, serial Class-based Party/Raid assembly, six role presets, editable quotas/member roles/Specs, existing-member preservation, Stop/recovery, observations and fixed/structured controls. |
 | Team preparation | Explicit new-bots-only FastForward; exact native player GUID binding, preview/apply/status and native completion before the next recruit. Class, planned Spec, actual build, gear and AI readiness remain distinct. |
 | Existing/world bots | Controlled-group scope uses fresh roster/identity; visible-world `who` is read-only. Linked account/random-bot/GTask/PMon/BG tools use actual native forms; server-log-only output is labelled. |
-| FastForward | Existing character text input; account text input/Class dropdown for reservation; server role/Spec choices; gear/Talent/enhancement/cap preview, Apply/reserve/Status/Cancel/Forget and bounded persistent recovery. |
+| FastForward | Existing character text input; account text input/Class dropdown for reservation; known/automatic role-Spec choices; direct Apply/Prepare, optional plan, native expiry, bounded account-level Status/Cancel/Forget recovery. |
 | Dungeon Master | 13 commands, player travel/leave, live NPC creation/statistics/menu, separate GM/global/session/gear tools and own positive active-run builder guard. |
 | Other modules | Five Treasure routes; current Instance Reset/VoA NPC menu. No fake UI for server-only hooks/rules. |
 | Integrations | Optional native InspectData API3 read/inspect-queue handoff, separate native GS/GLS, optional native RaidCooldowns invite handoff. No foreign SavedVariables writes or task takeover. |
 | UI/help | Player/GM and bot subviews, pooled visible controls/lazy native groups, scrolling/resizing/geometry, profile fonts and native input hierarchy, favorites/history/private response view; ten current manuals. |
-| Own storage | Character-local schema1 settings, route-ID favorites/window, at most32FF records, one unresolved Class recruitment recovery and own positive DM hint. Full responses/drafts/history/observations are RAM-only. Newer schemas remain read-only. |
+| Own storage | Character-local schema1 settings, route-ID favorites/window, one unresolved Class recruitment recovery and own positive DM hint. Own account-level schema1 FF journal stores at most32 records and migrates legacy character jobs conservatively. Full responses/drafts/history/observations are RAM-only. Newer schemas remain read-only. |
 | Public development | Source policy, license/branding, issue/PR templates, documentation, generated inputs, independent CI and verified alpha release workflow. |
 
 See [feature evidence](../docs/FEATURE_COVERAGE.md), [testing](../TESTING.md) and [manuals](../docs/README.md).

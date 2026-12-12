@@ -2,7 +2,7 @@
 
 ## Primeros pasos
 
-Mortoize's Realm Tools 0.3.0-alpha4: espacio ElvUI compacto (900 x 560), WotLK 3.3.5a/12340 original. /mrealm o clic izquierdo en el minimapa abre la última página sin peticiones; clic derecho abre ajustes ElvUI. GM mode envía .gm on/off; la marca sólo cambia tras una respuesta exitosa del servidor y no concede permisos de cuenta. /mrealm gm abre las herramientas por separado. El botón de conexión comprueba servidor y módulos; vuelve a iniciar las acciones bloqueadas. Result muestra la respuesta y los errores. Elige módulo y tarea local a la izquierda. Objetivo sólo cuando hace falta; nombres escritos y nueva Class en lista. More -> Modules: detección manual. /mrealm botbar controla sólo bots del grupo marcados explícitamente. /mrealm help: manual; history/stop siguen disponibles. Validación nativa de interfaz, cursor, combate y rendimiento por separado.
+Realm Tools 0.4.0-alpha2 ofrece un espacio compacto de ElvUI para WotLK3.3.5a/12340. Ábrelo con /mrealm o el icono azul/dorado; clic derecho abre ajustes. Al entrar se comprueban automáticamente conexión y módulos una vez. GM mode envía .gm on/off directamente; el servidor confirma la marca. Apply/OK ejecuta sin segunda confirmación.  Los nombres existentes se escriben; Class de un personaje nuevo es desplegable.
 
 ## Funciones GM
 
@@ -14,7 +14,7 @@ Playerbots separa controles, lista, equipo, opciones avanzadas, InspectData/Gear
 
 ## FastForward
 
-FastForward 0.3.0-alpha4 incluye vista previa y Apply para personajes existentes, reservas, Status y Cancel. Consulta Specs y elige la pareja rol/Spec del servidor. Apply requiere una vista previa coincidente de menos de 30 segundos. Para un personaje nuevo: escribe la cuenta, elige Class en la lista y reserva (Administrator). Debes crear el personaje; su primer inicio activa la preparación. Antes no existe una vista previa completa del equipo. El servidor recalcula el plan al aceptar Apply; un hash distinto se avisa después de aceptarlo. Los identificadores se conservan tras recargar. Status es manual y los tiempos de espera no provocan reintentos automáticos. Cancel requiere queued/reserved confirmado recientemente. Olvidar solo borra el registro local. No se guardan cuentas ni respuestas completas. La vista estructurada muestra equipo, Talents, mejoras y objetivos de caps nativos. El reloj visible sigue la validez de 30 segundos; cambiar campos exige una nueva vista coincidente. Los caps no prueban preparación de la AI.
+FastForward 0.4.0-alpha2: FastForward: elige nombre, Level, equipo y Spec, y pulsa Apply una vez. La Class propia se conoce localmente; otros nombres se resuelven tras una pausa al escribir. La Spec determina el rol. Read Specs y Preview son opcionales. Para un personaje nuevo introduce account, Class/Spec y Prepare; tú creas el personaje y su primer acceso compatible inicia la preparación. Reserva, cola, traslado, finalización y error son estados distintos. El plazo viene del servidor; llegar a cero localmente no prueba caducidad. El diario de account persiste al cambiar de personaje. Las consultas de estado son limitadas y nunca repiten Apply. Cancel exige queued/reserved reciente; Forget solo borra el seguimiento local. Los bots conservan su verificación interna de GUID/Preview.
 
 ## Dungeon Master y módulos
 
@@ -22,4 +22,4 @@ Dungeon Master separa viaje/menú NPC del jugador y administración GM. In/Out c
 
 ## Datos y recuperación
 
-Solo hay una petición nativa limitada activa. El éxito del handler no demuestra el efecto; timeout sigue siendo incierto, sin repetición automática. Stop no revierte tareas aceptadas. Los ajustes del personaje guardan favoritos, ventana, hasta 32 registros FF y una recuperación de equipo. Borradores, respuestas y 100 entradas del historial quedan en RAM. Los secretos se enmascaran; las respuestas privadas se borran a los 60 segundos o al cerrar y no se exportan normalmente. Un cierre inesperado antes del guardado de WoW puede perder recuperación. Inspect antiguo, respuestas parciales y caps no prueban preparación para un encounter. Se respetan los responsables nativos y SavedVariables ajenos.
+Ajustes por personaje y diario FF de account (máximo32 registros) permanecen separados. Account, comandos/respuestas y100 entradas de historial quedan en RAM. Se conservan esquemas nuevos y conflictos. Reload/logout guarda; un fallo puede perder cambios sin guardar. Stop no revierte operaciones enviadas. Los resultados privados caducan a los60s o al cerrar. No se escriben SavedVariables ajenas. La interfaz nativa, combat y resultados reales requieren aceptación aparte.

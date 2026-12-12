@@ -43,7 +43,7 @@ class TeamPreparationTests(unittest.TestCase):
         plan=self.plan(enabled=False);job=self.pb.StartTeam(self.pb,plan)
         self.members.append(dict(name='Newbot',guid='0x0000000000000002',**{'class':job.slot['class']}));install_group(self.h,self.members)
         self.h.reply('Add class '+job.slot['class']);self.h.reply('Bot roster: +Newbot '+self.pb.classNames[job.slot['class']])
-        self.assertEqual(self.r.Broker.active.action,'bots.addclass');self.assertIsNone(self.r.db.ffJobs)
+        self.assertEqual(self.r.Broker.active.action,'bots.addclass');self.assertEqual(len(self.r.accountDB.ffJobs),0)
 
     def test_new_bot_receives_one_coherent_role_spec_gear_profile_before_next_recruit(self):
         job=self.recruit();slot=job.slot;key=self.apply(job)
@@ -58,19 +58,19 @@ class TeamPreparationTests(unittest.TestCase):
     def test_preview_guid_must_match_native_group_player_low_guid_before_apply(self):
         job=self.recruit();self.specs(job);self.h.reply(self.response(job,characterGuid=999))
         self.assertEqual(job.state,'ff_uncertain');self.assertIsNone(self.r.Broker.active)
-        self.assertEqual(len(list(self.r.db.ffJobs.keys())),0)
+        self.assertEqual(len(list(self.r.accountDB.ffJobs.keys())),0)
 
     def test_failed_or_uncertain_preparation_never_recruits_another_bot(self):
         job=self.recruit();key=self.apply(job);count=len(self.h.lua.globals().sent)
         self.h.reply(self.response(job,'failed',key,23,errorCode='PREPARATION_FAILED'))
         self.assertEqual(job.state,'ff_failed');self.assertEqual(len(self.h.lua.globals().sent),count)
-        self.assertIsNone(self.r.Broker.active);self.assertEqual(self.r.db.ffJobs[key].state,'failed')
+        self.assertIsNone(self.r.Broker.active);self.assertEqual(self.r.accountDB.ffJobs[key].state,'failed')
 
     def test_changed_accepted_hash_stops_future_mutations_without_rollback_claim(self):
         job=self.recruit();self.specs(job);self.h.reply(self.response(job));key=self.r.runtime.ffSelectedKey
         self.h.reply(self.response(job,'queued',key,23,planHash='987654321'))
         self.assertEqual(job.state,'ff_changed');self.assertIsNone(self.r.Broker.active)
-        self.assertTrue(self.r.db.ffJobs[key].planChanged);self.assertEqual(self.r.db.ffJobs[key].state,'queued')
+        self.assertTrue(self.r.accountDB.ffJobs[key].planChanged);self.assertEqual(self.r.accountDB.ffJobs[key].state,'queued')
 
     def test_ff_job_polling_is_bounded_and_timeout_keeps_ledger(self):
         job=self.recruit();key=self.apply(job);self.h.reply(self.response(job,'applying',key,23))
@@ -80,18 +80,18 @@ class TeamPreparationTests(unittest.TestCase):
         self.assertEqual(job.ffReads,4);count=len(self.h.lua.globals().sent)
         self.h.lua.globals().clock=30;self.pb.TeamTick(self.pb)
         self.assertEqual(job.state,'ff_uncertain');self.assertEqual(len(self.h.lua.globals().sent),count)
-        self.assertEqual(self.r.db.ffJobs[key].state,'applying')
+        self.assertEqual(self.r.accountDB.ffJobs[key].state,'applying')
 
     def test_stop_during_ff_preserves_native_job_and_never_resumes_on_late_reply(self):
         job=self.recruit();key=self.apply(job);self.pb.StopTeam(self.pb);count=len(self.h.lua.globals().sent)
         self.h.reply(self.response(job,'completed',key,23))
-        self.assertEqual(job.state,'stopped');self.assertEqual(self.r.db.ffJobs[key].state,'completed')
+        self.assertEqual(job.state,'stopped');self.assertEqual(self.r.accountDB.ffJobs[key].state,'completed')
         self.assertEqual(len(self.h.lua.globals().sent),count)
 
     def test_absent_ff_and_insufficient_ledger_capacity_block_before_first_login(self):
         plan=self.plan();self.r.modules.fastforward.presence='unknown'
         self.assertEqual(self.pb.StartTeam(self.pb,plan)[1],'module_note');self.r.modules.fastforward.presence='present'
-        self.h.lua.execute('MortoizesRealmToolsDB.ffJobs={};for i=1,29 do local key="key-"..i;MortoizesRealmToolsDB.ffJobs[key]={key=key,abi=1,owner="owner",state="completed",guid=i,expected={}} end')
+        self.h.lua.execute('MortoizesRealmToolsAccountDB.ffJobs={};for i=1,29 do local key="key-"..i;MortoizesRealmToolsAccountDB.ffJobs[key]={key=key,abi=1,owner="owner",state="completed",guid=i,expected={level=80,gear="pre-raid",role="heal",spec="paladin.holy",raid="icc"}} end')
         self.assertEqual(self.pb.StartTeam(self.pb,plan)[1],'ff_jobs_full');self.assertEqual(len(self.h.lua.globals().sent),0)
 
     def test_slot_spec_edits_preserve_role_and_require_a_new_server_preview(self):
@@ -132,6 +132,6 @@ class TeamPreparationTests(unittest.TestCase):
             elif action=='ff.status':self.h.reply(self.response(job,'completed',job.ffKey,20+low,characterGuid=low))
             else:self.fail('Unexpected step '+action)
         self.assertEqual(job.state,'prepared_membership_complete');self.assertEqual(job.confirmed,4)
-        self.assertEqual(len(list(self.r.db.ffJobs.keys())),4);self.assertEqual(steps,24)
+        self.assertEqual(len(list(self.r.accountDB.ffJobs.keys())),4);self.assertEqual(steps,24)
         self.assertTrue(all(s.preparation=='completed' for _,s in job.plan.slots.items() if s.member.guid!=self.members[0]['guid']))
         self.assertIsNone(next(s for _,s in job.plan.slots.items() if s.member.guid==self.members[0]['guid']).preparation)

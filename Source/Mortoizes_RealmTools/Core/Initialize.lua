@@ -14,6 +14,9 @@ function RT:Initialize()
             local identity=self:Identity()
             if identity~=self.identity then self.Broker:Reset();self.identity=identity end
             self:UpdateLauncher()
+            if not self.runtime.discoveryStarted and UnitGUID("player") then
+                self.runtime.discoveryStarted=true;self:ProbeModules();self.modules.fastforward:ResumeTracking()
+            end
         elseif event=="PLAYER_TARGET_CHANGED" then self:RefreshStatus();self:RefreshBotbar()
         elseif event=="PLAYER_REGEN_ENABLED" and self.pendingPage then
             local page=self.pendingPage;self.pendingPage=nil

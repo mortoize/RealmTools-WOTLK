@@ -1,8 +1,31 @@
 {
   "schema": 1,
   "repository": "mortoize/RealmTools-WOTLK",
-  "allowed": ["Source/**", "Development/*.py", "Development/*.json", "Development/Fixtures/*.lua", "Planning/*.md", "docs/**", ".github/**", "*.md", "*.json", "requirements-dev.txt", "LICENSE", ".gitignore", ".gitattributes", ".editorconfig"],
-  "excluded": ["Development/Build/**", "**/__pycache__/**", "**/*.pyc", ".git/**", "Package/**"],
+  "allowed": [
+    "Source/**",
+    "Development/*.py",
+    "Development/*.json",
+    "Development/Fixtures/*.lua",
+    "Planning/*.md",
+    "docs/**",
+    ".github/**",
+    "*.md",
+    "*.json",
+    "requirements-dev.txt",
+    "LICENSE",
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    "Development/Fixtures/ff-native-blueprints.json",
+    "Development/Fixtures/ff-client-plans.json"
+  ],
+  "excluded": [
+    "Development/Build/**",
+    "**/__pycache__/**",
+    "**/*.pyc",
+    ".git/**",
+    "Package/**"
+  ],
   "private_server_configuration": false,
   "private_saved_variables": false
 }

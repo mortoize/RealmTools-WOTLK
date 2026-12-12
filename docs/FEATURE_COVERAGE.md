@@ -1,6 +1,6 @@
 # Feature coverage and evidence
 
-Version0.3.0-alpha4 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
+Version0.4.0-alpha2 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
 
 | Requirement | Evidence |
 |---|---|
@@ -12,7 +12,7 @@ Version0.3.0-alpha4 targets original3.3.5a/12340, Lua5.1. Evidence is obtained f
 | Serial Party/Raid creation waits for native membership | `TeamTests.test_serial_party_build_requires_a_group_join_and_fresh_bot_readback`; `test_serial_raid_build_observes_native_party_to_raid_conversion`; `test_full_raid25_recruits24_unique_members_with_no_extra_request_at_capacity` |
 | Optional preparation touches only new recruits | `TeamPreparationTests.test_entire_party_prepares_only_four_new_bots_and_waits_for_each_completion`; `test_preview_guid_must_match_native_group_player_low_guid_before_apply`; `test_failed_or_uncertain_preparation_never_recruits_another_bot` |
 | FF preview binds profile/identity/age and shows a meaningful review | `FastForwardTests.test_preview_age_profile_and_identity_are_rechecked_before_send`; `test_apply_review_contains_native_caps_profile_and_planned_equipment_without_claiming_ai_readiness`; `test_preview_rejects_duplicate_slots_talents_excess_points_and_invalid_enhancement_shape` |
-| DM/NPC choices are current, explicit and once only | `ServerModuleTests.test_gossip_choice_is_once_and_uses_original_native_index`; `test_gossip_changed_guid_menu_actor_and_close_invalidate_review`; `test_npc_ui_keeps_native_text_prices_and_needs_explicit_review_then_click` |
+| DM/NPC choices are current, explicit and once only | `ServerModuleTests.test_gossip_choice_is_once_and_uses_original_native_index`; `test_gossip_changed_guid_menu_actor_and_close_invalidate_review`; `test_npc_ui_keeps_native_text_prices_and_dispatches_original_option_on_click` |
 | Global DM status is distinct from own active run | `ServerModuleTests.test_global_status_does_not_claim_own_run_and_gear_command_is_readonly`; `test_active_expedition_latch_survives_temporary_exit_and_blocks_team_guard` |
 | InspectData owns capture and native queue; GS/GLS stay distinct | `InspectAdapterTests.test_actual_native_bundle_keeps_gs_gls_build_and_profession_provenance_separate`; `test_explicit_request_is_handed_to_native_owner_queue_without_parallel_inspect`; `test_missing_incompatible_and_replaced_owner_block_without_taking_over` |
 | Partial/stale native metrics do not become readiness or zero | `InspectAdapterTests.test_partial_mismatched_dirty_and_incomplete_metrics_stay_unknown_not_zero`; `test_native_profession_fingerprint_change_invalidates_old_metric_values` |
@@ -38,3 +38,12 @@ The complete current test list and per-case outcomes are produced in the source/
 `Development/native-input.json` records reviewed handler/field/permission/source facts. `catalog-input.json` records the public index; generators reject coverage drift. The fresh source inventory contains665Core +44module paths. The original R6 list had708; `dm gear` is the additional native route. Source registration is not proof of runtime permission or a compatible running server.
 
 No native CPU/FPS or universally best comp claim is made. Closed-window code does not poll the command catalog, Item database or inspect service. Explicit requests, active serial jobs, private-result expiry and the visible1Hzpreview label are separate bounded work. Lists/pages and caches have fixed limits documented in the runtime architecture.
+
+R8 evidence (native client acceptance remains separate):
+
+| Requirement | Evidence |
+|---|---|
+| Direct actions and automatic cold login | `ActionFlowTests.test_login_discovers_once_without_mutations_and_releases_idle_driver`; `test_first_gm_click_waits_for_active_ping_then_sends_before_background_probes`; `test_money_uses_original_native_command_without_server_extension` |
+| Native repeated-ID TalentSteps | `FFProtocolTests.test_real_native_paladin_and_priest_blueprints_accept_repeated_talent_ids`; `test_client_samples_all31_profiles_and_levels_preserve_point_steps` |
+| Own DK, stale forms, bounded name/status reads | `R8FlowTests.test_own_death_knight_uses_native_class_token_and_direct_apply`; `test_discovery_retains_one_apply_and_aborts_if_form_changes`; `test_queued_watch_stops_after_five_reads_and_disabled_module_sends_nothing` |
+| Account migration and character-switch completion | `FFStorageTests.test_legacy_migration_is_idempotent_and_preserves_newer_account_state`; `R8FlowTests.test_reload_resumes_only_four_read_watches_and_completed_job_does_not_replay` |

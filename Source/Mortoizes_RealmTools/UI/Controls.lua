@@ -27,7 +27,7 @@ function W:Check(parent,label,value,callback,width)
         local skin=RT.E:GetModule("Skins")
         if skin.HandleCheckBox then skin:HandleCheckBox(f.check,true) else f.check:SetTemplate();f.check:SetCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check") end
         f.label=f:CreateFontString(nil,"OVERLAY");f.label:SetPoint("LEFT",f.check,"RIGHT",5,0);f.label:SetPoint("RIGHT",f,"RIGHT",0,0);f.label:SetJustifyH("LEFT")
-        local function changed() if f.disabled then return end;f.value=f.check:GetChecked() and true or false;if f.callback then f.callback(f.value) end end
+        local function changed() if f.disabled then return end;f.value=f.check:GetChecked() and true or false;if f.callback then RT.runtime.inputRevision=(RT.runtime.inputRevision or 0)+1;f.callback(f.value) end end
         f.check:SetScript("OnClick",changed)
         f:SetScript("OnMouseDown",function(_,button) if button=="LeftButton" and not f.disabled then f.check:SetChecked(not f.check:GetChecked());changed() end end)
     end
@@ -51,7 +51,7 @@ function W:OpenSelect(owner)
             b:SetScript("OnClick",function()
                 local f=p.owner;local option=f and f.options[p.offset+i]
                 if not option or f.lease~=p.lease or not f:IsVisible() then W:CloseSelect();return end
-                f.value=option[1];f.menu:SetText(option[2]);local callback=f.callback;W:CloseSelect();if callback then callback(option[1]) end
+                f.value=option[1];f.menu:SetText(option[2]);local callback=f.callback;W:CloseSelect();if callback then RT.runtime.inputRevision=(RT.runtime.inputRevision or 0)+1;callback(option[1]) end
             end)
         end
         p.caption=p:CreateFontString(nil,"OVERLAY");self.Font(p.caption);p.caption:SetJustifyH("LEFT")
