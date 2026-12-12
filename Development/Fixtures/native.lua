@@ -59,8 +59,9 @@ function methods:GetHeight() return self.height end
 function methods:CreateFontString() return CreateFrame("FontString",nil,self) end
 function methods:SetFont(...) self.font={...} end
 function methods:SetNormalFontObject() end
-function methods:GetFontString() if not self.fontstring then self.fontstring=self:CreateFontString() end;return self.fontstring end
-function methods:SetText(text) self.nativeText=text;if self.fontstring then self.fontstring.nativeText=text end;if self.scripts.OnTextChanged then self.scripts.OnTextChanged(self) end end
+function methods:GetFontString() return self.fontstring end
+function methods:SetFontString(region) self.fontstring=region end
+function methods:SetText(text) self.nativeText=text;if (self.kind=="Button" or self.kind=="button") and text and #tostring(text)>0 and not self.fontstring then self.fontstring=self:CreateFontString() end;if self.fontstring then self.fontstring.nativeText=text end;if self.scripts.OnTextChanged then self.scripts.OnTextChanged(self) end end
 function methods:GetText() return self.nativeText end
 function methods:SetTextColor(...) self.textColor={...} end
 function methods:SetChecked(value) self.checked=value and true or false end

@@ -47,7 +47,7 @@ function W:OpenSelect(owner)
         p=CreateFrame("Frame","RealmToolsChoicePopup",UIParent);self.picker=p;p:SetTemplate("Default");p:SetFrameStrata("FULLSCREEN_DIALOG");p:EnableMouse(true);p:EnableMouseWheel(true);p.rows={}
         p.dismiss=CreateFrame("Button",nil,UIParent);p.dismiss:SetAllPoints(UIParent);p.dismiss:SetFrameStrata("FULLSCREEN_DIALOG");p.dismiss:SetFrameLevel(p:GetFrameLevel()-1);p.dismiss:SetScript("OnClick",function() W:CloseSelect() end)
         for i=1,10 do
-            local b=CreateFrame("Button",nil,p);b:SetNormalFontObject(GameFontHighlight or GameFontNormal);RT.E:GetModule("Skins"):HandleButton(b);p.rows[i]=b
+            local b=CreateFrame("Button",nil,p);b:SetNormalFontObject(GameFontHighlight or GameFontNormal);W:ButtonText(b);RT.E:GetModule("Skins"):HandleButton(b);p.rows[i]=b
             b:SetScript("OnClick",function()
                 local f=p.owner;local option=f and f.options[p.offset+i]
                 if not option or f.lease~=p.lease or not f:IsVisible() then W:CloseSelect();return end

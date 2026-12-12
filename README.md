@@ -9,7 +9,7 @@
 [![Issues](https://img.shields.io/github/issues/mortoize/RealmTools-WOTLK)](https://github.com/mortoize/RealmTools-WOTLK/issues)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-ffdd00)](https://buymeacoffee.com/mortoize)
 
-One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.3.0-alpha1** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
+One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.3.0-alpha2** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
 
 | Area | Available tools |
 |---|---|

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0-alpha2
+
+Fixed the native first-open error found during real-client testing of alpha1: original-WotLK Button:GetFontString() may return nil for an empty button. Buttons, selectors and picker rows now explicitly create and bind their own FontString before styling. Corrected the primitive fixture and added a regression for empty navigation buttons and reuse. The complete compact R7 interface remains available; alpha1 is superseded. Native retesting remains distinct from offline regression.
+
 ## 0.3.0-alpha1
 
 Implemented the approved complete compact UI redesign: module tabs and local navigation, real GM-mode visibility checkbox, task-specific target contexts, bounded native dropdown popup, focus-safe data refresh, GUID-bound bot selection and local filtering, independent botbar, Party/Raid plan/member/quota/Spec pages, separate FastForward existing/new/jobs pages and preview tabs, and distinct Dungeon Master player/NPC/GM pages. Added an original full32px minimap icon with direct left-open/right-settings bindings, optional LDB handoff and Carbonite dock ownership preservation. Preserved all709 typed command routes, native owners, execution guards, recovery and private replies. Updated ten manuals and binary-asset packaging. Native rendering, combat and server/performance acceptance remain separate.

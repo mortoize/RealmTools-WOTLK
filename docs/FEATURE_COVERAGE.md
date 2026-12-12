@@ -1,6 +1,6 @@
 # Feature coverage and evidence
 
-Version0.3.0-alpha1 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
+Version0.3.0-alpha2 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
 
 | Requirement | Evidence |
 |---|---|
@@ -19,6 +19,7 @@ Version0.3.0-alpha1 targets original3.3.5a/12340, Lua5.1. Evidence is obtained f
 | Native profile fonts, input hierarchy and bounded layout | `UILayoutTests.test_small_viewport_clamps_window_and_reflows_controls_without_idle_update`; `test_raw_input_uses_native_background_parent_and_recovers_after_pool_parent_level_change`; `test_profile_font_size_applies_to_dropdown_values_and_input_geometry_on_media_rebuild` |
 | Visible UI clock does not send requests or survive pool reuse | `FastForwardTests.test_visible_preview_clock_expires_without_sending_or_rebuilding_and_releases_on_navigation` |
 
+| Native empty buttons bind their own FontString before styling | `CompactUITests.test_empty_native_button_font_is_explicitly_bound_before_styling_and_reuse` |
 | Native GM checkbox, both ways, no server GM command | `CompactUITests.test_native_checkbox_toggles_both_ways_without_gm_command_or_authority` |
 | Compact migration and bounded workspaces | `CompactUITests.test_layout_migrates_once_keeps_recovery_and_respects_small_screen`; `test_module_local_workspaces_reuse_frames_without_queries_and_restore_only_valid_pages` |
 | Typed/selected/self context without selecting another unit | `CompactUITests.test_target_scope_self_selected_named_never_selects_or_keeps_vanished_target` |

@@ -1,4 +1,4 @@
-# Implementation and acceptance: 0.3.0-alpha1
+# Implementation and acceptance: 0.3.0-alpha2
 
 R7 UI implementation, 2026-12-12: replaced the rejected oversized layout with the approved compact workspace across all modules. Native GM-mode checkbox, module/local navigation, contextual target row, custom native selectors, focus-safe asynchronous refresh, GUID-bound bot selection, team pages, FastForward pages/detail tabs, DM pages, own32px launcher and optional independent botbar are implemented. The checkbox controls local visibility only, never server permissions or `.gm on/off`. Source/installer tests are distinct from native rendering/caret/combat/server/performance acceptance. See [the approved design](UI_REDESIGN_R7_HU.md).
 
@@ -33,3 +33,5 @@ Native constraints remain explicit:
 - Normal WoW reload/logout persists recovery; a crash before saving can lose it. Stop cancels unsent own work and cannot roll back server effects.
 
 Native original-client loading, actual server/RBAC outcomes, first-login completion, combat/taint, font/caret/rendering and measured CPU/frame/heap/latency acceptance remain pending. The release gate therefore permits an alpha prerelease; offline source/installer and actual-peer tests do not stand in for those observations.
+
+Native first-open check found an alpha1 error: an empty raw Button has no FontString until explicitly created/bound. Alpha2 fixes the producer and the inaccurate primitive fixture; the new regression checks empty buttons before styling and after reuse. Native retest of alpha2 is required; alpha1 is superseded.

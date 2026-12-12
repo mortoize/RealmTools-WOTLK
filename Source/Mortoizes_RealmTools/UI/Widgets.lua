@@ -7,6 +7,16 @@ local function font(object)
     else object:SetFont(E.media.normFont,(E.db.general and E.db.general.fontSize) or 12,(E.db.general and E.db.general.fontStyle) or "OUTLINE") end
 end
 W.Font=font
+-- Original Button:GetFontString() can be nil for a newly created empty button.
+-- Create and bind our own region before styling; never rely on lazy C creation.
+function W:ButtonText(button)
+    local text=button:GetFontString()
+    if not text then
+        text=button:CreateFontString(nil,"OVERLAY");button:SetFontString(text)
+        text:SetPoint("LEFT",button,"LEFT",6,0);text:SetPoint("RIGHT",button,"RIGHT",-6,0);text:SetJustifyH("CENTER")
+    end
+    return text
+end
 function W:FontSize() return tonumber(RT.E.db.general and RT.E.db.general.fontSize) or 12 end
 function W:SyncInput(frame)
     local edit=frame.edit;local border=edit and edit.backdrop
@@ -28,7 +38,7 @@ function W:Acquire(kind,parent)
         f=CreateFrame(kind=="button" and "Button" or "Frame",nil,parent)
         f.kind=kind
         if kind=="button" then
-            f:SetNormalFontObject(GameFontNormal);f:SetText("")
+            f:SetNormalFontObject(GameFontNormal);self:ButtonText(f);f:SetText("")
             RT.E:GetModule("Skins"):HandleButton(f)
             f:SetScript("OnClick",function(self) if self.callback then self.callback() end end)
         elseif kind=="input" then
@@ -69,7 +79,7 @@ function W:Acquire(kind,parent)
             f.menu=CreateFrame("Button","RealmToolsSelect"..self.serial,f)
             f.menu:SetNormalFontObject(GameFontHighlight or GameFontNormal)
             RT.E:GetModule("Skins"):HandleButton(f.menu)
-            f.valueText=f.menu:GetFontString();_G[f.menu:GetName().."Text"]=f.valueText
+            f.valueText=self:ButtonText(f.menu);_G[f.menu:GetName().."Text"]=f.valueText
             f.valueText:SetJustifyH("LEFT")
             f.arrow=f.menu:CreateFontString(nil,"OVERLAY");font(f.arrow);f.arrow:SetText("v");f.arrow:SetPoint("RIGHT",-7,0)
             f.menu:SetScript("OnClick",function() if not f.disabled then W:OpenSelect(f) end end)

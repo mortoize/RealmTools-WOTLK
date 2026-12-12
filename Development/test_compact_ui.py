@@ -13,6 +13,19 @@ class CompactUITests(unittest.TestCase):
     def setUp(self):
         self.h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));self.r=self.h.rt;self.h.connect()
 
+    def test_empty_native_button_font_is_explicitly_bound_before_styling_and_reuse(self):
+        raw=self.h.lua.globals().CreateFrame('Button',None,self.h.lua.globals().UIParent)
+        raw.SetNormalFontObject(raw,self.h.lua.globals().GameFontNormal);raw.SetText(raw,'')
+        self.assertIsNone(raw.GetFontString(raw))
+        self.r.Open(self.r,'playerbots');w=self.r.Widgets
+        for _,button in self.r.window.navSlots.items():self.assertIsNotNone(button.GetFontString(button))
+        button=w.Button(w,self.r.window.body,'',None,90);text=button.GetFontString(button)
+        self.assertIsNotNone(text);self.assertEqual(text.font[2],13)
+        button.SetText(button,'Visible');self.assertEqual(text.GetText(text),'Visible')
+        w.ReleaseAll(w);reused=w.Button(w,self.r.window.body,'Again',None,90)
+        self.assertEqual(reused.GetFontString(reused).GetText(reused.GetFontString(reused)),'Again')
+        self.assertEqual(len(self.h.lua.globals().sent),0)
+
     def test_native_checkbox_toggles_both_ways_without_gm_command_or_authority(self):
         self.r.Open(self.r,'playerbots');f=self.r.window;check=f.gmCheck.check
         self.assertEqual(check.kind,'CheckButton');self.assertTrue(check.isSkinned)

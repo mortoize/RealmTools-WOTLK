@@ -2,7 +2,7 @@
 
 ## 开始使用
 
-Mortoize's Realm Tools 0.3.0-alpha1：适用于原版 WotLK 3.3.5a/12340 的 900 x 560 ElvUI 紧凑工作窗口。/mrealm 或左键点击小地图图标可打开上次页面，不发送请求；右键打开 ElvUI 设置。GM mode 复选框只显示或隐藏 GM 工具，不发送 .gm on/off，也不授予权限。顶部选择模块，左侧选择任务。仅在需要时显示目标栏；已有名字手动输入，新角色 Class 从列表选择。More -> Modules 手动检测模块。/mrealm botbar 只控制明确勾选的队伍机器人。/mrealm help 打开手册；history/stop 仍可用。实际显示、光标、战斗和性能验收独立进行。
+Mortoize's Realm Tools 0.3.0-alpha2：适用于原版 WotLK 3.3.5a/12340 的 900 x 560 ElvUI 紧凑工作窗口。/mrealm 或左键点击小地图图标可打开上次页面，不发送请求；右键打开 ElvUI 设置。GM mode 复选框只显示或隐藏 GM 工具，不发送 .gm on/off，也不授予权限。顶部选择模块，左侧选择任务。仅在需要时显示目标栏；已有名字手动输入，新角色 Class 从列表选择。More -> Modules 手动检测模块。/mrealm botbar 只控制明确勾选的队伍机器人。/mrealm help 打开手册；history/stop 仍可用。实际显示、光标、战斗和性能验收独立进行。
 
 ## GM功能
 
@@ -14,7 +14,7 @@ Playerbots分为控制、名单、组队、高级、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.3.0-alpha1 支持已有角色的预览和 Apply、新角色预约、Status 和 Cancel。先查询 Specs，再选择服务器提供的角色职责/Spec 组合。Apply 需要不超过 30 秒且配置一致的预览。新角色模式下输入账号名、从列表选择 Class 后预约（需要 Administrator 权限）。角色由你自行创建，首次登录时开始准备；此前无法完整预览装备。服务器接受 Apply 时会重新生成方案；哈希变化仅在接受后提示。请求 ID 会在重载后保留。Status 手动查询，超时不会自动重试。Cancel 只适用于最近确认的 queued/reserved 任务。删除本地记录不会取消服务器任务。账号名和完整响应不会保存。 结构化预览显示装备、Talents、强化及原生cap目标。可见时钟跟踪30秒有效期，修改字段需新的匹配预览。Cap不证明机器人AI就绪。
+FastForward 0.3.0-alpha2 支持已有角色的预览和 Apply、新角色预约、Status 和 Cancel。先查询 Specs，再选择服务器提供的角色职责/Spec 组合。Apply 需要不超过 30 秒且配置一致的预览。新角色模式下输入账号名、从列表选择 Class 后预约（需要 Administrator 权限）。角色由你自行创建，首次登录时开始准备；此前无法完整预览装备。服务器接受 Apply 时会重新生成方案；哈希变化仅在接受后提示。请求 ID 会在重载后保留。Status 手动查询，超时不会自动重试。Cancel 只适用于最近确认的 queued/reserved 任务。删除本地记录不会取消服务器任务。账号名和完整响应不会保存。 结构化预览显示装备、Talents、强化及原生cap目标。可见时钟跟踪30秒有效期，修改字段需新的匹配预览。Cap不证明机器人AI就绪。
 
 ## Dungeon Master与模块
 
