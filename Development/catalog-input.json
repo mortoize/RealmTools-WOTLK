@@ -3545,6 +3545,31 @@
       "command": "dm gear",
       "core": false,
       "planned_ui_route": "Modulok / dm gear"
+    },
+    {
+      "command": "ff list",
+      "core": false,
+      "planned_ui_route": "Modulok / ff list"
+    },
+    {
+      "command": "ff history",
+      "core": false,
+      "planned_ui_route": "Modulok / ff history"
+    },
+    {
+      "command": "ff delete",
+      "core": false,
+      "planned_ui_route": "Modulok / ff delete"
+    },
+    {
+      "command": "ff retry",
+      "core": false,
+      "planned_ui_route": "Modulok / ff retry"
+    },
+    {
+      "command": "ff restore",
+      "core": false,
+      "planned_ui_route": "Modulok / ff restore"
     }
   ]
 }

@@ -62,7 +62,10 @@
     "src/server/scripts/Commands/cs_ticket.cpp": "3988e8ff8f1ddefd5ca3a9f6711109ef6435919ae99323525801e3d23fed0bf7",
     "src/server/scripts/Commands/cs_titles.cpp": "eeecc0bfdb4dbc4da5cd4c4bdd51f4c49186daf3c23973bae1d73c8ce9e6fa93",
     "src/server/scripts/Commands/cs_worldstate.cpp": "4cd80ccb5d9ed0ab4d7cd93690d9e4788a8a8b4d19252ee708bc354115705368",
-    "src/server/scripts/Commands/cs_wp.cpp": "0f4b69084d3a9922651ee1c4601998bedb0ed0cb6ffbfc3f83dc2a4e41102430"
+    "src/server/scripts/Commands/cs_wp.cpp": "0f4b69084d3a9922651ee1c4601998bedb0ed0cb6ffbfc3f83dc2a4e41102430",
+    "modules/mod-fastforward/src/FastForward.cpp": "4ab071c48bdc03a683f30f8a07e43e3f4b452287ae5ccda320681d69e5a65bdf",
+    "modules/mod-fastforward/src/FFPreparation.cpp": "21be70f838b42979a0a86dfff3e09bb24d019b7e1e235df2ee5b36f3bf772d39",
+    "modules/mod-fastforward/src/FFJobPolicy.h": "3cc72718b91a579d8f95a8b0370622dfa711c0775345ec127d829cc7e51f1cfe"
   },
   "entries": [
     {
@@ -17329,6 +17332,62 @@
       "sensitive": false,
       "readonly": true,
       "scope": "native"
+    },
+    {
+      "id": "r9-710",
+      "command": "ff list",
+      "group": "module_delegated",
+      "source_file": "modules/mod-fastforward/src/FastForward.cpp",
+      "handler": "FFPreparation::List",
+      "permission": "SEC_GAMEMASTER",
+      "console_allowed": true,
+      "delegate": "fastforward",
+      "fields": []
+    },
+    {
+      "id": "r9-711",
+      "command": "ff history",
+      "group": "module_delegated",
+      "source_file": "modules/mod-fastforward/src/FastForward.cpp",
+      "handler": "FFPreparation::History",
+      "permission": "SEC_GAMEMASTER",
+      "console_allowed": true,
+      "delegate": "fastforward",
+      "fields": []
+    },
+    {
+      "id": "r9-712",
+      "command": "ff delete",
+      "group": "module_delegated",
+      "source_file": "modules/mod-fastforward/src/FastForward.cpp",
+      "handler": "FFPreparation::Cancel",
+      "permission": "SEC_GAMEMASTER",
+      "console_allowed": true,
+      "delegate": "fastforward",
+      "fields": []
+    },
+    {
+      "id": "r9-713",
+      "command": "ff retry",
+      "group": "module_delegated",
+      "source_file": "modules/mod-fastforward/src/FastForward.cpp",
+      "handler": "FFPreparation::Retry",
+      "permission": "SEC_GAMEMASTER",
+      "console_allowed": true,
+      "delegate": "fastforward",
+      "fields": []
+    },
+    {
+      "id": "r9-714",
+      "command": "ff restore",
+      "group": "module_delegated",
+      "source_file": "modules/mod-fastforward/src/FastForward.cpp",
+      "handler": "FFPreparation::Restore",
+      "permission": "SEC_ADMINISTRATOR",
+      "console_allowed": true,
+      "delegate": "fastforward",
+      "fields": []
     }
-  ]
+  ],
+  "source_fastforward_commit": "1239791c0d7a55322200c3d9a40d3a577dcaef9b"
 }

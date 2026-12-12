@@ -39,12 +39,13 @@ function RT:RenderFastForward()
  self.window.ffApply=self:Control(s,2,4,self:Text(reserve and "r8_prepare" or "apply"),function() FF:SubmitForm(reserve and "reserve" or "apply",arguments()) end)
  if not reserve then self:Control(s,1,5,self:Text("r8_optional_plan"),function() d.showPlan=true;FF:SubmitForm("preview",arguments()) end) end
  local status=self:Section(self:Text("status"));self.window.ffJobSummary=self:Note(status,1,FF:Summary())
- local nextTick=0;self.window.ffJobSummary:SetScript("OnUpdate",function() if GetTime()<nextTick then return end;nextTick=GetTime()+1;self.window.ffJobSummary.text:SetText(FF:Summary()) end)
+ -- Current reservations are permanent. Status callbacks refresh the label;
+ -- no per-frame timer is needed for an idle page.
  if reserve then self:Note(status,2,self:Text("r8_reserve_instructions")) elseif d.showPlan then self:RenderFastForwardPlan(d) end
  self:UpdateFFForm()
  if not reserve then FF:ScheduleLookup(self.window.name.edit:GetText()) end
 end
-function RT:RenderFastForwardJobs(d)
+function RT:RenderFastForwardLocalJobs(d)
  local ledger=FF:Journal();local rows={}
  for key,entry in pairs(ledger or {}) do if FF:IsVisible(entry) then rows[#rows+1]={key=key,entry=entry} end end
  table.sort(rows,function(a,b) return a.key>b.key end)

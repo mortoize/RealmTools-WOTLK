@@ -1,16 +1,16 @@
-# Implementation and acceptance: 0.4.0-alpha2
+# Implementation and acceptance: 0.4.0-alpha3
 
 R7 UI implementation, 2026-12-12: replaced the rejected oversized layout with the approved compact workspace across all modules. Native GM-mode checkbox, module/local navigation, contextual target row, custom native selectors, focus-safe asynchronous refresh, GUID-bound bot selection, team pages, FastForward pages/detail tabs, DM pages, own32px launcher and optional independent botbar are implemented. The current checkbox sends native `gm on/off`, confirms the checkmark only after handler completion, and does not create account permissions. `/mrealm gm` independently opens GM tools. Source/installer tests are distinct from native rendering/caret/combat/server/performance acceptance. See [the approved design](UI_REDESIGN_R7_HU.md).
 
 R8 implements direct Apply/OK, automatic login connection/module discovery and GM mode without a manual check. Class/Spec choices are local or automatically resolved; Preview is optional. Native ordered TalentSteps, business envelopes, reservation metadata and bounded account-level tracking fix FF acceptance/recovery. Exact source/installer and native unit evidence is recorded separately from pending game acceptance. See R8_ACTION_WORKFLOWS_HU.md.
 
-The reviewed client-accessible surfaces are implemented. The alpha label records **pending native acceptance**, not an implementation switch disabling Apply or recruitment. The historical R6 inventory contained 708 routes; the fresh source audit adds `dm gear`, for **709** current routes (665 Core +44 module routes, using existing native commands). The 229 planned native scenarios are not retrospectively marked passed by offline tests.
+The reviewed client-accessible surfaces are implemented. The alpha label records **pending native acceptance**, not an implementation switch disabling Apply or recruitment. The historical R6 inventory contained 708 routes; the fresh source audit adds `dm gear`, for **714** current routes (665 Core +49 module routes, using existing native commands). The 229 planned native scenarios are not retrospectively marked passed by offline tests.
 
 | Contract | Implementation |
 |---|---|
 | Modular addon | One root/TOC, common transport, action, identity, validation, UI and help services. |
 | Native transport | One active operation, bounded queue/response/counters, strict sender/channel/identity matching, no mutation retry, unsent Stop. |
-| Full GM surface | 665 Core + 44 module registrations; typed forms or specialized routes for every entry, categorized task search/favorites/native help. Legacy parsers have reviewed subforms. |
+| Full GM surface | 665 Core + 49 module registrations; typed forms or specialized routes for every entry, categorized task search/favorites/native help. Legacy parsers have reviewed subforms. |
 | Daily GM tools | Explicit Item lookup/ID/link/give/remove, Level/Talent, 88 profession rank spells with separate current/max/recipes, guarded money and native mail alternative, related tools. |
 | Playerbots | Native roster, serial Class-based Party/Raid assembly, six role presets, editable quotas/member roles/Specs, existing-member preservation, Stop/recovery, observations and fixed/structured controls. |
 | Team preparation | Explicit new-bots-only FastForward; exact native player GUID binding, preview/apply/status and native completion before the next recruit. Class, planned Spec, actual build, gear and AI readiness remain distinct. |
@@ -39,3 +39,5 @@ Native original-client loading, actual server/RBAC outcomes, first-login complet
 Native first-open check found an alpha1 error: an empty raw Button has no FontString until explicitly created/bound. Alpha2 fixes the producer and the inaccurate primitive fixture; the new regression checks empty buttons before styling and after reuse. Native retest of alpha2 is required; alpha1 is superseded.
 
 Alpha3 fixes the alpha2 AceConfig group grammar error using valid native inline groups; native Registry/Dialog source tests now cover the actual producer and all page/locale rebuilds. Launcher creation is independent of options and has explicit display/location/dock status. The user starts and controls the client; no game launch/control is permitted unless explicitly handed over. Native acceptance remains pending user testing.
+
+R9 implements [the FF/SELF plan](R9_FF_MANAGEMENT_SELF_HU.md): existing native permanent reservations and server list/status/history/Cancel/Retry/Restore, native capability flags, RAM-only server metadata, source-proven selected-Player SELF via secure click + existing guid proof. No server source/build/deployment change. The new FF audit contributes5 routes, bringing the current665 Core +49 module total to714. Source/ZIP and native-game evidence remain separate.

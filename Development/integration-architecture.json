@@ -27,18 +27,18 @@
         }
       },
       "responsibility": "Moduláris, játékból elérhető GM/Playerbots/FastForward/Dungeon Master munkafolyamatok saját kezelőfelülete.",
-      "module_responsibilities": "Core: identity, fixed actions and typed native parameters; transport: native single-flight; GM:709 reviewed routes including13 DM commands, dedicated item/level/talent/profession/money workflows; PB: Class team builder, bounded observations/control and optional MRC invite handoff; FF: native profile/Spec/preview/apply/reserve/status/cancel/recovery; Gossip: current NPC-bound DM/Instance Tools; UI: lazy groups, pooled controls, player/GM views, history/favorites and ElvUI profile fonts. R7 UI: compact module/workspace navigation, native CheckButton server GM mode with confirmed checkmark, target context, visible-only pooled rows, GUID-bound bot selection, own launcher and independent botbar. R8: automatic login discovery, direct explicit execution, local/automatic Class-Spec resolution and bounded account-scope FF lifecycle tracking.",
-      "storage_semantics": "MortoizesRealmToolsDB schema1 remains character-local UI/module/favorite/team-recovery settings. MortoizesRealmToolsAccountDB schema1 owns ffSerial and at most32 ABI1 FF records: request/job ID, issuer identity, realm/host, GUID, expected profile, timestamps/hash/state; no account name/raw command/reply. Legacy character FF migration is idempotent and preserves newer account state, collisions, capacity overflow and future schemas without eviction. Drafts, lookup/catalog caches(max64), active flows and100 history rows are RAM only. Sensitive input is masked and cleared on navigation/send; private results expire after60s or close. No foreign SavedVariables writes. Normal WoW reload/logout persists; a crash before saving can lose tracking.",
+      "module_responsibilities": "Core: identity, fixed actions and typed native parameters; transport: native single-flight; GM:714 reviewed routes including13 DM commands, dedicated item/level/talent/profession/money workflows; PB: Class team builder, bounded observations/control and optional MRC invite handoff; FF: native profile/Spec/preview/apply/reserve/status/cancel/recovery; Gossip: current NPC-bound DM/Instance Tools; UI: lazy groups, pooled controls, player/GM views, history/favorites and ElvUI profile fonts. R7 UI: compact module/workspace navigation, native CheckButton server GM mode with confirmed checkmark, target context, visible-only pooled rows, GUID-bound bot selection, own launcher and independent botbar. R8: automatic login discovery, direct explicit execution, local/automatic Class-Spec resolution and bounded account-scope FF lifecycle tracking. R9: permanent FF server jobs/status/history/capability-gated management, separate local tracking; selected-Player SELF via original secure action and existing guid proof.",
+      "storage_semantics": "MortoizesRealmToolsDB schema1 remains character-local UI/module/favorite/team-recovery settings. MortoizesRealmToolsAccountDB schema1 owns ffSerial and at most32 ABI1 FF records: request/job ID, issuer identity, realm/host, GUID, expected profile, timestamps/hash/state; no account name/raw command/reply. Legacy character FF migration is idempotent and preserves newer account state, collisions, capacity overflow and future schemas without eviction. Drafts, lookup/catalog caches(max64), active flows and100 history rows are RAM only. Sensitive input is masked and cleared on navigation/send; private results expire after60s or close. No foreign SavedVariables writes. Normal WoW reload/logout persists; a crash before saving can lose tracking. R9 server list/filter/detail/history and full ISO UTC metadata remain identity-bound RAM; no server jobs are adopted into SavedVariables. Local permanent flag is optional ABI1 data; legacy numeric timestamps remain compatible.",
       "absence_and_takeover": "ElvUI hard dependency. Nem támogatott vagy megtagadott szerveradapter ismeretlen, nem hiány. Nincs InspectData-inspect, GearLens GS/GLS vagy MRC invite átvétel, és nincs idegen SavedVariables-írás. Native PB addclass saját szerveres lifecycle; a szerver saját addclass/group lifecycle-ja épít; a kliens sorosan ellenőriz, nem dupláz invite-ot. Az explicit világbot/player invite kizárólag a kompatibilis MRC QueuePlayerInvite/CancelInviteSource útját használja. Hiányánál külön kézi Blizzard chatátadás, nincs InviteUnit fallback.",
       "runtime_routes": {
         "fastforward_jobs": {
-          "producer": "Existing native FastForward Reply/ReplyJob over AzerothCore addon whisper",
-          "consumer": "Realm Tools FF Protocol/Jobs/Flow/UI",
+          "producer": "Existing native FF profiles/Spec/preview/apply/reserve/status/list/history/cancel/retry/restore over AzerothCore own-sender addon whisper",
+          "consumer": "Realm Tools FF Protocol/Jobs/Flow/Management and compact list/detail UI",
           "storage_owner": "Own account MortoizesRealmToolsAccountDB schema1 / max32 ABI1 jobs; character-local UI remains separate",
-          "capability": "Existing profiles/Spec commands, ordered repeated-ID TalentSteps; optional metadata decoded when supplied, no required server extension",
-          "freshness": "Identity/realm/host, request/job ID, native GUID and expected profile. One explicit Apply; no mandatory preview/review. Optional bot preparation retains exact30s single-use preview+GUID. Max4 startup read watches,5 reads/job/30s; reservation watch stops after one result. No mutation retry",
-          "absence": "Denied/malformed/timeout remains unknown or uncertain, does not overwrite terminal business state. Old servers omit expiry rather than inventing a deadline. Account names/full replies never persisted",
-          "native_owner_return": "FF alone validates BuildPlan, RBAC, transactional preparation, first-login binding, expiration, travel/relocation and cancellation; ACK is not world completion"
+          "capability": "Ordered TalentSteps; ISO UTC/null timestamps and neverExpires; explicit list/status/history; native canCancel/canRetry/canRestore flags and unique operation IDs",
+          "freshness": "Identity, job/request ID, revision, GUID and expected profile. Server pages20 descending IDs; bounded history cursor, fresh Status capability lease30s rechecked at wire. One explicit mutation; no replay. Timeout reconciliation reads Status only. Existing max4 startup watches /5 reads/job/30s remain.",
+          "absence": "Absent/denied/invalid management replies preserve the last valid list and revoke action freshness; no invented capabilities or deadlines. Business errors remain visible. Private names/full replies only RAM.",
+          "native_owner_return": "FF alone decides RBAC, permanent first-login binding, job target locks/CAS revision, unused Retry/Restore proof, preparation/travel and audit history. Old expired records are never restored implicitly."
         },
         "class_team": {
           "producer": "Native group GUID/Class units and PB bot list/addclass responses",
@@ -117,10 +117,10 @@
           "producer": "Native AzerothCore own-sender ping and command replies; explicit own UI action events",
           "consumer": "Realm Tools Actions/Broker and UI connection/result controls",
           "storage_owner": "Realm Tools RAM only; connection, one-time discovery identity, errors/results and GM mode observation are not persisted",
-          "capability": "No request on open/navigation; explicit footer discovery or one read-only discovery triggered by the first blocked user action; no queued/replayed mutation. Account RBAC remains native.",
-          "freshness": "Own actor/sender/counter/channel correlation; selected-handler explicit Self captures actor and exact current target (absent/self), rechecked before wire. GM checkbox reflects only successful native gm on/off completion in this session; timeout/reset becomes unknown.",
-          "absence": "Unverified connection returns explicit error before enqueue; synchronous guard/send failure returns nil/reason. Native errors remain visible; private replies retain their own expiry and never enter ordinary results. Focused edits/pickers/reviews defer presentation.",
-          "native_owner_return": "The native server executes gm on/off, Money/Skill/Profession, PB membership and FF changes. UI exposes replies; handler completion is not general business acceptance. No TargetUnit, implicit target clearing, RBAC grant, foreign SV writes or retries."
+          "capability": "Automatic once-per-identity read-only login discovery; manual refresh remains. Explicit GM on/off needs no manual ping; direct user action, no mandatory Preview/review or mutation replay.",
+          "freshness": "Actor/sender/counter/channel correlation. Selected exact-target snapshots remain; SELF uses separate secure click plus native GUID proof. GM checkmark only follows native completion in this session.",
+          "absence": "Unverified modules may initiate read-only discovery but never replay the blocked mutation. Denied/native business errors visible. Focused edits/pickers defer background rendering.",
+          "native_owner_return": "Native server retains gm on/off, Money/Skill/Profession, PB membership and FF changes. Handler completion is not general business acceptance. Native secure target selection only; no RBAC grant, foreign SV writes or mutation retries."
         },
         "automatic_discovery": {
           "producer": "Original PLAYER_ENTERING_WORLD once per identity",
@@ -130,6 +130,15 @@
           "freshness": "Identity-bound callbacks; explicit work goes ahead of queued background probes; active command remains single",
           "absence": "Timeout leaves unknown; manual check can recover without replaying mutations",
           "native_owner_return": "Each native module retains its own handlers"
+        },
+        "self_target": {
+          "producer": "Original 3.3.5a SecureActionButtonTemplate physical click; existing native guid command response",
+          "consumer": "Realm Tools SelfTarget + reviewed selected-Player action/native form + single-flight Broker",
+          "storage_owner": "Identity/page/input/frame-lease-bound RAM intent and optional previous-target token only",
+          "capability": "Original macrotext targets player, then fixed private slash stages guid proof; exact Player GUID required before unchanged native command. No direct insecure TargetUnit, .gm self or server extension. Named routes remain direct.",
+          "freshness": "Out of combat, current actor/page/input/frame lease/target/window, deadline30s; at most3 read-only proof attempts. No mutation replay. Previous target requires a separate hardware click.",
+          "absence": "No hardware/denied or mismatched GUID/changed target/combat/Stop/close cancels unsent mutation. Unknown timeout never repeats a command. Native NPC/GO routes are excluded.",
+          "native_owner_return": "Native client owns protected selection and last-target restoration. Existing server handlers own rights and side effects; no server changes."
         }
       }
     }

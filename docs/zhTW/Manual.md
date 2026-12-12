@@ -2,11 +2,11 @@
 
 ## 開始使用
 
-Realm Tools 0.4.0-alpha2 為 WotLK3.3.5a/12340 提供精簡 ElvUI 工作區。以 /mrealm 或藍金色小地圖圖示開啟，右鍵開啟設定。登入時自動檢查一次連線與模組。GM mode 直接傳送 .gm on/off，由伺服器確認勾選。Apply/OK 不需二次確認即可執行。現有角色名稱手動輸入，新角色 Class 使用下拉選單。
+Realm Tools 0.4.0-alpha3 為 WotLK3.3.5a/12340 提供精簡 ElvUI 工作區。以 /mrealm 或藍金色小地圖圖示開啟，右鍵開啟設定。登入時自動檢查一次連線與模組。GM mode 直接傳送 .gm on/off，由伺服器確認勾選。Apply/OK 不需二次確認即可執行。現有角色名稱手動輸入，新角色 Class 使用下拉選單。
 
 ## GM功能
 
-目錄涵蓋709條已審查原生命令：665條Core和44條模組註冊。提供分類、搜尋、收藏及型別化表單。Item搜尋須手動觸發；快取不完整仍可使用ID/連結。依賴選取目標的操作會在傳送前檢查身分。專業等級使用88個已驗證Spell：先選擇並學習等級，再另外設定current/max。配方、all-crafts及unlearn分開；Riding上限300。金錢使用Gold/Silver/Copper增減。伺服器上限缺陷會阻止直接加錢給其他角色及危險的自身邊界操作；可改用郵件。權限及業務規則由伺服器決定。
+目錄涵蓋714條已審查原生命令：665條Core和44條模組註冊。提供分類、搜尋、收藏及型別化表單。Item搜尋須手動觸發；快取不完整仍可使用ID/連結。依賴選取目標的操作會在傳送前檢查身分。專業等級使用88個已驗證Spell：先選擇並學習等級，再另外設定current/max。配方、all-crafts及unlearn分開；Riding上限300。金錢使用Gold/Silver/Copper增減。伺服器上限缺陷會阻止直接加錢給其他角色及危險的自身邊界操作；可改用郵件。權限及業務規則由伺服器決定。 SELF 透過原版安全按鈕選取自己，以現有 guid 指令確認伺服器目標後只發送一次原指令。執行期間請勿切換目標；恢復上一個目標須另行點擊。不需修改伺服器，僅限脫戰使用。
 
 ## Playerbots與隊伍
 
@@ -14,7 +14,7 @@ Playerbots分為控制、名單、組隊、進階、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.4.0-alpha2: FastForward：選擇名稱、Level、裝備與 Spec，再按一次 Apply。自身 Class 本機已知，其他名稱在停止輸入後自動查詢。Spec 決定職責。Read Specs 與 Preview 並非前提，View plan 可選。新角色填寫 account、Class/Spec，再按 Prepare。角色由你建立，首次符合條件的登入觸發準備。預留、排隊、移動、完成與失敗分別顯示。期限來自伺服器，本機倒數為零不證明已過期。account 日誌在切換角色後保留。狀態查詢次數有限，絕不重送 Apply。Cancel 需要近期 queued/reserved；Forget 只刪除本機追蹤。機器人準備保留內部 GUID/Preview 檢查。
+FastForward 0.4.0-alpha3: FastForward：輸入既有角色名或選擇自己，設定 Level、裝備與 Spec 後 Apply。Class 在本機或自動解析，Spec 決定職責；Preview 可選。新角色需填帳號、Class/Spec 並 Prepare；角色由你建立，首次符合條件的登入開始準備。預約永久有效，不會到期。伺服器任務清單可按帳號、角色、Class、狀態及來源篩選，每頁20筆，手動重新整理並進入獨立詳情。Status 顯示修訂、嘗試次數、使用狀態、缺失目標與 UTC 時間。歷史紀錄獨立分頁並標示不完整舊紀錄。只有最新伺服器旗標允許的 Cancel/Retry/Restore 才可使用，權限由伺服器判斷。每項操作使用唯一 operationID；逾時僅查詢 Status，不重送修改。舊到期預約需明確 Restore。本機追蹤獨立，最多32筆；Forget 只刪除本機追蹤。新機器人內部 Preview/GUID 檢查保留。
 
 ## Dungeon Master與模組
 

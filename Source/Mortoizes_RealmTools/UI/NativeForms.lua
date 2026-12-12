@@ -92,7 +92,7 @@ function RT:RenderNativeForm()
  local confirmation=form.confirmation or entry.confirmation
  if confirmation then local f=W:Input(s,self:Text("native_confirmation")..": "..confirmation,draft.confirmation or "",function(value) draft.confirmation=value end,s:GetWidth()-18);self:Place(f,s,9,-y);y=y+f:GetHeight()+8 end
  local go=W:Button(s,self:Text(entry.readonly and "r7_actions" or "review"),function()
-  local args={route=entry.id,form=form.id,values=draft.values,confirmation=draft.confirmation}
-  if entry.readonly then self:RunRead("gm.native.read",args) else self:Review("gm.native.write",args) end
- end,180);self:Place(go,s,s:GetWidth()-189,-y)
+  local args={route=entry.id,form=form.id,values=draft.values,confirmation=draft.confirmation,targetScope=self.runtime.targetScope}
+  if entry.readonly and not (self:UseTargetMode() and self.runtime.targetScope=="self") then self:RunRead("gm.native.read",args) else self:Perform(entry.readonly and "gm.native.read" or "gm.native.write",args) end
+ end,180,self:UseTargetMode() and self.runtime.targetScope=="self");self:Place(go,s,s:GetWidth()-189,-y)
 end

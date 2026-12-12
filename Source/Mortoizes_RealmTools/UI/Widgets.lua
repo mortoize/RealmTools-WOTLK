@@ -35,12 +35,17 @@ function W:Acquire(kind,parent)
     local pool=self.pools[kind] or {};self.pools[kind]=pool
     local f=table.remove(pool)
     if not f then
-        f=CreateFrame(kind=="button" and "Button" or "Frame",nil,parent)
-        f.kind=kind
-        if kind=="button" then
+        local button=kind=="button" or kind=="selfbutton"
+        f=CreateFrame(button and "Button" or "Frame",nil,parent,kind=="selfbutton" and "SecureActionButtonTemplate" or nil)
+        f.kind=button and "button" or kind;f.poolKind=kind
+        if button then
             f:SetNormalFontObject(GameFontNormal);self:ButtonText(f);f:SetText("")
             RT.E:GetModule("Skins"):HandleButton(f)
-            f:SetScript("OnClick",function(self) if self.callback then self.callback() end end)
+            if kind=="selfbutton" then
+                f:RegisterForClicks("LeftButtonUp");f:SetAttribute("*macrotext1","/target [nocombat] player\n/mrealmselfsend")
+                f:SetScript("PreClick",function(frame) RT:PrepareSelfClick(frame) end)
+                f:SetScript("PostClick",function(frame) RT:FinishSelfClick(frame) end)
+            else f:SetScript("OnClick",function(self) if self.callback then self.callback() end end) end
         elseif kind=="input" then
             f.label=f:CreateFontString(nil,"OVERLAY");f.label:SetPoint("TOPLEFT");f.label:SetPoint("TOPRIGHT");f.label:SetJustifyH("LEFT")
             f.edit=CreateFrame("EditBox",nil,f);f.edit:SetPoint("TOPLEFT",0,-22);f.edit:SetPoint("BOTTOMRIGHT")
@@ -113,7 +118,7 @@ function W:ReleaseAll()
         f:SetScript("OnUpdate",nil)
         if f.edit and f.sensitive then f.edit:SetText("");f.edit:SetPassword(false);f.sensitive=nil end
         if f.edit then f.edit:ClearFocus();f.paint(true) end
-        f:Hide();f:ClearAllPoints();self.pools[f.kind][#self.pools[f.kind]+1]=f
+        f:Hide();f:ClearAllPoints();local pool=self.pools[f.poolKind or f.kind];pool[#pool+1]=f
     end
     self.active={}
 end
@@ -125,8 +130,8 @@ function W:Input(parent,label,value,callback,width)
     font(f.label);font(f.edit);f.label:Show();f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.edit:SetText(tostring(value or ""));f.callback=callback;f.tooltip=label;self:SyncInput(f)
     return f
 end
-function W:Button(parent,label,callback,width)
-    local f=self:Acquire("button",parent);f:SetSize(width or 120,math.max(24,self:FontSize()+11));f:SetText(label);font(f:GetFontString());f:GetFontString():SetWidth((width or 120)-12);f:GetFontString():SetWordWrap(false);f.callback=callback;f.tooltip=label;f:Enable()
+function W:Button(parent,label,callback,width,secure)
+    local f=self:Acquire(secure and "selfbutton" or "button",parent);f:SetSize(width or 120,math.max(24,self:FontSize()+11));f:SetText(label);font(f:GetFontString());f:GetFontString():SetWidth((width or 120)-12);f:GetFontString():SetWordWrap(false);f.callback=callback;f.tooltip=label;f:Enable()
     self:TextColor(f:GetFontString())
     return f
 end

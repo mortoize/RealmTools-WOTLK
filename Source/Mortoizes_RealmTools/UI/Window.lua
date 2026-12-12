@@ -57,7 +57,7 @@ end
 function RT:RefreshStatus()
  local f=self.window;if not f then return end
  local active=self.Broker.active;local op=active or self.runtime.lastOperation
- local pb=self.modules.playerbots;local running=active or #self.Broker.queue>0 or pb:IsTeamActive(pb.teamJob) or pb.controlRun
+ local pb=self.modules.playerbots;local running=active or self.SelfTarget.pending or #self.Broker.queue>0 or pb:IsTeamActive(pb.teamJob) or pb.controlRun
  local text=self.runtime.uiError or (op and (op.businessState and self:Text("ff_"..op.businessState) or self:Text(op.state)).." · "..(op.feature or op.action) or self:Text("idle"))
  f.connectControl:SetText(self:Text(active and "flow_checking" or self.runtime.connection=="present" and "flow_connected" or "flow_connect"))
  if active or #self.Broker.queue>0 then f.connectControl:Disable() else f.connectControl:Enable() end
@@ -76,6 +76,7 @@ function RT:RefreshStatus()
   if scope~="named" and (name or "")~=f.name.edit:GetText() then f.name.edit:SetText(name or "") end
   f.scopeName:SetText(name or self:Text("unknown"))
  end
+ self:RefreshSelfRestore()
 end
 function RT:ShowError(code)
  self.runtime.uiError=self:Text(code or "unknown");self:Print(self.runtime.uiError)
@@ -108,7 +109,7 @@ function RT:CreateWindow()
  f.drag=CreateFrame("Frame",nil,f);f.drag:SetPoint("TOPLEFT",0,0);f.drag:SetPoint("TOPRIGHT",-290,0);f.drag:SetHeight(29);f.drag:EnableMouse(true);f.drag:RegisterForDrag("LeftButton")
  f.drag:SetScript("OnDragStart",function() if not InCombatLockdown() then f:StartMoving() end end);f.drag:SetScript("OnDragStop",function() f:StopMovingOrSizing();self:SaveWindowGeometry() end)
  local function persistent(label,fn,width) local b=W:Button(f,label,fn,width);W:Persist();return b end
- f.close=persistent("X",function() f:Hide() end,24);f.close:SetPoint("TOPRIGHT",-5,-4)
+ f.close=persistent("X",function() if InCombatLockdown() then self:ShowError("combat") else f:Hide() end end,24);f.close:SetPoint("TOPRIGHT",-5,-4)
  f.helpControl=persistent("?",function() self:OpenHelp() end,24);f.helpControl:SetPoint("RIGHT",f.close,"LEFT",-4,0)
  f.optionsControl=persistent(self:Text("r7_settings"),function() self:OpenHelp("appearance") end,100);f.optionsControl:SetPoint("RIGHT",f.helpControl,"LEFT",-4,0)
  f.gmCheck=W:Check(f,self:Text("r7_gm_mode"),self.runtime.gmMode==true,function(value) self:SetGMMode(value) end,98);W:Persist();f.gmCheck:SetPoint("RIGHT",f.optionsControl,"LEFT",-12,0)
@@ -119,6 +120,7 @@ function RT:CreateWindow()
  for i=1,10 do local b=W:Button(f.navBody,"",function() end,144);W:Persist();f.navSlots[i]=b end
  f.pageTitle=f:CreateFontString(nil,"OVERLAY");W.Font(f.pageTitle);f.pageTitle:SetJustifyH("LEFT")
  f.context=CreateFrame("Frame",nil,f);f.context:SetHeight(32)
+ self:CreateSelfRestore()
  f.name=W:InlineInput(f.context,UnitName("player"),function(value)
   self.reviewOperation=nil;self.reviewLocal=nil;if f.review then f.review:Hide() end
   self.runtime.ffPreview=nil;self.runtime.ffPreviewSerial=(self.runtime.ffPreviewSerial or 0)+1
@@ -134,7 +136,7 @@ function RT:CreateWindow()
  f.scopeChoice=W:InlineSelect(f.context,{{"self",self:Text("r7_target_self")},{"selected",self:Text("r7_target_selected")},{"named",self:Text("r7_target_named")}},self.runtime.targetScope or "named",function(value)
   self.runtime.targetScope=value
   if value=="self" then f.name.edit:SetText(UnitName("player")) elseif value=="selected" then f.name.edit:SetText(UnitName("target") or "") end
-  self:LayoutWindow(false);self:RefreshStatus()
+  self:Render();self:RefreshStatus()
  end,105);W:Persist()
  f.scopeName=f.context:CreateFontString(nil,"OVERLAY");W.Font(f.scopeName);f.scopeName:SetJustifyH("LEFT")
  f.useControl=W:Button(f.context,self:Text("selected"),function() f.name.edit:SetText(UnitName("target") or UnitName("player")) end,110);W:Persist()
@@ -156,6 +158,7 @@ function RT:CreateWindow()
  review.cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;self.reviewLocal=nil;review:Hide() end,120);review.cancel:SetPoint("RIGHT",review.send,"LEFT",-8,0);W:Persist()
  review:SetScript("OnShow",function() shade:Show() end);review:SetScript("OnHide",function() shade:Hide() end);review:Hide()
  f:SetScript("OnHide",function()
+  self.SelfTarget:Cancel()
   self.modules.fastforward:StopFlow()
   f:SetScript("OnUpdate",nil);f.name.edit:ClearFocus();W:CloseSelect()
   for _,w in ipairs(W.active) do if w.edit then w.edit:ClearFocus() end;w:SetScript("OnUpdate",nil) end
@@ -198,9 +201,12 @@ function RT:HasContext()
  return self.page=="playerbots" and (self.uiPage=="inspect" or self.uiPage=="invite" or self.uiPage=="world" or (self.uiPage=="advanced" or self.uiPage=="control") and self.runtime.drafts.playerbots.botScope~="selected" and self.runtime.drafts.playerbots.botScope~="group" and self.runtime.drafts.playerbots.botScope~="class")
 end
 function RT:UseTargetMode()
- return self.uiModule=="gm" and self:HasContext() and self.page~="native"
+ if self.uiModule~="gm" or not self:HasContext() then return false end
+ if self.page=="native" then local entry=self.Native:Get(self.runtime.nativeSelected);return entry and entry.selection and self:IsSelfRoute(entry.command) or false end
+ return true
 end
 function RT:LayoutWindow(render)
+ if InCombatLockdown() then self.pendingReflow=true;return end
  local f=self.window;if not f or self.layingOut then return end;self.layingOut=true
  local mw,mh=math.max(420,UIParent:GetWidth()-24),math.max(360,UIParent:GetHeight()-24)
  f:SetMinResize(math.min(680,mw),math.min(480,mh));f:SetMaxResize(mw,mh);f:SetSize(math.min(mw,math.max(math.min(680,mw),f:GetWidth())),math.min(mh,math.max(math.min(480,mh),f:GetHeight())))
@@ -250,7 +256,7 @@ function RT:Choice(s,col,row,label,key,options,default)
  return self:Cell(s,col,row,W:Select(s,label,options,d[key],function(value) d[key]=value end,(s:GetWidth()-27)/2))
 end
 function RT:Control(s,col,row,text,callback)
- return self:Cell(s,col,row,W:Button(s,text,callback,math.min(210,(s:GetWidth()-27)/2)))
+ return self:Cell(s,col,row,W:Button(s,text,callback,math.min(210,(s:GetWidth()-27)/2),self:UseTargetMode() and self.runtime.targetScope=="self"))
 end
 function RT:Note(s,row,text)
  local f=W:Label(s,text,s:GetWidth()-18,W:FontSize()+8);f:SetHeight(math.max(W:FontSize()+8,f.text:GetStringHeight()+3));return self:Cell(s,1,row,f,1)
@@ -269,6 +275,7 @@ function RT:ReflowSections()
  self.cursorY=cursor
 end
 function RT:Render(page)
+ if InCombatLockdown() then self.pendingRender=page or self.page;return end
  self:CreateWindow()
  if page then
   if page=="playerbots" then self.uiModule="bots";self.uiPage=self.runtime.drafts.playerbots and self.runtime.drafts.playerbots.panel or "roster"
@@ -300,6 +307,7 @@ function RT:Render(page)
  self:ReflowSections();self.window.body:SetHeight(math.max(1,self.cursorY));self.window.scroll:SetVerticalScroll(0);self:RefreshNavigation();self:RefreshStatus()
 end
 function RT:Open(page)
+ if InCombatLockdown() then self.pendingPage=page or self.page;return end
  if not self.initialized then return end
  self:CreateWindow();self.window:Show()
  if page then

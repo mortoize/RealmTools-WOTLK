@@ -21,6 +21,7 @@ function RT:ShowLauncher()
  self:Print(self:LauncherLocation());self:Changed()
 end
 function RT:ToggleWindow()
+ if InCombatLockdown() then self:ShowError("combat");return end
  if self.window and self.window:IsShown() then self.window:Hide() else self:Open() end
 end
 function RT:LauncherClick(button,mouse)

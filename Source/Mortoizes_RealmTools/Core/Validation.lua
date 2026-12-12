@@ -49,8 +49,8 @@ end
 function RT:CaptureTarget(mode, name)
     if mode=="self_selected" then
         local actor,selected=UnitGUID("player"),UnitGUID("target")
-        if not actor or selected and selected~=actor then return nil,"select_self" end
-        return {mode=mode,name=UnitName("player"),guid=actor,selected=selected}
+        if not actor then return nil,"session_changed" end
+        return {mode="self_secure",name=UnitName("player"),guid=actor,selected=selected}
     end
     if mode=="self" then return {mode=mode,name=UnitName("player"),guid=UnitGUID("player")} end
     if mode=="named" then
@@ -68,6 +68,7 @@ end
 
 function RT:TargetStillValid(target)
     if not target then return true end
+    if target.mode=="self_secure" then return UnitGUID("player")==target.guid and UnitGUID("target")==target.guid end
     if target.mode=="self_selected" then return UnitGUID("player")==target.guid and UnitGUID("target")==target.selected end
     if target.mode=="native" then return UnitGUID("player")==target.actor and UnitGUID("target")==target.guid end
     if target.mode=="selected" then return UnitIsPlayer("target") and UnitGUID("target")==target.guid and UnitName("target")==target.name end

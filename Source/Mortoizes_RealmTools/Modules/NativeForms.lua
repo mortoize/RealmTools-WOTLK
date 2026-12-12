@@ -60,7 +60,8 @@ function N:Build(args,readonly)
     if not body then RT.runtime.nativeInvalidField=invalid;return nil,errorCode end
     local command=entry.command..(form.prefix~="" and " "..form.prefix or "")..(body~="" and " "..body or "")
     local snapshot
-    if entry.selection then snapshot={mode="native",guid=UnitGUID("target"),name=UnitName("target") or RT:Text("native_no_target"),actor=UnitGUID("player")} end
+    if entry.selection and args.targetScope=="self" and RT:IsSelfRoute(entry.command) then snapshot,err=RT:CaptureTarget("self_selected");if not snapshot then return nil,err end
+    elseif entry.selection then snapshot={mode="native",guid=UnitGUID("target"),name=UnitName("target") or RT:Text("native_no_target"),actor=UnitGUID("player")} end
     local review={entry.command}
     if form.prefix~="" then review[#review+1]=form.prefix end
     for _,f in ipairs(form.fields) do

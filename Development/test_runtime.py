@@ -271,7 +271,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(result[1],'already_submitted');self.assertEqual(len(self.h.lua.globals().sent),1)
 
     def test_full_catalog_index_does_not_execute_unreviewed_commands(self):
-        self.assertEqual(len(self.r.Catalog),709)
+        self.assertEqual(len(self.r.Catalog),714)
         self.assertEqual(sum(bool(row.core) for _,row in self.r.Catalog.items()),665)
         self.error('server.shutdown','unreviewed')
 

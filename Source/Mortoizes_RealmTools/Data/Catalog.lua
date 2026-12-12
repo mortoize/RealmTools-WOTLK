@@ -710,4 +710,9 @@ ns.RT.Catalog={
 {command="wp reload",route="Világ és utazás / Waypoint és mozgás / wp reload",core=true},
 {command="wp show",route="Világ és utazás / Waypoint és mozgás / wp show",core=true},
 {command="dm gear",route="Modulok / dm gear",core=false},
+{command="ff list",route="Modulok / ff list",core=false},
+{command="ff history",route="Modulok / ff history",core=false},
+{command="ff delete",route="Modulok / ff delete",core=false},
+{command="ff retry",route="Modulok / ff retry",core=false},
+{command="ff restore",route="Modulok / ff restore",core=false},
 }

@@ -13,7 +13,7 @@ class ActionFlowTests(unittest.TestCase):
         self.h.lua.execute('local original=UnitGUID;UnitGUID=function(unit) if unit=="player" then return "0x000000000000002A" end;return original(unit) end;messages={};DEFAULT_CHAT_FRAME.AddMessage=function(_,s) messages[#messages+1]=s end')
         self.h.lua.globals().targetGUID=None;self.h.lua.globals().targetName=None
 
-    def click(self,button):button.GetScript(button,'OnClick')(button,'LeftButton')
+    def click(self,button):self.h.lua.globals().HardwareClick(button)
     def control(self,key):
         label=self.r.Text(self.r,key)
         return next(f for _,f in self.r.Widgets.active.items() if f.kind=='button' and f.GetText(f)==label)
@@ -71,15 +71,16 @@ class ActionFlowTests(unittest.TestCase):
         self.boot();self.r.Open(self.r,'money');self.h.lua.globals().targetGUID=None;self.h.lua.globals().targetNPC=False
         self.r.runtime.targetScope='self';self.r.runtime.drafts.money.gold=10;self.r.Render(self.r)
         self.click(self.control('money_add'))
+        self.assertEqual(self.r.Broker.active.command,'guid');self.reply('GUID Full: 0x000000000000002a Type: Player Low: 42')
         self.assertEqual(self.r.Broker.active.command,'modify money 100000')
-        self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(self.h.lua.globals().targetGUID,None)
+        self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(self.h.lua.globals().targetGUID,'0x000000000000002A')
         count=len(self.h.lua.globals().sent);self.click(self.control('money_add'));self.assertEqual(len(self.h.lua.globals().sent),count)
         self.reply('You give yourself 10 Gold');self.assertEqual(self.r.runtime.lastOperation.state,'handler_complete')
 
     def test_self_skill_failure_shows_full_native_error_without_another_confirmation(self):
         self.boot();self.r.Open(self.r,'skills');self.r.runtime.targetScope='self'
         d=self.r.runtime.drafts.skills;d.panel='skill';d.value=450;d.maximum=450;self.r.Render(self.r)
-        self.click(self.control('skill'));self.assertEqual(self.r.Broker.active.command,'setskill 171 450 450')
+        self.click(self.control('skill'));self.assertEqual(self.r.Broker.active.command,'guid');self.reply('GUID Full: 0x000000000000002a Type: Player Low: 42');self.assertEqual(self.r.Broker.active.command,'setskill 171 450 450')
         self.reply('Exact Skill failure',False)
         self.assertIn('Exact Skill failure',self.r.window.review.text.GetText(self.r.window.review.text))
         self.assertEqual(self.r.runtime.uiError,self.r.Text(self.r,'handler_failed'))

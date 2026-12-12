@@ -12,6 +12,7 @@ local function valid(id,entry)
         and type(entry)=="table" and entry.key==id and entry.abi==1 and type(entry.owner)=="string"
         and type(entry.state)=="string" and type(entry.expected)=="table" and V.Integer(entry.guid,0,4294967295)
     if not shape then return false end
+    if entry.neverExpires~=nil and type(entry.neverExpires)~="boolean" then return false end
     local e=entry.expected
     if not V.Integer(e.level,60,80) or type(e.spec)~="string" or #e.spec>96 or not e.spec:match("^[%w%-]+%.[%w%-]+$") or not ({normal=true,heroic=true,["pre-raid"]=true})[e.gear] or not ({tank=true,heal=true,dd=true})[e.role] then return false end
     if not ({uncertain=true,queued=true,reserved=true,applying=true,relocating=true,completed=true,failed=true,cancelled=true,expired=true,rejected=true})[entry.state] then return false end

@@ -1,0 +1,334 @@
+{
+  "core_commit": "6025dc86979916964ecfc71b388d29cfde2b83d8",
+  "routes": [
+    "modify money",
+    "modify talentpoints",
+    "modify reputation",
+    "setskill",
+    "maxskill",
+    "learn",
+    "unlearn",
+    "quest add",
+    "quest remove",
+    "quest complete",
+    "quest reward",
+    "achievement add",
+    "character check bag",
+    "character check profession",
+    "cheat taxi",
+    "cheat explore",
+    "gear stats",
+    "gm fly",
+    "honor add",
+    "honor update",
+    "instance listbinds",
+    "learn all recipes",
+    "lookup faction",
+    "lookup quest",
+    "lookup skill",
+    "lookup title",
+    "lookup spell",
+    "lookup spell id",
+    "lookup player ip",
+    "cooldown",
+    "save",
+    "showarea",
+    "hidearea",
+    "morph mount",
+    "modify hp",
+    "modify mana",
+    "modify rage",
+    "modify runicpower",
+    "modify energy",
+    "modify spell",
+    "modify mount",
+    "modify honor",
+    "modify arenapoints",
+    "modify drunk",
+    "modify gender",
+    "modify speed fly",
+    "modify speed all",
+    "modify speed walk",
+    "modify speed backwalk",
+    "modify speed swim",
+    "modify speed",
+    "teleport group",
+    "titles set mask"
+  ],
+  "selected_player_handlers": [
+    {
+      "command": "character check bag",
+      "file": "src/server/scripts/Commands/cs_character.cpp",
+      "handler": "HandleCharacterCheckBagCommand",
+      "sha256": "fcb89acacea36ed0ad4b3fcc7dcb96d1ce23644597a8e2d284b954025a5baa90"
+    },
+    {
+      "command": "character check profession",
+      "file": "src/server/scripts/Commands/cs_character.cpp",
+      "handler": "HandleCharacterCheckProfessionCommand",
+      "sha256": "fcb89acacea36ed0ad4b3fcc7dcb96d1ce23644597a8e2d284b954025a5baa90"
+    },
+    {
+      "command": "cheat taxi",
+      "file": "src/server/scripts/Commands/cs_cheat.cpp",
+      "handler": "HandleTaxiCheatCommand",
+      "sha256": "6c753e30ddf0a1253e88522021aec0d693334cc2dde1ce464a20a744130744b9"
+    },
+    {
+      "command": "cheat explore",
+      "file": "src/server/scripts/Commands/cs_cheat.cpp",
+      "handler": "HandleExploreCheatCommand",
+      "sha256": "6c753e30ddf0a1253e88522021aec0d693334cc2dde1ce464a20a744130744b9"
+    },
+    {
+      "command": "gear stats",
+      "file": "src/server/scripts/Commands/cs_gear.cpp",
+      "handler": "HandleGearStatsCommand",
+      "sha256": "4cc5496b4273ba7407a92be51df737cd970f5e90c5807c6af32d7fc82d86f836"
+    },
+    {
+      "command": "gm fly",
+      "file": "src/server/scripts/Commands/cs_gm.cpp",
+      "handler": "HandleGMFlyCommand",
+      "sha256": "098ef8afed94e2358f2e5e11c26f19304eb359c5d182e6de5c1f76533ea81681"
+    },
+    {
+      "command": "honor add",
+      "file": "src/server/scripts/Commands/cs_honor.cpp",
+      "handler": "HandleHonorAddCommand",
+      "sha256": "9e15642f98e0541a2ea9f23bf411c1b56635fc6dc7262e9e96339c4da033f022"
+    },
+    {
+      "command": "honor update",
+      "file": "src/server/scripts/Commands/cs_honor.cpp",
+      "handler": "HandleHonorUpdateCommand",
+      "sha256": "9e15642f98e0541a2ea9f23bf411c1b56635fc6dc7262e9e96339c4da033f022"
+    },
+    {
+      "command": "instance listbinds",
+      "file": "src/server/scripts/Commands/cs_instance.cpp",
+      "handler": "HandleInstanceListBindsCommand",
+      "sha256": "fafc607f5a9775f5dd5e652da911ca6ff7cdd2d40b585a933049358593ba47cc"
+    },
+    {
+      "command": "learn all recipes",
+      "file": "src/server/scripts/Commands/cs_learn.cpp",
+      "handler": "HandleLearnAllRecipesCommand",
+      "sha256": "8cf13390c70cb51a585ea9884eb78ea1e6d6a537b263f30c01b3e98880938871"
+    },
+    {
+      "command": "learn",
+      "file": "src/server/scripts/Commands/cs_learn.cpp",
+      "handler": "HandleLearnCommand",
+      "sha256": "8cf13390c70cb51a585ea9884eb78ea1e6d6a537b263f30c01b3e98880938871"
+    },
+    {
+      "command": "unlearn",
+      "file": "src/server/scripts/Commands/cs_learn.cpp",
+      "handler": "HandleUnLearnCommand",
+      "sha256": "8cf13390c70cb51a585ea9884eb78ea1e6d6a537b263f30c01b3e98880938871"
+    },
+    {
+      "command": "lookup faction",
+      "file": "src/server/scripts/Commands/cs_lookup.cpp",
+      "handler": "HandleLookupFactionCommand",
+      "sha256": "07d325265aeea5b4b3439ef9a991272818d0a6e2fa394a53b569786005bc1cb7"
+    },
+    {
+      "command": "lookup quest",
+      "file": "src/server/scripts/Commands/cs_lookup.cpp",
+      "handler": "HandleLookupQuestCommand",
+      "sha256": "07d325265aeea5b4b3439ef9a991272818d0a6e2fa394a53b569786005bc1cb7"
+    },
+    {
+      "command": "lookup skill",
+      "file": "src/server/scripts/Commands/cs_lookup.cpp",
+      "handler": "HandleLookupSkillCommand",
+      "sha256": "07d325265aeea5b4b3439ef9a991272818d0a6e2fa394a53b569786005bc1cb7"
+    },
+    {
+      "command": "lookup title",
+      "file": "src/server/scripts/Commands/cs_lookup.cpp",
+      "handler": "HandleLookupTitleCommand",
+      "sha256": "07d325265aeea5b4b3439ef9a991272818d0a6e2fa394a53b569786005bc1cb7"
+    },
+    {
+      "command": "lookup spell",
+      "file": "src/server/scripts/Commands/cs_lookup.cpp",
+      "handler": "HandleLookupSpellCommand",
+      "sha256": "07d325265aeea5b4b3439ef9a991272818d0a6e2fa394a53b569786005bc1cb7"
+    },
+    {
+      "command": "lookup spell id",
+      "file": "src/server/scripts/Commands/cs_lookup.cpp",
+      "handler": "HandleLookupSpellIdCommand",
+      "sha256": "07d325265aeea5b4b3439ef9a991272818d0a6e2fa394a53b569786005bc1cb7"
+    },
+    {
+      "command": "lookup player ip",
+      "file": "src/server/scripts/Commands/cs_lookup.cpp",
+      "handler": "HandleLookupPlayerIpCommand",
+      "sha256": "07d325265aeea5b4b3439ef9a991272818d0a6e2fa394a53b569786005bc1cb7"
+    },
+    {
+      "command": "cooldown",
+      "file": "src/server/scripts/Commands/cs_misc.cpp",
+      "handler": "HandleCooldownCommand",
+      "sha256": "86c2fc7262c02014736099e40d3c17325eaff177d179770acf8d96d1993289a7"
+    },
+    {
+      "command": "save",
+      "file": "src/server/scripts/Commands/cs_misc.cpp",
+      "handler": "HandleSaveCommand",
+      "sha256": "86c2fc7262c02014736099e40d3c17325eaff177d179770acf8d96d1993289a7"
+    },
+    {
+      "command": "showarea",
+      "file": "src/server/scripts/Commands/cs_misc.cpp",
+      "handler": "HandleShowAreaCommand",
+      "sha256": "86c2fc7262c02014736099e40d3c17325eaff177d179770acf8d96d1993289a7"
+    },
+    {
+      "command": "hidearea",
+      "file": "src/server/scripts/Commands/cs_misc.cpp",
+      "handler": "HandleHideAreaCommand",
+      "sha256": "86c2fc7262c02014736099e40d3c17325eaff177d179770acf8d96d1993289a7"
+    },
+    {
+      "command": "maxskill",
+      "file": "src/server/scripts/Commands/cs_misc.cpp",
+      "handler": "HandleMaxSkillCommand",
+      "sha256": "86c2fc7262c02014736099e40d3c17325eaff177d179770acf8d96d1993289a7"
+    },
+    {
+      "command": "morph mount",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleMorphMountCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify hp",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyHPCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify mana",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyManaCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify rage",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyRageCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify runicpower",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyRunicPowerCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify energy",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyEnergyCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify money",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyMoneyCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify spell",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifySpellCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify mount",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyMountCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify honor",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyHonorCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify arenapoints",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyArenaCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify drunk",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyDrunkCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify gender",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyGenderCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify speed fly",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyFlyCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify speed all",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyASpeedCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify speed walk",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifySpeedCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify speed backwalk",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyBWalkCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify speed swim",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifySwimCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "modify speed",
+      "file": "src/server/scripts/Commands/cs_modify.cpp",
+      "handler": "HandleModifyASpeedCommand",
+      "sha256": "7a3a7d0030fb31b3fd9027144321eec6a26802cc6037ae71ce5239367ba08c26"
+    },
+    {
+      "command": "teleport group",
+      "file": "src/server/scripts/Commands/cs_tele.cpp",
+      "handler": "HandleTeleGroupCommand",
+      "sha256": "96948973bd9744447acc397982d47e5b6c84643a0c0a0b1b8fb8c3707c977e3a"
+    },
+    {
+      "command": "titles set mask",
+      "file": "src/server/scripts/Commands/cs_titles.cpp",
+      "handler": "HandleTitlesSetMaskCommand",
+      "sha256": "eeecc0bfdb4dbc4da5cd4c4bdd51f4c49186daf3c23973bae1d73c8ce9e6fa93"
+    }
+  ],
+  "client_source": "Development/integration-lock.json",
+  "selection_queue": "CMSG_SET_SELECTION PROCESS_THREADSAFE; CMSG_MESSAGECHAT PROCESS_THREADUNSAFE",
+  "proof": "existing guid; exact native player GUID before command",
+  "server_modifications": false
+}

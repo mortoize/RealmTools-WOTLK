@@ -35,7 +35,8 @@ function B:Submit(op)
     if self.issued>=65536 then return nil,"counter_exhausted" end
     op.identity=RT:Identity();op.state="pending";op.lines={};op.bytes=0
     local index=#self.queue+1
-    if not op.background then for i,queued in ipairs(self.queue) do if queued.background then index=i;break end end end
+    if op.priority=="self" then index=1
+    elseif not op.background then for i,queued in ipairs(self.queue) do if queued.background then index=i;break end end end
     table.insert(self.queue,index,op);self:Pump();self:Wake();RT:Changed()
     return op
 end
@@ -89,6 +90,7 @@ function B:Tick()
 end
 
 function B:Stop()
+    if RT.SelfTarget then RT.SelfTarget:Cancel() end
     if RT.modules.fastforward.StopFlow then RT.modules.fastforward:StopFlow() end
     if RT.modules.playerbots.StopTeam then RT.modules.playerbots:StopTeam() end
     if RT.modules.playerbots.StopControls then RT.modules.playerbots:StopControls() end

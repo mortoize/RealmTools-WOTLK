@@ -21,7 +21,7 @@ def main():
     raw = args.planning_manifest.read_bytes()
     data = json.loads(raw.decode('utf-8-sig'))
     rows = data['entries']
-    if sum(r['core'] for r in rows) != 665 or len(rows) != 709:
+    if sum(r['core'] for r in rows) != 665 or len(rows) != 714:
         raise ValueError('unexpected source registration inventory; review before generation')
     lines = ['-- Generated factual command index; no unreviewed execution descriptors.',
              'local _,ns=...', 'ns.RT.Catalog={']
@@ -35,7 +35,7 @@ def main():
     provenance = {'schema': 1, 'source_manifest_sha256': hashlib.sha256(raw).hexdigest(),
                   'core_commit': '6025dc86979916964ecfc71b388d29cfde2b83d8',
                   'source_repository': 'https://github.com/mortoize/azerothcore-wotlk',
-                  'core_registrations': 665, 'module_registrations': 44,
+                  'core_registrations': 665, 'module_registrations': 49,
                   'runtime_availability_inferred': False,
                   'catalog_sha256': hashlib.sha256(out.read_bytes()).hexdigest()}
     (ROOT / 'Development/catalog-provenance.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8',newline='\n')

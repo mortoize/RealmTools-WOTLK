@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0-alpha3
+
+Addon-only FF management: permanent reservations, ISO UTC/null metadata, server-owned filtered/paged job list and event history, separate compact job details, native capability-gated Cancel/Retry/Restore with operation IDs and read-only timeout reconciliation. Local tracking stays separate and private metadata remains RAM-only. Added five existing FF registrations (714 total). SELF now uses the original secure hardware-click macro plus existing GUID read-back before the unchanged selected-Player command; no manual self-targeting or server patch. Previous-target restoration is a separate secure click. Updated ten manuals, provenance and source/installer tests using pinned original SecureTemplates code. Native client rendering/hardware/taint and server mutation acceptance remain pending.
+
 ## 0.4.0-alpha2
 
 Addon-only R8: direct Apply/OK, automatic connection discovery, known/automatic Class-Spec choices, optional plan display, corrected ordered TalentSteps and account-level FF tracking. Uses existing GM commands. No new server commands, server patches or bundled C++ implementation. Reservation policy is maintained separately on the server.

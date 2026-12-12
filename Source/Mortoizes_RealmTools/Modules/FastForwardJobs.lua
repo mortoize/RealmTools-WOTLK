@@ -40,7 +40,8 @@ function FF:Summary()
     if record then
         text=RT:Text("ff_"..record.state).." · Level "..record.expected.level.." · "..self:SpecLabel(record.expected.spec).." · "..record.expected.gear
         if record.state=="reserved" then
-            if record.expiresAt and record.expiresAt>0 and record.serverTime and record.observed then
+            if record.neverExpires then text=text.."\n"..RT:Text("r9_permanent")
+            elseif record.expiresAt and record.expiresAt>0 and record.serverTime and record.observed then
                 local remaining=math.max(0,record.expiresAt-record.serverTime-math.max(0,time()-record.observed))
                 text=text.."\n"..RT:Text("r8_expires")..": "..string.format("%d:%02d",math.floor(remaining/60),remaining%60)
             else text=text.."\n"..RT:Text("r8_expiry_unknown") end
@@ -80,8 +81,10 @@ local function consume(entry,data)
     entry.jobId=data.jobId;entry.guid=data.characterGuid;entry.state=data.status;entry.at=time()
     if data.status=="completed" and previous~="completed" and RT.modules.playerbots.InvalidateObservations then RT.modules.playerbots:InvalidateObservations() end
     entry.planHash=hash(data.planHash) and data.planHash or nil;entry.planChanged=entry.mode=="apply" and data.planHash~="0" and entry.previewHash~=nil and entry.previewHash~=data.planHash or nil
-    entry.createdAt=data.createdAt;entry.expiresAt=data.expiresAt
-    entry.serverTime=data.serverTime;entry.observed=time()
+    entry.createdAt=type(data.createdAt)=="number" and data.createdAt or nil
+    entry.expiresAt=type(data.expiresAt)=="number" and data.expiresAt or nil
+    entry.serverTime=type(data.serverTime)=="number" and data.serverTime or nil;entry.observed=time()
+    entry.neverExpires=data.neverExpires==true or nil
     entry.detailsValid=FF:ValidPlan(data,false)
     entry.errorCode=type(data.errorCode)=="string" and data.errorCode:match("^[A-Z_]*$") and data.errorCode or nil
     return true
@@ -148,6 +151,7 @@ RT.actions["ff.status"].build=function(a)
     return command,nil,nil,{complete=function(op)
         if identity~=RT:Identity() then return end
         local data=read(op);local jobs=FF:Journal();local entry=jobs and jobs[lookup]
+        if data and FF.ObserveServerJob then FF:ObserveServerJob(data,lookup) end
         if entry and not FF:IsVisible(entry) then entry=nil end
         if not entry and jobs then for _,row in pairs(jobs) do if FF:IsVisible(row) and tostring(row.jobId)==lookup then entry=row;break end end end
         if entry then

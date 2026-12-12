@@ -53,6 +53,9 @@ function RT:Perform(action,args)
         self:ShowError(err);return nil,err
     end
     local last=self.runtime.lastIntent;local signature=prepared.sensitive and action or prepared.command
+    if prepared.target and prepared.target.mode=="self_secure" then
+        local op,e=self.SelfTarget:Stage(prepared,self.page);if not op then self:ShowError(e) end;return op,e
+    end
     if last and last.signature==signature and GetTime()-last.at<.35 then return last.operation end
     local page=self.page
     prepared.background=false
@@ -92,7 +95,8 @@ function RT:ShowOperationResult(op)
 end
 function RT:OperationFeedback(op,page,showResult)
     if op.sensitive then return end
-    if op.state~="handler_complete" then self:ShowError(op.state);showResult=true end
+    if op.businessError then self:ShowError(op.businessError);showResult=true
+    elseif op.state~="handler_complete" then self:ShowError(op.state);showResult=true end
     if showResult and self:CanPresentResult(page) then self:ShowOperationResult(op) end
     self:RefreshStatus()
 end

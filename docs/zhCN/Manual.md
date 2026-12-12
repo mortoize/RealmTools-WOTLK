@@ -2,11 +2,11 @@
 
 ## 开始使用
 
-Realm Tools 0.4.0-alpha2 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。
+Realm Tools 0.4.0-alpha3 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。
 
 ## GM功能
 
-目录覆盖709条已审查原生命令：665条Core和44条模块注册。提供分类、搜索、收藏及类型化表单。Item搜索需手动触发；缓存不全时仍可使用ID/链接。依赖选中目标的操作在发送前检查身份。专业等级使用88个已验证Spell：先选择并学习等级，再单独设置current/max。配方、all-crafts与unlearn分开；Riding上限300。金钱采用Gold/Silver/Copper增减。服务器上限缺陷使向其他角色直接加钱及危险的自身边界操作被阻止；可改用邮件。权限和业务规则由服务器决定。
+目录覆盖714条已审查原生命令：665条Core和44条模块注册。提供分类、搜索、收藏及类型化表单。Item搜索需手动触发；缓存不全时仍可使用ID/链接。依赖选中目标的操作在发送前检查身份。专业等级使用88个已验证Spell：先选择并学习等级，再单独设置current/max。配方、all-crafts与unlearn分开；Riding上限300。金钱采用Gold/Silver/Copper增减。服务器上限缺陷使向其他角色直接加钱及危险的自身边界操作被阻止；可改用邮件。权限和业务规则由服务器决定。 SELF 通过原版安全按钮选中自己，用现有 guid 命令确认服务器目标后仅发送一次原命令。执行期间不要切换目标；恢复上个目标需单独点击。无需修改服务器，仅限脱战使用。
 
 ## Playerbots与队伍
 
@@ -14,7 +14,7 @@ Playerbots分为控制、名单、组队、高级、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.4.0-alpha2: FastForward：选择姓名、Level、装备和 Spec，再点击一次 Apply。自身 Class 本地已知，其他姓名在停止输入后自动查询。Spec 决定职责。Read Specs 和 Preview 不是前提，View plan 可选。新角色填写 account、Class/Spec，再点 Prepare。角色由你创建，首次符合条件的登录触发准备。预留、排队、移动、完成和失败状态分别显示。期限来自服务器，本地倒计时为零不证明已经过期。account 日志在切换角色后保留。状态查询次数有限，绝不重复 Apply。Cancel 需要近期 queued/reserved；Forget 只删除本地跟踪。机器人准备保留内部 GUID/Preview 检查。
+FastForward 0.4.0-alpha3: FastForward：输入已有角色名或选择自己，设置 Level、装备和 Spec 后 Apply。Class 在本地或自动解析，Spec 决定职责；Preview 可选。新角色需填写账号、Class/Spec 并 Prepare；角色由你创建，首次符合条件的登录开始准备。预约永久有效，不会到期。服务器任务列表可按账号、角色、Class、状态和来源筛选，每页20条，手动刷新并进入独立详情。Status 显示修订、尝试次数、使用状态、缺失目标及 UTC 时间。历史记录独立分页并标记不完整旧记录。只有最新服务器标志允许的 Cancel/Retry/Restore 才可用，权限由服务器判断。每项操作使用唯一 operationID；超时仅查询 Status，不重发修改。旧到期预约需明确 Restore。本地跟踪独立，最多32条；Forget 只删除本地跟踪。新机器人内部 Preview/GUID 检查保留。
 
 ## Dungeon Master与模块
 

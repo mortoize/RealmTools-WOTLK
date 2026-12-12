@@ -6,7 +6,7 @@ function RT:Initialize()
     self:InitializeGossip()
     local frame=CreateFrame("Frame")
     self.Broker.driver=frame
-    frame:RegisterEvent("ADDON_LOADED");frame:RegisterEvent("CHAT_MSG_ADDON");frame:RegisterEvent("PLAYER_ENTERING_WORLD");frame:RegisterEvent("PLAYER_TARGET_CHANGED");frame:RegisterEvent("PLAYER_REGEN_ENABLED")
+    frame:RegisterEvent("ADDON_LOADED");frame:RegisterEvent("CHAT_MSG_ADDON");frame:RegisterEvent("PLAYER_ENTERING_WORLD");frame:RegisterEvent("PLAYER_TARGET_CHANGED");frame:RegisterEvent("PLAYER_REGEN_ENABLED");frame:RegisterEvent("PLAYER_REGEN_DISABLED")
     frame:SetScript("OnEvent",function(_,event,...)
         if event=="ADDON_LOADED" then self:RefreshLauncherBroker()
         elseif event=="CHAT_MSG_ADDON" then self.Broker:Receive(...)
@@ -17,12 +17,14 @@ function RT:Initialize()
             if not self.runtime.discoveryStarted and UnitGUID("player") then
                 self.runtime.discoveryStarted=true;self:ProbeModules();self.modules.fastforward:ResumeTracking()
             end
-        elseif event=="PLAYER_TARGET_CHANGED" then self:RefreshStatus();self:RefreshBotbar()
+        elseif event=="PLAYER_TARGET_CHANGED" then self.SelfTarget:TargetChanged();self:RefreshStatus();self:RefreshBotbar()
+        elseif event=="PLAYER_REGEN_DISABLED" then self.SelfTarget:Cancel()
         elseif event=="PLAYER_REGEN_ENABLED" and self.pendingPage then
             local page=self.pendingPage;self.pendingPage=nil
             if page=="help" then self:OpenHelp(self.pendingConfig) else self:Open(page) end
         end
         if event=="PLAYER_REGEN_ENABLED" and self.pendingReflow then self.pendingReflow=nil;self:LayoutWindow(true) end
+        if event=="PLAYER_REGEN_ENABLED" and self.pendingRender then local page=self.pendingRender;self.pendingRender=nil;self:Render(page) end
         if event=="PLAYER_REGEN_ENABLED" then self:PlaceLauncher() end
     end)
     SLASH_MORTOIZEREALMTOOLS1="/mrealm"

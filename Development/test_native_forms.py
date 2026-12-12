@@ -13,8 +13,8 @@ class NativeFormTests(unittest.TestCase):
         args=self.h.table(route=entry.id,form=form,values=self.h.lua.table_from(values or {},recursive=True),confirmation=confirmation)
         return self.h.build(action,**dict(args.items()))
 
-    def test_all709_native_paths_have_unique_routes_and_bounded_lazy_groups(self):
-        self.assertEqual(len(self.r.NativeIndex),709);names=set()
+    def test_all714_native_paths_have_unique_routes_and_bounded_lazy_groups(self):
+        self.assertEqual(len(self.r.NativeIndex),714);names=set()
         for _,row in self.r.NativeIndex.items():
             self.assertNotIn(row.command,names);names.add(row.command)
             entry=self.n.Get(self.n,row.id);self.assertEqual(entry.command,row.command);self.assertGreater(len(entry.forms),0)

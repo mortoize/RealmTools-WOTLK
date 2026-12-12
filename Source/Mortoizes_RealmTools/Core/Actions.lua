@@ -28,6 +28,7 @@ end
 
 function RT:Execute(prepared,callback)
     if not prepared or prepared.identity~=self:Identity() then return nil,"session_changed" end
+    if prepared.mutates and prepared.target and prepared.target.mode=="self_secure" and not prepared.selfVerified then return nil,"r9_self_click" end
     if prepared.state then return nil,"already_submitted" end
     local action=self.actions[prepared.action]
     if not action then return nil,"unreviewed" end

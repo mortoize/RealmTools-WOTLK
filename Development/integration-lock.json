@@ -63,5 +63,17 @@
         "Release"
       ]
     }
+  },
+  "original_client_sources": {
+    "SecureTemplates.lua": {
+      "url": "https://raw.githubusercontent.com/wowgaming/3.3.5-interface-files/d0339b17b0221db76e6acd2dc2915d224a5b62ca/SecureTemplates.lua",
+      "sha256": "8582f8a16032d25c50873fc74c50fe58a08c265dc7bc162bfae171e3454ea8e4",
+      "commit": "d0339b17b0221db76e6acd2dc2915d224a5b62ca",
+      "tested_methods": [
+        "SecureActionButton_OnClick",
+        "SecureButton_GetModifiedAttribute",
+        "SECURE_ACTIONS.macro"
+      ]
+    }
   }
 }

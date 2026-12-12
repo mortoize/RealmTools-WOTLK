@@ -69,6 +69,14 @@ def prepare_peer(peer_zip=None):
     lock=json.loads((ROOT/'Development/integration-lock.json').read_text(encoding='utf-8'))
     peer=lock['required_peers']['ElvUI']
     folder=ROOT/'Development/Build/peers';folder.mkdir(parents=True,exist_ok=True)
+    client=lock['original_client_sources']['SecureTemplates.lua']
+    secure=folder/'SecureTemplates.lua'
+    if not secure.exists():
+        with urllib.request.urlopen(client['url'],timeout=30) as response:raw=response.read(500_001)
+        if len(raw)>500_000:raise ValueError('client source size limit')
+        secure.write_bytes(raw)
+    if hashlib.sha256(secure.read_bytes()).hexdigest()!=client['sha256']:raise ValueError('client secure source drift')
+    os.environ['REALMTOOLS_SECURE_TEMPLATES']=str(secure)
     package=Path(peer_zip) if peer_zip else folder/'ElvUI.zip'
     if not package.exists():
         request=urllib.request.Request(peer['url'],headers={'User-Agent':'RealmTools-compatibility-CI'})
@@ -104,5 +112,5 @@ def prepare_peer(peer_zip=None):
     if not registration:raise ValueError('native registration method missing')
     path.write_text('local S=nativeSkins\nlocal E=ElvUI[1]\n'+'\n'.join(methods)+'\n'+registration.group()+'\n',encoding='utf-8',newline='\n')
     os.environ['REALMTOOLS_ELVUI_SKINS']=str(path)
-    return {'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule','optional_invite_peer':prepare_invite_peer(lock,folder),'optional_inspect_peer':prepare_inspect_peer(lock,folder),'optional_dock_peer':prepare_dock_peer(lock,folder),'broker_source_hashes':peer['broker_sources'],'options_source_hashes':peer['options_sources'],
+    return {'original_client_sources':lock['original_client_sources'],'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule','optional_invite_peer':prepare_invite_peer(lock,folder),'optional_inspect_peer':prepare_inspect_peer(lock,folder),'optional_dock_peer':prepare_dock_peer(lock,folder),'broker_source_hashes':peer['broker_sources'],'options_source_hashes':peer['options_sources'],
             'methods':peer['tested_methods'],'native_client_primitives':'modelled','native_game_acceptance':False}

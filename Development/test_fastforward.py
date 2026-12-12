@@ -266,6 +266,7 @@ class FastForwardTests(unittest.TestCase):
 
     def test_forget_ui_is_local_single_click_and_sends_no_command(self):
         _,key,_=self.apply();self.r.Open(self.r,'fastforward');self.r.Navigate(self.r,'ff','jobs');count=len(self.h.lua.globals().sent)
+        self.r.runtime.drafts.fastforward.jobSource='local';self.r.Render(self.r)
         button=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,'ff_forget'))
         button.callback();self.assertFalse(self.r.window.review.IsShown(self.r.window.review))
         self.assertIsNone(self.r.accountDB.ffJobs[key]);self.assertEqual(len(self.h.lua.globals().sent),count)

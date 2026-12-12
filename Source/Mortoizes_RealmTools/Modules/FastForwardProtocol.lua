@@ -17,10 +17,21 @@ end
 function FF:ValidEnvelope(data)
     if not states[data.status] or data.ok~=(data.status~="failed") then return false end
     if type(data.jobId)~="number" or not V.Integer(data.jobId,0,4294967295) or type(data.characterGuid)~="number" or not V.Integer(data.characterGuid,0,4294967295) then return false end
-    for _,field in ipairs({"createdAt","expiresAt","serverTime"}) do
-        if data[field]~=nil and (type(data[field])~="number" or not V.Integer(data[field],0,9007199254740991)) then return false end
+    for _,field in ipairs({"createdAt","updatedAt","stateChangedAt","boundAt","usedAt","completedAt","cancelledAt","expiresAt","serverTime","historyAvailableFrom"}) do
+        if not self:ValidTimestamp(data[field]) then return false end
     end
+    if data.neverExpires~=nil and type(data.neverExpires)~="boolean" then return false end
     return true
+end
+function FF:ValidTimestamp(value)
+    if value==nil or value==J.null then return true end
+    if type(value)=="number" then return V.Integer(value,0,9007199254740991)~=nil end
+    if type(value)~="string" then return false end
+    local y,m,d,h,n,s=value:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)Z$")
+    y,m,d,h,n,s=tonumber(y),tonumber(m),tonumber(d),tonumber(h),tonumber(n),tonumber(s)
+    if not y or y<1970 or m<1 or m>12 or h>23 or n>59 or s>59 then return false end
+    local days=({31,(y%4==0 and (y%100~=0 or y%400==0)) and 29 or 28,31,30,31,30,31,31,30,31,30,31})[m]
+    return d>=1 and d<=days
 end
 function FF:ValidPlan(data,complete)
     if data.talentFormat and data.talentFormat~="steps" then return false end

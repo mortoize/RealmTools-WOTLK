@@ -9,7 +9,7 @@
   "core_commit": "6025dc86979916964ecfc71b388d29cfde2b83d8",
   "module_commits": {
     "mod-dungeon-master": "cd8150584b930f8c164b2876d273c6d10917f4c2",
-    "mod-fastforward": "057669282fc123a11d69efb04bf6e81f4c4f8577",
+    "mod-fastforward": "1239791c0d7a55322200c3d9a40d3a577dcaef9b",
     "mod-playerbots": "2aef2d948a0d82fc90dd066b71a5ca5a7556d22b",
     "mod-instance-tools": "36d6d90be95a1dae92826137569c5dc6ec08bd37",
     "mod-treasure": "8367bf243e7e010ddfed2a396ace4de4c5e7171d"
@@ -17,22 +17,34 @@
   "registry_audit": {
     "files": 62,
     "core_routes": 665,
-    "module_routes": 44,
-    "total_routes": 709,
+    "module_routes": 49,
+    "total_routes": 714,
     "missing": [],
     "unresolved": [],
     "conditional_compilation_evaluated": false,
     "runtime_permissions_verified": false
   },
   "protocol_source_sha256": {
-    "modules/mod-fastforward/src/FFPreparation.cpp": "340976be0727143224b09cde09fe9230d08e57c22cbe78bf4726b1172cb21064",
+    "modules/mod-fastforward/src/FFPreparation.cpp": "21be70f838b42979a0a86dfff3e09bb24d019b7e1e235df2ee5b36f3bf772d39",
     "modules/mod-fastforward/src/FFPreparationPolicy.h": "39424760334485707b9e8c2cab189444f5a97bc030935963b61fa54a62579798",
     "modules/mod-dungeon-master/src/scripts/npc_dungeon_master.cpp": "f2b8ab91721aec523fe8ee48231e2ab9926881d8ad05f446d999844aecdc9caf",
     "modules/mod-playerbots/src/Bot/PlayerbotMgr.cpp": "656d57849d6ddd422926bb9f96c70607502416c0936639fd7727eacdfbda3f67",
-    "modules/mod-fastforward/src/FFTravelPolicy.h": "e914f1b3e5925448938bd19159c6ec3a0b555b848d9c041ff9adf673be82247b"
+    "modules/mod-fastforward/src/FFTravelPolicy.h": "e914f1b3e5925448938bd19159c6ec3a0b555b848d9c041ff9adf673be82247b",
+    "modules/mod-fastforward/src/FFJobPolicy.h": "3cc72718b91a579d8f95a8b0370622dfa711c0775345ec127d829cc7e51f1cfe",
+    "modules/mod-fastforward/src/FastForward.cpp": "4ab071c48bdc03a683f30f8a07e43e3f4b452287ae5ccda320681d69e5a65bdf",
+    "src/server/game/Server/Protocol/Opcodes.cpp": "fdddf28061931d9f0fb81297397c9cf01eb83d41e25920f93235ef56764e8b32",
+    "src/server/scripts/Commands/cs_misc.cpp": "86c2fc7262c02014736099e40d3c17325eaff177d179770acf8d96d1993289a7",
+    "src/server/game/Entities/Object/ObjectGuid.cpp": "52c4f1b362964fc18dada11e278b7a06845755cfe6c4f8044127f9be9dd2f23c"
   },
   "profession_spells": 88,
   "profession_fact_source": "original client Spell.dbc; see profession-input.json",
   "native_acceptance": "pending",
-  "source_facts_not_runtime_capability": true
+  "source_facts_not_runtime_capability": true,
+  "ff_management": {
+    "native_source_commit": "1239791c0d7a55322200c3d9a40d3a577dcaef9b",
+    "reservation": "permanent; expiresAt=null, neverExpires=true; no automatic restore",
+    "management": "list/status/history/cancel/delete/retry/restore; native capability flags and operation IDs",
+    "server_changed_by_this_addon_work": false,
+    "fixture_scope": "source-transcribed JSON, not actual wire captures"
+  }
 }
