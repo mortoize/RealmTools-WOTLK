@@ -48,6 +48,23 @@ def prepare_invite_peer(lock,folder):
     return {'peer_installer_sha256':digest,'source_sha256':peer['source_sha256'],'methods':peer['tested_methods'],'runtime_optional':True,'native_client_primitives':'modelled'}
 
 
+def prepare_dock_peer(lock,folder):
+    peer=lock['tested_optional_peers']['CarboniteDock'];package=folder/'CarboniteDock.zip'
+    if not package.exists():
+        request=urllib.request.Request(peer['url'],headers={'User-Agent':'RealmTools-compatibility-CI'})
+        with urllib.request.urlopen(request,timeout=60) as response:data=response.read(16_000_001)
+        if len(data)>16_000_000:raise ValueError('dock peer installer limit exceeded')
+        package.write_bytes(data)
+    digest=hashlib.sha256(package.read_bytes()).hexdigest()
+    if digest!=peer['sha256']:raise ValueError('dock peer installer hash mismatch')
+    with zipfile.ZipFile(package) as archive:
+        if archive.testzip():raise ValueError('dock peer CRC failure')
+        raw=archive.read(peer['installer_path'])
+    if hashlib.sha256(raw).hexdigest()!=peer['source_sha256']:raise ValueError('dock owner source drift')
+    path=folder/'native-dock.lua';path.write_bytes(raw);os.environ['REALMTOOLS_CARBONITE_DOCK']=str(path)
+    return {'peer_installer_sha256':digest,'source_sha256':peer['source_sha256'],'methods':peer['tested_methods'],'runtime_optional':True,'native_client_primitives':'modelled'}
+
+
 def prepare_peer(peer_zip=None):
     lock=json.loads((ROOT/'Development/integration-lock.json').read_text(encoding='utf-8'))
     peer=lock['required_peers']['ElvUI']
@@ -65,6 +82,12 @@ def prepare_peer(peer_zip=None):
         if archive.testzip():raise ValueError('peer installer CRC failure')
         raw=archive.read(peer['installer_path'])
         engine=archive.read(peer['engine_path'])
+        broker_paths=[]
+        for name,expected in peer['broker_sources'].items():
+            body=archive.read(name)
+            if hashlib.sha256(body).hexdigest()!=expected:raise ValueError('broker source drift')
+            target=folder/Path(name).name;target.write_bytes(body);broker_paths.append(str(target))
+        os.environ['REALMTOOLS_LDB_SOURCES']=json.dumps(broker_paths)
     source=raw.decode('utf-8-sig');methods=[]
     for name in peer['tested_methods']:
         match=re.search(r'function S:'+re.escape(name)+r'\([^\n]*\).*?\nend',source,re.S)
@@ -75,5 +98,5 @@ def prepare_peer(peer_zip=None):
     if not registration:raise ValueError('native registration method missing')
     path.write_text('local S=nativeSkins\nlocal E=ElvUI[1]\n'+'\n'.join(methods)+'\n'+registration.group()+'\n',encoding='utf-8',newline='\n')
     os.environ['REALMTOOLS_ELVUI_SKINS']=str(path)
-    return {'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule','optional_invite_peer':prepare_invite_peer(lock,folder),'optional_inspect_peer':prepare_inspect_peer(lock,folder),
+    return {'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule','optional_invite_peer':prepare_invite_peer(lock,folder),'optional_inspect_peer':prepare_inspect_peer(lock,folder),'optional_dock_peer':prepare_dock_peer(lock,folder),'broker_source_hashes':peer['broker_sources'],
             'methods':peer['tested_methods'],'native_client_primitives':'modelled','native_game_acceptance':False}

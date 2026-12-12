@@ -62,7 +62,7 @@ class BotControlTests(unittest.TestCase):
         self.assertIsNone(self.pb.ParseStrategies(self.pb,'Strategies: +attack'))
 
     def test_who_query_is_readonly_and_world_observation_does_not_authorize_control(self):
-        self.assertTrue(self.pb.Observe(self.pb,'Enemy','who'));self.assertEqual(self.h.lua.globals().chat[1][3],'Enemy')
+        self.assertTrue(self.pb.Observe(self.pb,'Enemy','who'));self.assertEqual(self.h.lua.globals().chat[1][4],'Enemy')
         self.assertEqual(self.pb.PrepareControls(self.pb,self.names('Enemy'),'follow',self.h.table())[1],'bot_roster_stale')
         self.assertIsNone(self.pb.observations.Enemy)
 
@@ -126,7 +126,7 @@ class BotControlTests(unittest.TestCase):
         self.assertEqual(self.pb.RunControls(self.pb,self.controls('Botname'))[1],'readonly')
 
     def test_observation_callback_keeps_focused_input_and_never_rerenders_page(self):
-        self.r.Open(self.r,'playerbots');self.r.window.name.edit.SetText(self.r.window.name.edit,'Botname')
+        self.r.Open(self.r,'playerbots');self.r.window.name.edit.SetText(self.r.window.name.edit,'Botname');self.r.Navigate(self.r,'bots','detail')
         self.r.window.name.edit.SetFocus(self.r.window.name.edit);count=len(self.r.Widgets.active)
         self.pb.Observe(self.pb,'Botname','who');self.pb.ReceiveObservation(self.pb,WHO,'Botname')
         self.assertTrue(self.r.window.name.edit.HasFocus(self.r.window.name.edit));self.assertEqual(len(self.r.Widgets.active),count)

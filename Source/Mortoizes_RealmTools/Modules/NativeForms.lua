@@ -19,7 +19,12 @@ end
 local synonyms={
  additem="tárgy tárgyak item adás adása elvétel felszerelés",inventory="tárgy táska inventory darabszám",bags="táska tárgy ürítés",gear="felszerelés javítás stat",item="tárgy tárgyak item visszaállítás áthelyezés",
  learn="tanítás képesség spell szakma profession receptek talent",unlearn="elfelejtés törlés képesség spell szakma profession",setskill="szakma skill érték rang",maxskill="szakma skill maximum",lookup="keresés kereső azonosító",
- character="karakter játékos szint level talent szakma",modify="módosítás szint pénz sebesség reputáció talent pont",reset="visszaállítás reset talent pont szakma",send="levél posta küldés pénz tárgy item",tele="utazás teleport",go="utazás teleport koordináta",summon="idézés teleport játékos",appear="teleport játékoshoz",recall="visszatérés utazás",quest="quest küldetés felvétel befejezés",achievement="achievement teljesítés",titles="title cím",ticket="hibajegy ticket",account="account fiók jelszó biztonság jogosultság",rbac="jog jogosultság biztonság",ban="tiltás kitiltás",unban="tiltás feloldás",server="szerver leállítás újraindítás",reload="újratöltés reload",gm="gm láthatóság repülés munkamód",npc="npc creature spawn",gobject="gameobject objektum spawn",group="csoport party raid",instance="instance raid kötés bind zárolás",playerbots="bot csapat farmolás account",dm="dungeon master expedíció teleport",ff="fastforward előkészítés felskálázás karakter spec felszerelés",treasure="kincs láda loot"
+ character="karakter játékos szint level talent szakma",modify="módosítás",reset="visszaállítás reset talent pont szakma",send="levél posta küldés pénz tárgy item",tele="utazás teleport",go="utazás teleport koordináta",summon="idézés teleport játékos",appear="teleport játékoshoz",recall="visszatérés utazás",quest="quest küldetés felvétel befejezés",achievement="achievement teljesítés",titles="title cím",ticket="hibajegy ticket",account="account fiók jelszó biztonság jogosultság",rbac="jog jogosultság biztonság",ban="tiltás kitiltás",unban="tiltás feloldás",server="szerver leállítás újraindítás",reload="újratöltés reload",gm="gm láthatóság repülés munkamód",npc="npc creature spawn",gobject="gameobject objektum spawn",group="csoport party raid",instance="instance raid kötés bind zárolás",playerbots="bot csapat farmolás account",dm="dungeon master expedíció teleport",ff="fastforward előkészítés felskálázás karakter spec felszerelés",treasure="kincs láda loot"
+}
+local exactSynonyms={
+ ["modify money"]="pénz arany ezüst réz hozzáadás elvétel",["send money"]="pénz arany levél posta",
+ ["modify talentpoints"]="talent pont szabad keret",["modify reputation"]="reputáció hírnév",
+ ["modify speed"]="sebesség mozgás",["character level"]="szint level",["levelup"]="szint level változás"
 }
 local upperToLower={["Á"]="á",["É"]="é",["Í"]="í",["Ó"]="ó",["Ö"]="ö",["Ő"]="ő",["Ú"]="ú",["Ü"]="ü",["Ű"]="ű"}
 function RT:FoldSearch(text)
@@ -33,7 +38,7 @@ function N:Search(row,query)
     local haystack=self.searchCache[row.id]
     if not haystack then
         local key="native_group_"..row.group
-        haystack=RT:FoldSearch(row.command.." "..RT:Text(key).." "..(RT.messages.enUS[key] or "").." "..(synonyms[row.command:match("^(%S+)")] or ""));self.searchCache[row.id]=haystack
+        haystack=RT:FoldSearch(row.command.." "..RT:Text(key).." "..(RT.messages.enUS[key] or "").." "..(synonyms[row.command:match("^(%S+)")] or "").." "..(exactSynonyms[row.command] or ""));self.searchCache[row.id]=haystack
     end
     if self.lastQuery~=query then self.lastQuery=query;self.queryWords={};for word in RT:FoldSearch(query):gmatch("%S+") do self.queryWords[#self.queryWords+1]=word end end
     for _,word in ipairs(self.queryWords or {}) do if not haystack:find(word,1,true) then return false end end

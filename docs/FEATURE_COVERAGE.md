@@ -1,6 +1,6 @@
 # Feature coverage and evidence
 
-Version0.2.0-alpha1 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
+Version0.3.0-alpha1 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
 
 | Requirement | Evidence |
 |---|---|
@@ -18,6 +18,16 @@ Version0.2.0-alpha1 targets original3.3.5a/12340, Lua5.1. Evidence is obtained f
 | Partial/stale native metrics do not become readiness or zero | `InspectAdapterTests.test_partial_mismatched_dirty_and_incomplete_metrics_stay_unknown_not_zero`; `test_native_profession_fingerprint_change_invalidates_old_metric_values` |
 | Native profile fonts, input hierarchy and bounded layout | `UILayoutTests.test_small_viewport_clamps_window_and_reflows_controls_without_idle_update`; `test_raw_input_uses_native_background_parent_and_recovers_after_pool_parent_level_change`; `test_profile_font_size_applies_to_dropdown_values_and_input_geometry_on_media_rebuild` |
 | Visible UI clock does not send requests or survive pool reuse | `FastForwardTests.test_visible_preview_clock_expires_without_sending_or_rebuilding_and_releases_on_navigation` |
+
+| Native GM checkbox, both ways, no server GM command | `CompactUITests.test_native_checkbox_toggles_both_ways_without_gm_command_or_authority` |
+| Compact migration and bounded workspaces | `CompactUITests.test_layout_migrates_once_keeps_recovery_and_respects_small_screen`; `test_module_local_workspaces_reuse_frames_without_queries_and_restore_only_valid_pages` |
+| Typed/selected/self context without selecting another unit | `CompactUITests.test_target_scope_self_selected_named_never_selects_or_keeps_vanished_target` |
+| Native picker values/arrows/all options, stale lease and dismissal | `CompactUITests.test_picker_shows_native_value_arrow_scrolls_all_options_and_rejects_reused_lease`; `test_picker_escape_outside_click_navigation_and_profile_fonts_release_it` |
+| Incoming data preserves editing, picker and review | `CompactUITests.test_incoming_data_preserves_focused_text_picker_and_open_review` |
+| Bot selection/filter/control targets exact checked GUIDs | `CompactUITests.test_bot_selection_is_guid_bound_filter_is_local_and_controls_use_only_checked_bots` |
+| Original32px launcher, direct click/settings and no menu | `LauncherTests.test_original_full32_icon_has_provenance_and_runtime_payload`; `test_native_launcher_direct_left_toggle_right_settings_has_no_menu_or_idle_update` |
+| Native LDB and Carbonite handoff, absence and owner return | `LauncherTests.test_actual_ldb_absence_incompatible_and_return_preserves_one_native_icon`; `test_actual_carbonite_dock_register_place_release_preserves_direct_bindings` |
+| Botbar has explicit recipients and no idle poll | `LauncherTests.test_botbar_requires_explicit_selection_survives_main_close_without_polling` |
 
 The complete current test list and per-case outcomes are produced in the source/ZIP JUnit and JSON reports. Tests for native money guards, sensitive result privacy, bot observations/control, invitation ownership, reload recovery, malformed data, Stop and queue boundaries are part of the same mandatory suite; absence or skips fail CI.
 

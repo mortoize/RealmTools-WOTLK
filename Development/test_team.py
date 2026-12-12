@@ -229,7 +229,7 @@ class TeamTests(unittest.TestCase):
     def test_team_ui_defaults_and_planning_send_nothing_and_long_review_scrolls(self):
         self.r.Open(self.r,'playerbots');self.r.runtime.drafts.playerbots.panel='team';self.r.Render(self.r)
         def button(key):return next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,key))
-        button('team_suggest').callback();button('team_plan').callback()
+        button('team_suggest').callback();button('preview').callback()
         self.assertEqual(self.pb.teamPlan.missing,4);self.assertEqual(len(self.h.lua.globals().sent),0)
         self.r.ReviewLocal(self.r,'X'*5000,self.h.eval('function() end'))
         self.assertGreater(self.r.window.review.content.GetHeight(self.r.window.review.content),260)

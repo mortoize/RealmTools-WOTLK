@@ -2,7 +2,7 @@
 
 ## 開始使用
 
-Mortoize's Realm Tools 0.2.0-alpha1是原版WotLK 3.3.5a/build 12340的模組化ElvUI插件。/mrealm開啟總覽而不傳送請求；請手動檢查伺服器模組。玩家/GM檢視只改變選單，不授予權限。現有角色名稱以文字輸入；Selected複製目前目標名稱，不改變目標。/mrealm help開啟手冊，/mrealm history查看記憶體紀錄，/mrealm stop停止尚未傳送的工作。原生客戶端與效能驗收獨立於離線測試。
+Mortoize's Realm Tools 0.3.0-alpha1：適用於原版 WotLK 3.3.5a/12340 的 900 x 560 ElvUI 精簡工作視窗。/mrealm 或左鍵點擊小地圖圖示可開啟上次頁面，不傳送請求；右鍵開啟 ElvUI 設定。GM mode 核取方塊只顯示或隱藏 GM 工具，不傳送 .gm on/off，也不授予權限。頂端選擇模組，左側選擇工作。需要時才顯示目標列；現有名稱手動輸入，新角色 Class 從清單選擇。More -> Modules 手動偵測模組。/mrealm botbar 只控制明確勾選的隊伍機器人。/mrealm help 開啟手冊；history/stop 仍可使用。實際顯示、游標、戰鬥和效能驗收獨立進行。
 
 ## GM功能
 
@@ -14,7 +14,7 @@ Playerbots分為控制、名單、組隊、進階、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.2.0-alpha1 支援既有角色的預覽和 Apply、新角色預約、Status 與 Cancel。先查詢 Specs，再選擇伺服器提供的角色職責/Spec 組合。Apply 需要不超過 30 秒且設定一致的預覽。新角色模式下輸入帳號名、從清單選擇 Class 後預約（需要 Administrator 權限）。角色由你自行建立，首次登入時開始準備；此前無法完整預覽裝備。伺服器接受 Apply 時會重新產生方案；雜湊變化僅在接受後提示。請求 ID 會在重載後保留。Status 手動查詢，逾時不會自動重試。Cancel 只適用於最近確認的 queued/reserved 工作。刪除本機紀錄不會取消伺服器工作。帳號名和完整回應不會儲存。 結構化預覽顯示裝備、Talents、強化及原生cap目標。可見時鐘追蹤30秒有效期，修改欄位需要新的相符預覽。Cap不證明機器人AI就緒。
+FastForward 0.3.0-alpha1 支援既有角色的預覽和 Apply、新角色預約、Status 與 Cancel。先查詢 Specs，再選擇伺服器提供的角色職責/Spec 組合。Apply 需要不超過 30 秒且設定一致的預覽。新角色模式下輸入帳號名、從清單選擇 Class 後預約（需要 Administrator 權限）。角色由你自行建立，首次登入時開始準備；此前無法完整預覽裝備。伺服器接受 Apply 時會重新產生方案；雜湊變化僅在接受後提示。請求 ID 會在重載後保留。Status 手動查詢，逾時不會自動重試。Cancel 只適用於最近確認的 queued/reserved 工作。刪除本機紀錄不會取消伺服器工作。帳號名和完整回應不會儲存。 結構化預覽顯示裝備、Talents、強化及原生cap目標。可見時鐘追蹤30秒有效期，修改欄位需要新的相符預覽。Cap不證明機器人AI就緒。
 
 ## Dungeon Master與模組
 

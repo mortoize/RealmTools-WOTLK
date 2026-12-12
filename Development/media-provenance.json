@@ -1,0 +1,11 @@
+{
+  "original_art": true,
+  "license": "MIT",
+  "size": [
+    32,
+    32
+  ],
+  "format": "RGBA TGA",
+  "authoring_library": "Pillow 13.0.0",
+  "sha256": "ffc6aa6e8ef80d12b7addaa274071cd82199603ace70c31ee814c8a3bb881a0e"
+}

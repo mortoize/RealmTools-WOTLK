@@ -97,7 +97,7 @@ class ServerModuleTests(unittest.TestCase):
 
     def test_npc_ui_keeps_native_text_prices_and_needs_explicit_review_then_click(self):
         self.h.lua.globals().gossipText='Reset cost: 50 gold. Confirm on the next page.';snapshot=self.capture()
-        self.r.Open(self.r,'dungeonmaster')
+        self.r.Open(self.r,'dungeonmaster');self.r.Navigate(self.r,'dm','npc')
         button=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)=='Begin a random expedition')
         button.callback();self.assertEqual(len(self.h.lua.globals().gossipClicks),0)
         self.assertIn('50 gold',self.r.window.review.text.GetText(self.r.window.review.text))

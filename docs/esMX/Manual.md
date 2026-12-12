@@ -2,7 +2,7 @@
 
 ## Primeros pasos
 
-Mortoize's Realm Tools 0.2.0-alpha1 es un addon ElvUI modular para el WotLK 3.3.5a original, build 12340. /mrealm abre el resumen sin enviar peticiones. Comprueba los módulos manualmente. Las vistas de jugador y GM cambian menús, no permisos. Escribe el nombre del personaje existente; Selected copia el nombre del objetivo sin cambiarlo. /mrealm help abre el manual, /mrealm history el historial en memoria y /mrealm stop detiene trabajo sin enviar. La validación nativa del cliente y rendimiento se distingue de las pruebas sin conexión.
+Mortoize's Realm Tools 0.3.0-alpha1: espacio ElvUI compacto (900 x 560), WotLK 3.3.5a/12340 original. /mrealm o clic izquierdo en el minimapa abre la última página sin peticiones; clic derecho abre ajustes ElvUI. La casilla GM mode muestra/oculta herramientas GM, nunca envía .gm on/off ni concede permisos. Elige módulo y tarea local a la izquierda. Objetivo sólo cuando hace falta; nombres escritos y nueva Class en lista. More -> Modules: detección manual. /mrealm botbar controla sólo bots del grupo marcados explícitamente. /mrealm help: manual; history/stop siguen disponibles. Validación nativa de interfaz, cursor, combate y rendimiento por separado.
 
 ## Funciones GM
 
@@ -14,7 +14,7 @@ Playerbots separa controles, lista, equipo, opciones avanzadas, InspectData/Gear
 
 ## FastForward
 
-FastForward 0.2.0-alpha1 incluye vista previa y Apply para personajes existentes, reservas, Status y Cancel. Consulta Specs y elige la pareja rol/Spec del servidor. Apply requiere una vista previa coincidente de menos de 30 segundos. Para un personaje nuevo: escribe la cuenta, elige Class en la lista y reserva (Administrator). Debes crear el personaje; su primer inicio activa la preparación. Antes no existe una vista previa completa del equipo. El servidor recalcula el plan al aceptar Apply; un hash distinto se avisa después de aceptarlo. Los identificadores se conservan tras recargar. Status es manual y los tiempos de espera no provocan reintentos automáticos. Cancel requiere queued/reserved confirmado recientemente. Olvidar solo borra el registro local. No se guardan cuentas ni respuestas completas. La vista estructurada muestra equipo, Talents, mejoras y objetivos de caps nativos. El reloj visible sigue la validez de 30 segundos; cambiar campos exige una nueva vista coincidente. Los caps no prueban preparación de la AI.
+FastForward 0.3.0-alpha1 incluye vista previa y Apply para personajes existentes, reservas, Status y Cancel. Consulta Specs y elige la pareja rol/Spec del servidor. Apply requiere una vista previa coincidente de menos de 30 segundos. Para un personaje nuevo: escribe la cuenta, elige Class en la lista y reserva (Administrator). Debes crear el personaje; su primer inicio activa la preparación. Antes no existe una vista previa completa del equipo. El servidor recalcula el plan al aceptar Apply; un hash distinto se avisa después de aceptarlo. Los identificadores se conservan tras recargar. Status es manual y los tiempos de espera no provocan reintentos automáticos. Cancel requiere queued/reserved confirmado recientemente. Olvidar solo borra el registro local. No se guardan cuentas ni respuestas completas. La vista estructurada muestra equipo, Talents, mejoras y objetivos de caps nativos. El reloj visible sigue la validez de 30 segundos; cambiar campos exige una nueva vista coincidente. Los caps no prueban preparación de la AI.
 
 ## Dungeon Master y módulos
 

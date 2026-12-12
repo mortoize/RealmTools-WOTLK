@@ -17,7 +17,9 @@ function W:SyncInput(frame)
     border:EnableMouse(false)
     border:SetFrameLevel(frame:GetFrameLevel()+1)
     edit:SetFrameLevel(frame:GetFrameLevel()+2)
-    edit:ClearAllPoints();edit:SetPoint("TOPLEFT",frame,"TOPLEFT",0,-frame.label:GetHeight()-4);edit:SetPoint("BOTTOMRIGHT",frame,"BOTTOMRIGHT",0,0)
+    local top=frame.inline and 0 or frame.label:GetHeight()+3
+    border:ClearAllPoints();border:SetPoint("TOPLEFT",frame,"TOPLEFT",0,-top);border:SetPoint("BOTTOMRIGHT",frame,"BOTTOMRIGHT",0,0)
+    edit:ClearAllPoints();edit:SetPoint("TOPLEFT",border,"TOPLEFT",2,-1);edit:SetPoint("BOTTOMRIGHT",border,"BOTTOMRIGHT",-2,1)
 end
 function W:Acquire(kind,parent)
     local pool=self.pools[kind] or {};self.pools[kind]=pool
@@ -64,22 +66,21 @@ function W:Acquire(kind,parent)
         elseif kind=="select" then
             f.label=f:CreateFontString(nil,"OVERLAY");f.label:SetPoint("TOPLEFT");f.label:SetPoint("TOPRIGHT");f.label:SetJustifyH("LEFT")
             self.serial=self.serial+1
-            f.menu=CreateFrame("Frame","RealmToolsSelect"..self.serial,f,"UIDropDownMenuTemplate")
-            f.menu:SetPoint("TOPLEFT",-20,-18)
-            RT.E:GetModule("Skins"):HandleDropDownBox(f.menu,200)
-            UIDropDownMenu_Initialize(f.menu,function()
-                for _,option in ipairs(f.options or {}) do
-                    local info=UIDropDownMenu_CreateInfo()
-                    local value,label=option[1],option[2]
-                    info.text=label;info.checked=f.value==value
-                    info.func=function() f.value=value;UIDropDownMenu_SetText(f.menu,label);if f.callback then f.callback(value) end end
-                    UIDropDownMenu_AddButton(info)
-                end
-            end)
+            f.menu=CreateFrame("Button","RealmToolsSelect"..self.serial,f)
+            f.menu:SetNormalFontObject(GameFontHighlight or GameFontNormal)
+            RT.E:GetModule("Skins"):HandleButton(f.menu)
+            f.valueText=f.menu:GetFontString();_G[f.menu:GetName().."Text"]=f.valueText
+            f.valueText:SetJustifyH("LEFT")
+            f.arrow=f.menu:CreateFontString(nil,"OVERLAY");font(f.arrow);f.arrow:SetText("v");f.arrow:SetPoint("RIGHT",-7,0)
+            f.menu:SetScript("OnClick",function() if not f.disabled then W:OpenSelect(f) end end)
+            f:SetScript("OnHide",function() if W.picker and W.picker.owner==f then W:CloseSelect() end end)
         else
             f.text=f:CreateFontString(nil,"OVERLAY");f.text:SetAllPoints();f.text:SetJustifyH("LEFT");f.text:SetJustifyV("TOP")
         end
         f:EnableMouse(true)
+        f:HookScript("OnSizeChanged",function(self)
+            if self.kind=="button" then self:GetFontString():SetWidth(math.max(1,self:GetWidth()-12)) end
+        end)
         f:HookScript("OnEnter",function()
             if GameTooltip and (f.tooltip or f.itemLink) then
                 GameTooltip:SetOwner(f,"ANCHOR_RIGHT")
@@ -90,18 +91,18 @@ function W:Acquire(kind,parent)
         end)
         f:HookScript("OnLeave",function() if GameTooltip and (f.tooltip or f.itemLink) then GameTooltip:Hide() end end)
     end
-    f.callback=nil;f.enter=nil;f.tooltip=nil;f.itemLink=nil;f.disabled=false;f:SetParent(parent);f:ClearAllPoints();f:Show()
+    f.callback=nil;f.enter=nil;f.tooltip=nil;f.itemLink=nil;f.disabled=false;f.selected=nil;f.inline=nil;f.lease=(f.lease or 0)+1;f:SetParent(parent);f:ClearAllPoints();f:Show()
     if f.edit then f.edit:SetPassword(false);f.sensitive=nil end
     self.active[#self.active+1]=f
     return f
 end
 function W:ReleaseAll()
+    if self.CloseSelect then self:CloseSelect() end
     for _,f in ipairs(self.active) do
         f.callback=nil;f.enter=nil;f.tooltip=nil;f.itemLink=nil
         f:SetScript("OnUpdate",nil)
         if f.edit and f.sensitive then f.edit:SetText("");f.edit:SetPassword(false);f.sensitive=nil end
         if f.edit then f.edit:ClearFocus();f.paint(true) end
-        if f.menu and UIDROPDOWNMENU_OPEN_MENU==f.menu then CloseDropDownMenus() end
         f:Hide();f:ClearAllPoints();self.pools[f.kind][#self.pools[f.kind]+1]=f
     end
     self.active={}
@@ -110,12 +111,13 @@ function W:Persist()
     local f=table.remove(self.active);self.persistent[#self.persistent+1]=f;return f
 end
 function W:Input(parent,label,value,callback,width)
-    local f=self:Acquire("input",parent);f.customInputHeight=nil;f:SetSize(width or 320,math.max(52,self:FontSize()*2+16))
-    font(f.label);font(f.edit);f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.edit:SetText(tostring(value or ""));f.callback=callback;f.tooltip=label;self:SyncInput(f)
+    local f=self:Acquire("input",parent);f.customInputHeight=nil;f:SetSize(width or 320,math.max(42,self:FontSize()*2+13))
+    font(f.label);font(f.edit);f.label:Show();f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.edit:SetText(tostring(value or ""));f.callback=callback;f.tooltip=label;self:SyncInput(f)
     return f
 end
 function W:Button(parent,label,callback,width)
-    local f=self:Acquire("button",parent);f:SetSize(width or 220,math.max(30,self:FontSize()+16));f:SetText(label);font(f:GetFontString());f:GetFontString():SetWidth((width or 220)-16);f:GetFontString():SetWordWrap(false);f.callback=callback;f.tooltip=label;f:Enable()
+    local f=self:Acquire("button",parent);f:SetSize(width or 120,math.max(24,self:FontSize()+11));f:SetText(label);font(f:GetFontString());f:GetFontString():SetWidth((width or 120)-12);f:GetFontString():SetWordWrap(false);f.callback=callback;f.tooltip=label;f:Enable()
+    self:TextColor(f:GetFontString())
     return f
 end
 function W:Label(parent,text,width,height)
@@ -123,27 +125,28 @@ function W:Label(parent,text,width,height)
     return f
 end
 function W:Select(parent,label,options,value,callback,width)
-    local f=self:Acquire("select",parent);f:SetSize(width or 320,math.max(52,self:FontSize()+39));font(f.label);f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.tooltip=label
-    f.menu:ClearAllPoints();f.menu:SetPoint("TOPLEFT",f,"TOPLEFT",-20,-f.label:GetHeight())
-    local text=_G[f.menu:GetName().."Text"];if text then font(text) end
+    local f=self:Acquire("select",parent);f:SetSize(width or 240,math.max(42,self:FontSize()*2+13));font(f.label);f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.tooltip=label
+    f.label:Show();f.menu:ClearAllPoints();f.menu:SetPoint("TOPLEFT",f,"TOPLEFT",0,-f.label:GetHeight()-3);f.menu:SetPoint("BOTTOMRIGHT",f,"BOTTOMRIGHT",0,0)
+    f.valueText:ClearAllPoints();f.valueText:SetPoint("LEFT",f.menu,"LEFT",7,0);f.valueText:SetPoint("RIGHT",f.menu,"RIGHT",-22,0);font(f.valueText);font(f.arrow);self:TextColor(f.valueText)
     f.options=options;f.value=value;f.callback=callback
-    UIDropDownMenu_SetWidth(f.menu,(width or 320)-25)
-    UIDropDownMenu_SetText(f.menu,RT:Text("unknown"))
-    for _,o in ipairs(options) do if o[1]==value then UIDropDownMenu_SetText(f.menu,o[2]);break end end
+    f.menu:Enable()
+    f.menu:SetText(RT:Text("unknown"))
+    for _,o in ipairs(options) do if o[1]==value then f.menu:SetText(o[2]);break end end
     return f
 end
 function W:Restyle()
     local function apply(f)
         if f.label then font(f.label) end
-        if f.edit then font(f.edit);f.label:SetHeight(W:FontSize()+5);f:SetHeight(math.max(f.customInputHeight or 52,W:FontSize()*2+16));W:SyncInput(f);f.paint() end
-        if f.menu then local text=_G[f.menu:GetName().."Text"];if text then font(text) end end
+        if f.edit then font(f.edit);f.label:SetHeight(W:FontSize()+5);f:SetHeight(f.inline and W:RowHeight() or math.max(f.customInputHeight or 42,W:FontSize()*2+13));W:SyncInput(f);f.paint() end
+        if f.kind=="check" then f:SetHeight(W:RowHeight()) end
+        if f.menu then font(f.valueText);font(f.arrow);W:TextColor(f.valueText) end
         if f.text then font(f.text) end
-        if f.kind=="button" then font(f:GetFontString());f:SetHeight(math.max(30,W:FontSize()+16)) end
+        if f.kind=="button" then font(f:GetFontString());W:TextColor(f:GetFontString());f:SetHeight(W:RowHeight()) end
     end
     for _,f in ipairs(self.active) do apply(f) end
     for _,f in ipairs(self.persistent) do apply(f) end
     if RT.window then
-        for _,text in ipairs({RT.window.header,RT.window.status,RT.window.targetState,RT.window.review.text}) do font(text) end
+        for _,text in ipairs({RT.window.header,RT.window.status,RT.window.targetState,RT.window.pageTitle,RT.window.scopeName,RT.window.review.text}) do font(text) end
         for _,section in ipairs(RT.window.sections) do font(section.title) end
     end
 end

@@ -78,16 +78,22 @@ class FastForwardTests(unittest.TestCase):
         self.assertIn('paladin.holy',op.reviewText);self.assertIn('12.25 / 17.00',op.reviewText);self.assertIn('12345',op.reviewText)
         self.assertIn(self.r.Text(self.r,'ff_plan_change_warning'),op.reviewText)
         self.r.Open(self.r,'fastforward');draft=self.r.runtime.drafts.fastforward;draft.build='heal/holy';self.r.Render(self.r)
+        draft.planTab='items';self.r.Render(self.r)
         labels=[w.text.GetText(w.text) for _,w in self.r.Widgets.active.items() if w.kind=='label']
-        self.assertTrue(any('12345' in text for text in labels));self.assertTrue(any('Talent 1449 / 5' in text for text in labels))
+        self.assertTrue(any('12345' in text for text in labels))
+        draft.planTab='talents';self.r.Render(self.r)
+        labels=[w.text.GetText(w.text) for _,w in self.r.Widgets.active.items() if w.kind=='label']
+        self.assertTrue(any('Talent 1449 / 5' in text for text in labels))
         self.assertEqual(len(self.h.lua.globals().sent),2)
 
     def test_visible_preview_clock_expires_without_sending_or_rebuilding_and_releases_on_navigation(self):
         self.preview();self.r.Open(self.r,'fastforward');self.r.runtime.drafts.fastforward.build='heal/holy';self.r.Render(self.r)
         clock=next(w for _,w in self.r.Widgets.active.items() if w.GetScript(w,'OnUpdate'))
+        self.assertFalse(self.r.window.ffApply.disabled)
         frame_count=len(self.h.lua.globals().frames);self.h.lua.globals().clock=31.1;clock.GetScript(clock,'OnUpdate')(clock)
         labels=[w.text.GetText(w.text) for _,w in self.r.Widgets.active.items() if w.kind=='label']
-        self.assertIn(self.r.Text(self.r,'ff_preview_required'),labels);self.assertEqual(len(self.h.lua.globals().frames),frame_count)
+        self.assertIn(self.r.Text(self.r,'ff_preview_required'),'\n'.join(labels));self.assertEqual(len(self.h.lua.globals().frames),frame_count)
+        self.assertTrue(self.r.window.ffApply.disabled)
         self.assertEqual(len(self.h.lua.globals().sent),2);self.r.Render(self.r,'items');self.assertIsNone(clock.GetScript(clock,'OnUpdate'))
 
     def test_preview_age_profile_and_identity_are_rechecked_before_send(self):
@@ -259,7 +265,7 @@ class FastForwardTests(unittest.TestCase):
         self.assertEqual(self.ff.Forget(self.ff,key)[1],'ff_unknown_job');self.assertIsNotNone(self.r.db.ffJobs[key])
 
     def test_forget_ui_requires_confirmation_and_sends_no_command(self):
-        _,key,_=self.apply();self.r.Open(self.r,'fastforward');count=len(self.h.lua.globals().sent)
+        _,key,_=self.apply();self.r.Open(self.r,'fastforward');self.r.Navigate(self.r,'ff','jobs');count=len(self.h.lua.globals().sent)
         button=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,'ff_forget'))
         button.callback();self.assertTrue(self.r.window.review.IsShown(self.r.window.review));self.assertIsNotNone(self.r.db.ffJobs[key])
         confirm=next(w for _,w in self.r.Widgets.persistent.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,'execute'))
@@ -269,11 +275,11 @@ class FastForwardTests(unittest.TestCase):
         self.r.Open(self.r,'fastforward');count=len(self.h.lua.globals().sent)
         def find(label):
             return next(w for _,w in self.r.Widgets.active.items() if w.label and w.label.GetText(w.label)==label)
-        mode=find(self.r.Text(self.r,'mode'));mode.callback('reserve')
+        self.r.Navigate(self.r,'ff','reserve')
         classes=find('Class');self.assertEqual(classes.kind,'select');self.assertEqual(len(classes.options),10)
         account=find(self.r.Text(self.r,'ff_account'));self.assertEqual(account.kind,'input')
         classes.callback('mage');self.assertEqual(self.r.runtime.drafts.fastforward['class'],'mage')
-        find(self.r.Text(self.r,'mode')).callback('apply')
+        self.r.Navigate(self.r,'ff','apply')
         self.assertFalse(any(w.kind=='select' and w.label.GetText(w.label)=='Class' for _,w in self.r.Widgets.active.items() if w.label))
         self.assertEqual(len(self.h.lua.globals().sent),count)
 

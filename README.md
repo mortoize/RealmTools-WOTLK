@@ -9,7 +9,7 @@
 [![Issues](https://img.shields.io/github/issues/mortoize/RealmTools-WOTLK)](https://github.com/mortoize/RealmTools-WOTLK/issues)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-ffdd00)](https://buymeacoffee.com/mortoize)
 
-One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.2.0-alpha1** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
+One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.3.0-alpha1** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
 
 | Area | Available tools |
 |---|---|
@@ -19,15 +19,16 @@ One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0
 | Dungeon Master | All **13** reviewed commands, player in/out/leave, named GM travel, gear/session inspection and global status. The live NPC menu handles player expedition creation, difficulty, statistics and actual available choices. |
 | Other modules | Treasure's five real commands; live Instance Reset / VoA NPC menus with native prices and limits. Modules without a client-accessible operation get no invented API. |
 | Integrations | Optional **InspectData API 3** observations and inspect-queue handoff, separate native **GearLens GS/GLS**, optional **RaidCooldowns** invitation ownership. |
-| UI | Player/GM views, resizeable scrolling window, profile fonts, gold sections, blue native input focus, history, private reply view and ten-language help. Operating UI: Hungarian/English; other choices retain English controls and the selected-language manual. |
+| UI | Compact 900 x 560 workspace with module tabs/local navigation, GM mode checkbox, native selectors, own32px minimap launcher, optional botbar, resizeable scrolling window, profile fonts, gold sections, blue native input focus, history, private reply view and ten-language help. Operating UI: Hungarian/English; other choices retain English controls and the selected-language manual. |
 
 Download the **installer ZIP** from [Releases](https://github.com/mortoize/RealmTools-WOTLK/releases), then place `Mortoizes_RealmTools` next to **ElvUI** in `Interface/AddOns`. The repository source ZIP is for development. Restart the client after installing new TOC files. A compatible native AzerothCore addon command channel is required; server permissions remain authoritative.
 
-1. `/mrealm` opens Overview without sending requests.
-2. Press **Check server modules / Szervermodulok ellenőrzése**. Denied or missing evidence stays unknown.
-3. Choose player or GM view, enter the character name, and use **Selected** when an action requires the native selection.
-4. Choose a module or search a GM task. Read its scope, review changes and check the returned result.
-5. `/mrealm help` opens the ElvUI manual. `/mrealm history` shows the last 100 action states; `/mrealm stop` stops unsent work.
+1. Left-click the minimap icon or run `/mrealm` to open the last workspace without sending requests. Right-click opens ElvUI settings; there is no launcher menu.
+2. Open **More / Továbbiak -> Modules / Modulok** to check server modules explicitly. Denied or missing evidence stays unknown.
+3. Enable **GM mode / GM mód** to reveal GM tools. This checkbox changes the local view; it never sends `.gm on/off` or grants permissions.
+4. Pick a module and a task in its short left navigation. Target controls appear when needed; type existing names or choose Self/Selected/Name without changing the native target.
+5. Check group-bot checkboxes before Follow/Stay/Flee. `/mrealm botbar` toggles an independent compact bar using those exact recipients.
+6. `/mrealm help` opens the ElvUI manual; `/mrealm history` shows the last100 action states; `/mrealm stop` stops unsent work.
 
 Shortcuts: `/mrealm gm`, `bots`, `ff`, `dm`, `instances`, `treasure`, `modules`, `check`. Opening a page, selecting a result or preparing a composition never recruits, teaches or teleports by itself.
 
@@ -43,4 +44,4 @@ Sensitive fields are masked and cleared on navigation/send. Private responses ar
 
 [Manuals](docs/README.md) · [Implementation and acceptance](Planning/IMPLEMENTATION_STATUS.md) · [Testing](TESTING.md) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md)
 
-Offline verification executes actual Lua 5.1 and reviewed ElvUI, RaidCooldowns and InspectData installer code against modelled client primitives, then repeats against the packaged addon. **Native client loading, server/RBAC outcomes, combat, font/caret and measured CPU/frame/heap/latency acceptance remain separate.** No native FPS/CPU claim is made.
+Offline verification executes actual Lua 5.1 and reviewed ElvUI, RaidCooldowns, InspectData and Carbonite dock installer code against modelled client primitives, then repeats against the packaged addon. **Native client loading, server/RBAC outcomes, combat, font/caret and measured CPU/frame/heap/latency acceptance remain separate.** No native FPS/CPU claim is made.

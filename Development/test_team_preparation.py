@@ -109,8 +109,9 @@ class TeamPreparationTests(unittest.TestCase):
     def test_edited_ff_mode_invalidates_previously_generated_ui_plan(self):
         self.r.Open(self.r,'playerbots');self.r.runtime.drafts.playerbots.panel='team';self.r.Render(self.r)
         def button(key):return next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,key))
-        button('team_suggest').callback();button('team_plan').callback();self.assertIsNotNone(self.pb.teamPlan)
-        mode=next(w for _,w in self.r.Widgets.active.items() if w.kind=='select' and any(o[2]==self.r.Text(self.r,'team_ff_mode') for _,o in w.options.items()))
+        button('team_suggest').callback();self.assertIsNotNone(self.pb.teamPlan)
+        button('team_preparation').callback()
+        mode=next(w for _,w in self.r.Widgets.active.items() if w.kind=='check')
         mode.callback(True);self.assertIsNone(self.pb.teamPlan);self.assertEqual(len(self.h.lua.globals().sent),0)
 
     def test_entire_party_prepares_only_four_new_bots_and_waits_for_each_completion(self):

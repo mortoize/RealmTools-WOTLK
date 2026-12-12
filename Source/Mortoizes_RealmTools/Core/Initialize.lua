@@ -6,18 +6,20 @@ function RT:Initialize()
     self:InitializeGossip()
     local frame=CreateFrame("Frame")
     self.Broker.driver=frame
-    frame:RegisterEvent("CHAT_MSG_ADDON");frame:RegisterEvent("PLAYER_ENTERING_WORLD");frame:RegisterEvent("PLAYER_TARGET_CHANGED");frame:RegisterEvent("PLAYER_REGEN_ENABLED")
+    frame:RegisterEvent("ADDON_LOADED");frame:RegisterEvent("CHAT_MSG_ADDON");frame:RegisterEvent("PLAYER_ENTERING_WORLD");frame:RegisterEvent("PLAYER_TARGET_CHANGED");frame:RegisterEvent("PLAYER_REGEN_ENABLED")
     frame:SetScript("OnEvent",function(_,event,...)
-        if event=="CHAT_MSG_ADDON" then self.Broker:Receive(...)
+        if event=="ADDON_LOADED" then self:RefreshLauncherBroker()
+        elseif event=="CHAT_MSG_ADDON" then self.Broker:Receive(...)
         elseif event=="PLAYER_ENTERING_WORLD" then
             local identity=self:Identity()
             if identity~=self.identity then self.Broker:Reset();self.identity=identity end
-        elseif event=="PLAYER_TARGET_CHANGED" then self:RefreshStatus()
+        elseif event=="PLAYER_TARGET_CHANGED" then self:RefreshStatus();self:RefreshBotbar()
         elseif event=="PLAYER_REGEN_ENABLED" and self.pendingPage then
             local page=self.pendingPage;self.pendingPage=nil
             if page=="help" then self:OpenHelp(self.pendingConfig) else self:Open(page) end
         end
         if event=="PLAYER_REGEN_ENABLED" and self.pendingReflow then self.pendingReflow=nil;self:LayoutWindow(true) end
+        if event=="PLAYER_REGEN_ENABLED" then self:PlaceLauncher() end
     end)
     SLASH_MORTOIZEREALMTOOLS1="/mrealm"
     SlashCmdList.MORTOIZEREALMTOOLS=function(text)
@@ -25,11 +27,14 @@ function RT:Initialize()
         if page=="help" then self:OpenHelp()
         elseif page=="check" then local ok,err=self:ProbeModules();if not ok then self:ShowError(err) end
         elseif page=="stop" then self.Broker:Stop()
-        else self:Open(({gm="items",bots="playerbots",ff="fastforward",dm="dungeonmaster",modules="overview",history="history",instances="instancetools",treasure="treasure"})[page] or "overview") end
+        elseif page=="botbar" then self:ToggleBotbar()
+        else self:Open(({gm="quick",bots="playerbots",ff="fastforward",dm="dungeonmaster",modules="overview",history="history",instances="instancetools",treasure="treasure"})[page]) end
     end
     self:InstallOptions()
+    self:CreateLauncher()
     if hooksecurefunc and type(self.E.UpdateMedia)=="function" then hooksecurefunc(self.E,"UpdateMedia",function()
         self.Widgets:Restyle()
+        if self.botbar then self.Widgets.Font(self.botbar.scope);self.botbar:SetHeight(math.max(68,self.Widgets:RowHeight()*2+20));self:RefreshBotbar() end
         if self.window and self.window:IsShown() then if InCombatLockdown() then self.pendingReflow=true else self:LayoutWindow(true) end end
     end) end
 end

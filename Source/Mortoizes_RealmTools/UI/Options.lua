@@ -84,6 +84,15 @@ function RT:InstallOptions()
         local labels={start=text("chapter_start"),gm="GM",bots="Playerbots",ff="FastForward",dm="Dungeon Master",limits=text("chapter_limits")}
         for i,id in ipairs(chapters) do help.args[id]={type="group",name=labels[id],order=10+i,args=reader(id)} end
         E.Options.args.mortoizesRealmTools={type="group",name=self.title,order=119,childGroups="tree",args={
+            appearance={type="group",name=text("r7_settings"),order=0,args={
+                appearance=section(text("r7_settings"),1,{
+                    gmView={type="toggle",name=text("r7_gm_mode"),desc=text("r7_gm_tip"),order=1,disabled=function() return self.readOnly end,get=function() return self.db.gmView==true end,set=function(_,v) self:SetGMView(v) end},
+                    minimap={type="toggle",name=text("r7_minimap"),order=2,disabled=function() return self.readOnly end,get=function() return not self:LauncherSettings().hide end,set=function(_,v) self:LauncherSettings().hide=not v;self:UpdateLauncher() end},
+                    lock={type="toggle",name=text("r7_icon_lock"),order=3,disabled=function() return self.readOnly end,get=function() return self:LauncherSettings().lock==true end,set=function(_,v) self:LauncherSettings().lock=v end},
+                    resetIcon={type="execute",name=text("r7_reset_icon"),order=4,disabled=function() return self.readOnly end,func=function() self:LauncherSettings().minimapPos=220;self:PlaceLauncher() end},
+                    resetWindow={type="execute",name=text("r7_reset_layout"),order=5,disabled=function() return self.readOnly or InCombatLockdown() end,func=function() self:ResetCompactWindow() end}
+                })
+            }},
             general={type="group",name=text("modules"),order=1,args={
                 controls=section(text("modules"),1,moduleArgs),
                 actions=section(text("status"),2,{

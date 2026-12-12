@@ -2,7 +2,7 @@ local addon, ns = ...
 local E = ElvUI[1]
 local RT = E:NewModule("Mortoizes_RealmTools", "AceEvent-3.0")
 ns.RT = RT
-RT.E, RT.addon, RT.version = E, addon, "0.2.0-alpha1"
+RT.E, RT.addon, RT.version = E, addon, "0.3.0-alpha1"
 RT.title = "|cff76b8e7Mortoize's|r |cffd7b56dRealm Tools|r"
 RT.gold, RT.blue = {215/255,181/255,109/255,1}, {118/255,184/255,231/255,1}
 RT.modules, RT.actions, RT.runtime = {}, {}, {}
@@ -51,12 +51,13 @@ function RT:LoadSettings()
     local source = MortoizesRealmToolsDB
     self.readOnly = type(source)=="table" and type(source.schema)=="number" and source.schema>1
     if self.readOnly then
-        self.db = {schema=1, language="auto", modules={}, window={}}
+        self.db = {schema=1, language="auto", modules={}, window={},ui={}}
     else
         if type(source)~="table" then source={} end
         source.schema=1
         if type(source.modules)~="table" then source.modules={} end
         if type(source.window)~="table" then source.window={} end
+        if type(source.ui)~="table" then source.ui={} end
         if not ({auto=true,huHU=true,enUS=true,deDE=true,frFR=true,esES=true,esMX=true,ruRU=true,koKR=true,zhCN=true,zhTW=true})[source.language] then source.language="auto" end
         MortoizesRealmToolsDB=source;self.db=source
     end

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.2.0-alpha1",
+  "version": "0.3.0-alpha1",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {
@@ -23,6 +23,7 @@
     "Mortoizes_RealmTools/Locales/Bots.lua": "Source/Mortoizes_RealmTools/Locales/Bots.lua",
     "Mortoizes_RealmTools/Locales/Native.lua": "Source/Mortoizes_RealmTools/Locales/Native.lua",
     "Mortoizes_RealmTools/Locales/Workflows.lua": "Source/Mortoizes_RealmTools/Locales/Workflows.lua",
+    "Mortoizes_RealmTools/Locales/Compact.lua": "Source/Mortoizes_RealmTools/Locales/Compact.lua",
     "Mortoizes_RealmTools/Core/Validation.lua": "Source/Mortoizes_RealmTools/Core/Validation.lua",
     "Mortoizes_RealmTools/Core/Parameters.lua": "Source/Mortoizes_RealmTools/Core/Parameters.lua",
     "Mortoizes_RealmTools/Core/JSON.lua": "Source/Mortoizes_RealmTools/Core/JSON.lua",
@@ -46,17 +47,27 @@
     "Mortoizes_RealmTools/Modules/FastForwardPlan.lua": "Source/Mortoizes_RealmTools/Modules/FastForwardPlan.lua",
     "Mortoizes_RealmTools/Modules/TeamPreparation.lua": "Source/Mortoizes_RealmTools/Modules/TeamPreparation.lua",
     "Mortoizes_RealmTools/UI/Widgets.lua": "Source/Mortoizes_RealmTools/UI/Widgets.lua",
+    "Mortoizes_RealmTools/UI/Controls.lua": "Source/Mortoizes_RealmTools/UI/Controls.lua",
+    "Mortoizes_RealmTools/UI/Workspaces.lua": "Source/Mortoizes_RealmTools/UI/Workspaces.lua",
+    "Mortoizes_RealmTools/UI/GM.lua": "Source/Mortoizes_RealmTools/UI/GM.lua",
     "Mortoizes_RealmTools/UI/PrivateResult.lua": "Source/Mortoizes_RealmTools/UI/PrivateResult.lua",
     "Mortoizes_RealmTools/UI/NativeForms.lua": "Source/Mortoizes_RealmTools/UI/NativeForms.lua",
     "Mortoizes_RealmTools/UI/BotControls.lua": "Source/Mortoizes_RealmTools/UI/BotControls.lua",
     "Mortoizes_RealmTools/UI/Playerbots.lua": "Source/Mortoizes_RealmTools/UI/Playerbots.lua",
+    "Mortoizes_RealmTools/UI/TeamBuilder.lua": "Source/Mortoizes_RealmTools/UI/TeamBuilder.lua",
     "Mortoizes_RealmTools/UI/ServerModules.lua": "Source/Mortoizes_RealmTools/UI/ServerModules.lua",
     "Mortoizes_RealmTools/UI/InspectAdapter.lua": "Source/Mortoizes_RealmTools/UI/InspectAdapter.lua",
     "Mortoizes_RealmTools/UI/FastForwardPlan.lua": "Source/Mortoizes_RealmTools/UI/FastForwardPlan.lua",
+    "Mortoizes_RealmTools/UI/FastForward.lua": "Source/Mortoizes_RealmTools/UI/FastForward.lua",
     "Mortoizes_RealmTools/UI/Overview.lua": "Source/Mortoizes_RealmTools/UI/Overview.lua",
     "Mortoizes_RealmTools/UI/Window.lua": "Source/Mortoizes_RealmTools/UI/Window.lua",
+    "Mortoizes_RealmTools/UI/Launcher.lua": "Source/Mortoizes_RealmTools/UI/Launcher.lua",
     "Mortoizes_RealmTools/UI/Options.lua": "Source/Mortoizes_RealmTools/UI/Options.lua",
     "Mortoizes_RealmTools/Help/Manual.lua": "Source/Mortoizes_RealmTools/Help/Manual.lua",
-    "Mortoizes_RealmTools/Core/Initialize.lua": "Source/Mortoizes_RealmTools/Core/Initialize.lua"
-  }
+    "Mortoizes_RealmTools/Core/Initialize.lua": "Source/Mortoizes_RealmTools/Core/Initialize.lua",
+    "Mortoizes_RealmTools/Media/RealmTools.tga": "Source/Mortoizes_RealmTools/Media/RealmTools.tga"
+  },
+  "assets": [
+    "Media/RealmTools.tga"
+  ]
 }

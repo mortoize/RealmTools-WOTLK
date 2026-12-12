@@ -23,7 +23,7 @@ function IsRaidLeader() return true end
 function IsPartyLeader() return GetPartyLeaderIndex()==0 end
 function IsPartyLFG() return false end
 function SendAddonMessage(prefix,body,channel,target) sent[#sent+1]={prefix,body,channel,target} end
-function SendChatMessage(body,channel,language,target) chat[#chat+1]={body,channel,target} end
+function SendChatMessage(body,channel,language,target) chat[#chat+1]={body,channel,language,target} end
 DEFAULT_CHAT_FRAME={AddMessage=function() end}
 tinsert=table.insert
 
@@ -43,7 +43,7 @@ function methods:GetScript(event) return self.scripts[event] end
 function methods:HookScript(event,fn) local old=self.scripts[event];self.scripts[event]=function(...) if old then old(...) end;fn(...) end end
 function methods:SetPoint(...) self.anchor={...};self.anchors=self.anchors or {};self.anchors[self.anchor[1]]=self.anchor end
 function methods:ClearAllPoints() self.anchor=nil;self.anchors={} end
-function methods:SetAllPoints() end
+function methods:SetAllPoints(target) target=target or self.parent;self.anchors={TOPLEFT={"TOPLEFT",target,"TOPLEFT",0,0},BOTTOMRIGHT={"BOTTOMRIGHT",target,"BOTTOMRIGHT",0,0}} end
 function methods:SetParent(parent)
  if self.parent==parent then return end
  if self.parent then for i=#self.parent.children,1,-1 do if self.parent.children[i]==self then table.remove(self.parent.children,i) end end end
@@ -60,8 +60,12 @@ function methods:CreateFontString() return CreateFrame("FontString",nil,self) en
 function methods:SetFont(...) self.font={...} end
 function methods:SetNormalFontObject() end
 function methods:GetFontString() if not self.fontstring then self.fontstring=self:CreateFontString() end;return self.fontstring end
-function methods:SetText(text) self.nativeText=text;if self.scripts.OnTextChanged then self.scripts.OnTextChanged(self) end end
+function methods:SetText(text) self.nativeText=text;if self.fontstring then self.fontstring.nativeText=text end;if self.scripts.OnTextChanged then self.scripts.OnTextChanged(self) end end
 function methods:GetText() return self.nativeText end
+function methods:SetTextColor(...) self.textColor={...} end
+function methods:SetChecked(value) self.checked=value and true or false end
+function methods:GetChecked() return self.checked end
+function methods:SetCheckedTexture(value) self.checkedTexture=value end
 function methods:SetPassword(value) self.password=value end
 function methods:SetMultiLine(value) self.multiline=value end
 function methods:HighlightText() self.highlighted=true end
@@ -73,6 +77,7 @@ function methods:SetFrameStrata() end
 function methods:SetClampedToScreen() end
 function methods:SetMovable() end
 function methods:EnableMouse() end
+function methods:EnableMouseWheel() end
 function methods:EnableKeyboard() end
 function methods:RegisterForDrag() end
 function methods:RegisterEvent() end
@@ -100,7 +105,7 @@ function methods:Disable() self.disabled=true end
 function methods:Show() self.visible=true;if self.scripts.OnShow then self.scripts.OnShow(self) end end
 function methods:Hide() self.visible=false;if self.scripts.OnHide then self.scripts.OnHide(self) end end
 function methods:IsVisible() return self.visible and (not self.parent or self.parent:IsVisible()) end
-methods.IsShown=methods.IsVisible
+function methods:IsShown() return self.visible end
 UIParent=CreateFrame("Frame","UIParent");UIParent:SetSize(1920,1080)
 local skins={}
 nativeSkins=skins
@@ -159,3 +164,38 @@ function UIDropDownMenu_SetText(menu,text) menu.nativeText=text end
 function UIDropDownMenu_SetWidth(menu,width) menu.width=width end
 function CloseDropDownMenus() UIDROPDOWNMENU_OPEN_MENU=nil end
 function hooksecurefunc(object,key,callback) local old=object[key];object[key]=function(...) local result=old(...);callback(...);return result end end
+
+-- Additional documented client primitives used by native checkbox/launcher peers.
+function methods:IsObjectType(kind) return self.kind==kind end
+function methods:StripTextures() self.stripped=true end
+function methods:Size(w,h) self:SetSize(w,h or w) end
+function methods:SetInside(parent,x,y) parent=parent or self.parent;self:ClearAllPoints();self:SetPoint("TOPLEFT",parent,"TOPLEFT",x or 0,-(y or 0));self:SetPoint("BOTTOMRIGHT",parent,"BOTTOMRIGHT",-(x or 0),y or 0) end
+function methods:CreateTexture() return CreateFrame("Texture",nil,self) end
+function methods:SetTexture(value) self.texture=value end
+function methods:GetTexture() return self.texture end
+function methods:SetTexCoord(...) self.texCoord={...} end
+function methods:SetVertexColor(...) self.vertexColor={...} end
+function methods:SetNormalTexture(value) self.normalTexture=value end
+function methods:SetPushedTexture(value) self.pushedTexture=value end
+function methods:SetHighlightTexture(value) self.highlightTexture=value end
+function methods:GetCheckedTexture() return self.checkedRegion end
+local oldChecked=methods.SetCheckedTexture
+function methods:SetCheckedTexture(value) oldChecked(self,value);self.checkedRegion=self.checkedRegion or self:CreateTexture();self.checkedRegion:SetTexture(value) end
+function methods:SetDisabledCheckedTexture(value) self.disabledCheckedRegion=self.disabledCheckedRegion or self:CreateTexture();self.disabledCheckedRegion:SetTexture(value) end
+function methods:GetDisabledCheckedTexture() return self.disabledCheckedRegion end
+function methods:SetDisabledTexture(value) self.disabledRegion=self.disabledRegion or self:CreateTexture();self.disabledRegion:SetTexture(value) end
+function methods:GetDisabledTexture() return self.disabledRegion end
+function methods:GetRegions() local regions={};for _,child in ipairs(self.children) do if child.kind=="Texture" or child.kind=="FontString" then regions[#regions+1]=child end end;return unpack(regions) end
+function methods:GetChildren() local children={};for _,child in ipairs(self.children) do if child.kind~="Texture" and child.kind~="FontString" then children[#children+1]=child end end;return unpack(children) end
+function methods:SetFrameStrata(value) self.strata=value end
+function methods:GetFrameStrata() return self.strata or "MEDIUM" end
+function methods:SetScale(value) self.scale=value end
+function methods:GetScale() return self.scale or 1 end
+function methods:GetEffectiveScale() return self:GetScale() end
+function methods:GetCenter() return self.cx or 500,self.cy or 500 end
+function methods:GetNumPoints() local n=0;for _ in pairs(self.anchors or {}) do n=n+1 end;return n end
+function methods:GetPoint(index) local n=0;for _,p in pairs(self.anchors or {}) do n=n+1;if n==(index or 1) then return unpack(p) end end end
+function methods:RegisterForClicks(...) self.clicks={...} end
+function GetCursorPosition() return cursorX or 600,cursorY or 500 end
+ElvUI[1].private={skins={checkBoxSkin=false}}
+ElvUI[1].Media={Textures={Melli="NativeMelli"}}

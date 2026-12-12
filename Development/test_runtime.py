@@ -133,12 +133,12 @@ class RuntimeTests(unittest.TestCase):
         rows=self.h.lua.table_from([self.h.table(id=36900+i,name='Sample '+str(i)) for i in range(12)])
         self.r.runtime.itemResults=self.h.table(query='Sample',items=rows,capped=False)
         self.r.Render(self.r,'items');name=self.r.window.name.edit.GetText(self.r.window.name.edit)
-        button=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)=='->')
+        button=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,'r7_next'))
         button.callback()
-        self.assertEqual(self.r.runtime.drafts['items'].itemOffset,10)
+        self.assertEqual(self.r.runtime.drafts['items'].itemOffset,self.r.VisibleRows(self.r,215,8))
         self.assertEqual(self.r.window.name.edit.GetText(self.r.window.name.edit),name)
         self.assertEqual(len(self.h.lua.globals().sent),0)
-        self.assertTrue(any(w.kind=='button' and 'Sample 11' in w.GetText(w) for _,w in self.r.Widgets.active.items()))
+        self.assertTrue(any(w.kind=='button' and ('Sample '+str(self.r.runtime.drafts['items'].itemOffset)) in w.GetText(w) for _,w in self.r.Widgets.active.items()))
 
     def test_level_set_delta_and_talent_pool_are_distinct(self):
         self.assertEqual(self.prepare('gm.level',name='Tester',value=80).command,'character level Tester 80')

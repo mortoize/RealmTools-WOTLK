@@ -10,28 +10,30 @@ class UILayoutTests(unittest.TestCase):
     def test_small_viewport_clamps_window_and_reflows_controls_without_idle_update(self):
         parent=self.h.lua.globals().UIParent;parent.SetSize(parent,1024,720)
         self.r.Open(self.r,'skills');f=self.r.window
-        self.assertEqual(f.GetWidth(f),992);self.assertEqual(f.GetHeight(f),688)
-        self.assertLess(f.probeControl.anchor[4]+f.probeControl.GetWidth(f.probeControl),f.GetWidth(f))
-        self.assertEqual(f.body.GetWidth(f.body),728)
+        self.assertEqual(f.GetWidth(f),900);self.assertEqual(f.GetHeight(f),560)
+        self.assertLess(f.moduleBar.GetWidth(f.moduleBar),f.GetWidth(f))
+        self.assertEqual(f.body.GetWidth(f.body),700)
         self.assertIsNone(f.GetScript(f,'OnUpdate'))
-        self.assertEqual(f.navScroll.anchors['TOPLEFT'][1],'TOPLEFT');self.assertEqual(f.navScroll.anchors['BOTTOMLEFT'][1],'BOTTOMLEFT')
+        self.assertEqual(f.scroll.anchors['TOPLEFT'][1],'TOPLEFT');self.assertEqual(f.scroll.anchors['BOTTOMRIGHT'][1],'BOTTOMRIGHT')
         f.SetSize(f,930,640);self.r.LayoutWindow(self.r,True)
-        self.assertEqual(self.r.db.window.width,930);self.assertEqual(f.body.GetWidth(f.body),666)
+        self.assertEqual(self.r.db.window.width,930);self.assertEqual(f.body.GetWidth(f.body),730)
         self.assertIsNone(f.GetScript(f,'OnUpdate'));self.assertEqual(len(self.h.lua.globals().sent),0)
 
     def test_player_gm_view_changes_menus_without_creating_rights_or_requests(self):
         self.r.Open(self.r,'overview');f=self.r.window
-        self.assertFalse(f.navigation['items'].IsShown(f.navigation['items']));self.assertTrue(f.navigation.playerbots.IsShown(f.navigation.playerbots))
-        gm=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,'view_gm'))
-        gm.callback();self.assertTrue(self.r.db.gmView);self.assertTrue(f.navigation.catalog.IsShown(f.navigation.catalog))
+        self.assertFalse(f.moduleButtons.gm.IsShown(f.moduleButtons.gm));self.assertTrue(f.moduleButtons.bots.IsShown(f.moduleButtons.bots))
+        self.assertEqual(f.gmCheck.check.kind,'CheckButton');self.assertFalse(f.gmCheck.check.GetChecked(f.gmCheck.check))
+        f.gmCheck.check.SetChecked(f.gmCheck.check,True);f.gmCheck.check.GetScript(f.gmCheck.check,'OnClick')()
+        self.assertTrue(self.r.db.gmView);self.assertTrue(f.moduleButtons.gm.IsShown(f.moduleButtons.gm))
+        self.r.Navigate(self.r,'gm','items');f.gmCheck.GetScript(f.gmCheck,'OnMouseDown')(f.gmCheck,'LeftButton')
+        self.assertFalse(self.r.db.gmView);self.assertEqual(self.r.uiModule,'bots');self.assertFalse(f.moduleButtons.ff.IsShown(f.moduleButtons.ff))
         self.assertEqual(self.r.modules.gm.authority,'unknown');self.assertEqual(len(self.h.lua.globals().sent),0)
 
     def test_all_bot_subviews_are_reachable_and_drafts_survive_switching(self):
         self.r.Open(self.r,'playerbots');draft=self.r.runtime.drafts.playerbots;draft.strategy='frost'
         views=['roster','team','advanced','invite','world','control']
         for view in views:
-            chooser=next(w for _,w in self.r.Widgets.active.items() if w.kind=='select' and any(v[1]==view for _,v in w.options.items()))
-            chooser.callback(view);self.assertEqual(draft.panel,view);self.assertEqual(draft.strategy,'frost')
+            self.r.Navigate(self.r,'bots',view);self.assertEqual(draft.panel,view);self.assertEqual(draft.strategy,'frost')
         self.assertEqual(len(self.h.lua.globals().sent),0)
         self.assertLess(len(self.h.lua.globals().frames),250)
 
@@ -46,9 +48,9 @@ class UILayoutTests(unittest.TestCase):
         self.r.Open(self.r,'items');f=self.r.window
         edit=f.name.edit;edit.SetFocus(edit);self.assertAlmostEqual(edit.backdrop.border[1],118/255)
         self.r.db.language='enUS';self.r.Render(self.r)
-        self.assertEqual(f.name.label.GetText(f.name.label),'Character name')
-        self.assertEqual(f.probeControl.GetText(f.probeControl),self.r.Text(self.r,'check'))
-        self.assertEqual(f.navigation.playerbots.tooltip,self.r.Text(self.r,'playerbots'))
+        self.assertEqual(f.gmCheck.label.GetText(f.gmCheck.label),'GM mode')
+        self.assertEqual(f.useControl.GetText(f.useControl),self.r.Text(self.r,'selected'))
+        self.assertEqual(f.navigation['items'].tooltip,self.r.Text(self.r,'items'))
         f.Hide(f);self.assertFalse(edit.HasFocus(edit));self.assertAlmostEqual(edit.backdrop.border[1],.2)
 
     def test_resize_debounces_once_and_defers_combat_reflow(self):
@@ -89,7 +91,8 @@ class UILayoutTests(unittest.TestCase):
             if w.kind=='select':
                 text=self.h.lua.globals()[w.menu.GetName(w.menu)+'Text'];self.assertEqual(text.font[2],20)
         self.assertEqual(self.r.window.name.edit.font[2],20)
-        self.assertGreaterEqual(self.r.window.name.GetHeight(self.r.window.name),56)
+        self.assertEqual(self.r.window.name.GetHeight(self.r.window.name),31)
+        self.assertTrue(self.r.window.name.inline)
 
 
 if __name__=='__main__':unittest.main()

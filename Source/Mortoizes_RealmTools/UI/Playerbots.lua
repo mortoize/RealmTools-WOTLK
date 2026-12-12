@@ -1,148 +1,109 @@
 local _,ns=...
 local RT=ns.RT;local W=RT.Widgets;local PB=RT.modules.playerbots
-local function anchor(frame,parent,x,y) frame:SetPoint("TOPLEFT",parent,"TOPLEFT",x,y);return frame end
+function RT:BotScope(d)
+ if d.botScope=="selected" then
+  local names={};local selection=self.runtime.botSelection or {}
+  for _,saved in pairs(selection) do
+   local unit=PB:UnitByName(saved.name,false)
+   if saved.identity~=self:Identity() or not unit or unit.guid~=saved.guid or unit.class~=saved.class then return nil,"bot_unit_unknown" end
+   names[#names+1]=saved.name
+  end
+  table.sort(names);if #names==0 then return nil,"r7_choose_bot" end;return names
+ end
+ if d.botScope~="group" and d.botScope~="class" then return {self.window.name.edit:GetText()} end
+ local group,err=PB:GroupSnapshot();if not group then return nil,err end;local names={}
+ for _,row in ipairs(group.rows) do if PB.roster and PB.roster[row.name] and row.guid~=UnitGUID("player") and (d.botScope~="class" or row.class==d.class) then names[#names+1]=row.name end end
+ return names
+end
+function RT:DispatchSelectedBots(id)
+ local names,err=self:BotScope({botScope="selected"});if not names then self:ShowError(err);return end
+ local plan,errorCode=PB:PrepareControls(names,id);if not plan then self:ShowError(errorCode);return end
+ if id=="follow" or id=="stay" or id=="flee" then local run,e=PB:RunControls(plan);if not run then self:ShowError(e) end
+ else self:ReviewLocal(self:Text("bot_control_review").."\n\n"..table.concat(names,", ").."\n"..plan.command..(plan.target and "\nTarget: "..tostring(plan.targetName or "?") or ""),function() local run,e=PB:RunControls(plan);if not run then self:ShowError(e) end end) end
+ self:RefreshStatus()
+end
+function RT:UpdateBotRows()
+ local list=self.window.botList;if not list then return end
+ local d=self.runtime.drafts.playerbots;local query=self:FoldSearch(d.botQuery or "");local filtered={}
+ for _,record in ipairs(list.records) do if self:FoldSearch(record.name.." "..(PB.classNames[record.class] or "")):find(query,1,true) then filtered[#filtered+1]=record end end
+ local offset=tonumber(d.botOffset) or 0;if offset>=#filtered then offset=0 end;d.botOffset=offset;list.filtered=filtered
+ local selected=0;for _ in pairs(self.runtime.botSelection or {}) do selected=selected+1 end
+ list.summary.text:SetText(string.format(self:Text("r7_selected_bots"),selected))
+ for i,widgets in ipairs(list.rows) do local record=filtered[offset+i]
+  if record then
+   widgets.record=record;widgets.name:SetText(record.name);widgets.name.tooltip=record.name.." · "..(PB.classNames[record.class] or "?")
+   widgets.class.text:SetText(PB.classNames[record.class].." · "..(record.active and self:Text("present") or self:Text("bot_offline")))
+   widgets.check.check:SetChecked(self.runtime.botSelection[record.guid or record.name]~=nil)
+   widgets.check.disabled=not record.active;widgets.check.check:SetChecked(record.guid and self.runtime.botSelection[record.guid]~=nil or false)
+   for _,w in ipairs({widgets.name,widgets.class,widgets.check}) do w:Show() end
+  else for _,w in ipairs({widgets.name,widgets.class,widgets.check}) do w:Hide() end;widgets.record=nil end
+ end
+ list.caption.text:SetText(#filtered>0 and (offset+1).."-"..math.min(#filtered,offset+list.limit).." / "..#filtered or self:Text("no_results"))
+ if offset==0 then list.previous:Disable() else list.previous:Enable() end
+ if offset+list.limit>=#filtered then list.nextPage:Disable() else list.nextPage:Enable() end
+ if self.RefreshBotbar then self:RefreshBotbar() end
+end
+function RT:RenderBotRoster(d)
+ self.runtime.botSelection=self.runtime.botSelection or {};d.botQuery=d.botQuery or ""
+ local s=self:Section(self:Text("roster"));local width=s:GetWidth();local row=W:RowHeight()+2
+ local records={};local group=PB:GroupSnapshot();local members={}
+ for _,m in ipairs(group and group.rows or {}) do members[m.name]=m end
+ for _,record in pairs(PB.records or {}) do
+  local unit=members[record.name]
+  if d.rosterMode=="account" or unit then records[#records+1]={name=record.name,class=record.class,guid=unit and unit.guid,active=unit and record.online and PB.rosterValid and PB.identity==self:Identity() and GetTime()-(PB.rosterAt or 0)<=30 or false} end
+ end
+ table.sort(records,function(a,b) return a.name<b.name end)
+ local mode=W:InlineSelect(s,{{"group",self:Text("bot_group")},{"account",self:Text("r7_accounts")}},d.rosterMode or "group",function(v) d.rosterMode=v;d.botOffset=0;self:Render() end,145);self:Place(mode,s,9,-W:FontSize()-14)
+ local search=W:InlineInput(s,d.botQuery,function(v) d.botQuery=v;d.botOffset=0;self:UpdateBotRows() end,math.max(100,width-275));self:Place(search,s,161,-W:FontSize()-14);search.tooltip=self:Text("r7_filter")
+ self:Place(W:Button(s,self:Text("ff_refresh"),function() local ok,err=PB:ReadRoster(function() self:RequestRender("playerbots") end);if not ok then self:ShowError(err) end end,95),s,width-104,-W:FontSize()-14)
+ local list={records=records,rows={},limit=math.min(math.max(1,#records),self:VisibleRows(150,10))};self.window.botList=list
+ local y=W:FontSize()+row+22
+ for i=1,list.limit do
+  local widgets={};list.rows[i]=widgets
+  widgets.check=W:Check(s,"",false,function(on)
+   local record=widgets.record;if not record or not record.active then self:ShowError("bot_roster_stale");return end
+   if on then self.runtime.botSelection[record.guid]={guid=record.guid,name=record.name,class=record.class,identity=self:Identity()} else self.runtime.botSelection[record.guid]=nil end
+   self:UpdateBotRows()
+  end,20);self:Place(widgets.check,s,9,-y-(i-1)*row)
+  widgets.name=W:Button(s,"",function() if widgets.record then self.window.name.edit:SetText(widgets.record.name);d.detailName=widgets.record.name;self:Navigate("bots","detail") end end,math.max(100,width*.33));widgets.name:GetFontString():SetJustifyH("LEFT");widgets.name:SetBackdropBorderColor(0,0,0,0);self:Place(widgets.name,s,35,-y-(i-1)*row)
+  widgets.class=W:Label(s,"",math.max(80,width*.55-30),W:RowHeight());self:Place(widgets.class,s,math.floor(width*.42),-y-(i-1)*row)
+ end
+ local footerY=-y-list.limit*row-3
+ list.caption=self:Place(W:Label(s,"",width-205,W:RowHeight()),s,9,footerY)
+ list.previous=self:Place(W:Button(s,self:Text("r7_previous"),function() d.botOffset=math.max(0,(d.botOffset or 0)-list.limit);self:UpdateBotRows() end,86),s,width-187,footerY)
+ list.nextPage=self:Place(W:Button(s,self:Text("r7_next"),function() d.botOffset=(d.botOffset or 0)+list.limit;self:UpdateBotRows() end,86),s,width-95,footerY)
+ local actions=self:Section("");list.summary=self:Place(W:Label(actions,"",160,W:RowHeight()),actions,0,0)
+ local x=math.max(150,actions:GetWidth()-320)
+ for _,id in ipairs({"follow","stay","flee"}) do local label=({follow="Follow",stay="Stay",flee="Flee"})[id];self:Place(W:Button(actions,label,function() self:DispatchSelectedBots(id) end,69),actions,x,0);x=x+73 end
+ self:Place(W:Button(actions,self:Text("r7_more"),function() d.botScope="selected";self:Navigate("bots","control") end,94),actions,x,0)
+ self:UpdateBotRows()
+ if not PB.rosterValid then self:Note(self:Section(self:Text("status")),1,self:Text("r7_roster_unknown")) end
+ self:Strip({{"clear",self:Text("r7_clear_selection")},{"bar",self:Text("r7_botbar")},{"add",self:Text("add_class")}},nil,function(action)
+  if action=="clear" then self.runtime.botSelection={};self:UpdateBotRows()
+  elseif action=="bar" then self:ToggleBotbar()
+  else self:Navigate("bots","recruit") end
+ end)
+end
 function RT:RenderPlayerbots()
-    local draft=self.runtime.drafts.playerbots;local options={}
-    local tabs=self:Section(self:Text("playerbots"),100)
-    local panel=self:Choice(tabs,1,1,self:Text("view"),"panel",{{"control",self:Text("bot_controls")},{"roster",self:Text("roster")},{"team",self:Text("comp_control")},{"advanced",self:Text("bot_advanced")},{"inspect","InspectData / GearLens"},{"invite",self:Text("bot_invite")},{"world",self:Text("bot_world")}},"control")
-    panel.callback=function(value) draft.panel=value;self:Render() end
-    if draft.panel=="control" or draft.panel=="advanced" then
-        local classes={};for _,c in ipairs(PB.classes) do classes[#classes+1]={c,PB.classNames[c]} end
-        self:Choice(tabs,1,2,self:Text("bot_class_scope"),"class",classes,"paladin");tabs:SetHeight(165);self.cursorY=self.cursorY+65
-    end
-    self:Control(tabs,2,1,self:Text("roster"),function()
-        local op,err=PB:ReadRoster(function() if self.window:IsShown() and self.page=="playerbots" then self:Render() end end)
-        if not op then self:ShowError(err) end
-    end)
-    if draft.panel=="team" then self:RenderTeamBuilder(draft);return end
-    if draft.panel=="inspect" then self:RenderInspectAdapter();return end
-    if draft.panel=="world" then self:RenderWorldBots();return end
-    if draft.panel~="roster" then self:RenderBotControls(draft,draft.panel);return end
-    for _,c in ipairs(PB.classes) do options[#options+1]={c,PB.classNames[c]} end
-    local s=self:Section(self:Text("playerbots"),165)
-    self:Choice(s,1,1,"Class","class",options,"paladin")
-    self:Control(s,2,1,self:Text("add_class"),function() self:Review("bots.addclass",draft) end)
-    self:Control(s,1,2,self:Text("add_name"),function() self:Review("bots.add",{}) end)
-    self:Control(s,2,2,self:Text("remove_name"),function() self:Review("bots.remove",{}) end)
-    local roster=self:Section(self:Text("roster"),165)
-    self:Control(roster,1,1,self:Text("roster"),function()
-        local op,err=PB:ReadRoster(function() if self.window:IsShown() and self.page=="playerbots" then self:Render() end end)
-        if not op then self:ShowError(err) end
-    end)
-    self:Note(roster,2,self:Text("team_roster_note"))
-    local records={};for _,row in pairs(PB.records or {}) do records[#records+1]=row end
-    table.sort(records,function(a,b) return a.name<b.name end)
-    if #records>0 then
-        local offset=tonumber(draft.botOffset) or 0;if offset>=#records then offset=0 end
-        local list=self:Section(self:Text("roster").." ("..#records..")",math.min(10,#records-offset)*36+100)
-        for i=1,math.min(10,#records-offset) do
-            local row=records[offset+i]
-            anchor(W:Button(list,row.name.." · "..PB.classNames[row.class].." · "..(PB.rosterValid and (row.online and self:Text("present") or self:Text("bot_offline")) or self:Text("unknown")),function() self.window.name.edit:SetText(row.name) end,list:GetWidth()-28),list,14,-34-(i-1)*36)
-        end
-        local y=-40-math.min(10,#records-offset)*36;local width=(list:GetWidth()-42)/2
-        anchor(W:Button(list,"<-",function() draft.botOffset=math.max(0,offset-10);self:Render() end,width),list,14,y)
-        anchor(W:Button(list,"->",function() if offset+10<#records then draft.botOffset=offset+10;self:Render() end end,width),list,width+28,y)
-    end
+ local d=self.runtime.drafts.playerbots;local panel=d.panel or "roster"
+ if panel=="roster" then self:RenderBotRoster(d)
+ elseif panel=="team" then self:RenderTeamBuilder(d)
+ elseif panel=="inspect" then self:RenderInspectAdapter()
+ elseif panel=="world" or panel=="accounts" then self:RenderWorldBots(panel)
+ elseif panel=="recruit" then
+  local s=self:Section(self:Text("add_class"));local classes={};for _,c in ipairs(PB.classes) do classes[#classes+1]={c,PB.classNames[c]} end
+  self:Choice(s,1,1,"Class","class",classes,"paladin");self:Control(s,2,1,self:Text("add_class"),function() self:Review("bots.addclass",d) end)
+  self:Field(s,1,2,self:Text("name"),"recruitName","");self:Control(s,2,2,self:Text("add_name"),function() self:Review("bots.add",{name=d.recruitName}) end)
+  self:Control(s,2,3,self:Text("remove_name"),function() self:Review("bots.remove",{name=d.recruitName}) end)
+ else self:RenderBotControls(d,panel) end
 end
-function RT:RenderWorldBots()
-    self:Note(self:Section(self:Text("bot_world"),165),1,self:Text("bot_world_note"))
-    local routes={"playerbots rndbot","playerbots bot","playerbots account setKey","playerbots account link","playerbots account unlink","playerbots inspect","playerbots gtask","playerbots pmon","playerbots debug bg"}
-    local s=self:Section(self:Text("catalog"),65+math.ceil(#routes/2)*65)
-    for i,command in ipairs(routes) do self:Control(s,(i-1)%2+1,math.floor((i-1)/2)+1,command,function() self:OpenNative(self.Native.byCommand[command]) end) end
-end
-function RT:RenderTeamBuilder(draft)
-    local profileOptions={};for _,p in ipairs(PB.teamProfiles) do profileOptions[#profileOptions+1]={p.id,p.label} end
-    local setup=self:Section(self:Text("comp_control"),230)
-    local chooser=self:Choice(setup,1,1,self:Text("team_profile"),"profile",profileOptions,"party5")
-    chooser.callback=function(value) draft.profile=value;draft.counts=nil;draft.roles=nil;draft.size=nil;PB.teamPlan=nil;self:Render() end
-    self:Control(setup,2,1,self:Text("team_suggest"),function()
-        local counts,roles,size=PB:DefaultRecipe(draft.profile,draft.memberRoles)
-        if not counts then self:ShowError(roles);return end
-        draft.counts=counts;draft.roles=roles;draft.size=size;PB.teamPlan=nil;self:Render()
-    end)
-    self:Note(setup,2,self:Text("team_note"))
-    self:Note(setup,3,self:Text("team_preserve"))
-    if self.db.teamRecovery then
-        local recovery=self:Section(self:Text("team_recovery_required"),165)
-        self:Control(recovery,1,1,self:Text("team_readback"),function() local op,errorCode=PB:RecoverTeam();if not op then self:ShowError(errorCode) end end)
-        self:Control(recovery,2,1,self:Text("team_forget"),function() self:ReviewLocal(self:Text("team_forget_warning"),function() PB:ForgetTeamRecovery();self:Render() end) end)
-        self:Note(recovery,2,self:Text("team_forget_warning"))
-    end
-    local group,err=PB:GroupSnapshot()
-    draft.memberRoles=draft.memberRoles or {}
-    if not group then self:Note(self:Section(self:Text("roster"),100),1,self:Text(err));return end
-    local members=self:Section(self:Text("team_existing").." ("..#group.rows..")",75+math.ceil(#group.rows/2)*65)
-    for i,member in ipairs(group.rows) do
-        local choices={{"unknown",self:Text("unknown")}}
-        for _,role in ipairs({"tank","healer","dps"}) do if PB.teamSpecs[member.class][role] then choices[#choices+1]={role,role=="tank" and "Tank" or role=="healer" and "Healer" or "DPS"} end end
-        local width=(members:GetWidth()-42)/2
-        anchor(W:Select(members,member.name.." · "..PB.classNames[member.class],choices,draft.memberRoles[member.guid] or "unknown",function(value)
-            draft.memberRoles[member.guid]=value;PB.teamPlan=nil
-        end,width),members,14+((i-1)%2)*(width+14),-32-math.floor((i-1)/2)*65)
-    end
-    if not draft.counts then return end
-    local preparation=self:Section(self:Text("team_preparation"),230)
-    local function preference(control,key) control.callback=function(value) draft[key]=value;PB.teamPlan=nil end end
-    preference(self:Choice(preparation,1,1,self:Text("mode"),"teamFF",{{false,self:Text("team_preserve_mode")},{true,self:Text("team_ff_mode")}},false),"teamFF")
-    preference(self:Choice(preparation,2,1,"Level","teamLevel",{{60,"60"},{70,"70"},{80,"80"}},80),"teamLevel")
-    preference(self:Choice(preparation,1,2,self:Text("gear_profile"),"teamGear",{{"normal","Normal"},{"heroic","Heroic"},{"pre-raid","Pre-raid"}},"pre-raid"),"teamGear")
-    self:Note(preparation,3,self:Text("team_ff_note"))
-    local recipe=self:Section(self:Text("team_classes"),425)
-    for i,class in ipairs(PB.classes) do
-        local width=(recipe:GetWidth()-42)/2
-        anchor(W:Input(recipe,PB.classNames[class],draft.counts[class] or 0,function(value) draft.counts[class]=value;PB.teamPlan=nil end,width),recipe,14+((i-1)%2)*(width+14),-32-math.floor((i-1)/2)*65)
-    end
-    local labels={tank="Tank",healer="Healer",dps="DPS"}
-    local roles=self:Section(self:Text("team_roles"),165)
-    for i,role in ipairs({"tank","healer","dps"}) do
-        local width=(roles:GetWidth()-56)/3
-        anchor(W:Input(roles,labels[role],draft.roles[role],function(value) draft.roles[role]=value;PB.teamPlan=nil end,width),roles,14+(i-1)*(width+14),-32)
-    end
-    self:Control(roles,1,2,self:Text("team_plan"),function()
-        local plan,errorCode=PB:PlanTeam(draft.size,draft.counts,draft.roles,draft.memberRoles,{enabled=draft.teamFF,level=draft.teamLevel,gear=draft.teamGear})
-        if not plan then self:ShowError(errorCode) else self:Render() end
-    end)
-    local plan=PB.teamPlan
-    if plan then
-        local offset=tonumber(draft.teamOffset) or 0;if offset>=#plan.slots then offset=0 end
-        local list=self:Section(self:Text("team_plan").." · "..plan.size.." · +"..plan.missing,math.min(10,#plan.slots-offset)*36+115)
-        for i=1,math.min(10,#plan.slots-offset) do
-            local slot=plan.slots[offset+i]
-            anchor(W:Button(list,(offset+i).." · "..(slot.member and slot.member.name or self:Text("team_new")).." · "..PB.classNames[slot.class].." / "..self.modules.fastforward:RoleLabel(slot.role).." / "..self.modules.fastforward:SpecLabel(slot.spec)..(slot.preparation and " · "..self:Text("ff_"..slot.preparation) or ""),function()
-                draft.teamSelected=offset+i
-                if slot.member then self.window.name.edit:SetText(slot.member.name) end
-                self:Render()
-            end,list:GetWidth()-28),list,14,-34-(i-1)*36)
-        end
-        local y=-40-math.min(10,#plan.slots-offset)*36;local width=(list:GetWidth()-42)/2
-        anchor(W:Button(list,"<-",function() draft.teamOffset=math.max(0,offset-10);self:Render() end,width),list,14,y)
-        anchor(W:Button(list,"->",function() if offset+10<#plan.slots then draft.teamOffset=offset+10;self:Render() end end,width),list,width+28,y)
-        local index=tonumber(draft.teamSelected) or 1;local selected=plan.slots[index]
-        if selected then
-            local edit=self:Section(self:Text("team_target_profile").." · "..index,165);local options={}
-            for _,token in ipairs(self.PreparationSpecs[selected.class][selected.role]) do options[#options+1]={token,self.modules.fastforward:SpecLabel(token)} end
-            local selector=anchor(W:Select(edit,PB.classNames[selected.class].." / "..selected.role,options,selected.spec,function(value)
-                local ok,errorCode=PB:SetTeamSpec(plan,index,value);if not ok then self:ShowError(errorCode) else self:Render() end
-            end,(edit:GetWidth()-42)/2),edit,14,-32)
-            self:Control(edit,2,1,self:Text("fastforward"),function()
-                if not selected.member then self:ShowError("bot_unit_unknown");return end
-                self.window.name.edit:SetText(selected.member.name);self:Open("fastforward")
-            end)
-            self:Note(edit,2,self:Text("team_profile_intent"))
-        end
-    end
-    local run=self:Section(self:Text("team_run"),390)
-    self:Control(run,1,1,self:Text("start"),function()
-        local approved=PB.teamPlan
-        if not approved then self:ShowError("team_plan_changed");return end
-        local text=self:Text("team_review").."\n\n"..self:Text("team_dm_unknown").."\n\n"..approved.size.." · +"..approved.missing..(approved.ff and "\n"..self:Text("team_ff_review").."\nLevel "..approved.ff.level.." / "..approved.ff.gear or "").."\n"
-        for _,slot in ipairs(approved.slots) do if not slot.member then text=text..PB.classNames[slot.class].." / "..slot.role.." / "..slot.spec.."; " end end
-        self:ReviewLocal(text,function() local job,errorCode=PB:StartTeam(approved);if not job then self:ShowError(errorCode) end end)
-    end)
-    self:Control(run,2,1,self:Text("stop"),function() PB:StopTeam() end)
-    self:Control(run,1,2,self:Text("team_readback"),function() local op,errorCode=PB:RecoverTeam();if not op then self:ShowError(errorCode) end end)
-    self:Control(run,2,2,self:Text("team_forget"),function()
-        self:ReviewLocal(self:Text("team_forget_warning"),function() local ok,errorCode=PB:ForgetTeamRecovery();if not ok then self:ShowError(errorCode) end end)
-    end)
-    self.window.teamSummary=anchor(W:Label(run,PB:TeamSummary(),run:GetWidth()-28,195),run,14,-175)
+function RT:RenderWorldBots(panel)
+ local d=self.runtime.drafts.playerbots
+ if panel~="accounts" then
+  local s=self:Section(self:Text("bot_world"));self:Control(s,1,1,"Who",function() local ok,err=PB:Observe(self.window.name.edit:GetText(),"who");if not ok then self:ShowError(err) end end)
+  self:Control(s,2,1,self:Text("r7_details"),function() self:Navigate("bots","detail") end)
+  self:Control(s,1,2,self:Text("bot_invite"),function() self:Navigate("bots","invite") end)
+  self:Control(s,2,2,self:Text("r7_details"),function() self:ShowDetails(self:Text("bot_world_note")) end)
+ end
+ if self.db.gmView then self:RelatedLinks({{"playerbots rndbot","Random bots"},{"playerbots bot",self:Text("r7_accounts")},{"playerbots account setKey","Account key"},{"playerbots account link","Account link"},{"playerbots account unlink","Account unlink"},{"playerbots inspect","Inspect"},{"playerbots gtask","GTask"},{"playerbots pmon","PMon"},{"playerbots debug bg","BG"}}) end
 end

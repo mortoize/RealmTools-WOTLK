@@ -42,6 +42,13 @@ def validate():
         if re.search('[\u2190-\u21ff\u27f0-\u27ff\u2900-\u297f]',raw.decode('utf-8')):raise ValueError('runtime Unicode arrow')
         payload['Mortoizes_RealmTools/'+relative]=raw
     payload['Mortoizes_RealmTools/LICENSE']=(ROOT/'LICENSE').read_bytes()
+    for relative in release.get('assets',[]):
+        path=source/relative
+        if not relative.endswith('.tga') or not path.resolve().is_relative_to(source.resolve()) or not path.is_file():raise ValueError('invalid asset path')
+        raw=path.read_bytes()
+        if len(raw)>262144:raise ValueError('asset size limit')
+        name='Mortoizes_RealmTools/'+relative
+        expected_mapping[name]='Source/Mortoizes_RealmTools/'+relative;payload[name]=raw
     if release['files']!=expected_mapping:raise ValueError('explicit runtime mapping drift')
     policy=read('publication-manifest.json')
     for path in ROOT.rglob('*'):

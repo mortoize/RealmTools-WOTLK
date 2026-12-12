@@ -31,11 +31,11 @@ function G:Capture()
         RT:SetEvidence(snapshot.module,true,"gossip")
         if snapshot.module=="dungeonmaster" then RT.modules.dungeonmaster:ObserveGossip(snapshot) end
     end
-    if RT.window and RT.window:IsShown() and (RT.page=="dungeonmaster" or RT.page=="instancetools") then RT:Render() end
+    if RT.window and RT.window:IsShown() and (RT.page=="dungeonmaster" or RT.page=="instancetools") then RT:RequestRender() end
 end
 function G:Close()
     self.epoch=self.epoch+1;self.open=false;self.snapshot=nil
-    if RT.window and RT.window:IsShown() and (RT.page=="dungeonmaster" or RT.page=="instancetools") then RT:Render() end
+    if RT.window and RT.window:IsShown() and (RT.page=="dungeonmaster" or RT.page=="instancetools") then RT:RequestRender() end
 end
 function G:Select(snapshot,index)
     if RT.readOnly then return nil,"readonly" end
