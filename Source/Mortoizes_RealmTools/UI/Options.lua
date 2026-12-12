@@ -60,7 +60,7 @@ function RT:InstallOptions()
         end
         local function text(key) return self:Text(key) end
         local moduleArgs={note={type="description",name=text("probe_note"),order=1}}
-        for i,id in ipairs({"playerbots","fastforward","dungeonmaster"}) do
+        for i,id in ipairs({"playerbots","fastforward","dungeonmaster","instancetools","treasure"}) do
             local moduleID=id
             moduleArgs[id]={type="toggle",name=function() return text(moduleID)..": "..text(self.modules[moduleID].presence) end,order=i+1,
                 disabled=function() return self.readOnly end,

@@ -2,23 +2,47 @@
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dRealm Tools|r
 ## Notes: Modular GM, Playerbots, FastForward and Dungeon Master tools for original WotLK.
 ## Author: Mortoize
-## Version: 0.1.0-alpha2
+## Version: 0.2.0-alpha1
 ## Dependencies: ElvUI
+## OptionalDeps: Mortoizes_RaidCooldowns, ElvUI_InspectData
 ## SavedVariablesPerCharacter: MortoizesRealmToolsDB
 
 Core\Bootstrap.lua
 Locales\Messages.lua
+Locales\Bots.lua
+Locales\Native.lua
+Locales\Workflows.lua
 Core\Validation.lua
+Core\Parameters.lua
 Core\JSON.lua
 Transport\AzerothCore.lua
 Core\Actions.lua
 Data\Catalog.lua
+Data\PreparationSpecs.lua
+Data\ProfessionRanks.lua
+Data\NativeForms.lua
 Modules\GM.lua
+Modules\NativeForms.lua
 Modules\DungeonMaster.lua
+Modules\Gossip.lua
 Modules\Playerbots.lua
+Modules\TeamBuilder.lua
+Modules\BotControls.lua
+Modules\InspectAdapter.lua
+Modules\Invitations.lua
 Modules\FastForward.lua
 Modules\FastForwardJobs.lua
+Modules\FastForwardPlan.lua
+Modules\TeamPreparation.lua
 UI\Widgets.lua
+UI\PrivateResult.lua
+UI\NativeForms.lua
+UI\BotControls.lua
+UI\Playerbots.lua
+UI\ServerModules.lua
+UI\InspectAdapter.lua
+UI\FastForwardPlan.lua
+UI\Overview.lua
 UI\Window.lua
 UI\Options.lua
 Help\Manual.lua

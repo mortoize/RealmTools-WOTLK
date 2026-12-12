@@ -2,34 +2,45 @@
 
 # Mortoize's Realm Tools
 
-One modular ElvUI addon for original **WotLK 3.3.5a / build 12340**. Development **0.1.0-alpha2**: implementation milestone 2. Full GM coverage, automatic team building and native game acceptance remain unfinished.
+[![CI](https://github.com/mortoize/RealmTools-WOTLK/actions/workflows/ci.yml/badge.svg)](https://github.com/mortoize/RealmTools-WOTLK/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/mortoize/RealmTools-WOTLK?include_prereleases&label=release)](https://github.com/mortoize/RealmTools-WOTLK/releases)
+![WotLK](https://img.shields.io/badge/WotLK-3.3.5a%20%2F%2012340-blue)
+[![Manuals](https://img.shields.io/badge/manuals-10%20languages-d7b56d)](docs/README.md)
+[![Issues](https://img.shields.io/github/issues/mortoize/RealmTools-WOTLK)](https://github.com/mortoize/RealmTools-WOTLK/issues)
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-ffdd00)](https://buymeacoffee.com/mortoize)
 
-The current implementation contains 39 reviewed actions, a single-flight AzerothCore transport, target checks, a pooled native ElvUI window, server-module discovery and integrated help. The full command index contains 665 core and 43 module registrations; indexed commands without reviewed forms cannot execute.
+One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.2.0-alpha1** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
 
-| Area | Implemented in alpha2 |
+| Area | Available tools |
 |---|---|
-| GM | Manual Item lookup and ID/link input, give/remove; Level setter/delta; free Talent pool/reset; Profession Skill/max/all-ranks-and-recipes; self all-crafts; money delta with cap guards; revive/appear/summon/pinfo |
-| Dungeon Master | All 12 reviewed native command routes, including own in/out, separate whole-run leave and named GM travel |
-| Playerbots | Native roster, add/remove by name, addclass dropdown, explicit fresh-roster bot whispers; Party 5 / Raid 10 / Raid 25 local role preview |
-| FastForward | Profiles, paired server role/Spec choices, verified existing-character preview and Apply; account input and Class dropdown for new-character reservation; persistent request IDs, manual Status, Cancel and local Forget |
-| UI/help | Native ElvUI skins/profile fonts, gold sections, blue input focus/native caret; HU/EN operating text; ten-language manual in ElvUI configuration |
+| GM | **709 reviewed native routes**: 665 Core + 44 module registrations, categorized search, typed forms, favorites and native help. Dedicated Item search/give/remove, Level/Talent, profession rank/current/max/recipes and guarded money workflows. |
+| Playerbots | Native roster and controls, existing/world-bot observations, linked-account and random-bot administration, editable **Party 5 / Raid 10 / Raid 25** composition and serial Class recruitment. Optional FastForward prepares only newly recruited bots. |
+| FastForward | Existing character name input; new-character account input and **Class dropdown**. Server role/Spec pairs, structured gear/Talent/cap preview, Apply, first-login reservation, Status, Cancel and reload recovery. |
+| Dungeon Master | All **13** reviewed commands, player in/out/leave, named GM travel, gear/session inspection and global status. The live NPC menu handles player expedition creation, difficulty, statistics and actual available choices. |
+| Other modules | Treasure's five real commands; live Instance Reset / VoA NPC menus with native prices and limits. Modules without a client-accessible operation get no invented API. |
+| Integrations | Optional **InspectData API 3** observations and inspect-queue handoff, separate native **GearLens GS/GLS**, optional **RaidCooldowns** invitation ownership. |
+| UI | Player/GM views, resizeable scrolling window, profile fonts, gold sections, blue native input focus, history, private reply view and ten-language help. Operating UI: Hungarian/English; other choices retain English controls and the selected-language manual. |
 
-Install the `Mortoizes_RealmTools` folder from the installer ZIP next to **ElvUI** under `Interface/AddOns`. The repository source archive is a developer checkout. This task does not install into a game client or alter WTF.
+Download the **installer ZIP** from [Releases](https://github.com/mortoize/RealmTools-WOTLK/releases), then place `Mortoizes_RealmTools` next to **ElvUI** in `Interface/AddOns`. The repository source ZIP is for development. Restart the client after installing new TOC files. A compatible native AzerothCore addon command channel is required; server permissions remain authoritative.
 
-1. `/mrealm` opens the window without server requests.
-2. Press **Check server modules / Szervermodulok ellenőrzése**. Detection is read-only and manual.
-3. Enter a real character name. Selected-target actions additionally require that player to be selected natively.
-4. Search or choose an action, review mutations, then send. A transport completion is not proof of the game result.
-5. `/mrealm help` opens the embedded ElvUI help. Full server responses have their own ElvUI configuration page. `/mrealm stop` cancels unsent work only.
+1. `/mrealm` opens Overview without sending requests.
+2. Press **Check server modules / Szervermodulok ellenőrzése**. Denied or missing evidence stays unknown.
+3. Choose player or GM view, enter the character name, and use **Selected** when an action requires the native selection.
+4. Choose a module or search a GM task. Read its scope, review changes and check the returned result.
+5. `/mrealm help` opens the ElvUI manual. `/mrealm history` shows the last 100 action states; `/mrealm stop` stops unsent work.
 
-Other entries: `/mrealm gm`, `/mrealm bots`, `/mrealm ff`, `/mrealm dm`, `/mrealm check`. Server permissions remain authoritative. Failed/denied detection remains unknown. No fake live roster, zero balance, Spec, run or empty-list result is inferred.
+Shortcuts: `/mrealm gm`, `bots`, `ff`, `dm`, `instances`, `treasure`, `modules`, `check`. Opening a page, selecting a result or preparing a composition never recruits, teaches or teleports by itself.
 
-FastForward Apply requires a matching preview at most 30 seconds old. Reservations require native Administrator permission and wait for the first login of a new character of the chosen Class on the entered account; you create the character yourself. There is no full equipment preview before that login. Accepted/queued/reserved is not completed. The server rebuilds the plan at Apply: changed returned hashes are warnings after acceptance, not rollback or atomic preconditions. Request IDs and profile metadata survive reload; account names, commands and full responses stay in RAM. Check Status manually after a timeout; no mutation is retried automatically. Cancel requires a freshly observed queued/reserved job. Forget only removes the local record. Tracking is capped at 32 records with no silent eviction.
+FastForward requires a matching preview at most **30 seconds** old and current server Spec choices. New-character reservation waits for the first matching new character's login; **you create that character**. There is no complete gear preview before binding. Apply rebuilds the plan on the server: a changed returned hash is reported after acceptance and is not an atomic precondition or rollback. Cap checks do not prove bot AI or encounter readiness.
 
-Tracking is written to this addon's SavedVariables table before sending, then saved by WoW during its normal reload/logout cycle. A client crash before that save can lose the local record; the addon cannot force a disk flush. Keep the shown request ID for recovery when needed.
+Team building includes existing humans and bots, preserves existing builds and equipment, and waits for native group membership plus fresh roster evidence after each Class request. Six role presets and editable quotas/Specs are starting points, not universally optimal raid compositions. A known active Dungeon Master run blocks the builder even after temporary exit. Native travel, loot and session rules still apply.
 
-**Known boundaries:** automatic Class-based team building, shared inspect/score/MRC handoff, the remaining GM forms, NPC gossip adapters and other module UIs are later milestones. Group previews preserve unknown roles. Money grants to other players and the known native cap defect are blocked. Only selected self grants strictly below the cap are allowed in this alpha. These limits are implementation status, not removals from the accepted plan.
+After a timeout, use **Status** or team recovery; mutations are never retried automatically. Cancel needs a recently observed queued/reserved FF job. Forget removes only local tracking. At most **32** FF records are retained, without silent eviction. WoW saves these records during normal reload/logout; a crash before saving can lose recovery data. Stop cannot undo a sent command or accepted server job.
 
-[Manuals](docs/README.md) · [Implementation status](Planning/IMPLEMENTATION_STATUS.md) · [Testing](TESTING.md) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Buy me a coffee](https://buymeacoffee.com/mortoize)
+**Native boundaries:** direct money grants to other players and unsafe self-cap boundaries are blocked because of the reviewed server defect; use the money-mail form. Legacy FF `prep`/`prepfor` are disabled by the server; use preview/apply/reserve. NPC controls require the actual open conversation. Bot whisper replies lack request IDs and remain partial observations. InspectData, GearLens and RaidCooldowns keep their native responsibilities; no parallel inspect, score calculation, implicit invite takeover or foreign SavedVariables writes occur.
 
-Offline tests execute actual Lua 5.1 and two skin helpers from a hash-verified ElvUI installer against modelled client primitives. Native client, combat, font/caret, actual server response and performance acceptance remain pending. No measured native FPS/CPU claim is made.
+Sensitive fields are masked and cleared on navigation/send. Private responses are hidden until revealed, expire after 60 seconds or close, and are excluded from normal history/export. Commands and full responses stay in RAM.
+
+[Manuals](docs/README.md) · [Implementation and acceptance](Planning/IMPLEMENTATION_STATUS.md) · [Testing](TESTING.md) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md)
+
+Offline verification executes actual Lua 5.1 and reviewed ElvUI, RaidCooldowns and InspectData installer code against modelled client primitives, then repeats against the packaged addon. **Native client loading, server/RBAC outcomes, combat, font/caret and measured CPU/frame/heap/latency acceptance remain separate.** No native FPS/CPU claim is made.

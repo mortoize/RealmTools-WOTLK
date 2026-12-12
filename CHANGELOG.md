@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0-alpha1
+
+Implemented the full reviewed native surface: 709 typed routes, categorized task search/favorites, dedicated profession ranks (88 verified spells), native privacy handling and related GM workflows. Added serial Party/Raid Class recruitment with reload recovery, template role/Spec preservation, bot observations/controls, world/account tools and explicit native invitation ownership. Added optional new-bot-only FastForward preparation, structured gear/Talent/cap previews, Dungeon Master NPC/global/GM views and the new dm gear route, Treasure and live Instance Tools menus. Added the optional InspectData API3 read-only/queue adapter with separate native GS/GLS. Reworked the window into bounded player/GM and bot subviews, resizing/reflow, history and ten current manuals. Native game/performance acceptance remains separate; known server money and legacy FF boundaries remain explicit.
+
 ## 0.1.0-alpha2
 
 Implemented FastForward Apply and new-character reservation with an account text field and Class dropdown. Added strict bounded JSON parsing, fresh matching preview checks, before-send request-ID tracking, manual Status/Cancel, reload recovery and explicit local Forget. The server remains authoritative; changed plans are warnings after acceptance. No automatic retries or background polling. Updated all ten manuals. Complete GM/Playerbots coverage and native acceptance remain pending.

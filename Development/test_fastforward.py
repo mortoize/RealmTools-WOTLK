@@ -63,6 +63,33 @@ class FastForwardTests(unittest.TestCase):
                 self.specs();self.dispatch('ff.preview',**self.args);self.h.reply(native_job(**changes))
                 self.assertIsNone(self.r.runtime.ffPreview)
 
+    def test_preview_rejects_duplicate_slots_talents_excess_points_and_invalid_enhancement_shape(self):
+        invalid=[dict(items=[dict(slot=0,item=123),dict(slot=0,item=456)]),
+                 dict(talents=[dict(talent=1449,rank=5),dict(talent=1449,rank=4)]),
+                 dict(talents=[dict(talent=i+1,rank=5) for i in range(15)]),
+                 dict(items=[dict(slot=0,item='123')]),dict(enhancements=[dict(slot=0)]),dict(stats=[])]
+        for change in invalid:
+            with self.subTest(change=change):
+                self.specs();self.dispatch('ff.preview',**self.args);self.h.reply(native_job(**change));self.assertIsNone(self.r.runtime.ffPreview)
+
+    def test_apply_review_contains_native_caps_profile_and_planned_equipment_without_claiming_ai_readiness(self):
+        self.preview(stats=dict(hit=12.25,hitTarget=17,expertise=0,expertiseTarget=0,defense=400,defenseTarget=400))
+        op=self.prepare('ff.apply',**self.args)
+        self.assertIn('paladin.holy',op.reviewText);self.assertIn('12.25 / 17.00',op.reviewText);self.assertIn('12345',op.reviewText)
+        self.assertIn(self.r.Text(self.r,'ff_plan_change_warning'),op.reviewText)
+        self.r.Open(self.r,'fastforward');draft=self.r.runtime.drafts.fastforward;draft.build='heal/holy';self.r.Render(self.r)
+        labels=[w.text.GetText(w.text) for _,w in self.r.Widgets.active.items() if w.kind=='label']
+        self.assertTrue(any('12345' in text for text in labels));self.assertTrue(any('Talent 1449 / 5' in text for text in labels))
+        self.assertEqual(len(self.h.lua.globals().sent),2)
+
+    def test_visible_preview_clock_expires_without_sending_or_rebuilding_and_releases_on_navigation(self):
+        self.preview();self.r.Open(self.r,'fastforward');self.r.runtime.drafts.fastforward.build='heal/holy';self.r.Render(self.r)
+        clock=next(w for _,w in self.r.Widgets.active.items() if w.GetScript(w,'OnUpdate'))
+        frame_count=len(self.h.lua.globals().frames);self.h.lua.globals().clock=31.1;clock.GetScript(clock,'OnUpdate')(clock)
+        labels=[w.text.GetText(w.text) for _,w in self.r.Widgets.active.items() if w.kind=='label']
+        self.assertIn(self.r.Text(self.r,'ff_preview_required'),labels);self.assertEqual(len(self.h.lua.globals().frames),frame_count)
+        self.assertEqual(len(self.h.lua.globals().sent),2);self.r.Render(self.r,'items');self.assertIsNone(clock.GetScript(clock,'OnUpdate'))
+
     def test_preview_age_profile_and_identity_are_rechecked_before_send(self):
         self.preview();self.h.lua.globals().clock=30
         self.assertIsNotNone(self.prepare('ff.apply',**self.args))

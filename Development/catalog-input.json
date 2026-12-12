@@ -3540,6 +3540,11 @@
       "command": "wp show",
       "core": true,
       "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wp show"
+    },
+    {
+      "command": "dm gear",
+      "core": false,
+      "planned_ui_route": "Modulok / dm gear"
     }
   ]
 }

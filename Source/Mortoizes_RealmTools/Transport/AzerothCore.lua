@@ -12,11 +12,18 @@ end
 
 function B:Finish(state)
     local op=self.active;if not op then return end
-    self.active=nil;op.state=state;RT.runtime.lastOperation=op
+    self.active=nil;op.state=state
+    if RT.modules.dungeonmaster.ObserveOperation then RT.modules.dungeonmaster:ObserveOperation(op) end
+    if op.state=="handler_complete" and (op.command or ""):match("^treasure ") then RT:SetEvidence("treasure",true,op.state) end
+    RT.runtime.lastOperation=op.sensitive and {action=op.action,feature=op.feature,state=state,lines={},command="<hidden>",sensitive=true} or op
     RT:Record(op,state)
     if op.callback then
         local ok,err=pcall(op.callback,op)
         if not ok then RT:Print(tostring(err)) end
+    end
+    if op.sensitive then
+        if not op.suppressSensitivePopup and RT.ShowSensitiveResult then RT:ShowSensitiveResult(op) end
+        op.lines={};op.bytes=0;op.command="<hidden>";op.reviewText="<hidden>"
     end
     self:Pump();self:Wake()
 end
@@ -49,6 +56,7 @@ function B:Pump()
         if not called or not ok then self:Finish(called and (reason or "preflight_failed") or "preflight_failed");return end
     end
     local ok=pcall(SendAddonMessage,self.prefix,(op.ping and "p" or "i")..op.counter..op.command,"WHISPER",UnitName("player"))
+    if op.sensitive then op.command="<hidden>" end
     if not ok then self:Finish("send_failed") end
 end
 
@@ -80,9 +88,18 @@ function B:Tick()
 end
 
 function B:Stop()
+    if RT.modules.playerbots.StopTeam then RT.modules.playerbots:StopTeam() end
+    if RT.modules.playerbots.StopControls then RT.modules.playerbots:StopControls() end
+    if RT.modules.playerbots.StopInvites then RT.modules.playerbots:StopInvites() end
     local queue=self.queue;self.queue={}
-    for _,op in ipairs(queue) do op.state="cancelled";RT:Record(op,"cancelled") end
+    for _,op in ipairs(queue) do op.state="cancelled";if op.sensitive then op.command="<hidden>";op.reviewText="<hidden>" end;RT:Record(op,"cancelled") end
     self:Wake();RT:Changed()
+end
+function B:CancelQueued(operation)
+    for i,op in ipairs(self.queue) do if op==operation then
+        table.remove(self.queue,i);op.state="cancelled";if op.sensitive then op.command="<hidden>";op.reviewText="<hidden>" end;RT:Record(op,"cancelled");self:Wake();return true
+    end end
+    return false
 end
 
 function B:Reset()

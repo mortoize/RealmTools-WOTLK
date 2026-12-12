@@ -271,7 +271,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(result[1],'already_submitted');self.assertEqual(len(self.h.lua.globals().sent),1)
 
     def test_full_catalog_index_does_not_execute_unreviewed_commands(self):
-        self.assertEqual(len(self.r.Catalog),708)
+        self.assertEqual(len(self.r.Catalog),709)
         self.assertEqual(sum(bool(row.core) for _,row in self.r.Catalog.items()),665)
         self.error('server.shutdown','unreviewed')
 
@@ -327,7 +327,7 @@ class RuntimeTests(unittest.TestCase):
 
     def test_manual_locales_and_search_describe_shipped_scope(self):
         self.r.db.language='huHU';text=self.r.Manual(self.r,'ff','')
-        self.assertIn('alpha2',text);self.assertIn('foglalás',text);self.assertNotIn('nem végrehajtható',text)
+        self.assertIn('0.2.0-alpha1',text);self.assertIn('foglalás',text);self.assertNotIn('nem végrehajtható',text)
         self.r.db.language='deDE';self.assertIn('WotLK',self.r.Manual(self.r,'start',''))
         self.r.db.language='huHU';self.assertIn('Talent',self.r.Manual(self.r,'start','Talent'))
 

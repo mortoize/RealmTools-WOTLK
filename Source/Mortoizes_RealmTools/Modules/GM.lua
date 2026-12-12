@@ -2,7 +2,7 @@ local _,ns=...
 local RT=ns.RT
 local V=RT.Validate
 local GM={};RT:RegisterModule("gm",GM)
-GM.professions={{171,"Alchemy"},{164,"Blacksmithing"},{333,"Enchanting"},{202,"Engineering"},{182,"Herbalism"},{773,"Inscription"},{755,"Jewelcrafting"},{165,"Leatherworking"},{186,"Mining"},{393,"Skinning"},{197,"Tailoring"},{185,"Cooking"},{129,"First Aid"},{356,"Fishing"}}
+GM.professions={{171,"Alchemy"},{164,"Blacksmithing"},{333,"Enchanting"},{202,"Engineering"},{182,"Herbalism"},{773,"Inscription"},{755,"Jewelcrafting"},{165,"Leatherworking"},{186,"Mining"},{393,"Skinning"},{197,"Tailoring"},{185,"Cooking"},{129,"First Aid"},{356,"Fishing"},{762,"Riding"}}
 
 local function named(a) return RT:CaptureTarget("named",a.name) end
 local function selected(a) return RT:CaptureTarget("selected",a.name) end
@@ -50,11 +50,18 @@ end)
 register("recipes",true,function(a)
     local target,err=selected(a);if not target then return nil,err end
     for _,p in ipairs(GM.professions) do
-        if p[1]==tonumber(a.skill) then return "learn all recipes "..p[2],target end
+        if p[1]~=762 and p[1]==tonumber(a.skill) then return "learn all recipes "..p[2],target end
     end
     return nil,"invalid_profession"
 end)
 register("crafts",true,function() return "learn all crafts",RT:CaptureTarget("self") end)
+register("profession_rank",true,function(a)
+    local target,err=selected(a);if not target then return nil,err end
+    local skill=V.Integer(a.skill,1,65535);local step=V.Integer(a.rank,1,6)
+    local rank=skill and step and RT.ProfessionRanks[skill] and RT.ProfessionRanks[skill][step]
+    if not rank then return nil,"invalid_profession" end
+    return "learn "..rank.spell,target,nil,{feature="profession.rank",reviewText=RT:Text("profession_rank_note").."\n\nlearn "..rank.spell.." · "..rank.label.." · "..rank.cap}
+end)
 register("maxskill",true,function(a)
     local target,err=selected(a);if not target then return nil,err end
     return "maxskill",target

@@ -1,25 +1,25 @@
 # Mortoize's Realm Tools · koKR
 
-## start
+## 시작하기
 
-Interface/AddOns에서 ElvUI 옆에 Mortoizes_RealmTools를 설치하세요. WotLK 3.3.5a 빌드 12340이 필요합니다. /mrealm을 열고 서버 모듈을 직접 확인하세요. 창을 열기만 하면 요청을 보내지 않습니다. /mrealm stop은 아직 보내지 않은 요청만 취소합니다.
+Mortoize's Realm Tools 0.2.0-alpha1은 원본 WotLK 3.3.5a/build 12340용 모듈식 ElvUI 애드온입니다. /mrealm은 요청 없이 개요를 엽니다. 서버 모듈은 수동으로 확인합니다. 플레이어/GM 보기는 메뉴만 바꾸며 권한을 부여하지 않습니다. 기존 캐릭터 이름을 입력하고 Selected로 현재 대상 이름을 복사합니다. 대상 자체는 바뀌지 않습니다. /mrealm help, /mrealm history, /mrealm stop으로 도움말, 메모리 기록, 미전송 작업 중지를 엽니다. 실제 클라이언트·성능 검증은 오프라인 테스트와 별개입니다.
 
-## gm
+## GM 작업
 
-정확한 캐릭터 이름을 입력하세요. 선택 대상 작업은 게임에서도 같은 플레이어를 선택해야 합니다. Enter나 검색 버튼으로 Item을 검색하거나 ID/링크를 입력하세요. 지급과 제거는 별개입니다. Level 설정과 증감은 다릅니다. Talent points는 남은 점수를 설정합니다. 모든 등급과 조제법 학습은 Set Skill과 다릅니다. 변경 전에 내용을 검토하세요.
+카탈로그는 Core 665개와 모듈44개, 총709개 검토된 네이티브 경로를 제공합니다. 분류·검색·즐겨찾기·형식이 정해진 입력을 사용합니다. Item 검색은 수동이며 캐시가 없어도 ID/링크를 입력할 수 있습니다. 선택 대상은 전송 전에 확인합니다. 전문 기술은 검증된88개 Spell에서 등급을 선택해 배우고 current/max를 별도로 설정합니다. 조리법, all-crafts, unlearn은 별개이며 Riding은300까지입니다. 돈은 Gold/Silver/Copper 증감입니다. 서버의 한도 버그 때문에 다른 캐릭터 직접 지급과 위험한 자기 지급은 차단되며 우편을 대신 사용합니다. 서버가 권한을 결정합니다.
 
-## bots
+## Playerbots와 팀
 
-Playerbots는 목록, 이름/Class 추가, 제거와 수동 Follow/Stay/Attack을 제공합니다. 최근 확인된 현재 그룹 봇만 whisper 대상으로 사용할 수 있습니다. Party 5, Raid 10, Raid 25 미리보기는 자신의 역할을 포함합니다. alpha2은 그룹을 자동 구성하지 않습니다.
+Playerbots는 제어·목록·팀·고급·InspectData/GearLens·초대·세계 봇/account 보기로 나뉩니다. Party 5/Raid 10/Raid 25의 편집 가능한6개 역할 틀에 기존 인원이 포함됩니다. Class 수와 역할·예정 Spec을 확인합니다. addclass는 일치하는 GUID/Class와 새 네이티브 목록을 기다립니다. 계획은 실제 전투 준비 증명이 아닙니다. 선택적 FastForward는 새 봇만 준비하고 각각 완료를 기다립니다. Stop/timeout은 변경을 재전송하지 않으며 미확정 영입은 정상 reload 후 확인할 수 있습니다. InspectData가 inspect/캐시, GearLens가 별도 GS/GLS, 선택적 RaidCooldowns가 초대를 담당합니다. 누락 시 대신 처리하지 않습니다. 일부 결과는 서버 로그에만 표시됩니다.
 
-## ff
+## FastForward
 
-FastForward alpha2는 기존 캐릭터의 Preview와 Apply, 새 캐릭터 예약, Status 및 Cancel을 지원합니다. 먼저 Specs를 조회하고 서버의 역할/Spec 조합을 선택하세요. Apply에는 30초 이내의 일치하는 Preview가 필요합니다. 새 캐릭터는 계정 이름을 입력하고 목록에서 Class를 선택한 뒤 예약합니다(Administrator 권한). 캐릭터는 직접 생성하며 첫 로그인 때 준비가 시작됩니다. 그 전에는 전체 장비 Preview가 없습니다. 서버는 Apply 수락 시 계획을 다시 계산하며 해시 변경은 수락 후 표시됩니다. 요청 ID는 UI 재시작 후에도 유지됩니다. Status는 수동 조회이며 시간 초과 시 자동 재시도하지 않습니다. Cancel은 최근 확인된 queued/reserved 작업만 가능합니다. 로컬 기록 삭제는 서버 작업을 취소하지 않습니다. 계정 이름과 전체 응답은 저장하지 않습니다.
+FastForward 0.2.0-alpha1는 기존 캐릭터의 Preview와 Apply, 새 캐릭터 예약, Status 및 Cancel을 지원합니다. 먼저 Specs를 조회하고 서버의 역할/Spec 조합을 선택하세요. Apply에는 30초 이내의 일치하는 Preview가 필요합니다. 새 캐릭터는 계정 이름을 입력하고 목록에서 Class를 선택한 뒤 예약합니다(Administrator 권한). 캐릭터는 직접 생성하며 첫 로그인 때 준비가 시작됩니다. 그 전에는 전체 장비 Preview가 없습니다. 서버는 Apply 수락 시 계획을 다시 계산하며 해시 변경은 수락 후 표시됩니다. 요청 ID는 UI 재시작 후에도 유지됩니다. Status는 수동 조회이며 시간 초과 시 자동 재시도하지 않습니다. Cancel은 최근 확인된 queued/reserved 작업만 가능합니다. 로컬 기록 삭제는 서버 작업을 취소하지 않습니다. 계정 이름과 전체 응답은 저장하지 않습니다. 구조화된 미리보기는 장비·Talents·강화·서버 cap 목표를 표시합니다. 보이는 시계가30초 유효기간을 따르며 필드 변경 시 일치하는 새 미리보기가 필요합니다. Cap은 AI 준비 증명이 아닙니다.
 
-## dm
+## Dungeon Master와 모듈
 
-Dungeon Master in/out은 현재 원정에 적용됩니다. Out은 진행을 유지합니다. Leave는 전체 진행을 종료하며 loot을 기다릴 수 있습니다. GM travel에는 온라인 캐릭터 이름이 필요합니다. Inspect/end는 Session ID가 필요합니다. 권한은 서버가 판단합니다.
+Dungeon Master는 플레이어 이동/NPC 대화와 GM 관리를 구분합니다. In/Out은 원정을 보존하고 Leave는 서버 규칙에 따라 종료를 요청합니다. 새 원정·통계는 먼저 NPC와 대화합니다. 같은 NPC GUID와 바뀌지 않은 메뉴에 대해 검토한 선택을 한 번 보냅니다. 전체 Status는 개인 진행 상태가 아닙니다. Inspect에는 sessionID, Gear에는 접속한 캐릭터 이름이 필요합니다. 관측된 활성 원정은 잠시 나간 뒤에도 팀 구성을 막습니다. 종료 후 NPC와 다시 대화합니다. Instance Tools는 열린 Reset/VoA 대화의 실제 가격·제한을 따릅니다. Treasure는 실제5개 명령을 제공합니다.
 
-## limits
+## 데이터와 복구
 
-실제 게임, 전투, 글꼴 및 성능 검증 전인 로컬 alpha입니다. handler 완료는 게임 결과를 보증하지 않습니다. Timeout은 불확실한 상태이며 자동 재시도하지 않습니다. 돈 지급은 한도 미만의 선택된 자신의 캐릭터로 제한됩니다. 조작 UI는 HU/EN이며 다른 언어는 영어로 표시됩니다. 이 애드온의 캐릭터별 설정만 저장합니다.
+제한된 네이티브 요청 하나만 활성화됩니다. 처리기 성공은 실제 효과 증명이 아니며 timeout은 자동 재시도하지 않습니다. Stop은 승인된 서버 작업을 취소하지 않습니다. 캐릭터 설정에는 즐겨찾기·창·최대32개 FF 기록·팀 복구 하나가 저장됩니다. 입력·응답·100개 기록은 RAM에만 있습니다. 비밀 입력은 가려지고 개인 응답은60초 또는 닫을 때 삭제되며 일반 내보내기에서 제외됩니다. WoW 저장 전 충돌하면 복구 정보가 사라질 수 있습니다. 오래된 inspect, 부분 응답, stat cap은 encounter 준비 증명이 아닙니다. 다른 SavedVariables와 네이티브 소유권을 보존합니다.

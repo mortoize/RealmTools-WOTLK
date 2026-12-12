@@ -1,29 +1,33 @@
-# Implementation status: milestone 2
+# Implementation and acceptance: 0.2.0-alpha1
 
-Version 0.1.0-alpha2. The accepted modular Realm Tools plan is partially implemented. The 229 planned native acceptance scenarios are not retrospectively marked passed by the offline unit tests.
+The reviewed client-accessible surfaces are implemented. The alpha label records **pending native acceptance**, not an implementation switch disabling Apply or recruitment. The historical R6 inventory contained 708 routes; the fresh source audit adds `dm gear`, for **709** current routes. The 229 planned native scenarios are not retrospectively marked passed by offline tests.
 
-| Contract | State |
+| Contract | Implementation |
 |---|---|
-| One addon / internal modules | Implemented; one root, one TOC, shared services |
-| AzerothCore single-flight transport | Implemented; bounded queue/response, strict matching, no retries, unsent stop |
-| Name versus native selection | Implemented snapshots and send-time guards; no automatic TargetUnit |
-| Full 665 + 43 index | Implemented; unreviewed execution blocked |
-| Reviewed GM actions | Item, Level/Talent, Skill/recipes and guarded money plus four basic actions |
-| Dungeon Master | Twelve native actions; player gossip/current-run dashboard remains a later milestone |
-| Playerbots | Native lifecycle commands, fresh observed bot controls and honest role preview; Class quota execution and automated group assembly pending |
-| FastForward | Structured JSON preview/Apply/reserve/Status/Cancel; fresh matching preview; account input and Class dropdown for new-character first login; bounded persistent request-ID recovery and explicit local Forget |
-| UI and help | Native ElvUI services; pooled visible controls; HU/EN operating UI; ten manuals |
-| Own storage | Schema 1, character-local settings plus ffSerial and at most 32 ABI1 ffJobs tracking records; request/job IDs, owner identity, target GUID, expected profile, timestamps/hash/state; no account names, raw commands/responses or history persisted; newer schemas preserved read-only |
-| Inter-addon ownership | No foreign SV writes, inspect, score or native invite takeover |
-| Public source structure | README, docs, policies, issue/PR templates, manifests, CI/release workflows; remote publication is separate |
-| Native game/performance acceptance | Pending; no live deployment or server mutation in this milestone |
+| Modular addon | One root/TOC, common transport, action, identity, validation, UI and help services. |
+| Native transport | One active operation, bounded queue/response/counters, strict sender/channel/identity matching, no mutation retry, unsent Stop. |
+| Full GM surface | 665 Core + 44 module registrations; typed forms or specialized routes for every entry, categorized task search/favorites/native help. Legacy parsers have reviewed subforms. |
+| Daily GM tools | Explicit Item lookup/ID/link/give/remove, Level/Talent, 88 profession rank spells with separate current/max/recipes, guarded money and native mail alternative, related tools. |
+| Playerbots | Native roster, serial Class-based Party/Raid assembly, six role presets, editable quotas/member roles/Specs, existing-member preservation, Stop/recovery, observations and fixed/structured controls. |
+| Team preparation | Explicit new-bots-only FastForward; exact native player GUID binding, preview/apply/status and native completion before the next recruit. Class, planned Spec, actual build, gear and AI readiness remain distinct. |
+| Existing/world bots | Controlled-group scope uses fresh roster/identity; visible-world `who` is read-only. Linked account/random-bot/GTask/PMon/BG tools use actual native forms; server-log-only output is labelled. |
+| FastForward | Existing character text input; account text input/Class dropdown for reservation; server role/Spec choices; gear/Talent/enhancement/cap preview, Apply/reserve/Status/Cancel/Forget and bounded persistent recovery. |
+| Dungeon Master | 13 commands, player travel/leave, live NPC creation/statistics/menu, separate GM/global/session/gear tools and own positive active-run builder guard. |
+| Other modules | Five Treasure routes; current Instance Reset/VoA NPC menu. No fake UI for server-only hooks/rules. |
+| Integrations | Optional native InspectData API3 read/inspect-queue handoff, separate native GS/GLS, optional native RaidCooldowns invite handoff. No foreign SavedVariables writes or task takeover. |
+| UI/help | Player/GM and bot subviews, pooled visible controls/lazy native groups, scrolling/resizing/geometry, profile fonts and native input hierarchy, favorites/history/private response view; ten current manuals. |
+| Own storage | Character-local schema1 settings, route-ID favorites/window, at most32FF records, one unresolved Class recruitment recovery and own positive DM hint. Full responses/drafts/history/observations are RAM-only. Newer schemas remain read-only. |
+| Public development | Source policy, license/branding, issue/PR templates, documentation, generated inputs, independent CI and verified alpha release workflow. |
 
-Next milestones preserve the original requirements:
+See [feature evidence](../docs/FEATURE_COVERAGE.md), [testing](../TESTING.md) and [manuals](../docs/README.md).
 
-1. Verify the implemented FF workflow with native server responses and actual first-login completion. The native server has no expected-plan-hash precondition; Apply rebuilds the plan. Reservations have no complete equipment preview before first login. Native acceptance remains pending.
-2. Existing bot roster detail/strategies and content-specific Class recipes; explicit InspectData/GearLens/MRC adapters before automatic group building.
-3. Profession rank catalogue and normal-rank installation without all-recipes side effects; additional GM forms until every actual in-game command is covered.
-4. Remaining world/NPC/GO/quest/ticket/account/reload forms, Treasure and Instance limit; native gossip only where actually exposed.
-5. Native 3.3.5a test sessions, target/combat/caret/layout checks, server-response fixtures and measured CPU/frame/heap/latency acceptance.
+Native constraints remain explicit:
 
-The source-derived native money cap defect is not fixed by this addon. Alpha1 blocks other-player grants and the known self boundary; normal self grants still require send-time checking. Server-side correction remains a separate change.
+- The native money-cap branch is defective. Other-player direct grants and the known self boundary are blocked; money-mail is available. The addon does not repair the server or claim atomic wallet updates.
+- Native legacy FF `prep`/`prepfor` are disabled. Apply rebuilds its plan without expected-hash compare-and-swap. A reservation has no complete gear plan before first-login binding. Accepted/queued/reserved is not completed.
+- Class recruitment is not proof of actual role, learned Spells, cooldowns, AI or encounter success. Template Specs are intent; observed native data retains its provenance and age. No universally optimal comp or unverified encounter support is advertised.
+- NPC actions require an actual unchanged, open conversation. Global DM status is not personal session status. An observed active run remains guarded after temporary exit; unobserved activity is not a negative proof.
+- Bot whisper replies lack a request ID. Unknown, stale, denied and partial data remain distinguishable; no fabricated empty roster or zero metric is used.
+- Normal WoW reload/logout persists recovery; a crash before saving can lose it. Stop cancels unsent own work and cannot roll back server effects.
+
+Native original-client loading, actual server/RBAC outcomes, first-login completion, combat/taint, font/caret/rendering and measured CPU/frame/heap/latency acceptance remain pending. The release gate therefore permits an alpha prerelease; offline source/installer and actual-peer tests do not stand in for those observations.

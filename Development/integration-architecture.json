@@ -14,7 +14,10 @@
           "dependencies": [
             "ElvUI"
           ],
-          "optional_dependencies": [],
+          "optional_dependencies": [
+            "Mortoizes_RaidCooldowns",
+            "ElvUI_InspectData"
+          ],
           "account_saved_variables": [],
           "character_saved_variables": [
             "MortoizesRealmToolsDB"
@@ -22,9 +25,9 @@
         }
       },
       "responsibility": "Moduláris, játékból elérhető GM/Playerbots/FastForward/Dungeon Master munkafolyamatok saját kezelőfelülete.",
-      "module_responsibilities": "Core: regiszter, target és saját állapot/korlátos JSON; Transport: natív AzerothCore single-flight; GM: felülvizsgált műveletek; DM: 12 natív út; PB: lifecycle/kézi kontroll/helyi terv; FF: profil/Spec/preview/apply/reserve/status/cancel és helyi recovery; UI/Help: saját ElvUI felület.",
-      "storage_semantics": "MortoizesRealmToolsDB schema1 karakterhelyi beállítások; ffSerial és legfeljebb 32 ABI1 ffJobs rekord: kérés/job ID, saját GM-identitás, cél GUID, várt profil, hash, idő és állapot. Accountnév, draft, wire-counter, nyers parancs/válasz és korlátos history csak RAM. Újabb séma változatlanul megőrzött, olvasó munkamenet.",
-      "absence_and_takeover": "ElvUI hard dependency. Nem támogatott vagy megtagadott szerveradapter ismeretlen, nem hiány. Nincs InspectData-inspect, GearLens GS/GLS vagy MRC invite átvétel, és nincs idegen SavedVariables-írás. Native PB addclass saját szerveres lifecycle; nincs kliensoldali automatikus groupépítés.",
+      "module_responsibilities": "Core: identity, fixed actions and typed native parameters; transport: native single-flight; GM:709 reviewed routes including13 DM commands, dedicated item/level/talent/profession/money workflows; PB: Class team builder, bounded observations/control and optional MRC invite handoff; FF: native profile/Spec/preview/apply/reserve/status/cancel/recovery; Gossip: current NPC-bound DM/Instance Tools; UI: lazy groups, pooled controls, player/GM views, history/favorites and ElvUI profile fonts.",
+      "storage_semantics": "MortoizesRealmToolsDB schema1 karakterhelyi beállítások; ffSerial és legfeljebb 32 ABI1 ffJobs rekord: kérés/job ID, saját GM-identitás, cél GUID, várt profil, hash, idő és állapot. Accountnév, draft, wire-counter, nyers parancs/válasz és korlátos history csak RAM. Újabb séma változatlanul megőrzött, olvasó munkamenet. M3: teamRecovery ABI1 legfeljebb25 GUID/Class baseline + saját actor/Class/méret/idő a feloldatlan addclass visszaellenőrzésére; további terv, who/strategy és invite/control sor csak korlátos RAM. M4: own favorite route-ID booleans and bounded window geometry preferences. dmActivity is only an own-identity positive run hint, cleared by a recognized native inactive DM main menu; it is not a full session mirror. Native drafts (max32) and reply/history buffers stay in RAM; sensitive fields are masked, wiped at navigation/send and omitted from ordinary history/export. Private results expire after60s or close.",
+      "absence_and_takeover": "ElvUI hard dependency. Nem támogatott vagy megtagadott szerveradapter ismeretlen, nem hiány. Nincs InspectData-inspect, GearLens GS/GLS vagy MRC invite átvétel, és nincs idegen SavedVariables-írás. Native PB addclass saját szerveres lifecycle; a szerver saját addclass/group lifecycle-ja épít; a kliens sorosan ellenőriz, nem dupláz invite-ot. Az explicit világbot/player invite kizárólag a kompatibilis MRC QueuePlayerInvite/CancelInviteSource útját használja. Hiányánál külön kézi Blizzard chatátadás, nincs InviteUnit fallback.",
       "runtime_routes": {
         "fastforward_jobs": {
           "producer": "Native FastForward Reply/ReplyJob over AzerothCore addon whisper",
@@ -35,6 +38,61 @@
           "absence": "denial/malformed/timeout remains unknown or uncertain, no retry/probe mutation/takeover; local tracking limited to32, explicit forget only",
           "native_owner_return": "Apply/reserve/cancel submit explicit native commands; server owns planning, execution, account matching, first-login binding, final state and equipment/mail/talents; addon never simulates success or creates characters",
           "native_limit": "Apply replans without expected-hash compare-and-swap; warn after acceptance on hash change. Reservation hash0/no full gear plan before first matching new-character login."
+        },
+        "class_team": {
+          "producer": "Native group GUID/Class units and PB bot list/addclass responses",
+          "consumer": "Realm Tools TeamBuilder",
+          "storage_owner": "Own character-local teamRecovery ABI1 (max25 GUID/Class records), all plans/runtime queues RAM",
+          "capability": "detected PB, native group leader, normal non-LFG/PvP context, no combat, fresh reviewed plan",
+          "freshness": "identity/group fingerprint at each mutation; exactly one matching new GUID/Class + fresh positive native roster before next Class request; <=4 readbacks/30s; timeout no mutation retry",
+          "absence": "failed native reads preserve observations as unknown; unresolved login blocks a new run across normal reload/logout; explicit recovery or acknowledgement, no auto replay",
+          "native_owner_return": "PB server owns login/progression/group creation and normal party-to-raid conversion; no client InviteUnit/TargetUnit/kick/respec in preserve mode",
+          "optional_preparation": "Explicit new-bots-only FF policy: matching native 0x00000000 player low GUID, native Specs, fresh preview then apply/status; server completion before next addclass; >=32 ledger capacity gate; four bounded status reads/30s; changed hash or uncertain/failed native job stops. Existing members are never prepared automatically; planned profile changes do not imply actual AI/gear readiness."
+        },
+        "bot_observation_control": {
+          "producer": "native correlated one-bot whisper request plus observed group/target GUID and PB roster",
+          "consumer": "Realm Tools BotControls",
+          "storage_owner": "RAM only:64 observation records,128 request cooldown keys,one pending query and one frozen <=40-recipient control run",
+          "freshness": "5s query deadline,30s repeat cooldown, GUID/class/actor checks, request-time timestamp; replies have no native request ID and engine correlation remains unverified",
+          "capability": "who read-only partial talents/spec/raw PB gear value; co/nc/de ? are explicit reads; structured one-engine deltas and fixed controls reviewed before dispatch",
+          "absence": "no native full inspect/GS/GLS invention; zero Talent points not a prepared build; no control from world observation alone",
+          "native_owner_return": "server bot action/security owns effects; sending is not behaviour ACK; no automatic gear/Talent/progression changes"
+        },
+        "mrc_invite": {
+          "producer": "Realm Tools explicit named/GUID-bound request",
+          "consumer": "Native MortoizesRaidCooldowns QueuePlayerInvite(name,source,maximum), CancelInviteSource(source), CanInvitePlayers(false)",
+          "storage_owner": "MRC owns its native invitation queue/settings; consumer writes no foreign SavedVariables, own intent/status RAM",
+          "capability": "optional MRC structural capability methods, tested actual current installer; compatible API not equal release labels",
+          "freshness": "exact current actor/unit GUID and original owner revalidated; membership proof from native group GUID, queue acceptance not joined",
+          "absence": "missing/incompatible/replaced owner blocks automatic route; explicit native ChatFrame_OpenChat /invite draft returns to Blizzard for player submission, no Invoke InviteUnit fallback",
+          "native_owner_return": "MRC retains rate/leadership/LFG/combat/guild/conversion and actual InviteUnit; Stop cancels only realmtools source, other sources preserved"
+        },
+        "native_forms": {
+          "producer": "Reviewed own C++ handler declarations/legacy grammar facts; native server replies",
+          "consumer": "Realm Tools fixed NativeForms/Parameters",
+          "storage_owner": "Own route-ID favorites and character settings; schemas lazy groups(max3), drafts(max32) and search index(max709) RAM only",
+          "capability": "665 core +44 module registrations; exact typed prefixes; native permissions and business validation authoritative; disabled local modules also block generic routes",
+          "freshness": "Actor identity and selected GUID before each dispatch; no synthetic world readback; existing money and FF workflows cannot be bypassed",
+          "absence": "No automatic help storm or mutation retry; absent/denied/unknown server remains unknown; no arbitrary command-prefix editor",
+          "native_owner_return": "Native handler remains executor; sensitive replies use an ephemeral hidden local view, never foreign storage"
+        },
+        "npc_gossip": {
+          "producer": "Original3.3.5a GetGossipText/GetGossipOptions and UnitGUID(npc) for own reviewed NPC entries500000/987456/987457",
+          "consumer": "Own DM and Instance Tools current conversation views",
+          "storage_owner": "Snapshot/options RAM only; own positive dmActivity hint in character-local settings",
+          "capability": "Live user-opened native conversation only; no remote NPC open or fabricated start/reset API",
+          "freshness": "Same actor, NPC GUID, bounded menu text/options and generation at review and click; at most32 options; no automatic clicking",
+          "absence": "Closed/changed/unknown NPC invalidates selection; DM global status is not personal run status; known active hint blocks team changes even after temporary exit",
+          "native_owner_return": "One explicit native SelectGossipOption(index), original Blizzard conversation remains usable; server owns costs, limits, confirmation, travel and final effects"
+        },
+        "inspect_observation": {
+          "producer": "Native optional InspectData API3 / observationBundle1 / metricPipeline1, native GS/GLS metric providers",
+          "consumer": "Realm Tools InspectAdapter: explicit read and explicit request handoff only",
+          "storage_owner": "InspectData retains its queue/capture/cache; GearLens retains score calculation. Realm Tools holds one copied read-only RAM view and one owner callback; no foreign SavedVariables writes",
+          "capability": "GetObservation, IsCaptureVerified and Fingerprint; Request only when explicit and supported; compatibility by API shape, not release labels",
+          "freshness": "Exact current GUID/name/class/actor and same provider; native record timestamp not future; GS/GLS must match the same fingerprint/stamp/active group, nonpartial and eligible equipment/build. Older native records are labelled at their observation age, never promoted to readiness",
+          "absence": "Missing/incompatible/replaced owner blocks requests; no NotifyInspect or parallel inspect fallback; unknown metrics stay nil, not zero or PB gear-value conversions; owner callback invalidates only own view",
+          "native_owner_return": "Request(unit,true) returns to native owner queue. Acceptance is not inspect completion; no own inspect timer/poll, no automatic respec/equip/AI-role assertion"
         }
       }
     }
@@ -42,6 +100,6 @@
   "external_boundaries": {
     "ElvUI": "Native module registration, skins, profile fonts and own AceConfig group; hard dependency.",
     "AzerothCore": "Own-sender addon whisper correlation; native permissions remain authoritative.",
-    "InspectData_GearLens_MRC": "No consumer/writer routes implemented in alpha2; no takeover."
+    "InspectData_GearLens_MRC": "Optional InspectData API3 read-only observation and explicit native Request handoff; optional MRC native invitation handoff. GearLens alone owns GS/GLS calculation; no direct inspect/score/foreign-SV takeover."
   }
 }

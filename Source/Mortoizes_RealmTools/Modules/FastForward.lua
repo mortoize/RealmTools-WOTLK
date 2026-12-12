@@ -1,6 +1,16 @@
 local _,ns=...
 local RT=ns.RT;local V=RT.Validate
 local FF={};RT:RegisterModule("fastforward",FF)
+function FF:RoleLabel(role) return ({tank="Tank",heal="Healer",healer="Healer",dd="DPS",dps="DPS"})[role] or role end
+function FF:ClassLabel(class)
+    if class=="dk" then class="death-knight" end
+    for _,row in ipairs(self.classes or {}) do if row[1]==class then return row[2] end end
+    return class or "?"
+end
+function FF:SpecLabel(spec)
+    if spec=="bear" then return "Feral (Bear)" elseif spec=="cat" then return "Feral (Cat)" end
+    return tostring(spec or "?"):gsub("%-"," "):gsub("(%a)([%w]*)",function(first,rest) return first:upper()..rest end)
+end
 RT:RegisterAction("ff.profiles",{module="fastforward",discovery=true,build=function() return "ff profiles" end})
 RT:RegisterAction("ff.specs",{module="fastforward",build=function(a)
     local value=V.Name(a.value) or V.Token(a.value);if not value then return nil,"invalid_name" end

@@ -10,6 +10,42 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def prepare_inspect_peer(lock,folder):
+    peer=lock['tested_optional_peers']['InspectData'];package=folder/'InspectData.zip'
+    if not package.exists():
+        request=urllib.request.Request(peer['url'],headers={'User-Agent':'RealmTools-compatibility-CI'})
+        with urllib.request.urlopen(request,timeout=60) as response:data=response.read(12_000_001)
+        if len(data)>12_000_000:raise ValueError('inspect peer installer limit exceeded')
+        package.write_bytes(data)
+    digest=hashlib.sha256(package.read_bytes()).hexdigest()
+    if digest!=peer['sha256']:raise ValueError('inspect peer installer hash mismatch')
+    with zipfile.ZipFile(package) as archive:
+        if archive.testzip():raise ValueError('inspect peer CRC failure')
+        raw=archive.read(peer['installer_path'])
+    if hashlib.sha256(raw).hexdigest()!=peer['source_sha256']:raise ValueError('inspect owner source drift')
+    path=folder/'native-inspectdata.lua';path.write_bytes(raw);os.environ['REALMTOOLS_INSPECTDATA_CORE']=str(path)
+    return {'peer_installer_sha256':digest,'source_sha256':peer['source_sha256'],'methods':peer['tested_methods'],'runtime_optional':True,'native_client_primitives':'modelled'}
+
+
+def prepare_invite_peer(lock,folder):
+    peer=lock['tested_optional_peers']['RaidCooldowns']
+    package=folder/'RaidCooldowns.zip'
+    if not package.exists():
+        request=urllib.request.Request(peer['url'],headers={'User-Agent':'RealmTools-compatibility-CI'})
+        with urllib.request.urlopen(request,timeout=60) as response:data=response.read(24_000_001)
+        if len(data)>24_000_000:raise ValueError('invite peer installer limit exceeded')
+        package.write_bytes(data)
+    digest=hashlib.sha256(package.read_bytes()).hexdigest()
+    if digest!=peer['sha256']:raise ValueError('invite peer installer hash mismatch')
+    with zipfile.ZipFile(package) as archive:
+        if archive.testzip():raise ValueError('invite peer CRC failure')
+        raw=archive.read(peer['installer_path'])
+    if hashlib.sha256(raw).hexdigest()!=peer['source_sha256']:raise ValueError('invite owner source drift')
+    path=folder/'native-invitations.lua';path.write_bytes(raw)
+    os.environ['REALMTOOLS_MRC_INVITATIONS']=str(path)
+    return {'peer_installer_sha256':digest,'source_sha256':peer['source_sha256'],'methods':peer['tested_methods'],'runtime_optional':True,'native_client_primitives':'modelled'}
+
+
 def prepare_peer(peer_zip=None):
     lock=json.loads((ROOT/'Development/integration-lock.json').read_text(encoding='utf-8'))
     peer=lock['required_peers']['ElvUI']
@@ -37,5 +73,5 @@ def prepare_peer(peer_zip=None):
     if not registration:raise ValueError('native registration method missing')
     path.write_text('local S=nativeSkins\nlocal E=ElvUI[1]\n'+'\n'.join(methods)+'\n'+registration.group()+'\n',encoding='utf-8',newline='\n')
     os.environ['REALMTOOLS_ELVUI_SKINS']=str(path)
-    return {'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule',
+    return {'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule','optional_invite_peer':prepare_invite_peer(lock,folder),'optional_inspect_peer':prepare_inspect_peer(lock,folder),
             'methods':peer['tested_methods'],'native_client_primitives':'modelled','native_game_acceptance':False}

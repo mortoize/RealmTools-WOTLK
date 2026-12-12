@@ -15,6 +15,13 @@ function UnitInParty() return true end
 function UnitInRaid() return nil end
 function GetNumPartyMembers() return 0 end
 function GetNumRaidMembers() return 0 end
+function UnitClass() return "Paladin","PALADIN" end
+function UnitLevel() return 80 end
+function GetInstanceInfo() return "World","none",0 end
+function GetPartyLeaderIndex() return 0 end
+function IsRaidLeader() return true end
+function IsPartyLeader() return GetPartyLeaderIndex()==0 end
+function IsPartyLFG() return false end
 function SendAddonMessage(prefix,body,channel,target) sent[#sent+1]={prefix,body,channel,target} end
 function SendChatMessage(body,channel,language,target) chat[#chat+1]={body,channel,target} end
 DEFAULT_CHAT_FRAME={AddMessage=function() end}
@@ -23,7 +30,7 @@ tinsert=table.insert
 local methods={}
 local meta={__index=methods}
 function CreateFrame(kind,name,parent,template)
- local f=setmetatable({kind=kind,name=name,parent=parent,children={},scripts={},visible=true,width=300,height=100,border={.2,.3,.4,1},nativeText="",focus=false},meta)
+ local f=setmetatable({kind=kind,name=name,parent=parent,children={},scripts={},visible=true,width=300,height=100,frameLevel=parent and (parent.frameLevel or 0)+1 or 0,border={.2,.3,.4,1},nativeText="",focus=false},meta)
  if parent then parent.children[#parent.children+1]=f end
  if name then _G[name]=f end
  frames[#frames+1]=f
@@ -34,10 +41,14 @@ end
 function methods:SetScript(event,fn) self.scripts[event]=fn end
 function methods:GetScript(event) return self.scripts[event] end
 function methods:HookScript(event,fn) local old=self.scripts[event];self.scripts[event]=function(...) if old then old(...) end;fn(...) end end
-function methods:SetPoint(...) self.anchor={...} end
-function methods:ClearAllPoints() self.anchor=nil end
+function methods:SetPoint(...) self.anchor={...};self.anchors=self.anchors or {};self.anchors[self.anchor[1]]=self.anchor end
+function methods:ClearAllPoints() self.anchor=nil;self.anchors={} end
 function methods:SetAllPoints() end
-function methods:SetParent(parent) self.parent=parent;parent.children[#parent.children+1]=self end
+function methods:SetParent(parent)
+ if self.parent==parent then return end
+ if self.parent then for i=#self.parent.children,1,-1 do if self.parent.children[i]==self then table.remove(self.parent.children,i) end end end
+ self.parent=parent;parent.children[#parent.children+1]=self
+end
 function methods:GetParent() return self.parent end
 function methods:GetName() return self.name end
 function methods:SetSize(w,h) self.width=w;self.height=h end
@@ -51,6 +62,10 @@ function methods:SetNormalFontObject() end
 function methods:GetFontString() if not self.fontstring then self.fontstring=self:CreateFontString() end;return self.fontstring end
 function methods:SetText(text) self.nativeText=text;if self.scripts.OnTextChanged then self.scripts.OnTextChanged(self) end end
 function methods:GetText() return self.nativeText end
+function methods:SetPassword(value) self.password=value end
+function methods:SetMultiLine(value) self.multiline=value end
+function methods:HighlightText() self.highlighted=true end
+function methods:GetStringHeight() return math.max(13,math.ceil(#(self.nativeText or "")/70)*13) end
 function methods:SetTemplate() self.border={.2,.3,.4,1} end
 function methods:SetBackdropBorderColor(...) self.border={...} end
 function methods:GetBackdropBorderColor() return unpack(self.border) end
@@ -68,6 +83,11 @@ function methods:SetTextInsets() end
 function methods:SetMaxLetters() end
 function methods:SetJustifyH() end
 function methods:SetJustifyV() end
+function methods:SetWordWrap(value) self.wordWrap=value end
+function methods:SetResizable(value) self.resizable=value end
+function methods:SetMinResize(...) self.minimum={...} end
+function methods:SetMaxResize(...) self.maximum={...} end
+function methods:StartSizing() self.sizing=true end
 function methods:SetScrollChild(child) self.scrollChild=child end
 function methods:SetVerticalScroll(value) self.scroll=value end
 function methods:HasFocus() return self.focus end
@@ -87,14 +107,18 @@ nativeSkins=skins
 skins.SetModifiedBackdrop=function(frame) frame:SetBackdropBorderColor(.5,.5,.5,1) end
 skins.SetOriginalBackdrop=function(frame) frame:SetBackdropBorderColor(.2,.3,.4,1) end
 function methods:CreateBackdrop() self.backdrop=CreateFrame("Frame",nil,self) end
-function methods:SetFrameLevel(value) self.frameLevel=value end
-function methods:GetFrameLevel() return self.frameLevel or 1 end
+function methods:SetFrameLevel(value)
+ local delta=value-(self.frameLevel or 0);self.frameLevel=value
+ local function shift(frame) for _,child in ipairs(frame.children) do child.frameLevel=(child.frameLevel or 0)+delta;shift(child) end end
+ shift(self)
+end
+function methods:GetFrameLevel() return self.frameLevel or 0 end
 function skins:HandleButton(f) f:SetTemplate() end
 function skins:HandleEditBox(f) f.backdrop=CreateFrame("Frame",nil,f) end
 function skins:HandleDropDownBox(f) f.backdrop=CreateFrame("Frame",nil,f) end
 function skins:HandleScrollBar(f) assert(f,"missing native scrollbar") end
 local E={media={normFont="ProfileFont",bordercolor={.2,.3,.4,1}},db={general={fontSize=13}},Options={args={}},Libs={},moduleMap={},RegisteredModules={}}
-function E:NewModule(name) local module={};self.moduleMap[name]=module;return module end
+function E:NewModule(name) local module={GetName=function() return name end};self.moduleMap[name]=module;return module end
 function E:CallLoadedModule(name) self.moduleMap[name]:Initialize() end
 function E:RegisterModule(name) self.registered=name end
 function E:GetModule(name) assert(name=="Skins");return skins end

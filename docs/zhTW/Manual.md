@@ -1,25 +1,25 @@
 # Mortoize's Realm Tools · zhTW
 
-## start
+## 開始使用
 
-將 Mortoizes_RealmTools 安裝至 Interface/AddOns，與 ElvUI 並列。需要原版 WotLK 3.3.5a，版本 12340。使用 /mrealm 開啟視窗，再手動檢查伺服器模組。開啟視窗本身不會送出請求。/mrealm stop 僅取消尚未送出的請求。
+Mortoize's Realm Tools 0.2.0-alpha1是原版WotLK 3.3.5a/build 12340的模組化ElvUI插件。/mrealm開啟總覽而不傳送請求；請手動檢查伺服器模組。玩家/GM檢視只改變選單，不授予權限。現有角色名稱以文字輸入；Selected複製目前目標名稱，不改變目標。/mrealm help開啟手冊，/mrealm history查看記憶體紀錄，/mrealm stop停止尚未傳送的工作。原生客戶端與效能驗收獨立於離線測試。
 
-## gm
+## GM功能
 
-輸入正確角色名稱。依賴選取目標的操作要求在遊戲中選取相同玩家。按 Enter 或搜尋按鈕查找 Item，也可輸入 ID/連結。發放與移除是不同操作。設定 Level 與增減不同。Talent points 設定剩餘點數。學習全部等級與配方不同於 Set Skill。送出變更前請檢查內容。
+目錄涵蓋709條已審查原生命令：665條Core和44條模組註冊。提供分類、搜尋、收藏及型別化表單。Item搜尋須手動觸發；快取不完整仍可使用ID/連結。依賴選取目標的操作會在傳送前檢查身分。專業等級使用88個已驗證Spell：先選擇並學習等級，再另外設定current/max。配方、all-crafts及unlearn分開；Riding上限300。金錢使用Gold/Silver/Copper增減。伺服器上限缺陷會阻止直接加錢給其他角色及危險的自身邊界操作；可改用郵件。權限及業務規則由伺服器決定。
 
-## bots
+## Playerbots與隊伍
 
-Playerbots 支援名單、依姓名或 Class 新增、移除及手動 Follow/Stay/Attack。發送 whisper 需要最近確認且仍在隊伍中的 bot。Party 5、Raid 10、Raid 25 預覽包含自己的職責。alpha2 不會自動組隊。
+Playerbots分為控制、名單、組隊、進階、InspectData/GearLens、邀請及世界機器人/account檢視。Party 5/Raid 10/Raid 25有6種可編輯角色框架，現有成員計入人數。檢查Class配額、角色及預定Spec；每次addclass都等待相符GUID/Class和新原生名單。計畫不代表實戰就緒。選用FastForward只準備新招募機器人，逐一等待完成。Stop/timeout不重複修改；未確定招募可在正常reload後核查。InspectData負責inspect/快取，GearLens分別計算GS/GLS，選用RaidCooldowns負責邀請。缺少元件時不接管。部分世界機器人結果只出現在伺服器日誌。
 
-## ff
+## FastForward
 
-FastForward alpha2 支援既有角色的預覽和 Apply、新角色預約、Status 與 Cancel。先查詢 Specs，再選擇伺服器提供的角色職責/Spec 組合。Apply 需要不超過 30 秒且設定一致的預覽。新角色模式下輸入帳號名、從清單選擇 Class 後預約（需要 Administrator 權限）。角色由你自行建立，首次登入時開始準備；此前無法完整預覽裝備。伺服器接受 Apply 時會重新產生方案；雜湊變化僅在接受後提示。請求 ID 會在重載後保留。Status 手動查詢，逾時不會自動重試。Cancel 只適用於最近確認的 queued/reserved 工作。刪除本機紀錄不會取消伺服器工作。帳號名和完整回應不會儲存。
+FastForward 0.2.0-alpha1 支援既有角色的預覽和 Apply、新角色預約、Status 與 Cancel。先查詢 Specs，再選擇伺服器提供的角色職責/Spec 組合。Apply 需要不超過 30 秒且設定一致的預覽。新角色模式下輸入帳號名、從清單選擇 Class 後預約（需要 Administrator 權限）。角色由你自行建立，首次登入時開始準備；此前無法完整預覽裝備。伺服器接受 Apply 時會重新產生方案；雜湊變化僅在接受後提示。請求 ID 會在重載後保留。Status 手動查詢，逾時不會自動重試。Cancel 只適用於最近確認的 queued/reserved 工作。刪除本機紀錄不會取消伺服器工作。帳號名和完整回應不會儲存。 結構化預覽顯示裝備、Talents、強化及原生cap目標。可見時鐘追蹤30秒有效期，修改欄位需要新的相符預覽。Cap不證明機器人AI就緒。
 
-## dm
+## Dungeon Master與模組
 
-Dungeon Master in/out 用於目前遠征。Out 保留進度。Leave 結束整個進程，可能等待 loot。GM travel 使用在線角色名稱。Inspect/end 需要 Session ID。權限由伺服器判斷。
+Dungeon Master區分玩家傳送/目前NPC對話與GM管理。In/Out保留遠征，Leave依伺服器規則請求結束。建立遠征、選擇難度及查看統計前須與NPC交談。插件只對相同NPC GUID及未改變的選單傳送一次明確檢閱的選項。全域Status不是個人狀態。Inspect需要sessionID；Gear檢查指定線上角色。觀察到的活動遠征在暫時離開後仍會阻止組隊，結束後請再次與NPC交談。Instance Tools只跟隨已開啟的Reset/VoA選單與原生價格、限制。Treasure提供5條真實命令。
 
-## limits
+## 資料與復原
 
-這是尚未通過實際客戶端、戰鬥、字型或效能驗證的本機 alpha。handler 完成不代表遊戲結果已確認。Timeout 表示結果不確定，不會自動重試。金幣發放僅限選取的自己角色且低於上限。操作介面為 HU/EN，其它語言使用英文。僅儲存本插件的角色設定。
+同時僅有一條有限原生請求。處理器成功不證明世界效果；timeout不自動重試。Stop不撤銷已接受的伺服器工作。角色設定保存收藏、視窗、最多32條FF紀錄及一個組隊復原紀錄；草稿、回應與100條歷史只在RAM中。秘密輸入被遮蔽，私密回應於60秒或關閉後清除，不進入一般匯出。WoW正常儲存前當機可能遺失復原資料。舊inspect、部分回覆與stat cap不是encounter就緒證明。保留原生資料所有權及其他插件SavedVariables。

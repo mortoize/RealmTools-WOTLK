@@ -16,18 +16,36 @@ RT:RegisterAction("bots.addclass",{module="playerbots",mutates=true,build=functi
     return nil,"invalid_class"
 end})
 
-function PB:Probe()
-    RT:Run("bots.list",{},function(op)
-        -- Successful native dispatch identifies this route, including an empty roster.
-        -- Never promote a failed dispatch, timeout or unrelated error text.
-        local text=table.concat(op.lines,"\n")
-        local known=text:find("Bot roster: ",1,true)
-        self.roster={};self.rosterAt=GetTime();self.identity=RT:Identity()
-        if op.state=="handler_complete" and known then
-            for name in text:gmatch("%+([%a\128-\255]+)%s") do self.roster[name]=true end
+function PB:ParseRoster(text)
+    if type(text)~="string" or #text>32768 then return nil,"bot_roster_invalid" end
+    local body=text:match("^Bot roster: (.*)$");if not body or body:find("[\r\n]") then return nil,"bot_roster_invalid" end
+    local classes={};for token,label in pairs(self.classNames) do classes[label]=token end;classes.DeathKnight="dk"
+    local rows,online={},{};local count=0
+    if body~="" then
+        for part in (body..", "):gmatch("(.-), ") do
+            local sign,name,class=part:match("^([%+%-])([^ ]+) (.+)$");class=classes[class]
+            if not sign or not V.Name(name) or not class then return nil,"bot_roster_invalid" end
+            if rows[name] and (rows[name].online~=(sign=="+") or rows[name].class~=class) then return nil,"bot_roster_invalid" end
+            if not rows[name] then count=count+1;if count>200 then return nil,"bot_roster_invalid" end end
+            rows[name]={name=name,class=class,online=sign=="+"};if sign=="+" then online[name]=true end
         end
-        RT:SetEvidence("playerbots",op.state=="handler_complete" and known~=nil,op.state)
+    end
+    return rows,online
+end
+function PB:ReadRoster(callback)
+    local identity=RT:Identity()
+    return RT:Run("bots.list",{},function(op)
+        if identity~=RT:Identity() then return end
+        local rows,online
+        if op.state=="handler_complete" then rows,online=self:ParseRoster(table.concat(op.lines,"\n")) end
+        if rows then self.records=rows;self.roster=online;self.rosterAt=GetTime();self.identity=identity;self.rosterValid=true
+        else self.rosterValid=false end -- Keep previous observations, never turn a failed read into an empty roster.
+        RT:SetEvidence("playerbots",rows~=nil,op.state)
+        if callback then callback(rows~=nil,op) end
     end)
+end
+function PB:Probe()
+    return self:ReadRoster()
 end
 
 function PB:Composition(size,ownRole,members)
@@ -47,15 +65,16 @@ function PB:Composition(size,ownRole,members)
     return {size=size,missing=left,excess=excess,unknown=unknown,openSlots=size-1-#members,existing=1+#members,automatic=false}
 end
 
-function PB:Whisper(name,command)
+PB.simpleCommands={follow=true,stay=true,attack=true,flee=true,leave=true,summon=true,release=true,revive=true,ready=true,rebuff=true,["give leader"]=true,["reset botAI"]=true,repair=true,trainer=true,maintenance=true,autogear=true,["equip upgrade"]=true,["cancel tree form"]=true,["cancel travel form"]=true,["cancel bear form"]=true,["cancel dire bear form"]=true,["cancel cat form"]=true,["cancel moonkin form"]=true,["cancel aquatic form"]=true,eat=true,drink=true,spells=true,quests=true,stats=true,reputation=true,["pet attack"]=true}
+function PB:Whisper(name,command,structured)
     name=V.Name(name)
-    if not name or not ({follow=true,stay=true,attack=true})[command] then return nil,"invalid_bot_command" end
+    if not name or (not self.simpleCommands[command] and not structured) or type(command)~="string" or #command>230 or command:find("[%c]") or (not structured and command:find("|",1,true)) then return nil,"invalid_bot_command" end
     if self.presence~="present" or RT.db.modules.playerbots==false or RT.readOnly then return nil,"unavailable" end
-    if not self.roster or not self.roster[name] or self.identity~=RT:Identity() or GetTime()-(self.rosterAt or 0)>30 then return nil,"bot_roster_stale" end
+    if not self.rosterValid or not self.roster or not self.roster[name] or self.identity~=RT:Identity() or GetTime()-(self.rosterAt or 0)>30 then return nil,"bot_roster_stale" end
     if not UnitInParty(name) and not UnitInRaid(name) then return nil,"not_in_group" end
     local current=GetTime()
     if self.lastWhisper and current-self.lastWhisper<.5 then return nil,"throttled" end
     self.lastWhisper=current
-    SendChatMessage(command,"WHISPER",nil,name)
+    local sent=pcall(SendChatMessage,command,"WHISPER",nil,name);if not sent then return nil,"send_failed" end
     return true -- Dispatched only. No bot acknowledgement is claimed.
 end

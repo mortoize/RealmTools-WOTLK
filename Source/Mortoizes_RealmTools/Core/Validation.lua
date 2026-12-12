@@ -12,6 +12,10 @@ function V.Name(value)
     if type(value)~="string" or #value<2 or #value>48 or not value:match("^[%a\128-\255]+$") then return nil,"invalid_name" end
     return value
 end
+function V.PlayerGUIDLow(value)
+    local low=type(value)=="string" and value:match("^0x00000000(%x%x%x%x%x%x%x%x)$")
+    return low and V.Integer(tonumber(low,16),1,4294967295) or nil
+end
 
 function V.Token(value)
     if type(value)~="string" or #value<1 or #value>64 or not value:match("^[%w_%-]+$") then return nil,"invalid_token" end
@@ -59,6 +63,7 @@ end
 
 function RT:TargetStillValid(target)
     if not target then return true end
+    if target.mode=="native" then return UnitGUID("player")==target.actor and UnitGUID("target")==target.guid end
     if target.mode=="selected" then return UnitIsPlayer("target") and UnitGUID("target")==target.guid and UnitName("target")==target.name end
     if target.mode=="self" then return UnitGUID("player")==target.guid end
     return true

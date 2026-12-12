@@ -8,6 +8,7 @@ end
 
 function RT:Prepare(id,args)
     local action=self.actions[id];args=args or {}
+    if type(args)~="table" then return nil,"native_invalid_arguments" end
     if not action then return nil,"unreviewed" end
     if self.readOnly and action.mutates then return nil,"readonly" end
     if action.module~="gm" and action.module and self.db.modules[action.module]==false then return nil,"disabled" end
@@ -22,7 +23,7 @@ function RT:Prepare(id,args)
         if guard then return guard() end
         return true
     end
-    return {action=id,command=command,target=target,guard=preflight,mutates=action.mutates==true,identity=self:Identity(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete}
+    return {action=id,command=command,target=target,guard=preflight,mutates=action.mutates==true,identity=self:Identity(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete,feature=lifecycle and lifecycle.feature,sensitive=lifecycle and lifecycle.sensitive,reviewText=lifecycle and lifecycle.reviewText,output=lifecycle and lifecycle.output}
 end
 
 function RT:Execute(prepared,callback)
@@ -36,7 +37,10 @@ function RT:Execute(prepared,callback)
         if op.complete then op.complete(op) end
         if callback then callback(op) end
     end
-    return self.Broker:Submit(prepared)
+    local submitted,err=self.Broker:Submit(prepared)
+    if submitted and prepared.sensitive and self.ClearSensitiveDrafts then self:ClearSensitiveDrafts() end
+    if submitted then return submitted end
+    return nil,err
 end
 
 function RT:Run(id,args,callback)
@@ -49,7 +53,7 @@ function RT:ProbeModules()
     if self.Broker.active or #self.Broker.queue>0 then return nil,"busy" end
     return self.Broker:Ping(function(op)
         if op.state~="handler_complete" then self:Changed();return end
-        for _,id in ipairs({"dungeonmaster","playerbots","fastforward"}) do
+        for _,id in ipairs({"dungeonmaster","playerbots","fastforward","treasure"}) do
             local module=self.modules[id]
             if self.db.modules[id]~=false then module:Probe() end
         end

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "source_manifest_sha256": "87bf0290b7ef9c2673623cc029ebb66cdefa6a5d1d040f94211d06be7e6adeec",
-  "core_commit": "986256d142a1a8f6a3fd99b6693a58471ba541f1",
+  "source_manifest_sha256": "811774e434b963bd71a57d6ac99518ecd318196e98d9f5a7b6e5f7854d62b5b8",
+  "core_commit": "99a37536f0d4fde014fed8868197c0fc9fe50eed",
   "source_repository": "https://github.com/mortoize/azerothcore-wotlk",
   "core_registrations": 665,
-  "module_registrations": 43,
+  "module_registrations": 44,
   "runtime_availability_inferred": false,
-  "catalog_sha256": "1539ca7377ad7a67911c535319b00079e611ab1b10393d3ee2b7a05846ed30d3"
+  "catalog_sha256": "2463fc5da08af3300c74f772d30168d42431d2a60c94bb39c8335406d1e0eef4"
 }

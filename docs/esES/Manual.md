@@ -1,25 +1,25 @@
 # Mortoize's Realm Tools · esES
 
-## start
+## Primeros pasos
 
-Instala Mortoizes_RealmTools junto a ElvUI en Interface/AddOns. Requiere WotLK 3.3.5a, build 12340. Abre /mrealm y comprueba los módulos manualmente. Abrir la ventana no envía consultas. /mrealm stop cancela solo las pendientes de envío.
+Mortoize's Realm Tools 0.2.0-alpha1 es un addon ElvUI modular para el WotLK 3.3.5a original, build 12340. /mrealm abre el resumen sin enviar peticiones. Comprueba los módulos manualmente. Las vistas de jugador y GM cambian menús, no permisos. Escribe el nombre del personaje existente; Selected copia el nombre del objetivo sin cambiarlo. /mrealm help abre el manual, /mrealm history el historial en memoria y /mrealm stop detiene trabajo sin enviar. La validación nativa del cliente y rendimiento se distingue de las pruebas sin conexión.
 
-## gm
+## Funciones GM
 
-Introduce el nombre exacto. Las acciones sobre el objetivo requieren seleccionar al mismo jugador en el juego. Busca Items con Intro o Buscar, o utiliza ID/enlace. Dar y retirar son acciones distintas. Fijar Level no es modificarlo por una diferencia. Los puntos Talent fijan la reserva libre. Todos los rangos y recetas son distintos de Set Skill. Revisa cada modificación.
+El catálogo cubre 709 rutas nativas revisadas:665 Core y 44 registros de módulos. Categorías, búsqueda, favoritos y formularios tipados cubren los comandos GM. La búsqueda de Items es manual; ID/enlace funciona sin caché completa. Las acciones sobre la selección comprueban su identidad. Para profesiones, elige y enseña un rango entre 88 Spells verificados; después configura current/max por separado. Recetas, all-crafts y unlearn son acciones distintas; Riding termina 300. El dinero es una diferencia Gold/Silver/Copper. El fallo nativo del límite bloquea entregas directas a otros personajes y cantidades propias inseguras; usa dinero por correo. El servidor mantiene la autoridad.
 
-## bots
+## Playerbots y equipos
 
-Playerbots ofrece lista, añadir por nombre o Class, retirar y whispers manuales Follow/Stay/Attack. Requiere un bot observado recientemente en el grupo. Party 5, Raid 10 y Raid 25 incluyen tu función. Alpha2 no crea grupos automáticamente.
+Playerbots separa controles, lista, equipo, opciones avanzadas, InspectData/GearLens, invitaciones y cuentas/bots del mundo. Seis perfiles editables para Party 5/Raid 10/Raid 25 incluyen miembros existentes. Revisa cuotas de Class, roles y Specs planeadas. Cada addclass espera la GUID/Class correcta y una lista nativa reciente. El plan no demuestra preparación real. FastForward opcional prepara solo bots nuevos y espera cada finalización nativa. Stop/timeout no repite cambios; un ingreso incierto conserva recuperación tras un reload normal. InspectData gestiona inspect/caché, GearLens calcula GS/GLS separados y RaidCooldowns opcional gestiona invitaciones. No se sustituyen socios ausentes. Algunos resultados solo aparecen en el registro del servidor.
 
-## ff
+## FastForward
 
-FastForward alpha2 incluye vista previa y Apply para personajes existentes, reservas, Status y Cancel. Consulta Specs y elige la pareja rol/Spec del servidor. Apply requiere una vista previa coincidente de menos de 30 segundos. Para un personaje nuevo: escribe la cuenta, elige Class en la lista y reserva (Administrator). Debes crear el personaje; su primer inicio activa la preparación. Antes no existe una vista previa completa del equipo. El servidor recalcula el plan al aceptar Apply; un hash distinto se avisa después de aceptarlo. Los identificadores se conservan tras recargar. Status es manual y los tiempos de espera no provocan reintentos automáticos. Cancel requiere queued/reserved confirmado recientemente. Olvidar solo borra el registro local. No se guardan cuentas ni respuestas completas.
+FastForward 0.2.0-alpha1 incluye vista previa y Apply para personajes existentes, reservas, Status y Cancel. Consulta Specs y elige la pareja rol/Spec del servidor. Apply requiere una vista previa coincidente de menos de 30 segundos. Para un personaje nuevo: escribe la cuenta, elige Class en la lista y reserva (Administrator). Debes crear el personaje; su primer inicio activa la preparación. Antes no existe una vista previa completa del equipo. El servidor recalcula el plan al aceptar Apply; un hash distinto se avisa después de aceptarlo. Los identificadores se conservan tras recargar. Status es manual y los tiempos de espera no provocan reintentos automáticos. Cancel requiere queued/reserved confirmado recientemente. Olvidar solo borra el registro local. No se guardan cuentas ni respuestas completas. La vista estructurada muestra equipo, Talents, mejoras y objetivos de caps nativos. El reloj visible sigue la validez de 30 segundos; cambiar campos exige una nueva vista coincidente. Los caps no prueban preparación de la AI.
 
-## dm
+## Dungeon Master y módulos
 
-Dungeon Master in/out afectan a tu expedición actual. Out conserva la partida. Leave termina toda la partida y puede esperar al loot. GM travel usa un nombre conectado. Inspect/end requieren Session ID. El servidor comprueba los permisos.
+Dungeon Master separa viaje/menú NPC del jugador y administración GM. In/Out conservan la expedición; Leave solicita terminarla bajo reglas del servidor. Habla con el NPC para crear expediciones y ver opciones/estadísticas. Una selección revisada se envía una vez para la misma GUID NPC y menú sin cambios. Status global no es tu estado personal. Inspect requiere sessionID; Gear analiza un personaje conectado por nombre. Una expedición activa observada bloquea crear equipo incluso tras una salida temporal; habla otra vez con el NPC al terminar. Instance Tools sigue el diálogo Reset/VoA abierto, incluidos precios y límites nativos. Treasure ofrece cinco comandos reales.
 
-## limits
+## Datos y recuperación
 
-Alpha local sin aceptación nativa de juego, combate, fuentes o rendimiento. Un handler terminado no confirma el resultado del juego. Los timeouts son inciertos y no se repiten automáticamente. Dar dinero solo al propio personaje seleccionado y bajo el límite. Interfaz HU/EN; otros idiomas usan inglés. Solo se guardan ajustes propios por personaje.
+Solo hay una petición nativa limitada activa. El éxito del handler no demuestra el efecto; timeout sigue siendo incierto, sin repetición automática. Stop no revierte tareas aceptadas. Los ajustes del personaje guardan favoritos, ventana, hasta 32 registros FF y una recuperación de equipo. Borradores, respuestas y 100 entradas del historial quedan en RAM. Los secretos se enmascaran; las respuestas privadas se borran a los 60 segundos o al cerrar y no se exportan normalmente. Un cierre inesperado antes del guardado de WoW puede perder recuperación. Inspect antiguo, respuestas parciales y caps no prueban preparación para un encounter. Se respetan los responsables nativos y SavedVariables ajenos.

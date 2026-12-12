@@ -1,0 +1,698 @@
+{
+  "source": "original 3.3.5a enUS patch-enus-3.mpq DBFilesClient/Spell.dbc",
+  "spell_dbc_sha256": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3",
+  "policy": "Reviewed rank spells linked by native trainer learn-skill effect; no recipes or specializations. Riding stops at 300; Cold Weather Flying is a separate spell.",
+  "professions": [
+    {
+      "skill": 171,
+      "ranks": [
+        {
+          "spell": 2259,
+          "name": "Alchemy",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 2275
+        },
+        {
+          "spell": 3101,
+          "name": "Alchemy",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 2280
+        },
+        {
+          "spell": 3464,
+          "name": "Alchemy",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 3465
+        },
+        {
+          "spell": 11611,
+          "name": "Alchemy",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 11612
+        },
+        {
+          "spell": 28596,
+          "name": "Alchemy",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 28597
+        },
+        {
+          "spell": 51304,
+          "name": "Alchemy",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51303
+        }
+      ]
+    },
+    {
+      "skill": 164,
+      "ranks": [
+        {
+          "spell": 2018,
+          "name": "Blacksmithing",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 2020
+        },
+        {
+          "spell": 3100,
+          "name": "Blacksmithing",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 2021
+        },
+        {
+          "spell": 3538,
+          "name": "Blacksmithing",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 3539
+        },
+        {
+          "spell": 9785,
+          "name": "Blacksmithing",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 9786
+        },
+        {
+          "spell": 29844,
+          "name": "Blacksmithing",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 29845
+        },
+        {
+          "spell": 51300,
+          "name": "Blacksmithing",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51298
+        }
+      ]
+    },
+    {
+      "skill": 333,
+      "ranks": [
+        {
+          "spell": 7411,
+          "name": "Enchanting",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 7414
+        },
+        {
+          "spell": 7412,
+          "name": "Enchanting",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 7415
+        },
+        {
+          "spell": 7413,
+          "name": "Enchanting",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 7416
+        },
+        {
+          "spell": 13920,
+          "name": "Enchanting",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 13921
+        },
+        {
+          "spell": 28029,
+          "name": "Enchanting",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 28030
+        },
+        {
+          "spell": 51313,
+          "name": "Enchanting",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51312
+        }
+      ]
+    },
+    {
+      "skill": 202,
+      "ranks": [
+        {
+          "spell": 4036,
+          "name": "Engineering",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 4039
+        },
+        {
+          "spell": 4037,
+          "name": "Engineering",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 4040
+        },
+        {
+          "spell": 4038,
+          "name": "Engineering",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 4041
+        },
+        {
+          "spell": 12656,
+          "name": "Engineering",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 12657
+        },
+        {
+          "spell": 30350,
+          "name": "Engineering",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 30351
+        },
+        {
+          "spell": 51306,
+          "name": "Engineering",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51305
+        }
+      ]
+    },
+    {
+      "skill": 182,
+      "ranks": [
+        {
+          "spell": 2366,
+          "name": "Herb Gathering",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 2372
+        },
+        {
+          "spell": 2368,
+          "name": "Herb Gathering",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 2373
+        },
+        {
+          "spell": 3570,
+          "name": "Herb Gathering",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 3571
+        },
+        {
+          "spell": 11993,
+          "name": "Herb Gathering",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 11994
+        },
+        {
+          "spell": 28695,
+          "name": "Herb Gathering",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 28696
+        },
+        {
+          "spell": 50300,
+          "name": "Herb Gathering",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 50301
+        }
+      ]
+    },
+    {
+      "skill": 773,
+      "ranks": [
+        {
+          "spell": 45357,
+          "name": "Inscription",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 45375
+        },
+        {
+          "spell": 45358,
+          "name": "Inscription",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 45376
+        },
+        {
+          "spell": 45359,
+          "name": "Inscription",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 45377
+        },
+        {
+          "spell": 45360,
+          "name": "Inscription",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 45378
+        },
+        {
+          "spell": 45361,
+          "name": "Inscription",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 45379
+        },
+        {
+          "spell": 45363,
+          "name": "Inscription",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 45380
+        }
+      ]
+    },
+    {
+      "skill": 755,
+      "ranks": [
+        {
+          "spell": 25229,
+          "name": "Jewelcrafting",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 25245
+        },
+        {
+          "spell": 25230,
+          "name": "Jewelcrafting",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 25246
+        },
+        {
+          "spell": 28894,
+          "name": "Jewelcrafting",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 28896
+        },
+        {
+          "spell": 28895,
+          "name": "Jewelcrafting",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 28899
+        },
+        {
+          "spell": 28897,
+          "name": "Jewelcrafting",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 28901
+        },
+        {
+          "spell": 51311,
+          "name": "Jewelcrafting",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51310
+        }
+      ]
+    },
+    {
+      "skill": 165,
+      "ranks": [
+        {
+          "spell": 2108,
+          "name": "Leatherworking",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 2155
+        },
+        {
+          "spell": 3104,
+          "name": "Leatherworking",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 2154
+        },
+        {
+          "spell": 3811,
+          "name": "Leatherworking",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 3812
+        },
+        {
+          "spell": 10662,
+          "name": "Leatherworking",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 10663
+        },
+        {
+          "spell": 32549,
+          "name": "Leatherworking",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 32550
+        },
+        {
+          "spell": 51302,
+          "name": "Leatherworking",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51301
+        }
+      ]
+    },
+    {
+      "skill": 186,
+      "ranks": [
+        {
+          "spell": 2575,
+          "name": "Mining",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 2581
+        },
+        {
+          "spell": 2576,
+          "name": "Mining",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 2582
+        },
+        {
+          "spell": 3564,
+          "name": "Mining",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 3568
+        },
+        {
+          "spell": 10248,
+          "name": "Mining",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 10249
+        },
+        {
+          "spell": 29354,
+          "name": "Mining",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 29355
+        },
+        {
+          "spell": 50310,
+          "name": "Mining",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 50309
+        }
+      ]
+    },
+    {
+      "skill": 393,
+      "ranks": [
+        {
+          "spell": 8613,
+          "name": "Skinning",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 8615
+        },
+        {
+          "spell": 8617,
+          "name": "Skinning",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 8619
+        },
+        {
+          "spell": 8618,
+          "name": "Skinning",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 8620
+        },
+        {
+          "spell": 10768,
+          "name": "Skinning",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 10769
+        },
+        {
+          "spell": 32678,
+          "name": "Skinning",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 32679
+        },
+        {
+          "spell": 50305,
+          "name": "Skinning",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 50307
+        }
+      ]
+    },
+    {
+      "skill": 197,
+      "ranks": [
+        {
+          "spell": 3908,
+          "name": "Tailoring",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 3911
+        },
+        {
+          "spell": 3909,
+          "name": "Tailoring",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 3912
+        },
+        {
+          "spell": 3910,
+          "name": "Tailoring",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 3913
+        },
+        {
+          "spell": 12180,
+          "name": "Tailoring",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 12181
+        },
+        {
+          "spell": 26790,
+          "name": "Tailoring",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 26791
+        },
+        {
+          "spell": 51309,
+          "name": "Tailoring",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51308
+        }
+      ]
+    },
+    {
+      "skill": 185,
+      "ranks": [
+        {
+          "spell": 2550,
+          "name": "Cooking",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 2551
+        },
+        {
+          "spell": 3102,
+          "name": "Cooking",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 3412
+        },
+        {
+          "spell": 3413,
+          "name": "Cooking",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 2552
+        },
+        {
+          "spell": 18260,
+          "name": "Cooking",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 18261
+        },
+        {
+          "spell": 33359,
+          "name": "Cooking",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 33360
+        },
+        {
+          "spell": 51296,
+          "name": "Cooking",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51295
+        }
+      ]
+    },
+    {
+      "skill": 129,
+      "ranks": [
+        {
+          "spell": 3273,
+          "name": "First Aid",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 3279
+        },
+        {
+          "spell": 3274,
+          "name": "First Aid",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 3280
+        },
+        {
+          "spell": 7924,
+          "name": "First Aid",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 7925
+        },
+        {
+          "spell": 10846,
+          "name": "First Aid",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 10847
+        },
+        {
+          "spell": 27028,
+          "name": "First Aid",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 27029
+        },
+        {
+          "spell": 45542,
+          "name": "First Aid",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 50299
+        }
+      ]
+    },
+    {
+      "skill": 356,
+      "ranks": [
+        {
+          "spell": 7620,
+          "name": "Fishing",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 7733
+        },
+        {
+          "spell": 7731,
+          "name": "Fishing",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 7734
+        },
+        {
+          "spell": 7732,
+          "name": "Fishing",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 7736
+        },
+        {
+          "spell": 18248,
+          "name": "Fishing",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 18249
+        },
+        {
+          "spell": 33095,
+          "name": "Fishing",
+          "rank": "Master",
+          "cap": 375,
+          "trainerSpell": 33098
+        },
+        {
+          "spell": 51294,
+          "name": "Fishing",
+          "rank": "Grand Master",
+          "cap": 450,
+          "trainerSpell": 51293
+        }
+      ]
+    },
+    {
+      "skill": 762,
+      "ranks": [
+        {
+          "spell": 33388,
+          "name": "Apprentice Riding",
+          "rank": "Apprentice",
+          "cap": 75,
+          "trainerSpell": 1710
+        },
+        {
+          "spell": 33391,
+          "name": "Journeyman Riding",
+          "rank": "Journeyman",
+          "cap": 150,
+          "trainerSpell": 23160
+        },
+        {
+          "spell": 34090,
+          "name": "Expert Riding",
+          "rank": "Expert",
+          "cap": 225,
+          "trainerSpell": 33950
+        },
+        {
+          "spell": 34091,
+          "name": "Artisan Riding",
+          "rank": "Artisan",
+          "cap": 300,
+          "trainerSpell": 34093
+        }
+      ]
+    }
+  ]
+}

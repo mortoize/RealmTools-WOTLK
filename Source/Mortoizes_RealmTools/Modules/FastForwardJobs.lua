@@ -24,9 +24,17 @@ local function read(op)
 end
 local function jobShape(data)
     if not states[data.status] or data.ok~=(data.status~="failed") or type(data.jobId)~="number" or type(data.characterGuid)~="number" or not V.Integer(data.jobId,0,4294967295) or not V.Integer(data.characterGuid,0,4294967295) or not hash(data.planHash) then return false end
-    if not J.IsArray(data.items) or not J.IsArray(data.talents) or not J.IsArray(data.enhancements) or type(data.statReady)~="boolean" then return false end
-    for _,item in ipairs(data.items) do if not J.IsObject(item) or not V.Integer(item.item,1,4294967295) or not V.Integer(item.slot,0,18) then return false end end
-    for _,talent in ipairs(data.talents) do if not J.IsObject(talent) or not V.Integer(talent.talent,1,4294967295) or not V.Integer(talent.rank,1,5) then return false end end
+    if not J.IsArray(data.items) or #data.items>19 or not J.IsArray(data.talents) or #data.talents>71 or not J.IsArray(data.enhancements) or #data.enhancements>128 or not J.IsObject(data.stats) or type(data.statReady)~="boolean" then return false end
+    local slots,talents,points={},{},0
+    for _,item in ipairs(data.items) do
+        if not J.IsObject(item) or type(item.item)~="number" or not V.Integer(item.item,1,4294967295) or type(item.slot)~="number" or not V.Integer(item.slot,0,18) or slots[item.slot] then return false end
+        slots[item.slot]=true
+    end
+    for _,talent in ipairs(data.talents) do
+        if not J.IsObject(talent) or type(talent.talent)~="number" or not V.Integer(talent.talent,1,4294967295) or type(talent.rank)~="number" or not V.Integer(talent.rank,1,5) or talents[talent.talent] then return false end
+        talents[talent.talent]=true;points=points+talent.rank;if points>71 then return false end
+    end
+    for _,e in ipairs(data.enhancements) do if not J.IsObject(e) or not V.Integer(e.slot,0,18) or not V.Integer(e.enchantmentSlot,0,15) or not V.Integer(e.enchantment,0,4294967295) or not V.Integer(e.gem,0,4294967295) then return false end end
     return true
 end
 function FF:Journal()
@@ -90,7 +98,9 @@ local function consume(entry,data)
     if entry.jobId and entry.jobId~=data.jobId then return false end
     if entry.guid~=0 and data.characterGuid~=entry.guid then return false end
     if entry.mode=="apply" and data.characterGuid==0 then return false end
+    local previous=entry.state
     entry.jobId=data.jobId;entry.guid=data.characterGuid;entry.state=data.status;entry.at=time()
+    if data.status=="completed" and previous~="completed" and RT.modules.playerbots.InvalidateObservations then RT.modules.playerbots:InvalidateObservations() end
     entry.planHash=data.planHash;entry.planChanged=entry.mode=="apply" and data.planHash~="0" and entry.previewHash~=data.planHash or nil
     entry.errorCode=type(data.errorCode)=="string" and data.errorCode:match("^[A-Z_]*$") and data.errorCode or nil
     return true
@@ -116,6 +126,7 @@ local function mutation(mode,a)
     local entry
     local target=mode=="apply" and {mode="named",name=name} or {mode="account",name=name.." / "..class}
     return "ff "..mode.." "..name..(mode=="reserve" and " --class "..class or "")..suffix.." --request-id "..id.." --format json",target,previewGuard,{
+        reviewText=FF:PlanReview(mode,name,wanted,preview),
         beforeSend=function()
             local jobs,count=FF:Journal();if not jobs then return false,count end
             if count>=32 then return false,"ff_jobs_full" end

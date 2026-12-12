@@ -8,7 +8,38 @@
       "source_commit": "e6d174f1910609b3dce1249e375c74ff011d1525",
       "installer_path": "ElvUI/Modules/Skins/Skins.lua",
       "engine_path": "ElvUI/Core/Core.lua",
-      "tested_methods": ["HandleButton", "HandleEditBox"]
+      "tested_methods": [
+        "HandleButton",
+        "HandleEditBox"
+      ]
+    }
+  },
+  "tested_optional_peers": {
+    "RaidCooldowns": {
+      "url": "https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.10-RC1/RaidCooldowns-WOTLK-0.1.10-RC1.zip",
+      "sha256": "cfb34975bfc0a9798be0aec0ce6f97ef3caf03c52eac4b87e27463015a43181a",
+      "installer_path": "Mortoizes_RaidCooldowns/Invitations.lua",
+      "source_sha256": "5df468ce069fca48c08d29f333a0ca5550544423d0c0f00cbc90f3744caf1960",
+      "tested_methods": [
+        "QueuePlayerInvite",
+        "CancelInviteSource",
+        "CanInvitePlayers",
+        "InvitationTick"
+      ]
+    },
+    "InspectData": {
+      "url": "https://github.com/mortoize/InspectData-WOTLK/releases/download/v0.4.15-RC3/InspectData-WOTLK-0.4.15-RC3.zip",
+      "sha256": "f8682da8d2460ad8220a1c649e7bf183e349b3f59428f18f682fa77ebc75659f",
+      "installer_path": "ElvUI_InspectData/Core.lua",
+      "source_sha256": "3473ce7257539bb6a595ab6f670f4f7f092c01224f1fd8e5cfd81f737ecf9ba9",
+      "tested_methods": [
+        "GetObservation",
+        "GetCharacter",
+        "GetScores",
+        "GetProfessions",
+        "Request",
+        "Emit"
+      ]
     }
   }
 }

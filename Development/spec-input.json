@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "source_commit": "3a5f99bc03f170721eb0f792b7c1137dda1151da",
+  "source_file": "src/FFPreparationPolicy.h",
+  "source_sha256": "303e4f83b08619cbf7bd0efa4f9271dff10faea6b50e978242ffa94367f02891",
+  "status": "reviewed_source_facts_not_runtime_capability",
+  "specs": [
+    {
+      "class": "warrior",
+      "spec": "arms",
+      "role": "Damage"
+    },
+    {
+      "class": "warrior",
+      "spec": "fury",
+      "role": "Damage"
+    },
+    {
+      "class": "warrior",
+      "spec": "protection",
+      "role": "Tank"
+    },
+    {
+      "class": "paladin",
+      "spec": "holy",
+      "role": "Heal"
+    },
+    {
+      "class": "paladin",
+      "spec": "protection",
+      "role": "Tank"
+    },
+    {
+      "class": "paladin",
+      "spec": "retribution",
+      "role": "Damage"
+    },
+    {
+      "class": "hunter",
+      "spec": "beast-mastery",
+      "role": "Damage"
+    },
+    {
+      "class": "hunter",
+      "spec": "marksmanship",
+      "role": "Damage"
+    },
+    {
+      "class": "hunter",
+      "spec": "survival",
+      "role": "Damage"
+    },
+    {
+      "class": "rogue",
+      "spec": "assassination",
+      "role": "Damage"
+    },
+    {
+      "class": "rogue",
+      "spec": "combat",
+      "role": "Damage"
+    },
+    {
+      "class": "rogue",
+      "spec": "subtlety",
+      "role": "Damage"
+    },
+    {
+      "class": "priest",
+      "spec": "discipline",
+      "role": "Heal"
+    },
+    {
+      "class": "priest",
+      "spec": "holy",
+      "role": "Heal"
+    },
+    {
+      "class": "priest",
+      "spec": "shadow",
+      "role": "Damage"
+    },
+    {
+      "class": "death-knight",
+      "spec": "blood",
+      "role": "Tank"
+    },
+    {
+      "class": "death-knight",
+      "spec": "frost",
+      "role": "Damage"
+    },
+    {
+      "class": "death-knight",
+      "spec": "unholy",
+      "role": "Damage"
+    },
+    {
+      "class": "shaman",
+      "spec": "elemental",
+      "role": "Damage"
+    },
+    {
+      "class": "shaman",
+      "spec": "enhancement",
+      "role": "Damage"
+    },
+    {
+      "class": "shaman",
+      "spec": "restoration",
+      "role": "Heal"
+    },
+    {
+      "class": "mage",
+      "spec": "arcane",
+      "role": "Damage"
+    },
+    {
+      "class": "mage",
+      "spec": "fire",
+      "role": "Damage"
+    },
+    {
+      "class": "mage",
+      "spec": "frost",
+      "role": "Damage"
+    },
+    {
+      "class": "warlock",
+      "spec": "affliction",
+      "role": "Damage"
+    },
+    {
+      "class": "warlock",
+      "spec": "demonology",
+      "role": "Damage"
+    },
+    {
+      "class": "warlock",
+      "spec": "destruction",
+      "role": "Damage"
+    },
+    {
+      "class": "druid",
+      "spec": "balance",
+      "role": "Damage"
+    },
+    {
+      "class": "druid",
+      "spec": "cat",
+      "role": "Damage"
+    },
+    {
+      "class": "druid",
+      "spec": "bear",
+      "role": "Tank"
+    },
+    {
+      "class": "druid",
+      "spec": "restoration",
+      "role": "Heal"
+    }
+  ]
+}

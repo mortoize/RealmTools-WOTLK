@@ -28,6 +28,7 @@ def validate():
     if metadata['Interface']!='30300' or metadata['Version']!=release['version']:raise ValueError('TOC/version mismatch')
     contract=read('Development/integration-architecture.json')['products']['Mortoizes_RealmTools']['roots']['Mortoizes_RealmTools']
     if contract['dependencies']!=['ElvUI'] or metadata['Dependencies']!='ElvUI':raise ValueError('dependency drift')
+    if re.findall(r'[^,\s]+',metadata.get('OptionalDeps',''))!=contract['optional_dependencies']:raise ValueError('optional dependency drift')
     if contract['character_saved_variables']!=[metadata['SavedVariablesPerCharacter']]:raise ValueError('storage drift')
     if metadata.get('SavedVariables'):raise ValueError('unexpected account storage')
     expected_mapping={'Mortoizes_RealmTools/Mortoizes_RealmTools.toc':'Source/Mortoizes_RealmTools/Mortoizes_RealmTools.toc','Mortoizes_RealmTools/LICENSE':'LICENSE'}
@@ -75,6 +76,14 @@ def commit():
 
 def ci(output,peer):
     from generate_manual import generate
+    from generate_specs import generate as generate_specs
+    specs=ROOT/'Source/Mortoizes_RealmTools/Data/PreparationSpecs.lua';before_specs=specs.read_bytes();generate_specs()
+    if specs.read_bytes()!=before_specs:raise ValueError('generated specialization drift; review and commit generated files')
+    from generate_native import generate as generate_native
+    from generate_professions import generate as generate_professions
+    for path,generator in [('Data/NativeForms.lua',generate_native),('Data/ProfessionRanks.lua',generate_professions)]:
+        generated=ROOT/'Source/Mortoizes_RealmTools'/path;previous=generated.read_bytes();generator()
+        if generated.read_bytes()!=previous:raise ValueError('generated native facts drift; review and commit '+path)
     manuals=[ROOT/'Source/Mortoizes_RealmTools/Help/Manual.lua']+list((ROOT/'docs').glob('*/Manual.md'))
     before={str(p):p.read_bytes() for p in manuals}
     generate()
