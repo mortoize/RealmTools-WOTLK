@@ -103,6 +103,15 @@ class SelfTargetTests(unittest.TestCase):
         self.assertEqual(self.r.Broker.active.command,'additem Tester 12345 1')
         self.assertEqual(self.h.lua.globals().targetGUID,'0x0000000000000063');self.assertEqual(len(self.h.lua.globals().sent),1)
 
+    def test_named_subcommand_does_not_inherit_parent_self_route(self):
+        route=self.r.Native.byCommand['learn all default'];self.r.OpenNative(self.r,route)
+        self.r.runtime.targetScope='self';self.r.runtime.nativeDrafts[route]['values'].player='Other';self.r.Render(self.r)
+        self.assertFalse(self.r.UseTargetMode(self.r));self.assertFalse(self.r.window.scopeChoice.IsShown(self.r.window.scopeChoice))
+        self.assertFalse(self.r.IsSelfRoute(self.r,'learn all default',True));self.assertTrue(self.r.IsSelfRoute(self.r,'learn',True))
+        self.h.lua.globals().HardwareClick(self.button('review'))
+        self.assertEqual(self.r.Broker.active.command,'learn all default |Hplayer:Other|h[Other]|h');self.assertEqual(self.r.Broker.active.target.mode,'native')
+        self.assertEqual(self.h.lua.globals().targetGUID,'0x0000000000000063');self.assertEqual(len(self.h.lua.globals().sent),1)
+
     def test_readonly_selected_player_form_also_uses_proof_and_rejects_fast_second_click(self):
         route=self.r.Native.byCommand['lookup skill'];self.r.OpenNative(self.r,route);self.r.runtime.nativeDrafts[route]['values'].namePart='Alchemy';self.r.runtime.targetScope='self';self.r.Render(self.r)
         b=self.button('r7_actions');self.h.lua.globals().HardwareClick(b);self.assertEqual(self.r.Broker.active.command,'guid')

@@ -2,7 +2,7 @@
 
 ## 시작하기
 
-Realm Tools 0.4.0-alpha3은 WotLK3.3.5a/12340용 소형 ElvUI 작업창입니다. /mrealm 또는 파란색/금색 미니맵 아이콘으로 열고 우클릭으로 설정을 엽니다. 로그인 시 연결과 모듈을 한 번 자동 확인합니다. GM mode는 .gm on/off를 바로 보내며 서버 응답으로 체크를 확정합니다. Apply/OK는 추가 확인 없이 실행합니다.  기존 이름은 입력하고 신규 Class는 목록에서 선택합니다.
+Realm Tools 0.4.0-alpha4은 WotLK3.3.5a/12340용 소형 ElvUI 작업창입니다. /mrealm 또는 파란색/금색 미니맵 아이콘으로 열고 우클릭으로 설정을 엽니다. 로그인 시 연결과 모듈을 한 번 자동 확인합니다. GM mode는 .gm on/off를 바로 보내며 서버 응답으로 체크를 확정합니다. Apply/OK는 추가 확인 없이 실행합니다.  기존 이름은 입력하고 신규 Class는 목록에서 선택합니다.
 
 ## GM 작업
 
@@ -14,7 +14,7 @@ Playerbots는 제어·목록·팀·고급·InspectData/GearLens·초대·세계 
 
 ## FastForward
 
-FastForward 0.4.0-alpha3: FastForward: 기존 이름 또는 내 캐릭터를 선택하고 Level/장비/Spec을 지정한 뒤 Apply를 누릅니다. Class는 로컬 또는 자동 조회하며 Spec이 역할을 정합니다. Preview는 선택 사항입니다. 새 캐릭터는 계정, Class/Spec, Prepare를 지정한 후 직접 생성합니다. 첫 조건 일치 로그인에 준비가 시작되며 예약은 만료되지 않습니다. 서버 목록은 계정/캐릭터/Class/상태/출처 필터, 페이지당20건, 수동 새로 고침과 별도 상세 화면을 제공합니다. Status는 리비전, 시도 횟수, 사용 여부, 사라진 대상과 UTC 시간을 표시합니다. 이력도 페이지로 조회하며 불완전한 과거 기록을 표시합니다. 최신 서버 플래그가 허용한 Cancel/Retry/Restore만 가능하고 권한은 서버가 확인합니다. 작업마다 고유 operationID를 사용하며 timeout 후에는 Status만 조회하고 변경을 재전송하지 않습니다. 오래된 만료 예약은 명시적 Restore가 필요합니다. 로컬 추적은 별도이며 최대32건, Forget은 로컬 기록만 삭제합니다. 신규 봇의 내부 Preview/GUID 검사는 유지됩니다.
+FastForward 0.4.0-alpha4: FastForward: 기존 이름 또는 내 캐릭터를 선택하고 Level/장비/Spec을 지정한 뒤 Apply를 누릅니다. Class는 로컬 또는 자동 조회하며 Spec이 역할을 정합니다. Preview는 선택 사항입니다. 새 캐릭터는 계정, Class/Spec, Prepare를 지정한 후 직접 생성합니다. 첫 조건 일치 로그인에 준비가 시작되며 예약은 만료되지 않습니다. 서버 목록은 계정/캐릭터/Class/상태/출처 필터, 페이지당20건, 수동 새로 고침과 별도 상세 화면을 제공합니다. Status는 리비전, 시도 횟수, 사용 여부, 사라진 대상과 UTC 시간을 표시합니다. 이력도 페이지로 조회하며 불완전한 과거 기록을 표시합니다. 최신 서버 플래그가 허용한 Cancel/Retry/Restore만 가능하고 권한은 서버가 확인합니다. 작업마다 고유 operationID를 사용하며 timeout 후에는 Status만 조회하고 변경을 재전송하지 않습니다. 오래된 만료 예약은 명시적 Restore가 필요합니다. 로컬 추적은 별도이며 최대32건, Forget은 로컬 기록만 삭제합니다. 신규 봇의 내부 Preview/GUID 검사는 유지됩니다.
 
 ## Dungeon Master와 모듈
 

@@ -2,7 +2,7 @@
 
 ## Démarrage
 
-Realm Tools 0.4.0-alpha3 fournit un espace ElvUI compact pour WotLK3.3.5a/12340. /mrealm ou l’icône bleue/dorée l’ouvre; clic droit ouvre les réglages. La connexion et les modules sont vérifiés une fois automatiquement à la connexion. GM mode envoie .gm on/off directement; le serveur confirme la case. Apply/OK exécute sans seconde confirmation.  Les noms existants sont saisis; Class d’un nouveau personnage est une liste déroulante.
+Realm Tools 0.4.0-alpha4 fournit un espace ElvUI compact pour WotLK3.3.5a/12340. /mrealm ou l’icône bleue/dorée l’ouvre; clic droit ouvre les réglages. La connexion et les modules sont vérifiés une fois automatiquement à la connexion. GM mode envoie .gm on/off directement; le serveur confirme la case. Apply/OK exécute sans seconde confirmation.  Les noms existants sont saisis; Class d’un nouveau personnage est une liste déroulante.
 
 ## Fonctions GM
 
@@ -14,7 +14,7 @@ Playerbots sépare commandes, liste, équipe, outils avancés, InspectData/GearL
 
 ## FastForward
 
-FastForward 0.4.0-alpha3: FastForward : saisissez un nom existant ou votre personnage, choisissez Level/équipement/Spec puis Apply. Class est déterminée localement ou automatiquement ; Spec fixe le rôle. Preview reste facultatif. Nouveau personnage : compte, Class/Spec puis Prepare ; vous créez le personnage et sa première connexion compatible lance la préparation. Les réservations sont permanentes. La liste serveur filtre compte/personnage/Class/état/origine,20 tâches par page, actualisation manuelle et détails séparés. Status affiche révision, tentatives, utilisation, cibles manquantes et heures UTC. Historique paginé avec signalement des anciennes données incomplètes. Cancel/Retry/Restore exigent les indicateurs récents du serveur, qui vérifie les droits. operationID unique ; après timeout, lecture Status seulement, sans répétition des modifications. Restore explicite pour les anciennes réservations expirées. Suivi local séparé,32 entrées maximum ; Forget ne supprime que ce suivi. Les contrôles internes Preview/GUID des nouveaux bots restent actifs.
+FastForward 0.4.0-alpha4: FastForward : saisissez un nom existant ou votre personnage, choisissez Level/équipement/Spec puis Apply. Class est déterminée localement ou automatiquement ; Spec fixe le rôle. Preview reste facultatif. Nouveau personnage : compte, Class/Spec puis Prepare ; vous créez le personnage et sa première connexion compatible lance la préparation. Les réservations sont permanentes. La liste serveur filtre compte/personnage/Class/état/origine,20 tâches par page, actualisation manuelle et détails séparés. Status affiche révision, tentatives, utilisation, cibles manquantes et heures UTC. Historique paginé avec signalement des anciennes données incomplètes. Cancel/Retry/Restore exigent les indicateurs récents du serveur, qui vérifie les droits. operationID unique ; après timeout, lecture Status seulement, sans répétition des modifications. Restore explicite pour les anciennes réservations expirées. Suivi local séparé,32 entrées maximum ; Forget ne supprime que ce suivi. Les contrôles internes Preview/GUID des nouveaux bots restent actifs.
 
 ## Dungeon Master et modules
 

@@ -2,8 +2,8 @@ local _,ns=...
 local RT=ns.RT
 local Self={};RT.SelfTarget=Self
 local routes={"modify money","modify talentpoints","modify reputation","setskill","maxskill","learn","unlearn","quest add","quest remove","quest complete","quest reward","achievement add","character check bag","character check profession","cheat taxi","cheat explore","gear stats","gm fly","honor add","honor update","instance listbinds","learn all recipes","lookup faction","lookup quest","lookup skill","lookup title","lookup spell","lookup spell id","lookup player ip","cooldown","save","showarea","hidearea","morph mount","modify hp","modify mana","modify rage","modify runicpower","modify energy","modify spell","modify mount","modify honor","modify arenapoints","modify drunk","modify gender","modify speed fly","modify speed all","modify speed walk","modify speed backwalk","modify speed swim","modify speed","teleport group","titles set mask"}
-function RT:IsSelfRoute(command)
- for _,prefix in ipairs(routes) do if command==prefix or command:sub(1,#prefix+1)==prefix.." " then return true end end
+function RT:IsSelfRoute(command,exact)
+ for _,prefix in ipairs(routes) do if command==prefix or not exact and command:sub(1,#prefix+1)==prefix.." " then return true end end
  return false
 end
 RT:RegisterAction("gm.self_target_guid",{module="gm",build=function() return "guid",{mode="self_secure",guid=UnitGUID("player"),name=UnitName("player")} end})

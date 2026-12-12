@@ -202,7 +202,7 @@ function RT:HasContext()
 end
 function RT:UseTargetMode()
  if self.uiModule~="gm" or not self:HasContext() then return false end
- if self.page=="native" then local entry=self.Native:Get(self.runtime.nativeSelected);return entry and entry.selection and self:IsSelfRoute(entry.command) or false end
+ if self.page=="native" then local entry=self.Native:Get(self.runtime.nativeSelected);return entry and entry.selection and self:IsSelfRoute(entry.command,true) or false end
  return true
 end
 function RT:LayoutWindow(render)

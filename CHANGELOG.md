@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0-alpha4
+
+Keep named native subcommands separate from selected-Player SELF routes. Exact registered route matching prevents learn all default with an explicit character name from inheriting the parent learn SELF presentation. All permanent FF management and secure SELF features from alpha3 remain. Added a native-form regression for this boundary; native game acceptance remains pending.
+
 ## 0.4.0-alpha3
 
 Addon-only FF management: permanent reservations, ISO UTC/null metadata, server-owned filtered/paged job list and event history, separate compact job details, native capability-gated Cancel/Retry/Restore with operation IDs and read-only timeout reconciliation. Local tracking stays separate and private metadata remains RAM-only. Added five existing FF registrations (714 total). SELF now uses the original secure hardware-click macro plus existing GUID read-back before the unchanged selected-Player command; no manual self-targeting or server patch. Previous-target restoration is a separate secure click. Updated ten manuals, provenance and source/installer tests using pinned original SecureTemplates code. Native client rendering/hardware/taint and server mutation acceptance remain pending.

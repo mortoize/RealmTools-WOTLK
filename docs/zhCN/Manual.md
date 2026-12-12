@@ -2,7 +2,7 @@
 
 ## 开始使用
 
-Realm Tools 0.4.0-alpha3 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。
+Realm Tools 0.4.0-alpha4 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。
 
 ## GM功能
 
@@ -14,7 +14,7 @@ Playerbots分为控制、名单、组队、高级、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.4.0-alpha3: FastForward：输入已有角色名或选择自己，设置 Level、装备和 Spec 后 Apply。Class 在本地或自动解析，Spec 决定职责；Preview 可选。新角色需填写账号、Class/Spec 并 Prepare；角色由你创建，首次符合条件的登录开始准备。预约永久有效，不会到期。服务器任务列表可按账号、角色、Class、状态和来源筛选，每页20条，手动刷新并进入独立详情。Status 显示修订、尝试次数、使用状态、缺失目标及 UTC 时间。历史记录独立分页并标记不完整旧记录。只有最新服务器标志允许的 Cancel/Retry/Restore 才可用，权限由服务器判断。每项操作使用唯一 operationID；超时仅查询 Status，不重发修改。旧到期预约需明确 Restore。本地跟踪独立，最多32条；Forget 只删除本地跟踪。新机器人内部 Preview/GUID 检查保留。
+FastForward 0.4.0-alpha4: FastForward：输入已有角色名或选择自己，设置 Level、装备和 Spec 后 Apply。Class 在本地或自动解析，Spec 决定职责；Preview 可选。新角色需填写账号、Class/Spec 并 Prepare；角色由你创建，首次符合条件的登录开始准备。预约永久有效，不会到期。服务器任务列表可按账号、角色、Class、状态和来源筛选，每页20条，手动刷新并进入独立详情。Status 显示修订、尝试次数、使用状态、缺失目标及 UTC 时间。历史记录独立分页并标记不完整旧记录。只有最新服务器标志允许的 Cancel/Retry/Restore 才可用，权限由服务器判断。每项操作使用唯一 operationID；超时仅查询 Status，不重发修改。旧到期预约需明确 Restore。本地跟踪独立，最多32条；Forget 只删除本地跟踪。新机器人内部 Preview/GUID 检查保留。
 
 ## Dungeon Master与模块
 
