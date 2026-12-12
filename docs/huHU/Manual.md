@@ -10,11 +10,11 @@ Pontos karakternévvel dolgozz. A kijelölést használó művelethez a játékb
 
 ## bots
 
-Playerbots: natív névsorlekérés, hozzáadás név vagy Class szerint, eltávolítás és kézi Follow/Stay/Attack whisper. Whisperhez frissen megfigyelt, jelenleg csapatban levő bot kell; az elküldés nem nyugta. A Party 5 / Raid 10 / Raid 25 előnézet saját szerepeddel számol. Az alpha1 nem építi fel automatikusan a csapatot, és nem találja ki a meglévő tagok Specjét.
+Playerbots: natív névsorlekérés, hozzáadás név vagy Class szerint, eltávolítás és kézi Follow/Stay/Attack whisper. Whisperhez frissen megfigyelt, jelenleg csapatban levő bot kell; az elküldés nem nyugta. A Party 5 / Raid 10 / Raid 25 előnézet saját szerepeddel számol. Az alpha2 nem építi fel automatikusan a csapatot, és nem találja ki a meglévő tagok Specjét.
 
 ## ff
 
-FastForward alpha1: profiles, specs, meglévő karakter előnézete és job állapot. Előbb kérdezd le a pontos karakter Spec-jeit. A Class csak olvasható; a szerver által adott szerep/Spec párt válaszd a lenyílóból. Az előnézet nem módosít; a teljes nyers válasz az ElvUI konfigurációjában olvasható. Az apply és az új karakter foglalása a következő strukturált job-életciklus része, az alpha1-ben nem végrehajtható.
+FastForward alpha2: meglévő karakter előnézete és alkalmazás, új karakter előkészítésének foglalása, állapotlekérés és megszakítás. Meglévő karakternél írd be a nevét, kérd le a Spec-eket, válassz szerep/Spec párt, kérj előnézetet, majd 30 másodpercen belül tekintsd át és küldd az alkalmazást. A Classt a szerver adja. Új karakterhez válaszd az előkészítési módot, írd be az account nevét, válassz Classt a lenyílóból, kérd le a Spec-eket, majd foglalj. Administrator jog szükséges; a karaktert te hozod létre, és az első belépése indítja az előkészítést. Azelőtt nincs teljes felszerelés-előnézet. Az elfogadás, sorba állás vagy foglalás még nem befejezés. Alkalmazáskor a szerver újratervez; az eltérő tervazonosítót az elfogadás után jelezzük, ez nem visszavonás. Az állapotlekérés kézi. A mentett kérésazonosító újratöltés után is megmarad; timeoutnál az eredmény bizonytalan, nincs automatikus ismétlés. Megszakításhoz frissen igazolt, sorban álló vagy foglalt feladat kell. Az elfelejtés csak a helyi bejegyzést törli, a szerverfeladatot nem. Accountnév, parancs és teljes válasz csak RAM-ban él.
 
 ## dm
 
@@ -22,4 +22,4 @@ Dungeon Master: a visszatérés és az ideiglenes kilépés a saját aktuális e
 
 ## limits
 
-A helyi alpha natív játékbeli, combat-, font/caret- és performancia-elfogadása még hátravan. A transporthandler lezárása nem bizonyít játékbeli eredményt. Timeoutnál az eredmény bizonytalan, nincs automatikus ismétlés. Pénzadás csak kijelölt saját karakternek, a natív plafon alatt engedett; más playernek adás és a hibás határág tiltott. A kezelőszöveg HU/EN; más UI-nyelv angolra esik vissza. A kézikönyv tíz nyelven elérhető. Csak az addon saját, karakterhelyi beállításait tároljuk.
+A helyi alpha natív játékbeli, combat-, font/caret- és performancia-elfogadása még hátravan. A transporthandler lezárása nem bizonyít játékbeli eredményt. Timeoutnál az eredmény bizonytalan, nincs automatikus ismétlés. Pénzadás csak kijelölt saját karakternek, a natív plafon alatt engedett; más playernek adás és a hibás határág tiltott. A kezelőszöveg HU/EN; más UI-nyelv angolra esik vissza. A kézikönyv tíz nyelven elérhető. Csak az addon saját, karakterhelyi beállításait és legfeljebb 32 kérés követési metaadatait tároljuk.

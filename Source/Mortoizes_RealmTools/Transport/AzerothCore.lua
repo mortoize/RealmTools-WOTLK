@@ -44,6 +44,10 @@ function B:Pump()
     self.issued=self.issued+1
     op.counter=string.format("%04x",(self.seed+self.issued)%65536)
     op.state="sent";op.deadline=GetTime()+self.timeout
+    if op.beforeSend then
+        local called,ok,reason=pcall(op.beforeSend,op)
+        if not called or not ok then self:Finish(called and (reason or "preflight_failed") or "preflight_failed");return end
+    end
     local ok=pcall(SendAddonMessage,self.prefix,(op.ping and "p" or "i")..op.counter..op.command,"WHISPER",UnitName("player"))
     if not ok then self:Finish("send_failed") end
 end

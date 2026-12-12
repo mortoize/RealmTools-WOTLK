@@ -22,14 +22,26 @@
         }
       },
       "responsibility": "Moduláris, játékból elérhető GM/Playerbots/FastForward/Dungeon Master munkafolyamatok saját kezelőfelülete.",
-      "module_responsibilities": "Core: regiszter, target és saját állapot; Transport: natív AzerothCore korlátos single-flight; GM: felülvizsgált műveletek; DM: 12 natív út; PB: lifecycle/kézi kontroll/helyi terv; FF: olvasó profil/Spec/preview/status; UI/Help: saját ElvUI felület.",
-      "storage_semantics": "MortoizesRealmToolsDB schema1 karakterhelyi beállítások; draft, GUID/counter, szerverválasz és korlátos műveleti előzmény csak RAM. Újabb séma változatlanul megőrzött, a munkamenet olvasó.",
-      "absence_and_takeover": "ElvUI hard dependency. Nem támogatott vagy megtagadott szerveradapter ismeretlen, nem hiány. Nincs InspectData-inspect, GearLens GS/GLS vagy MRC invite átvétel, és nincs idegen SavedVariables-írás. Native PB addclass saját szerveres lifecycle; nincs kliensoldali automatikus groupépítés."
+      "module_responsibilities": "Core: regiszter, target és saját állapot/korlátos JSON; Transport: natív AzerothCore single-flight; GM: felülvizsgált műveletek; DM: 12 natív út; PB: lifecycle/kézi kontroll/helyi terv; FF: profil/Spec/preview/apply/reserve/status/cancel és helyi recovery; UI/Help: saját ElvUI felület.",
+      "storage_semantics": "MortoizesRealmToolsDB schema1 karakterhelyi beállítások; ffSerial és legfeljebb 32 ABI1 ffJobs rekord: kérés/job ID, saját GM-identitás, cél GUID, várt profil, hash, idő és állapot. Accountnév, draft, wire-counter, nyers parancs/válasz és korlátos history csak RAM. Újabb séma változatlanul megőrzött, olvasó munkamenet.",
+      "absence_and_takeover": "ElvUI hard dependency. Nem támogatott vagy megtagadott szerveradapter ismeretlen, nem hiány. Nincs InspectData-inspect, GearLens GS/GLS vagy MRC invite átvétel, és nincs idegen SavedVariables-írás. Native PB addclass saját szerveres lifecycle; nincs kliensoldali automatikus groupépítés.",
+      "runtime_routes": {
+        "fastforward_jobs": {
+          "producer": "Native FastForward Reply/ReplyJob over AzerothCore addon whisper",
+          "consumer": "Realm Tools FastForwardJobs",
+          "storage_owner": "Realm Tools only: MortoizesRealmToolsDB.ffJobs/ffSerial, character-local schema1, record ABI1",
+          "capability": "detected module plus fresh native Specs/profile pair; server permissions authoritative; no equal-release-version requirement",
+          "freshness": "own sender/counter/actor identity; apply matching character GUID/profile and preview <=30s; native Specs <=60s; cancel known request/job ID in queued/reserved state observed <=30s; status explicit/manual",
+          "absence": "denial/malformed/timeout remains unknown or uncertain, no retry/probe mutation/takeover; local tracking limited to32, explicit forget only",
+          "native_owner_return": "Apply/reserve/cancel submit explicit native commands; server owns planning, execution, account matching, first-login binding, final state and equipment/mail/talents; addon never simulates success or creates characters",
+          "native_limit": "Apply replans without expected-hash compare-and-swap; warn after acceptance on hash change. Reservation hash0/no full gear plan before first matching new-character login."
+        }
+      }
     }
   },
   "external_boundaries": {
     "ElvUI": "Native module registration, skins, profile fonts and own AceConfig group; hard dependency.",
     "AzerothCore": "Own-sender addon whisper correlation; native permissions remain authoritative.",
-    "InspectData_GearLens_MRC": "No consumer/writer routes implemented in alpha1; no takeover."
+    "InspectData_GearLens_MRC": "No consumer/writer routes implemented in alpha2; no takeover."
   }
 }

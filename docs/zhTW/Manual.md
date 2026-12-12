@@ -10,11 +10,11 @@
 
 ## bots
 
-Playerbots 支援名單、依姓名或 Class 新增、移除及手動 Follow/Stay/Attack。發送 whisper 需要最近確認且仍在隊伍中的 bot。Party 5、Raid 10、Raid 25 預覽包含自己的職責。alpha1 不會自動組隊。
+Playerbots 支援名單、依姓名或 Class 新增、移除及手動 Follow/Stay/Attack。發送 whisper 需要最近確認且仍在隊伍中的 bot。Party 5、Raid 10、Raid 25 預覽包含自己的職責。alpha2 不會自動組隊。
 
 ## ff
 
-FastForward alpha1 支援 profiles、specs、現有角色預覽及工作狀態。請使用伺服器 Spec 代碼及相應職責。Apply 與預約目前不能執行。完整回應可在 ElvUI 設定中查看。
+FastForward alpha2 支援既有角色的預覽和 Apply、新角色預約、Status 與 Cancel。先查詢 Specs，再選擇伺服器提供的角色職責/Spec 組合。Apply 需要不超過 30 秒且設定一致的預覽。新角色模式下輸入帳號名、從清單選擇 Class 後預約（需要 Administrator 權限）。角色由你自行建立，首次登入時開始準備；此前無法完整預覽裝備。伺服器接受 Apply 時會重新產生方案；雜湊變化僅在接受後提示。請求 ID 會在重載後保留。Status 手動查詢，逾時不會自動重試。Cancel 只適用於最近確認的 queued/reserved 工作。刪除本機紀錄不會取消伺服器工作。帳號名和完整回應不會儲存。
 
 ## dm
 

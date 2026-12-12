@@ -10,11 +10,11 @@ Enter an exact character name. Selected-target actions additionally require that
 
 ## bots
 
-Playerbots provides a native roster request, addition by name or Class, removal and explicit Follow/Stay/Attack whispers. A whisper requires a recently observed bot in the current group; sending is not acknowledgement. Party 5, Raid 10 and Raid 25 previews include your role. Alpha1 does not automatically build the group or infer existing members' Specs.
+Playerbots provides a native roster request, addition by name or Class, removal and explicit Follow/Stay/Attack whispers. A whisper requires a recently observed bot in the current group; sending is not acknowledgement. Party 5, Raid 10 and Raid 25 previews include your role. Alpha2 does not automatically build the group or infer existing members' Specs.
 
 ## ff
 
-FastForward alpha1 supports profiles, specs, existing-character preview and job status. Press Specs for the exact character first. Class is read-only; choose the paired server role/Spec from the dropdown. Preview is read-only and its complete raw response is available in ElvUI configuration. Apply and new-character reservation require the later structured job lifecycle; they are not executable in alpha1.
+FastForward alpha2: existing-character preview and Apply, new-character reservation, Status and Cancel. For an existing character, enter its name, read Specs, choose the paired role/Spec, request Preview, then review and send Apply within 30 seconds. Class comes from the server. For a new character, select preparation mode, enter the account name and choose Class from the dropdown, then read Specs and reserve. Administrator permission is required; you create the new character yourself and its first login triggers preparation. A complete equipment preview is not available before that login. Accepted/queued/reserved is not completed. The server rebuilds the plan at Apply; a changed plan hash is reported after acceptance and is not a rollback. Status is manual. Saved request IDs survive reload; timeouts are uncertain and are never retried automatically. Cancel requires a freshly verified queued/reserved job. Forget removes only the local record, never the server job. Account names, commands and full responses are RAM-only.
 
 ## dm
 
@@ -22,4 +22,4 @@ Dungeon Master Return and Temporary Exit use dm in/out for your current expediti
 
 ## limits
 
-This local alpha has not passed native game, combat, font/caret or performance acceptance. A completed transport handler is not proof of the requested game result. Timeouts are uncertain and are never automatically retried. Money grants are limited to a selected self target below the native cap; other-player grants and the faulty cap boundary are blocked. Only HU/EN operating text is translated; other UI languages fall back to English. Manuals are available in ten languages. Settings belong only to this addon and character.
+This local alpha has not passed native game, combat, font/caret or performance acceptance. A completed transport handler is not proof of the requested game result. Timeouts are uncertain and are never automatically retried. Money grants are limited to a selected self target below the native cap; other-player grants and the faulty cap boundary are blocked. Only HU/EN operating text is translated; other UI languages fall back to English. Manuals are available in ten languages. Settings and at most 32 job tracking records belong only to this addon and character.

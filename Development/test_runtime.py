@@ -234,7 +234,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertIn('--role heal --spec holy',op.command);self.assertIn('--raid icc --format json',op.command)
         self.error('ff.preview','invalid_role',name='Tester',level=80,gear='normal',role='healer',spec='holy')
         self.error('ff.preview','invalid_gear',name='Tester',level=60,gear='heroic',role='tank',spec='protection')
-        self.error('ff.apply','unreviewed',name='Tester')
+        self.error('ff.apply','ff_preview_required',name='Tester',level=80,gear='pre-raid',role='heal',spec='holy')
 
     def test_fastforward_cannot_pair_holy_role_with_protection_spec(self):
         self.h.connect();ff=self.r.modules.fastforward;ff.ReadSpecs(ff,'Tester')
@@ -327,7 +327,7 @@ class RuntimeTests(unittest.TestCase):
 
     def test_manual_locales_and_search_describe_shipped_scope(self):
         self.r.db.language='huHU';text=self.r.Manual(self.r,'ff','')
-        self.assertIn('alpha1',text);self.assertIn('nem végrehajtható',text)
+        self.assertIn('alpha2',text);self.assertIn('foglalás',text);self.assertNotIn('nem végrehajtható',text)
         self.r.db.language='deDE';self.assertIn('WotLK',self.r.Manual(self.r,'start',''))
         self.r.db.language='huHU';self.assertIn('Talent',self.r.Manual(self.r,'start','Talent'))
 

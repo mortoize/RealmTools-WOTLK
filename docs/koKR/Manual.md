@@ -10,11 +10,11 @@ Interface/AddOns에서 ElvUI 옆에 Mortoizes_RealmTools를 설치하세요. Wot
 
 ## bots
 
-Playerbots는 목록, 이름/Class 추가, 제거와 수동 Follow/Stay/Attack을 제공합니다. 최근 확인된 현재 그룹 봇만 whisper 대상으로 사용할 수 있습니다. Party 5, Raid 10, Raid 25 미리보기는 자신의 역할을 포함합니다. alpha1은 그룹을 자동 구성하지 않습니다.
+Playerbots는 목록, 이름/Class 추가, 제거와 수동 Follow/Stay/Attack을 제공합니다. 최근 확인된 현재 그룹 봇만 whisper 대상으로 사용할 수 있습니다. Party 5, Raid 10, Raid 25 미리보기는 자신의 역할을 포함합니다. alpha2은 그룹을 자동 구성하지 않습니다.
 
 ## ff
 
-FastForward alpha1은 profiles, specs, 기존 캐릭터 미리보기와 작업 상태를 제공합니다. 서버 Spec 토큰과 해당 역할을 사용하세요. Apply와 예약은 아직 실행할 수 없습니다. 전체 응답은 ElvUI 설정에서 확인하세요.
+FastForward alpha2는 기존 캐릭터의 Preview와 Apply, 새 캐릭터 예약, Status 및 Cancel을 지원합니다. 먼저 Specs를 조회하고 서버의 역할/Spec 조합을 선택하세요. Apply에는 30초 이내의 일치하는 Preview가 필요합니다. 새 캐릭터는 계정 이름을 입력하고 목록에서 Class를 선택한 뒤 예약합니다(Administrator 권한). 캐릭터는 직접 생성하며 첫 로그인 때 준비가 시작됩니다. 그 전에는 전체 장비 Preview가 없습니다. 서버는 Apply 수락 시 계획을 다시 계산하며 해시 변경은 수락 후 표시됩니다. 요청 ID는 UI 재시작 후에도 유지됩니다. Status는 수동 조회이며 시간 초과 시 자동 재시도하지 않습니다. Cancel은 최근 확인된 queued/reserved 작업만 가능합니다. 로컬 기록 삭제는 서버 작업을 취소하지 않습니다. 계정 이름과 전체 응답은 저장하지 않습니다.
 
 ## dm
 

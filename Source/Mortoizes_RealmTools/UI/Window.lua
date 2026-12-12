@@ -1,7 +1,7 @@
 local _,ns=...
 local RT=ns.RT;local W=RT.Widgets
 local pages={{"items","items"},{"level","level"},{"skills","skills"},{"money","money"},{"catalog","catalog"},{"playerbots","playerbots"},{"fastforward","fastforward"},{"dungeonmaster","dungeonmaster"}}
-local reviewed={additem="items",["lookup item"]="items",["character level"]="level",levelup="level",["modify talentpoints"]="level",["reset talents"]="level",setskill="skills",maxskill="skills",["learn all crafts"]="skills",["learn all recipes"]="skills",["modify money"]="money",revive="level",appear="level",summon="level",pinfo="level",["ff profiles"]="fastforward",["ff specs"]="fastforward",["ff preview"]="fastforward",["ff status"]="fastforward",["playerbots bot"]="playerbots"}
+local reviewed={additem="items",["lookup item"]="items",["character level"]="level",levelup="level",["modify talentpoints"]="level",["reset talents"]="level",setskill="skills",maxskill="skills",["learn all crafts"]="skills",["learn all recipes"]="skills",["modify money"]="money",revive="level",appear="level",summon="level",pinfo="level",["ff profiles"]="fastforward",["ff specs"]="fastforward",["ff apply"]="fastforward",["ff reserve"]="fastforward",["ff cancel"]="fastforward",["ff preview"]="fastforward",["ff status"]="fastforward",["playerbots bot"]="playerbots"}
 local titles={}
 for _,row in ipairs(pages) do titles[row[1]]=row[2] end
 
@@ -27,10 +27,14 @@ function RT:Review(id,args)
     args=args or {};args.name=args.name or self.window.name.edit:GetText()
     local operation,err=self:Prepare(id,args)
     if not operation then self:ShowError(err);return end
-    self.reviewOperation=operation
+    self.reviewOperation=operation;self.reviewLocal=nil
     local f=self.window.review
-    f.text:SetText(self:Text("review").."\n\n"..operation.action.."\n"..(operation.target and operation.target.name or self:Text("scope")).."\n\n"..operation.command)
+    f.text:SetText(self:Text("review").."\n\n"..operation.action.."\n"..(operation.target and operation.target.name or self:Text("scope")).."\n\n"..operation.command..(id=="ff.reserve" and "\n\n"..self:Text("ff_reserve_note") or ""))
     f:Show()
+end
+function RT:ReviewLocal(text,callback)
+    self.reviewOperation=nil;self.reviewLocal=callback
+    self.window.review.text:SetText(text);self.window.review:Show()
 end
 
 function RT:CreateWindow()
@@ -40,7 +44,7 @@ function RT:CreateWindow()
     f:SetClampedToScreen(true);f:SetMovable(true);f:EnableMouse(true);f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart",function(self) self:StartMoving() end)
     f:SetScript("OnDragStop",function(self) self:StopMovingOrSizing() end)
-    f:SetScript("OnHide",function() if f.name then f.name.edit:ClearFocus() end;for _,w in ipairs(W.active) do if w.edit then w.edit:ClearFocus() end end;f.review:Hide() end)
+    f:SetScript("OnHide",function() if f.name then f.name.edit:ClearFocus() end;for _,w in ipairs(W.active) do if w.edit then w.edit:ClearFocus() end end;self.reviewOperation=nil;self.reviewLocal=nil;f.review:Hide() end)
     self.window=f
     f.navigation={};f.sections={}
     f.header=f:CreateFontString(nil,"OVERLAY");W.Font(f.header);f.header:SetPoint("TOPLEFT",16,-16);f.header:SetText(self.title.."  "..self.version)
@@ -48,14 +52,15 @@ function RT:CreateWindow()
     -- Persistent header fields do not participate in the content pool.
     f.name=W:Input(f,self:Text("target"),UnitName("player"),nil,250);anchor(f.name,f,16,-44)
     f.name.callback=function(value)
-        self.reviewOperation=nil;f.review:Hide()
-        if self.runtime.ffSpecName and self.runtime.ffSpecName~=value then
+        self.reviewOperation=nil;self.reviewLocal=nil;f.review:Hide()
+        self.runtime.ffPreview=nil;self.runtime.ffPreviewSerial=(self.runtime.ffPreviewSerial or 0)+1
+        if self.runtime.ffSpecName and self.runtime.ffSpecName~=value and not (self.runtime.drafts.fastforward and self.runtime.drafts.fastforward.mode=="reserve") then
             self.runtime.ffSpecSerial=(self.runtime.ffSpecSerial or 0)+1
             self.runtime.ffSpecs=nil;self.runtime.ffSpecName=nil
             if self.runtime.drafts.fastforward then self.runtime.drafts.fastforward.build=nil end
             if self.page=="fastforward" and f.ffChoice then
                 f.ffChoice.options={};f.ffChoice.value=nil;UIDropDownMenu_SetText(f.ffChoice.menu,self:Text("unknown"))
-                if f.ffClassNote then f.ffClassNote.text:SetText("Class: ?\n"..self:Text("ff_alpha")) end
+                if f.ffClassNote then f.ffClassNote.text:SetText("Class: ?") end
             end
         end
     end
@@ -85,10 +90,11 @@ function RT:CreateWindow()
     review:SetBackdropBorderColor(unpack(self.gold));f.review=review
     review.text=review:CreateFontString(nil,"OVERLAY");W.Font(review.text);review.text:SetPoint("TOPLEFT",18,-18);review.text:SetPoint("BOTTOMRIGHT",-18,70);review.text:SetJustifyH("LEFT");review.text:SetJustifyV("TOP")
     local send=W:Button(review,self:Text("execute"),function()
-        local op=self.reviewOperation;self.reviewOperation=nil;review:Hide()
+        local op,callback=self.reviewOperation,self.reviewLocal;self.reviewOperation=nil;self.reviewLocal=nil;review:Hide()
+        if callback then callback();return end
         local result,err=self:Execute(op);if not result then self:ShowError(err) end
     end,280);send:SetPoint("BOTTOMLEFT",18,18);W:Persist()
-    local cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;review:Hide() end,280);cancel:SetPoint("BOTTOMRIGHT",-18,18);W:Persist()
+    local cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;self.reviewLocal=nil;review:Hide() end,280);cancel:SetPoint("BOTTOMRIGHT",-18,18);W:Persist()
     review:Hide()
     f:SetScript("OnSizeChanged",function() if f.body then f.body:SetWidth(math.max(400,f:GetWidth()-272)) end end)
     f.body:SetWidth(f:GetWidth()-272)
@@ -131,7 +137,8 @@ function RT:Render(page)
     self.page=page or self.page or "items";self.runtime.drafts[self.page]=self.runtime.drafts[self.page] or {}
     local draft=self.runtime.drafts[self.page];W:ReleaseAll()
     for _,section in ipairs(self.window.sections) do section:Hide() end
-    self.window.review:Hide();self.reviewOperation=nil
+    self.window.review:Hide();self.reviewOperation=nil;self.reviewLocal=nil
+    self.window.ffChoice=nil;self.window.ffClassNote=nil;self.window.ffJobSummary=nil
     self.sectionIndex=0;self.cursorY=0
     local title=self:Section(self:Text(titles[self.page] or "gm"),100)
     self:Note(title,1,self:Text("alpha").."\n"..self:Text("target_note"))
@@ -267,27 +274,66 @@ function RT:Render(page)
             local ok,err=self.modules.playerbots:Whisper(self.window.name.edit:GetText(),command);if not ok then self:ShowError(err) else self:Print(self:Text("sent")) end
         end) end
     elseif self.page=="fastforward" then
-        local s=self:Section(self:Text("fastforward"),295)
+        local FF=self.modules.fastforward
+        local function invalidate()
+            draft.build=nil;self.runtime.ffSpecs=nil;self.runtime.ffSpecName=nil;self.runtime.ffPreview=nil
+            self.runtime.ffSpecSerial=(self.runtime.ffSpecSerial or 0)+1;self.runtime.ffPreviewSerial=(self.runtime.ffPreviewSerial or 0)+1
+            self:Render()
+        end
+        local mode=self:Section(self:Text("fastforward"),230)
+        local selector=self:Choice(mode,1,1,self:Text("mode"),"mode",{{"apply",self:Text("ff_existing")},{"reserve",self:Text("ff_new")}},"apply")
+        selector.callback=function(value) draft.mode=value;invalidate() end
+        local reserve=draft.mode=="reserve"
+        if reserve then
+            self:Field(mode,2,1,self:Text("ff_account"),"account","")
+            local class=self:Choice(mode,1,2,"Class","class",FF.classes,"paladin")
+            class.callback=function(value) draft.class=value;invalidate() end
+            self:Note(mode,3,self:Text("ff_reserve_note"))
+        else self.window.ffClassNote=self:Note(mode,2,self:Text("ff_existing_note")) end
+        local query=reserve and draft.class or self.window.name.edit:GetText()
+        local s=self:Section(self:Text("gear_profile"),390)
         self:Choice(s,1,1,"Level","level",{{60,"60"},{70,"70"},{80,"80"}},80)
         self:Choice(s,2,1,self:Text("gear_profile"),"gear",{{"normal","Normal"},{"heroic","Heroic"},{"pre-raid","Pre-raid"}},"pre-raid")
         local specs=self.runtime.ffSpecs;local choices={}
-        if specs and specs.name==self.window.name.edit:GetText() then
+        if specs and specs.name==query then
             for _,entry in ipairs(specs.entries) do choices[#choices+1]={entry.role.."/"..entry.spec,entry.role.." / "..entry.spec} end
         end
         self.window.ffChoice=self:Choice(s,1,2,self:Text("role").." / Spec","build",choices,choices[1] and choices[1][1])
         self:Control(s,2,2,self:Text("profiles"),function() local op,err=self:Run("ff.profiles",{});if not op then self:ShowError(err) end end)
-        self:Control(s,1,3,self:Text("specs"),function() self.modules.fastforward:ReadSpecs(self.window.name.edit:GetText(),function(known)
+        self:Control(s,1,3,self:Text("specs"),function()
+            local op,err=FF:ReadSpecs(query,function(known)
             local first=known.entries[1];draft.build=first and first.role.."/"..first.spec or nil
             if self.window:IsShown() and self.page=="fastforward" then self:Render() end
-        end) end)
-        self:Control(s,2,3,self:Text("preview"),function()
-            draft.name=self.window.name.edit:GetText();draft.role,draft.spec=tostring(draft.build or ""):match("^([^/]+)/(.+)$")
-            local op,err=self:Run("ff.preview",draft);if not op then self:ShowError(err) end
+            end);if not op then self:ShowError(err) end
         end)
-        self:Field(s,1,4,self:Text("job_key"),"key","")
-        self:Control(s,2,4,self:Text("status"),function() local op,err=self:Run("ff.status",draft);if not op then self:ShowError(err) end end)
-        local note=self:Section(self:Text("status"),100)
-        self.window.ffClassNote=self:Note(note,1,"Class: "..(specs and specs.name==self.window.name.edit:GetText() and specs.class or "?").."\n"..self:Text("ff_alpha"))
+        local function profile()
+            draft.name=self.window.name.edit:GetText();draft.role,draft.spec=tostring(draft.build or ""):match("^([^/]+)/(.+)$")
+        end
+        if not reserve then self:Control(s,2,3,self:Text("preview"),function()
+            profile();local op,err=self:Run("ff.preview",draft);if not op then self:ShowError(err) end
+        end) end
+        self:Control(s,1,4,self:Text(reserve and "ff_reserve" or "apply"),function() profile();run(reserve and "ff.reserve" or "ff.apply") end)
+        anchor(W:Label(s,"Class: "..(specs and specs.name==query and specs.class or "?").."\n"..self:Text("ff_apply_note"),s:GetWidth()-28,85),s,14,-292)
+        local jobs=self:Section(self:Text("ff_jobs"),360)
+        local options={};local ledger=FF:Journal()
+        for id,entry in pairs(ledger or {}) do if entry.owner==self:Identity() then options[#options+1]={id,id.." / "..self:Text("ff_"..entry.state)} end end
+        table.sort(options,function(a,b) return a[1]<b[1] end)
+        local choose=self:Choice(jobs,1,1,self:Text("ff_saved"),"key",options,"")
+        choose.callback=function(value) draft.key=value;self.runtime.ffSelectedKey=value;self:Render() end
+        self:Field(jobs,2,1,self:Text("job_key"),"key","")
+        self:Control(jobs,1,2,self:Text("status"),function()
+            local lookup=draft.key~="" and draft.key or self.runtime.ffSelectedKey
+            local op,err=self:Run("ff.status",{key=lookup});if not op then self:ShowError(err) end
+        end)
+        self:Control(jobs,2,2,self:Text("ff_cancel"),function() run("ff.cancel",{key=draft.key~="" and draft.key or self.runtime.ffSelectedKey}) end)
+        self:Control(jobs,1,3,self:Text("ff_forget"),function()
+            local id=draft.key~="" and draft.key or self.runtime.ffSelectedKey
+            self:ReviewLocal(self:Text("ff_forget_note").."\n\n"..tostring(id or "?"),function()
+                local ok,err=FF:Forget(id);if ok then draft.key="";self:Render() else self:ShowError(err) end
+            end)
+        end)
+        self:Control(jobs,2,3,self:Text("ff_refresh"),function() self:Render() end)
+        self.window.ffJobSummary=anchor(W:Label(jobs,FF:Summary(),jobs:GetWidth()-28,110),jobs,14,-228)
     end
     local response=self.runtime.lastOperation
     if response and #response.lines>0 then

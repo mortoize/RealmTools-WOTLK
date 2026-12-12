@@ -12,7 +12,7 @@ function RT:Prepare(id,args)
     if self.readOnly and action.mutates then return nil,"readonly" end
     if action.module~="gm" and action.module and self.db.modules[action.module]==false then return nil,"disabled" end
     if action.module and action.module~="gm" and self.modules[action.module].presence~="present" and not action.discovery then return nil,"module_note" end
-    local command,target,guard=action.build(args)
+    local command,target,guard,lifecycle=action.build(args)
     if not command then return nil,target end
     if #command>238 or command:find("[%c]") then return nil,"packet_too_long" end
     local function preflight()
@@ -22,7 +22,7 @@ function RT:Prepare(id,args)
         if guard then return guard() end
         return true
     end
-    return {action=id,command=command,target=target,guard=preflight,mutates=action.mutates==true,identity=self:Identity()}
+    return {action=id,command=command,target=target,guard=preflight,mutates=action.mutates==true,identity=self:Identity(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete}
 end
 
 function RT:Execute(prepared,callback)
@@ -32,7 +32,10 @@ function RT:Execute(prepared,callback)
     if not action then return nil,"unreviewed" end
     if self.readOnly and prepared.mutates then return nil,"readonly" end
     if action.module and self.db.modules[action.module]==false then return nil,"disabled" end
-    prepared.callback=callback
+    prepared.callback=function(op)
+        if op.complete then op.complete(op) end
+        if callback then callback(op) end
+    end
     return self.Broker:Submit(prepared)
 end
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.1.0-alpha1",
+  "version": "0.1.0-alpha2",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {
@@ -32,6 +32,8 @@
     "Mortoizes_RealmTools/UI/Options.lua": "Source/Mortoizes_RealmTools/UI/Options.lua",
     "Mortoizes_RealmTools/Help/Manual.lua": "Source/Mortoizes_RealmTools/Help/Manual.lua",
     "Mortoizes_RealmTools/Core/Initialize.lua": "Source/Mortoizes_RealmTools/Core/Initialize.lua",
-    "Mortoizes_RealmTools/LICENSE": "LICENSE"
+    "Mortoizes_RealmTools/LICENSE": "LICENSE",
+    "Mortoizes_RealmTools/Core/JSON.lua": "Source/Mortoizes_RealmTools/Core/JSON.lua",
+    "Mortoizes_RealmTools/Modules/FastForwardJobs.lua": "Source/Mortoizes_RealmTools/Modules/FastForwardJobs.lua"
   }
 }

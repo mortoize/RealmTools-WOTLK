@@ -10,11 +10,11 @@ Gib den genauen Charakternamen ein. Bei zielabhängigen Aktionen muss derselbe S
 
 ## bots
 
-Playerbots bietet Liste, Hinzufügen nach Name oder Class, Entfernen und manuelle Follow/Stay/Attack-Flüsternachrichten. Nur kürzlich erkannte Gruppenbots sind zulässig. Party 5, Raid 10 und Raid 25 berücksichtigen deine Rolle. Alpha1 erstellt keine Gruppe automatisch.
+Playerbots bietet Liste, Hinzufügen nach Name oder Class, Entfernen und manuelle Follow/Stay/Attack-Flüsternachrichten. Nur kürzlich erkannte Gruppenbots sind zulässig. Party 5, Raid 10 und Raid 25 berücksichtigen deine Rolle. Alpha2 erstellt keine Gruppe automatisch.
 
 ## ff
 
-FastForward alpha1 bietet profiles, specs, Vorschau eines bestehenden Charakters und Jobstatus. Verwende den Server-Spec-Token und die passende Rolle. Apply und Reservierungen sind noch nicht ausführbar. Vollständige Antworten stehen in der ElvUI-Konfiguration.
+FastForward alpha2 unterstützt Vorschau und Apply für bestehende Charaktere sowie Reservierungen, Status und Cancel. Lies zuerst Specs und wähle das passende Rollen/Spec-Paar. Apply benötigt eine passende Vorschau, die höchstens 30 Sekunden alt ist. Für einen neuen Charakter: Accountname eingeben, Class aus der Liste wählen und reservieren (Administrator). Erstelle den Charakter selbst; die Vorbereitung beginnt bei seiner ersten Anmeldung. Vorher gibt es keine vollständige Ausrüstungsvorschau. Der Server erstellt den Plan bei Apply neu; ein abweichender Hash wird erst nach Annahme gemeldet. Gespeicherte Anfrage-IDs bleiben nach Reload erhalten. Status wird manuell abgefragt; bei Timeout niemals automatisch wiederholen. Cancel ist nur für frisch bestätigte queued/reserved-Aufträge möglich. Vergessen entfernt nur den lokalen Eintrag. Accountnamen und vollständige Antworten werden nicht gespeichert.
 
 ## dm
 
