@@ -35,7 +35,7 @@ def prepare_peer(peer_zip=None):
     path=folder/'native-skins.lua'
     registration=re.search(r'function E:RegisterModule\([^\n]*\).*?\nend',engine.decode('utf-8-sig'),re.S)
     if not registration:raise ValueError('native registration method missing')
-    path.write_text('local S=nativeSkins\nlocal E=ElvUI[1]\n'+'\n'.join(methods)+'\n'+registration.group()+'\n',encoding='utf-8')
+    path.write_text('local S=nativeSkins\nlocal E=ElvUI[1]\n'+'\n'.join(methods)+'\n'+registration.group()+'\n',encoding='utf-8',newline='\n')
     os.environ['REALMTOOLS_ELVUI_SKINS']=str(path)
     return {'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule',
             'methods':peer['tested_methods'],'native_client_primitives':'modelled','native_game_acceptance':False}

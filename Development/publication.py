@@ -56,7 +56,7 @@ def run_tests(source,report,peer=None):
     if peer:command+=['--peer-zip',str(peer)]
     result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
     report.mkdir(parents=True,exist_ok=True)
-    (report/'console.txt').write_text(result.stdout+result.stderr,encoding='utf-8')
+    (report/'console.txt').write_text(result.stdout+result.stderr,encoding='utf-8',newline='\n')
     if result.returncode:raise RuntimeError('regression failed; see '+str(report/'console.txt'))
     data=json.loads((report/'results.json').read_text(encoding='utf-8'))
     if not data['passed'] or data['tests']==0 or data['skipped'] or not data['report_validated']:raise ValueError('incomplete test evidence')
@@ -65,7 +65,12 @@ def run_tests(source,report,peer=None):
 
 def commit():
     result=subprocess.run(['git','-C',str(ROOT),'rev-parse','HEAD'],capture_output=True,text=True)
-    return result.stdout.strip() if result.returncode==0 else None
+    if result.returncode:return None
+    revision=result.stdout.strip()
+    for source in read('release-manifest.json')['files'].values():
+        blob=subprocess.run(['git','-C',str(ROOT),'show',revision+':'+source],capture_output=True)
+        if blob.returncode or blob.stdout!=(ROOT/source).read_bytes():return None
+    return revision
 
 
 def ci(output,peer):
@@ -74,6 +79,10 @@ def ci(output,peer):
     before={str(p):p.read_bytes() for p in manuals}
     generate()
     if any(p.read_bytes()!=before[str(p)] for p in manuals):raise ValueError('generated manual drift; review and commit generated files')
+    catalog_files=[ROOT/'Source/Mortoizes_RealmTools/Data/Catalog.lua',ROOT/'Development/catalog-provenance.json']
+    before_catalog=[p.read_bytes() for p in catalog_files]
+    subprocess.run([sys.executable,str(ROOT/'Development/generate_catalog.py'),str(ROOT/'Development/catalog-input.json')],check=True,cwd=ROOT)
+    if [p.read_bytes() for p in catalog_files]!=before_catalog:raise ValueError('generated catalog drift; review and commit generated files')
     release,payload=validate()
     source_evidence=run_tests(ROOT/'Source/Mortoizes_RealmTools',BUILD/'source',peer)
     manifest={'schema':1,'product':release['product'],'version':release['version'],'interface':30300,'lua':'5.1',
@@ -105,12 +114,12 @@ def ci(output,peer):
     if installer.exists() and installer.read_bytes()!=raw:raise ValueError('refusing to overwrite an immutable installer; choose a fresh local candidate directory')
     installer.write_bytes(raw)
     (output/'build-manifest.json').write_bytes(manifest_raw)
-    (output/'SHA256SUMS.txt').write_text(digest+'  '+installer.name+'\n'+sha(manifest_raw)+'  build-manifest.json\n',encoding='utf-8')
+    (output/'SHA256SUMS.txt').write_text(digest+'  '+installer.name+'\n'+sha(manifest_raw)+'  build-manifest.json\n',encoding='utf-8',newline='\n')
     evidence={'passed':True,'version':release['version'],'installer':str(installer),'installer_sha256':digest,
               'payload_files':len(payload),'source_tests':source_evidence['tests'],'installer_tests':zip_evidence['tests'],
               'native_game_acceptance':False,'peer_contract':source_evidence['peer_contract'],
               'architecture_sha256':manifest['architecture_sha256']}
-    (BUILD/'ci-results.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
+    (BUILD/'ci-results.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps(evidence,indent=2))
 
 

@@ -31,14 +31,14 @@ def main():
     lines.append('}')
     out = ROOT / 'Source/Mortoizes_RealmTools/Data/Catalog.lua'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    out.write_text('\n'.join(lines) + '\n', encoding='utf-8',newline='\n')
     provenance = {'schema': 1, 'source_manifest_sha256': hashlib.sha256(raw).hexdigest(),
                   'core_commit': '986256d142a1a8f6a3fd99b6693a58471ba541f1',
                   'source_repository': 'https://github.com/mortoize/azerothcore-wotlk',
                   'core_registrations': 665, 'module_registrations': 43,
                   'runtime_availability_inferred': False,
                   'catalog_sha256': hashlib.sha256(out.read_bytes()).hexdigest()}
-    (ROOT / 'Development/catalog-provenance.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8')
+    (ROOT / 'Development/catalog-provenance.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8',newline='\n')
 
 
 if __name__ == '__main__':

@@ -39,7 +39,7 @@ def main():
     parsed=ET.parse(report).getroot()
     complete=result.testsRun>0 and len(parsed.findall('testcase'))==result.testsRun==len(result.outcomes)
     passed=complete and result.wasSuccessful() and not result.skipped
-    (args.report_dir/'results.json').write_text(json.dumps({'passed':passed,'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'report_validated':complete,'native_game_acceptance':False,'peer_contract':peer_evidence,'cases':[{'name':n,'state':s} for n,s,_ in result.outcomes]},indent=2)+'\n',encoding='utf-8')
+    (args.report_dir/'results.json').write_text(json.dumps({'passed':passed,'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'report_validated':complete,'native_game_acceptance':False,'peer_contract':peer_evidence,'cases':[{'name':n,'state':s} for n,s,_ in result.outcomes]},indent=2)+'\n',encoding='utf-8',newline='\n')
     return 0 if passed else 1
 
 
