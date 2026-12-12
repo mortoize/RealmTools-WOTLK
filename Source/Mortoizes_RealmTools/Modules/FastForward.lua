@@ -30,6 +30,7 @@ RT:RegisterAction("ff.preview",{module="fastforward",build=function(a)
 end})
 function FF:ReadSpecs(name,callback)
     local serial=(RT.runtime.ffSpecSerial or 0)+1;RT.runtime.ffSpecSerial=serial
+    RT.runtime.ffSpecName=name
     return RT:Run("ff.specs",{value=name},function(op)
         if serial~=RT.runtime.ffSpecSerial then return end
         local entries={};local class

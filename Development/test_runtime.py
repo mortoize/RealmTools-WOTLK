@@ -231,6 +231,15 @@ class RuntimeTests(unittest.TestCase):
         self.h.lua.globals().clock=61
         self.error('ff.preview','ff_specs_required',name='Tester',level=80,gear='normal',role='heal',spec='holy')
 
+    def test_changing_character_invalidates_ff_selection_without_requests(self):
+        self.h.connect();self.r.Open(self.r,'fastforward');ff=self.r.modules.fastforward
+        ff.ReadSpecs(ff,'Tester');self.h.reply('paladin: --role heal --spec holy (configured Playerbots PvE template 0)')
+        self.r.Render(self.r,'fastforward');self.assertEqual(len(self.r.window.ffChoice.options),1)
+        self.r.Review(self.r,'dm.out',self.h.table());self.assertTrue(self.r.window.review.IsShown(self.r.window.review))
+        self.r.window.name.edit.SetText(self.r.window.name.edit,'Other')
+        self.assertIsNone(self.r.runtime.ffSpecs);self.assertEqual(len(self.r.window.ffChoice.options),0)
+        self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(len(self.h.lua.globals().sent),1)
+
     def test_group_plan_preserves_unknown_roles_and_excess(self):
         pb=self.r.modules.playerbots
         members=self.h.lua.table_from([self.h.table(role='tank'),self.h.table(role='unknown')])

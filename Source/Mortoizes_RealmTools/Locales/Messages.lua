@@ -5,6 +5,7 @@ ns.RT.messages = {
 }
 local _, ns = ...
 local errors={
+ chapter_start={"Getting started","Kezdés"},chapter_limits={"Limitations","Korlátok"},
  skills_current={"Current Skill","Aktuális Skill"},skills_max={"Skill maximum","Skill maximum"},role={"Role","Szerep"},gear_profile={"Gear profile","Felszerelésprofil"},profiles={"Profiles","Profilok"},job_key={"Request / job ID","Kérés / feladat azonosítója"},dm_admin={"GM travel and maintenance","GM teleport és karbantartás"},comp_control={"Team plan and controls","Csapatterv és vezérlés"},rogue_sessions={"Roguelike and sessions","Roguelike és sessionök"},revive={"Revive","Feltámasztás"},appear={"Appear","Ugrás a karakterhez"},summon={"Summon","Karakter idehívása"},pinfo={"Player information","Playeradatok"},
  ff_specs_required={"Refresh Specs for this exact character before previewing.","Az előnézet előtt kérdezd le ennek a karakternek a Spec-jeit."},
  invalid_size={"Choose Party 5, Raid 10 or Raid 25.","Party 5, Raid 10 vagy Raid 25 választható."},

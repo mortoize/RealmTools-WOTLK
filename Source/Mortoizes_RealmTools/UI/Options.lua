@@ -81,7 +81,8 @@ function RT:InstallOptions()
             }
         end
         local help={type="group",name=text("help"),order=3,childGroups="tree",args=reader("start")}
-        for i,id in ipairs(chapters) do help.args[id]={type="group",name=id,order=10+i,args=reader(id)} end
+        local labels={start=text("chapter_start"),gm="GM",bots="Playerbots",ff="FastForward",dm="Dungeon Master",limits=text("chapter_limits")}
+        for i,id in ipairs(chapters) do help.args[id]={type="group",name=labels[id],order=10+i,args=reader(id)} end
         E.Options.args.mortoizesRealmTools={type="group",name=self.title,order=119,childGroups="tree",args={
             general={type="group",name=text("modules"),order=1,args={
                 controls=section(text("modules"),1,moduleArgs),

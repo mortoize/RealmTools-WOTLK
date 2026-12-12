@@ -47,6 +47,18 @@ function RT:CreateWindow()
     local close=CreateFrame("Button",nil,f);close:SetSize(28,26);close:SetPoint("TOPRIGHT",-8,-8);close:SetNormalFontObject(GameFontNormal);close:SetText("X");self.E:GetModule("Skins"):HandleButton(close);close:SetScript("OnClick",function() f:Hide() end)
     -- Persistent header fields do not participate in the content pool.
     f.name=W:Input(f,self:Text("target"),UnitName("player"),nil,250);anchor(f.name,f,16,-44)
+    f.name.callback=function(value)
+        self.reviewOperation=nil;f.review:Hide()
+        if self.runtime.ffSpecName and self.runtime.ffSpecName~=value then
+            self.runtime.ffSpecSerial=(self.runtime.ffSpecSerial or 0)+1
+            self.runtime.ffSpecs=nil;self.runtime.ffSpecName=nil
+            if self.runtime.drafts.fastforward then self.runtime.drafts.fastforward.build=nil end
+            if self.page=="fastforward" and f.ffChoice then
+                f.ffChoice.options={};f.ffChoice.value=nil;UIDropDownMenu_SetText(f.ffChoice.menu,self:Text("unknown"))
+                if f.ffClassNote then f.ffClassNote.text:SetText("Class: ?\n"..self:Text("ff_alpha")) end
+            end
+        end
+    end
     W:Persist()
     local use=W:Button(f,self:Text("selected"),function() f.name.edit:SetText(UnitName("target") or UnitName("player")) end,170);anchor(use,f,280,-66);W:Persist()
     local probe=W:Button(f,self:Text("check"),function() local ok,err=self:ProbeModules();if not ok then self:ShowError(err) end end,270);anchor(probe,f,460,-66);W:Persist()
@@ -254,7 +266,7 @@ function RT:Render(page)
         if specs and specs.name==self.window.name.edit:GetText() then
             for _,entry in ipairs(specs.entries) do choices[#choices+1]={entry.role.."/"..entry.spec,entry.role.." / "..entry.spec} end
         end
-        self:Choice(s,1,2,"Role / Spec","build",choices,choices[1] and choices[1][1])
+        self.window.ffChoice=self:Choice(s,1,2,self:Text("role").." / Spec","build",choices,choices[1] and choices[1][1])
         self:Control(s,2,2,self:Text("profiles"),function() local op,err=self:Run("ff.profiles",{});if not op then self:ShowError(err) end end)
         self:Control(s,1,3,self:Text("specs"),function() self.modules.fastforward:ReadSpecs(self.window.name.edit:GetText(),function(known)
             local first=known.entries[1];draft.build=first and first.role.."/"..first.spec or nil
@@ -267,7 +279,7 @@ function RT:Render(page)
         self:Field(s,1,4,self:Text("job_key"),"key","")
         self:Control(s,2,4,self:Text("status"),function() local op,err=self:Run("ff.status",draft);if not op then self:ShowError(err) end end)
         local note=self:Section(self:Text("status"),100)
-        self:Note(note,1,"Class: "..(specs and specs.name==self.window.name.edit:GetText() and specs.class or "?").."\n"..self:Text("ff_alpha"))
+        self.window.ffClassNote=self:Note(note,1,"Class: "..(specs and specs.name==self.window.name.edit:GetText() and specs.class or "?").."\n"..self:Text("ff_alpha"))
     end
     local response=self.runtime.lastOperation
     if response and #response.lines>0 then
