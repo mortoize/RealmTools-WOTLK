@@ -1,0 +1,5 @@
+Development/Build/
+__pycache__/
+*.pyc
+Package/
+.venv/

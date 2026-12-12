@@ -1,0 +1,10 @@
+name: Feature or adapter request
+description: Propose an in-game workflow or module adapter
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: Workflow and existing native command/API
+      description: Describe the user task, permissions and what can actually be reached in the game.
+    validations:
+      required: true

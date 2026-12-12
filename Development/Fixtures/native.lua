@@ -1,0 +1,137 @@
+-- Original fixtures implementing the documented 3.3.5a surface used here.
+clock=0;money=10000;targetName="Tester";targetGUID="Player-1";combat=false
+sent={};chat={};frames={};UISpecialFrames={};SlashCmdList={};GameFontNormal={}
+function GetTime() return clock end
+function time() return 100000+clock end
+function GetLocale() return "huHU" end
+function GetRealmName() return "Test Realm" end
+function UnitName(unit) if unit=="player" then return "Tester" end;if unit=="target" then return targetName end end
+function UnitGUID(unit) if unit=="player" then return "Player-1" end;if unit=="target" then return targetGUID end end
+function UnitExists(unit) return UnitGUID(unit)~=nil end
+function UnitIsPlayer(unit) return UnitExists(unit) and not targetNPC end
+function GetMoney() return money end
+function InCombatLockdown() return combat end
+function UnitInParty() return true end
+function UnitInRaid() return nil end
+function GetNumPartyMembers() return 0 end
+function GetNumRaidMembers() return 0 end
+function SendAddonMessage(prefix,body,channel,target) sent[#sent+1]={prefix,body,channel,target} end
+function SendChatMessage(body,channel,language,target) chat[#chat+1]={body,channel,target} end
+DEFAULT_CHAT_FRAME={AddMessage=function() end}
+tinsert=table.insert
+
+local methods={}
+local meta={__index=methods}
+function CreateFrame(kind,name,parent,template)
+ local f=setmetatable({kind=kind,name=name,parent=parent,children={},scripts={},visible=true,width=300,height=100,border={.2,.3,.4,1},nativeText="",focus=false},meta)
+ if parent then parent.children[#parent.children+1]=f end
+ if name then _G[name]=f end
+ frames[#frames+1]=f
+ if template=="UIPanelScrollFrameTemplate" then f.ScrollBar=CreateFrame("Slider",name and name.."ScrollBar",f) end
+ if template=="UIDropDownMenuTemplate" then _G[name.."Text"]=CreateFrame("FontString",nil,f);_G[name.."Button"]=CreateFrame("Button",nil,f) end
+ return f
+end
+function methods:SetScript(event,fn) self.scripts[event]=fn end
+function methods:GetScript(event) return self.scripts[event] end
+function methods:HookScript(event,fn) local old=self.scripts[event];self.scripts[event]=function(...) if old then old(...) end;fn(...) end end
+function methods:SetPoint(...) self.anchor={...} end
+function methods:ClearAllPoints() self.anchor=nil end
+function methods:SetAllPoints() end
+function methods:SetParent(parent) self.parent=parent;parent.children[#parent.children+1]=self end
+function methods:GetParent() return self.parent end
+function methods:GetName() return self.name end
+function methods:SetSize(w,h) self.width=w;self.height=h end
+function methods:SetWidth(w) self.width=w end
+function methods:SetHeight(h) self.height=h end
+function methods:GetWidth() return self.width end
+function methods:GetHeight() return self.height end
+function methods:CreateFontString() return CreateFrame("FontString",nil,self) end
+function methods:SetFont(...) self.font={...} end
+function methods:SetNormalFontObject() end
+function methods:GetFontString() if not self.fontstring then self.fontstring=self:CreateFontString() end;return self.fontstring end
+function methods:SetText(text) self.nativeText=text;if self.scripts.OnTextChanged then self.scripts.OnTextChanged(self) end end
+function methods:GetText() return self.nativeText end
+function methods:SetTemplate() self.border={.2,.3,.4,1} end
+function methods:SetBackdropBorderColor(...) self.border={...} end
+function methods:GetBackdropBorderColor() return unpack(self.border) end
+function methods:SetFrameStrata() end
+function methods:SetClampedToScreen() end
+function methods:SetMovable() end
+function methods:EnableMouse() end
+function methods:EnableKeyboard() end
+function methods:RegisterForDrag() end
+function methods:RegisterEvent() end
+function methods:StartMoving() end
+function methods:StopMovingOrSizing() end
+function methods:SetAutoFocus() end
+function methods:SetTextInsets() end
+function methods:SetMaxLetters() end
+function methods:SetJustifyH() end
+function methods:SetJustifyV() end
+function methods:SetScrollChild(child) self.scrollChild=child end
+function methods:SetVerticalScroll(value) self.scroll=value end
+function methods:HasFocus() return self.focus end
+function methods:SetFocus() self.focus=true;if self.scripts.OnEditFocusGained then self.scripts.OnEditFocusGained(self) end end
+function methods:ClearFocus() self.focus=false;if self.scripts.OnEditFocusLost then self.scripts.OnEditFocusLost(self) end end
+function methods:SetBlinkSpeed(value) self.blink=value end
+function methods:GetBlinkSpeed() return self.blink or .7 end
+function methods:Enable() self.disabled=false end
+function methods:Disable() self.disabled=true end
+function methods:Show() self.visible=true;if self.scripts.OnShow then self.scripts.OnShow(self) end end
+function methods:Hide() self.visible=false;if self.scripts.OnHide then self.scripts.OnHide(self) end end
+function methods:IsVisible() return self.visible and (not self.parent or self.parent:IsVisible()) end
+methods.IsShown=methods.IsVisible
+UIParent=CreateFrame("Frame","UIParent");UIParent:SetSize(1920,1080)
+local skins={}
+nativeSkins=skins
+skins.SetModifiedBackdrop=function(frame) frame:SetBackdropBorderColor(.5,.5,.5,1) end
+skins.SetOriginalBackdrop=function(frame) frame:SetBackdropBorderColor(.2,.3,.4,1) end
+function methods:CreateBackdrop() self.backdrop=CreateFrame("Frame",nil,self) end
+function methods:SetFrameLevel(value) self.frameLevel=value end
+function methods:GetFrameLevel() return self.frameLevel or 1 end
+function skins:HandleButton(f) f:SetTemplate() end
+function skins:HandleEditBox(f) f.backdrop=CreateFrame("Frame",nil,f) end
+function skins:HandleDropDownBox(f) f.backdrop=CreateFrame("Frame",nil,f) end
+function skins:HandleScrollBar(f) assert(f,"missing native scrollbar") end
+local E={media={normFont="ProfileFont",bordercolor={.2,.3,.4,1}},db={general={fontSize=13}},Options={args={}},Libs={},moduleMap={},RegisteredModules={}}
+function E:NewModule(name) local module={};self.moduleMap[name]=module;return module end
+function E:CallLoadedModule(name) self.moduleMap[name]:Initialize() end
+function E:RegisterModule(name) self.registered=name end
+function E:GetModule(name) assert(name=="Skins");return skins end
+function E:UpdateMedia() end
+function E:ToggleOptionsUI() self.toggleCount=(self.toggleCount or 0)+1;self.Libs.AceConfigDialog.OpenFrames.ElvUI={} end
+E.Libs.AceConfigRegistry={NotifyChange=function() end}
+E.Libs.AceConfigDialog={OpenFrames={},SelectGroup=function(self,...) self.selected={...} end}
+ElvUI={E}
+local gui={constructors={},pool={}}
+function gui:GetWidgetVersion(kind) return self.constructors[kind] and 1 end
+function gui:RegisterWidgetType(kind,constructor) self.constructors[kind]=constructor end
+function gui:Create(kind)
+ local pool=self.pool[kind];local w=pool and table.remove(pool)
+ if not w and self.constructors[kind] then w=self.constructors[kind]() end
+ if not w then
+  w={type=kind,frame=CreateFrame("Frame",nil,UIParent)}
+  if kind=="EditBox" then
+   w.editbox=CreateFrame("EditBox",nil,w.frame);skins:HandleEditBox(w.editbox)
+   w.SetDisabled=function(self,value) self.disabled=value end
+  elseif kind=="InlineGroup" then
+   w.border=CreateFrame("Frame",nil,w.frame);w.content=CreateFrame("Frame",nil,w.border)
+   w.SetTitle=function(self,title) self.title=title end
+  else error("unsupported widget fixture: "..kind) end
+  w.OnAcquire=function() end;w.OnRelease=function() end
+ end
+ if w.OnAcquire then w:OnAcquire() end;w.frame:Show();return w
+end
+function gui:Release(w)
+ if w.OnRelease then w:OnRelease() end;w.frame:Hide()
+ self.pool[w.type]=self.pool[w.type] or {};table.insert(self.pool[w.type],w)
+end
+E.Libs.AceGUI=gui
+function LibStub() return nil end
+function UIDropDownMenu_Initialize(menu,fn) menu.initialize=fn end
+function UIDropDownMenu_CreateInfo() return {} end
+function UIDropDownMenu_AddButton() end
+function UIDropDownMenu_SetText(menu,text) menu.nativeText=text end
+function UIDropDownMenu_SetWidth(menu,width) menu.width=width end
+function CloseDropDownMenus() UIDROPDOWNMENU_OPEN_MENU=nil end
+function hooksecurefunc(object,key,callback) local old=object[key];object[key]=function(...) local result=old(...);callback(...);return result end end

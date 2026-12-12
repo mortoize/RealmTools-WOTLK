@@ -1,0 +1,61 @@
+local _,ns=...
+local RT=ns.RT;local V=RT.Validate
+local PB={classes={"warrior","paladin","hunter","rogue","priest","shaman","mage","warlock","druid","dk"}}
+PB.classNames={warrior="Warrior",paladin="Paladin",hunter="Hunter",rogue="Rogue",priest="Priest",shaman="Shaman",mage="Mage",warlock="Warlock",druid="Druid",dk="Death Knight"}
+RT:RegisterModule("playerbots",PB)
+RT:RegisterAction("bots.list",{module="playerbots",discovery=true,build=function() return "playerbots bot list" end})
+for _,id in ipairs({"add","remove"}) do
+    local command=id
+    RT:RegisterAction("bots."..command,{module="playerbots",mutates=true,build=function(a)
+        local name,err=V.Name(a.name);if not name then return nil,err end
+        return "playerbots bot "..command.." "..name,{mode="named",name=name}
+    end})
+end
+RT:RegisterAction("bots.addclass",{module="playerbots",mutates=true,build=function(a)
+    for _,class in ipairs(PB.classes) do if a.class==class then return "playerbots bot addclass "..class end end
+    return nil,"invalid_class"
+end})
+
+function PB:Probe()
+    RT:Run("bots.list",{},function(op)
+        -- Successful native dispatch identifies this route, including an empty roster.
+        -- Never promote a failed dispatch, timeout or unrelated error text.
+        local text=table.concat(op.lines,"\n")
+        local known=text:find("Bot roster: ",1,true)
+        self.roster={};self.rosterAt=GetTime();self.identity=RT:Identity()
+        if op.state=="handler_complete" and known then
+            for name in text:gmatch("%+([%a\128-\255]+)%s") do self.roster[name]=true end
+        end
+        RT:SetEvidence("playerbots",op.state=="handler_complete" and known~=nil,op.state)
+    end)
+end
+
+function PB:Composition(size,ownRole,members)
+    size=V.Integer(size,5,25)
+    if size~=5 and size~=10 and size~=25 then return nil,"invalid_size" end
+    local templates={[5]={tank=1,healer=1,dps=3},[10]={tank=2,healer=3,dps=5},[25]={tank=2,healer=5,dps=18}}
+    if not templates[size][ownRole] then return nil,"invalid_role" end
+    members=members or {};if #members+1>size then return nil,"roster_overfull" end
+    local left={tank=templates[size].tank,healer=templates[size].healer,dps=templates[size].dps}
+    left[ownRole]=left[ownRole]-1
+    local unknown=0
+    for _,member in ipairs(members) do
+        if left[member.role]~=nil then left[member.role]=left[member.role]-1 else unknown=unknown+1 end
+    end
+    local excess={tank=0,healer=0,dps=0}
+    for role,value in pairs(left) do if value<0 then excess[role]=-value;left[role]=0 end end
+    return {size=size,missing=left,excess=excess,unknown=unknown,openSlots=size-1-#members,existing=1+#members,automatic=false}
+end
+
+function PB:Whisper(name,command)
+    name=V.Name(name)
+    if not name or not ({follow=true,stay=true,attack=true})[command] then return nil,"invalid_bot_command" end
+    if self.presence~="present" or RT.db.modules.playerbots==false or RT.readOnly then return nil,"unavailable" end
+    if not self.roster or not self.roster[name] or self.identity~=RT:Identity() or GetTime()-(self.rosterAt or 0)>30 then return nil,"bot_roster_stale" end
+    if not UnitInParty(name) and not UnitInRaid(name) then return nil,"not_in_group" end
+    local current=GetTime()
+    if self.lastWhisper and current-self.lastWhisper<.5 then return nil,"throttled" end
+    self.lastWhisper=current
+    SendChatMessage(command,"WHISPER",nil,name)
+    return true -- Dispatched only. No bot acknowledgement is claimed.
+end

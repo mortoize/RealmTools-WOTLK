@@ -1,0 +1,3545 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "command": "dm rogue",
+      "core": false,
+      "planned_ui_route": "Modulok / dm rogue"
+    },
+    {
+      "command": "dm start",
+      "core": false,
+      "planned_ui_route": "Modulok / dm start"
+    },
+    {
+      "command": "dm travel",
+      "core": false,
+      "planned_ui_route": "Modulok / dm travel"
+    },
+    {
+      "command": "dm inspect",
+      "core": false,
+      "planned_ui_route": "Modulok / dm inspect"
+    },
+    {
+      "command": "dm in",
+      "core": false,
+      "planned_ui_route": "Modulok / dm in"
+    },
+    {
+      "command": "dm out",
+      "core": false,
+      "planned_ui_route": "Modulok / dm out"
+    },
+    {
+      "command": "dm leave",
+      "core": false,
+      "planned_ui_route": "Modulok / dm leave"
+    },
+    {
+      "command": "dm reload",
+      "core": false,
+      "planned_ui_route": "Modulok / dm reload"
+    },
+    {
+      "command": "dm status",
+      "core": false,
+      "planned_ui_route": "Modulok / dm status"
+    },
+    {
+      "command": "dm list",
+      "core": false,
+      "planned_ui_route": "Modulok / dm list"
+    },
+    {
+      "command": "dm end",
+      "core": false,
+      "planned_ui_route": "Modulok / dm end"
+    },
+    {
+      "command": "dm clearcooldown",
+      "core": false,
+      "planned_ui_route": "Modulok / dm clearcooldown"
+    },
+    {
+      "command": "ff preview",
+      "core": false,
+      "planned_ui_route": "Modulok / ff preview"
+    },
+    {
+      "command": "ff apply",
+      "core": false,
+      "planned_ui_route": "Modulok / ff apply"
+    },
+    {
+      "command": "ff reserve",
+      "core": false,
+      "planned_ui_route": "Modulok / ff reserve"
+    },
+    {
+      "command": "ff status",
+      "core": false,
+      "planned_ui_route": "Modulok / ff status"
+    },
+    {
+      "command": "ff cancel",
+      "core": false,
+      "planned_ui_route": "Modulok / ff cancel"
+    },
+    {
+      "command": "ff canceljob",
+      "core": false,
+      "planned_ui_route": "Modulok / ff canceljob"
+    },
+    {
+      "command": "ff specs",
+      "core": false,
+      "planned_ui_route": "Modulok / ff specs"
+    },
+    {
+      "command": "ff profiles",
+      "core": false,
+      "planned_ui_route": "Modulok / ff profiles"
+    },
+    {
+      "command": "ff prep",
+      "core": false,
+      "planned_ui_route": "Modulok / ff prep"
+    },
+    {
+      "command": "ff prepfor",
+      "core": false,
+      "planned_ui_route": "Modulok / ff prepfor"
+    },
+    {
+      "command": "ff",
+      "core": false,
+      "planned_ui_route": "Modulok / ff"
+    },
+    {
+      "command": "instance limit",
+      "core": false,
+      "planned_ui_route": "Modulok / instance limit"
+    },
+    {
+      "command": "instance l",
+      "core": false,
+      "planned_ui_route": "Modulok / instance l"
+    },
+    {
+      "command": "i limit",
+      "core": false,
+      "planned_ui_route": "Modulok / i limit"
+    },
+    {
+      "command": "i l",
+      "core": false,
+      "planned_ui_route": "Modulok / i l"
+    },
+    {
+      "command": "playerbots bot",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots bot"
+    },
+    {
+      "command": "playerbots exec",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots exec"
+    },
+    {
+      "command": "playerbots inspect",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots inspect"
+    },
+    {
+      "command": "playerbots gtask",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots gtask"
+    },
+    {
+      "command": "playerbots pmon",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots pmon"
+    },
+    {
+      "command": "playerbots rndbot",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots rndbot"
+    },
+    {
+      "command": "playerbots debug bg",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots debug bg"
+    },
+    {
+      "command": "playerbots account setKey",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots account setKey"
+    },
+    {
+      "command": "playerbots account link",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots account link"
+    },
+    {
+      "command": "playerbots account linkedAccounts",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots account linkedAccounts"
+    },
+    {
+      "command": "playerbots account unlink",
+      "core": false,
+      "planned_ui_route": "Modulok / playerbots account unlink"
+    },
+    {
+      "command": "treasure add",
+      "core": false,
+      "planned_ui_route": "Modulok / treasure add"
+    },
+    {
+      "command": "treasure list",
+      "core": false,
+      "planned_ui_route": "Modulok / treasure list"
+    },
+    {
+      "command": "treasure remove",
+      "core": false,
+      "planned_ui_route": "Modulok / treasure remove"
+    },
+    {
+      "command": "treasure additem",
+      "core": false,
+      "planned_ui_route": "Modulok / treasure additem"
+    },
+    {
+      "command": "treasure tp",
+      "core": false,
+      "planned_ui_route": "Modulok / treasure tp"
+    },
+    {
+      "command": "account 2fa setup",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account 2fa setup"
+    },
+    {
+      "command": "account 2fa remove",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account 2fa remove"
+    },
+    {
+      "command": "account addon",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account addon"
+    },
+    {
+      "command": "account create",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account create"
+    },
+    {
+      "command": "account delete",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account delete"
+    },
+    {
+      "command": "account flag list",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account flag list"
+    },
+    {
+      "command": "account flag add",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account flag add"
+    },
+    {
+      "command": "account flag remove",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account flag remove"
+    },
+    {
+      "command": "account info",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account info"
+    },
+    {
+      "command": "account onlinelist",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account onlinelist"
+    },
+    {
+      "command": "account lock country",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account lock country"
+    },
+    {
+      "command": "account lock ip",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account lock ip"
+    },
+    {
+      "command": "account set addon",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account set addon"
+    },
+    {
+      "command": "account set gmlevel",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account set gmlevel"
+    },
+    {
+      "command": "account set password",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account set password"
+    },
+    {
+      "command": "account set 2fa",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account set 2fa"
+    },
+    {
+      "command": "account set email",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account set email"
+    },
+    {
+      "command": "account password",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account password"
+    },
+    {
+      "command": "account remove country",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account remove country"
+    },
+    {
+      "command": "account",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / account"
+    },
+    {
+      "command": "achievement add",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / achievement add"
+    },
+    {
+      "command": "achievement checkall",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / achievement checkall"
+    },
+    {
+      "command": "arena create",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena create"
+    },
+    {
+      "command": "arena disband",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena disband"
+    },
+    {
+      "command": "arena rename",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena rename"
+    },
+    {
+      "command": "arena captain",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena captain"
+    },
+    {
+      "command": "arena info",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena info"
+    },
+    {
+      "command": "arena lookup",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena lookup"
+    },
+    {
+      "command": "arena season reward",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena season reward"
+    },
+    {
+      "command": "arena season deleteteams",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena season deleteteams"
+    },
+    {
+      "command": "arena season start",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena season start"
+    },
+    {
+      "command": "arena season set state",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / arena season set state"
+    },
+    {
+      "command": "autobroadcast list",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / autobroadcast list"
+    },
+    {
+      "command": "autobroadcast add",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / autobroadcast add"
+    },
+    {
+      "command": "autobroadcast locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / autobroadcast locale"
+    },
+    {
+      "command": "autobroadcast remove",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / autobroadcast remove"
+    },
+    {
+      "command": "bags clear",
+      "core": true,
+      "planned_ui_route": "Karakter / Felszerelés és tárgyak / bags clear"
+    },
+    {
+      "command": "ban account",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / ban account"
+    },
+    {
+      "command": "ban character",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / ban character"
+    },
+    {
+      "command": "ban playeraccount",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / ban playeraccount"
+    },
+    {
+      "command": "ban ip",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / ban ip"
+    },
+    {
+      "command": "baninfo account",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / baninfo account"
+    },
+    {
+      "command": "baninfo character",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / baninfo character"
+    },
+    {
+      "command": "baninfo ip",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / baninfo ip"
+    },
+    {
+      "command": "banlist account",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / banlist account"
+    },
+    {
+      "command": "banlist character",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / banlist character"
+    },
+    {
+      "command": "banlist ip",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / banlist ip"
+    },
+    {
+      "command": "unban account",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / unban account"
+    },
+    {
+      "command": "unban character",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / unban character"
+    },
+    {
+      "command": "unban playeraccount",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / unban playeraccount"
+    },
+    {
+      "command": "unban ip",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / unban ip"
+    },
+    {
+      "command": "bg template list",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bg template list"
+    },
+    {
+      "command": "bg template show",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bg template show"
+    },
+    {
+      "command": "bg template set minplayers",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bg template set minplayers"
+    },
+    {
+      "command": "bg template set maxplayers",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bg template set maxplayers"
+    },
+    {
+      "command": "bg template set minlevel",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bg template set minlevel"
+    },
+    {
+      "command": "bg template set maxlevel",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bg template set maxlevel"
+    },
+    {
+      "command": "bg template set weight",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bg template set weight"
+    },
+    {
+      "command": "bf start",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bf start"
+    },
+    {
+      "command": "bf stop",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bf stop"
+    },
+    {
+      "command": "bf switch",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bf switch"
+    },
+    {
+      "command": "bf timer",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bf timer"
+    },
+    {
+      "command": "bf enable",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bf enable"
+    },
+    {
+      "command": "bf queue",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / bf queue"
+    },
+    {
+      "command": "cache info",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / cache info"
+    },
+    {
+      "command": "cache delete",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / cache delete"
+    },
+    {
+      "command": "cache refresh",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / cache refresh"
+    },
+    {
+      "command": "cast back",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / cast back"
+    },
+    {
+      "command": "cast dist",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / cast dist"
+    },
+    {
+      "command": "cast self",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / cast self"
+    },
+    {
+      "command": "cast target",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / cast target"
+    },
+    {
+      "command": "cast dest",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / cast dest"
+    },
+    {
+      "command": "cast",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / cast"
+    },
+    {
+      "command": "character customize",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character customize"
+    },
+    {
+      "command": "character changefaction",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character changefaction"
+    },
+    {
+      "command": "character changerace",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character changerace"
+    },
+    {
+      "command": "character changeaccount",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character changeaccount"
+    },
+    {
+      "command": "character check bank",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character check bank"
+    },
+    {
+      "command": "character check bag",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character check bag"
+    },
+    {
+      "command": "character check profession",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character check profession"
+    },
+    {
+      "command": "character erase",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character erase"
+    },
+    {
+      "command": "character deleted delete",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character deleted delete"
+    },
+    {
+      "command": "character deleted list",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character deleted list"
+    },
+    {
+      "command": "character deleted restore",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character deleted restore"
+    },
+    {
+      "command": "character deleted purge",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character deleted purge"
+    },
+    {
+      "command": "character level",
+      "core": true,
+      "planned_ui_route": "Karakter / Level és Talent / Level beállítása"
+    },
+    {
+      "command": "character rename",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character rename"
+    },
+    {
+      "command": "character reputation",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character reputation"
+    },
+    {
+      "command": "character titles",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / character titles"
+    },
+    {
+      "command": "levelup",
+      "core": true,
+      "planned_ui_route": "Karakter / Level és Talent / Level módosítása"
+    },
+    {
+      "command": "pdump copy",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerveroldali karakterdump / pdump copy"
+    },
+    {
+      "command": "pdump load",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerveroldali karakterdump / pdump load"
+    },
+    {
+      "command": "pdump write",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerveroldali karakterdump / pdump write"
+    },
+    {
+      "command": "chatfilter list",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / chatfilter list"
+    },
+    {
+      "command": "chatfilter add",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / chatfilter add"
+    },
+    {
+      "command": "chatfilter remove",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / chatfilter remove"
+    },
+    {
+      "command": "cheat god",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / cheat god"
+    },
+    {
+      "command": "cheat casttime",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / cheat casttime"
+    },
+    {
+      "command": "cheat cooldown",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / cheat cooldown"
+    },
+    {
+      "command": "cheat power",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / cheat power"
+    },
+    {
+      "command": "cheat waterwalk",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / cheat waterwalk"
+    },
+    {
+      "command": "cheat status",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / cheat status"
+    },
+    {
+      "command": "cheat taxi",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / cheat taxi"
+    },
+    {
+      "command": "cheat explore",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / cheat explore"
+    },
+    {
+      "command": "debug setbit",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug setbit"
+    },
+    {
+      "command": "debug threat",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug threat"
+    },
+    {
+      "command": "debug threatinfo",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug threatinfo"
+    },
+    {
+      "command": "debug combat",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug combat"
+    },
+    {
+      "command": "debug hostile",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug hostile"
+    },
+    {
+      "command": "debug anim",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug anim"
+    },
+    {
+      "command": "debug arena",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug arena"
+    },
+    {
+      "command": "debug bg",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug bg"
+    },
+    {
+      "command": "debug cooldown",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug cooldown"
+    },
+    {
+      "command": "debug getitemstate",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug getitemstate"
+    },
+    {
+      "command": "debug lootrecipient",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug lootrecipient"
+    },
+    {
+      "command": "debug getvalue",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug getvalue"
+    },
+    {
+      "command": "debug getitemvalue",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug getitemvalue"
+    },
+    {
+      "command": "debug Mod32Value",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug Mod32Value"
+    },
+    {
+      "command": "debug play cinematic",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug play cinematic"
+    },
+    {
+      "command": "debug play movie",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug play movie"
+    },
+    {
+      "command": "debug play sound",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug play sound"
+    },
+    {
+      "command": "debug play music",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug play music"
+    },
+    {
+      "command": "debug play visual",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug play visual"
+    },
+    {
+      "command": "debug send buyerror",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send buyerror"
+    },
+    {
+      "command": "debug send channelnotify",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send channelnotify"
+    },
+    {
+      "command": "debug send chatmessage",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send chatmessage"
+    },
+    {
+      "command": "debug send equiperror",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send equiperror"
+    },
+    {
+      "command": "debug send largepacket",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send largepacket"
+    },
+    {
+      "command": "debug send opcode",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send opcode"
+    },
+    {
+      "command": "debug send qpartymsg",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send qpartymsg"
+    },
+    {
+      "command": "debug send qinvalidmsg",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send qinvalidmsg"
+    },
+    {
+      "command": "debug send sellerror",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send sellerror"
+    },
+    {
+      "command": "debug send setphaseshift",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send setphaseshift"
+    },
+    {
+      "command": "debug send spellfail",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug send spellfail"
+    },
+    {
+      "command": "debug setaurastate",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug setaurastate"
+    },
+    {
+      "command": "debug setitemvalue",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug setitemvalue"
+    },
+    {
+      "command": "debug setvalue",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug setvalue"
+    },
+    {
+      "command": "debug spawnvehicle",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug spawnvehicle"
+    },
+    {
+      "command": "debug setvid",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug setvid"
+    },
+    {
+      "command": "debug entervehicle",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug entervehicle"
+    },
+    {
+      "command": "debug uws",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug uws"
+    },
+    {
+      "command": "debug update",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug update"
+    },
+    {
+      "command": "debug itemexpire",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug itemexpire"
+    },
+    {
+      "command": "debug areatriggers",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug areatriggers"
+    },
+    {
+      "command": "debug lfg",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug lfg"
+    },
+    {
+      "command": "debug loot",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug loot"
+    },
+    {
+      "command": "debug los",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug los"
+    },
+    {
+      "command": "debug moveflags",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug moveflags"
+    },
+    {
+      "command": "debug unitstate",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug unitstate"
+    },
+    {
+      "command": "debug objectcount",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug objectcount"
+    },
+    {
+      "command": "debug dummy",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug dummy"
+    },
+    {
+      "command": "debug mapdata",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug mapdata"
+    },
+    {
+      "command": "debug boundary",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug boundary"
+    },
+    {
+      "command": "debug visibilitydata",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug visibilitydata"
+    },
+    {
+      "command": "debug factionchange",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug factionchange"
+    },
+    {
+      "command": "debug zonestats",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / debug zonestats"
+    },
+    {
+      "command": "wpgps",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wpgps"
+    },
+    {
+      "command": "deserter instance add",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / deserter instance add"
+    },
+    {
+      "command": "deserter instance remove all",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / deserter instance remove all"
+    },
+    {
+      "command": "deserter instance remove",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / deserter instance remove"
+    },
+    {
+      "command": "deserter bg add",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / deserter bg add"
+    },
+    {
+      "command": "deserter bg remove all",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / deserter bg remove all"
+    },
+    {
+      "command": "deserter bg remove",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / deserter bg remove"
+    },
+    {
+      "command": "disable add spell",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable add spell"
+    },
+    {
+      "command": "disable add quest",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable add quest"
+    },
+    {
+      "command": "disable add map",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable add map"
+    },
+    {
+      "command": "disable add battleground",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable add battleground"
+    },
+    {
+      "command": "disable add outdoorpvp",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable add outdoorpvp"
+    },
+    {
+      "command": "disable add vmap",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable add vmap"
+    },
+    {
+      "command": "disable remove spell",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable remove spell"
+    },
+    {
+      "command": "disable remove quest",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable remove quest"
+    },
+    {
+      "command": "disable remove map",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable remove map"
+    },
+    {
+      "command": "disable remove battleground",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable remove battleground"
+    },
+    {
+      "command": "disable remove outdoorpvp",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable remove outdoorpvp"
+    },
+    {
+      "command": "disable remove vmap",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / disable remove vmap"
+    },
+    {
+      "command": "event activelist",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / event activelist"
+    },
+    {
+      "command": "event start",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / event start"
+    },
+    {
+      "command": "event stop",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / event stop"
+    },
+    {
+      "command": "event info",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / event info"
+    },
+    {
+      "command": "gear repair",
+      "core": true,
+      "planned_ui_route": "Karakter / Felszerelés és tárgyak / gear repair"
+    },
+    {
+      "command": "gear stats",
+      "core": true,
+      "planned_ui_route": "Karakter / Felszerelés és tárgyak / gear stats"
+    },
+    {
+      "command": "gm chat",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / gm chat"
+    },
+    {
+      "command": "gm fly",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / gm fly"
+    },
+    {
+      "command": "gm ingame",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / gm ingame"
+    },
+    {
+      "command": "gm list",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / gm list"
+    },
+    {
+      "command": "gm visible",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / gm visible"
+    },
+    {
+      "command": "gm on",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / gm on"
+    },
+    {
+      "command": "gm off",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / gm off"
+    },
+    {
+      "command": "gm spectator",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / GM-munkamód / gm spectator"
+    },
+    {
+      "command": "go creature",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go creature"
+    },
+    {
+      "command": "go creature id",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go creature id"
+    },
+    {
+      "command": "go creature name",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go creature name"
+    },
+    {
+      "command": "go gameobject",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go gameobject"
+    },
+    {
+      "command": "go gameobject id",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go gameobject id"
+    },
+    {
+      "command": "go graveyard",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go graveyard"
+    },
+    {
+      "command": "go grid",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go grid"
+    },
+    {
+      "command": "go taxinode",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go taxinode"
+    },
+    {
+      "command": "go trigger",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go trigger"
+    },
+    {
+      "command": "go zonexy",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go zonexy"
+    },
+    {
+      "command": "go xyz",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go xyz"
+    },
+    {
+      "command": "go ticket",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go ticket"
+    },
+    {
+      "command": "go quest",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / go quest"
+    },
+    {
+      "command": "gobject activate",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject activate"
+    },
+    {
+      "command": "gobject delete",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject delete"
+    },
+    {
+      "command": "gobject info",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject info"
+    },
+    {
+      "command": "gobject move",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject move"
+    },
+    {
+      "command": "gobject near",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject near"
+    },
+    {
+      "command": "gobject target",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject target"
+    },
+    {
+      "command": "gobject turn",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject turn"
+    },
+    {
+      "command": "gobject add temp",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject add temp"
+    },
+    {
+      "command": "gobject add",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject add"
+    },
+    {
+      "command": "gobject load",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject load"
+    },
+    {
+      "command": "gobject set phase",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject set phase"
+    },
+    {
+      "command": "gobject set state",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject set state"
+    },
+    {
+      "command": "gobject respawn",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject respawn"
+    },
+    {
+      "command": "gobject spawngroup",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject spawngroup"
+    },
+    {
+      "command": "gobject despawngroup",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / gobject despawngroup"
+    },
+    {
+      "command": "group list",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Group és Party / group list"
+    },
+    {
+      "command": "group join",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Group és Party / group join"
+    },
+    {
+      "command": "group remove",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Group és Party / group remove"
+    },
+    {
+      "command": "group disband",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Group és Party / group disband"
+    },
+    {
+      "command": "group revive",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Group és Party / group revive"
+    },
+    {
+      "command": "group leader",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Group és Party / group leader"
+    },
+    {
+      "command": "group invites",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Group és Party / group invites"
+    },
+    {
+      "command": "group summon",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Group és Party / group summon"
+    },
+    {
+      "command": "guild create",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Guild / guild create"
+    },
+    {
+      "command": "guild delete",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Guild / guild delete"
+    },
+    {
+      "command": "guild invite",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Guild / guild invite"
+    },
+    {
+      "command": "guild uninvite",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Guild / guild uninvite"
+    },
+    {
+      "command": "guild rank",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Guild / guild rank"
+    },
+    {
+      "command": "guild rename",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Guild / guild rename"
+    },
+    {
+      "command": "guild info",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Guild / guild info"
+    },
+    {
+      "command": "honor add kill",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / honor add kill"
+    },
+    {
+      "command": "honor add",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / honor add"
+    },
+    {
+      "command": "honor update",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / honor update"
+    },
+    {
+      "command": "instance listbinds",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Instance és Raid / instance listbinds"
+    },
+    {
+      "command": "instance bind",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Instance és Raid / instance bind"
+    },
+    {
+      "command": "instance unbind",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Instance és Raid / instance unbind"
+    },
+    {
+      "command": "instance stats",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Instance és Raid / instance stats"
+    },
+    {
+      "command": "instance savedata",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Instance és Raid / instance savedata"
+    },
+    {
+      "command": "instance setbossstate",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Instance és Raid / instance setbossstate"
+    },
+    {
+      "command": "instance getbossstate",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / Instance és Raid / instance getbossstate"
+    },
+    {
+      "command": "inventory count",
+      "core": true,
+      "planned_ui_route": "Karakter / Felszerelés és tárgyak / inventory count"
+    },
+    {
+      "command": "item restore list",
+      "core": true,
+      "planned_ui_route": "Karakter / Felszerelés és tárgyak / item restore list"
+    },
+    {
+      "command": "item restore",
+      "core": true,
+      "planned_ui_route": "Karakter / Felszerelés és tárgyak / item restore"
+    },
+    {
+      "command": "item move",
+      "core": true,
+      "planned_ui_route": "Karakter / Felszerelés és tárgyak / item move"
+    },
+    {
+      "command": "item refund",
+      "core": true,
+      "planned_ui_route": "Karakter / Felszerelés és tárgyak / item refund"
+    },
+    {
+      "command": "learn all my class",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / learn all my class"
+    },
+    {
+      "command": "learn all my pettalents",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / learn all my pettalents"
+    },
+    {
+      "command": "learn all my trainer",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / learn all my trainer"
+    },
+    {
+      "command": "learn all my talents",
+      "core": true,
+      "planned_ui_route": "Karakter / Level és Talent / Minden Class Talent saját magamnak"
+    },
+    {
+      "command": "learn all my quest",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / learn all my quest"
+    },
+    {
+      "command": "learn all gm",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / learn all gm"
+    },
+    {
+      "command": "learn all crafts",
+      "core": true,
+      "planned_ui_route": "Karakter / Profession és Skill / Minden craft saját magamnak"
+    },
+    {
+      "command": "learn all default",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / learn all default"
+    },
+    {
+      "command": "learn all lang",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / learn all lang"
+    },
+    {
+      "command": "learn all recipes",
+      "core": true,
+      "planned_ui_route": "Karakter / Profession és Skill / Egy Profession receptjei"
+    },
+    {
+      "command": "learn",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / learn"
+    },
+    {
+      "command": "unlearn",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / unlearn"
+    },
+    {
+      "command": "lfg player",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / lfg player"
+    },
+    {
+      "command": "lfg group",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / lfg group"
+    },
+    {
+      "command": "lfg queue",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / lfg queue"
+    },
+    {
+      "command": "lfg clean",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / lfg clean"
+    },
+    {
+      "command": "lfg options",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / lfg options"
+    },
+    {
+      "command": "lfg cooldown",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / lfg cooldown"
+    },
+    {
+      "command": "list creature",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / list creature"
+    },
+    {
+      "command": "list item",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / list item"
+    },
+    {
+      "command": "list object",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / list object"
+    },
+    {
+      "command": "list auras",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / list auras"
+    },
+    {
+      "command": "list auras id",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / list auras id"
+    },
+    {
+      "command": "list auras name",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / list auras name"
+    },
+    {
+      "command": "list respawns",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / list respawns"
+    },
+    {
+      "command": "lookup area",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup area"
+    },
+    {
+      "command": "lookup creature",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup creature"
+    },
+    {
+      "command": "lookup event",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup event"
+    },
+    {
+      "command": "lookup faction",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup faction"
+    },
+    {
+      "command": "lookup item",
+      "core": true,
+      "planned_ui_route": "Karakter / Item és felszerelés / Névkeresés"
+    },
+    {
+      "command": "lookup item set",
+      "core": true,
+      "planned_ui_route": "Karakter / Item és felszerelés / Item set keresés"
+    },
+    {
+      "command": "lookup map",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup map"
+    },
+    {
+      "command": "lookup object",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup object"
+    },
+    {
+      "command": "lookup gobject",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup gobject"
+    },
+    {
+      "command": "lookup quest",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup quest"
+    },
+    {
+      "command": "lookup skill",
+      "core": true,
+      "planned_ui_route": "Karakter / Profession és Skill / Keresés"
+    },
+    {
+      "command": "lookup taxinode",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup taxinode"
+    },
+    {
+      "command": "lookup teleport",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup teleport"
+    },
+    {
+      "command": "lookup title",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup title"
+    },
+    {
+      "command": "lookup spell",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup spell"
+    },
+    {
+      "command": "lookup spell id",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup spell id"
+    },
+    {
+      "command": "lookup player ip",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup player ip"
+    },
+    {
+      "command": "lookup player account",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup player account"
+    },
+    {
+      "command": "lookup player email",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / lookup player email"
+    },
+    {
+      "command": "mail list",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / mail list"
+    },
+    {
+      "command": "mail return",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / mail return"
+    },
+    {
+      "command": "nameannounce",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / nameannounce"
+    },
+    {
+      "command": "gmnameannounce",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / gmnameannounce"
+    },
+    {
+      "command": "announce",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / announce"
+    },
+    {
+      "command": "gmannounce",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / gmannounce"
+    },
+    {
+      "command": "notify",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / notify"
+    },
+    {
+      "command": "gmnotify",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / gmnotify"
+    },
+    {
+      "command": "whispers",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / whispers"
+    },
+    {
+      "command": "commentator",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / commentator"
+    },
+    {
+      "command": "dev",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / dev"
+    },
+    {
+      "command": "gps",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / gps"
+    },
+    {
+      "command": "aura stack",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / aura stack"
+    },
+    {
+      "command": "aura",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / aura"
+    },
+    {
+      "command": "unaura",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / unaura"
+    },
+    {
+      "command": "appear",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / appear"
+    },
+    {
+      "command": "summon",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / summon"
+    },
+    {
+      "command": "commands",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / commands"
+    },
+    {
+      "command": "die",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / die"
+    },
+    {
+      "command": "revive",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / revive"
+    },
+    {
+      "command": "dismount",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / dismount"
+    },
+    {
+      "command": "guid",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / guid"
+    },
+    {
+      "command": "help",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / help"
+    },
+    {
+      "command": "cooldown",
+      "core": true,
+      "planned_ui_route": "Karakter / Spell, Talent és skill / cooldown"
+    },
+    {
+      "command": "distance",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / distance"
+    },
+    {
+      "command": "recall",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / recall"
+    },
+    {
+      "command": "save",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / save"
+    },
+    {
+      "command": "saveall",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / saveall"
+    },
+    {
+      "command": "kick",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / kick"
+    },
+    {
+      "command": "unstuck",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / unstuck"
+    },
+    {
+      "command": "linkgrave",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / linkgrave"
+    },
+    {
+      "command": "neargrave",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / neargrave"
+    },
+    {
+      "command": "showarea",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / showarea"
+    },
+    {
+      "command": "hidearea",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / hidearea"
+    },
+    {
+      "command": "additem",
+      "core": true,
+      "planned_ui_route": "Karakter / Item és felszerelés / Adás vagy elvétel"
+    },
+    {
+      "command": "additem set",
+      "core": true,
+      "planned_ui_route": "Karakter / Item és felszerelés / Item set adás"
+    },
+    {
+      "command": "wchange",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / wchange"
+    },
+    {
+      "command": "maxskill",
+      "core": true,
+      "planned_ui_route": "Karakter / Profession és Skill / Ismert skillek maximumra"
+    },
+    {
+      "command": "setskill",
+      "core": true,
+      "planned_ui_route": "Karakter / Profession és Skill / Skill felvétele vagy értéke"
+    },
+    {
+      "command": "pinfo",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / pinfo"
+    },
+    {
+      "command": "respawn",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / respawn"
+    },
+    {
+      "command": "respawn all",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / respawn all"
+    },
+    {
+      "command": "respawn creature guid",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / respawn creature guid"
+    },
+    {
+      "command": "respawn gameobject guid",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / respawn gameobject guid"
+    },
+    {
+      "command": "respawn creature entry",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / respawn creature entry"
+    },
+    {
+      "command": "respawn gameobject entry",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / respawn gameobject entry"
+    },
+    {
+      "command": "mute",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / mute"
+    },
+    {
+      "command": "mutehistory",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / mutehistory"
+    },
+    {
+      "command": "unmute",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / unmute"
+    },
+    {
+      "command": "movegens",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / movegens"
+    },
+    {
+      "command": "cometome",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / cometome"
+    },
+    {
+      "command": "damage",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / damage"
+    },
+    {
+      "command": "combatstop",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / combatstop"
+    },
+    {
+      "command": "flusharenapoints",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / flusharenapoints"
+    },
+    {
+      "command": "freeze",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / freeze"
+    },
+    {
+      "command": "unfreeze",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Moderáció / unfreeze"
+    },
+    {
+      "command": "possess",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / possess"
+    },
+    {
+      "command": "unpossess",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / unpossess"
+    },
+    {
+      "command": "bindsight",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / bindsight"
+    },
+    {
+      "command": "unbindsight",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / unbindsight"
+    },
+    {
+      "command": "playall",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / playall"
+    },
+    {
+      "command": "skirmish",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / skirmish"
+    },
+    {
+      "command": "mailbox",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / mailbox"
+    },
+    {
+      "command": "string",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / string"
+    },
+    {
+      "command": "opendoor",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Gameobject / opendoor"
+    },
+    {
+      "command": "bm",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / bm"
+    },
+    {
+      "command": "packetlog",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Diagnosztika és fejlesztői eszközök / packetlog"
+    },
+    {
+      "command": "mmap loadedtiles",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / mmap loadedtiles"
+    },
+    {
+      "command": "mmap loc",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / mmap loc"
+    },
+    {
+      "command": "mmap path",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / mmap path"
+    },
+    {
+      "command": "mmap stats",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / mmap stats"
+    },
+    {
+      "command": "mmap testarea",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / mmap testarea"
+    },
+    {
+      "command": "morph reset",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / morph reset"
+    },
+    {
+      "command": "morph target",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / morph target"
+    },
+    {
+      "command": "morph mount",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / morph mount"
+    },
+    {
+      "command": "modify hp",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify hp"
+    },
+    {
+      "command": "modify mana",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify mana"
+    },
+    {
+      "command": "modify rage",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify rage"
+    },
+    {
+      "command": "modify runicpower",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify runicpower"
+    },
+    {
+      "command": "modify energy",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify energy"
+    },
+    {
+      "command": "modify money",
+      "core": true,
+      "planned_ui_route": "Karakter / Pénz / Hozzáadás vagy elvétel"
+    },
+    {
+      "command": "modify scale",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify scale"
+    },
+    {
+      "command": "modify bit",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify bit"
+    },
+    {
+      "command": "modify faction",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify faction"
+    },
+    {
+      "command": "modify spell",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify spell"
+    },
+    {
+      "command": "modify talentpoints",
+      "core": true,
+      "planned_ui_route": "Karakter / Level és Talent / Szabad Talent-pontkeret"
+    },
+    {
+      "command": "modify mount",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify mount"
+    },
+    {
+      "command": "modify honor",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify honor"
+    },
+    {
+      "command": "modify reputation",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify reputation"
+    },
+    {
+      "command": "modify arenapoints",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify arenapoints"
+    },
+    {
+      "command": "modify drunk",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify drunk"
+    },
+    {
+      "command": "modify standstate",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify standstate"
+    },
+    {
+      "command": "modify phase",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify phase"
+    },
+    {
+      "command": "modify gender",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify gender"
+    },
+    {
+      "command": "modify speed fly",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify speed fly"
+    },
+    {
+      "command": "modify speed all",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify speed all"
+    },
+    {
+      "command": "modify speed walk",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify speed walk"
+    },
+    {
+      "command": "modify speed backwalk",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify speed backwalk"
+    },
+    {
+      "command": "modify speed swim",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify speed swim"
+    },
+    {
+      "command": "modify speed",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / modify speed"
+    },
+    {
+      "command": "npc info",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc info"
+    },
+    {
+      "command": "npc guid",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc guid"
+    },
+    {
+      "command": "npc near",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc near"
+    },
+    {
+      "command": "npc move",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc move"
+    },
+    {
+      "command": "npc playemote",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc playemote"
+    },
+    {
+      "command": "npc say",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc say"
+    },
+    {
+      "command": "npc textemote",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc textemote"
+    },
+    {
+      "command": "npc whisper",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc whisper"
+    },
+    {
+      "command": "npc yell",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc yell"
+    },
+    {
+      "command": "npc tame",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc tame"
+    },
+    {
+      "command": "npc do",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc do"
+    },
+    {
+      "command": "npc add formation",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc add formation"
+    },
+    {
+      "command": "npc add item",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc add item"
+    },
+    {
+      "command": "npc add move",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc add move"
+    },
+    {
+      "command": "npc add temp",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc add temp"
+    },
+    {
+      "command": "npc add",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc add"
+    },
+    {
+      "command": "npc delete item",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc delete item"
+    },
+    {
+      "command": "npc delete",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc delete"
+    },
+    {
+      "command": "npc follow stop",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc follow stop"
+    },
+    {
+      "command": "npc follow",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc follow"
+    },
+    {
+      "command": "npc load",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc load"
+    },
+    {
+      "command": "npc set allowmove",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set allowmove"
+    },
+    {
+      "command": "npc set entry",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set entry"
+    },
+    {
+      "command": "npc set faction permanent",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set faction permanent"
+    },
+    {
+      "command": "npc set faction temp",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set faction temp"
+    },
+    {
+      "command": "npc set faction original",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set faction original"
+    },
+    {
+      "command": "npc set flag",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set flag"
+    },
+    {
+      "command": "npc set level",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set level"
+    },
+    {
+      "command": "npc set link",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set link"
+    },
+    {
+      "command": "npc set model",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set model"
+    },
+    {
+      "command": "npc set movetype",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set movetype"
+    },
+    {
+      "command": "npc set phase",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set phase"
+    },
+    {
+      "command": "npc set wanderdistance",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set wanderdistance"
+    },
+    {
+      "command": "npc set spawntime",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set spawntime"
+    },
+    {
+      "command": "npc set data",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc set data"
+    },
+    {
+      "command": "npc showloot",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc showloot"
+    },
+    {
+      "command": "npc spawngroup",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc spawngroup"
+    },
+    {
+      "command": "npc despawngroup",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / NPC és Creature / npc despawngroup"
+    },
+    {
+      "command": "pet create",
+      "core": true,
+      "planned_ui_route": "Karakter / Petkezelés / pet create"
+    },
+    {
+      "command": "pet delete",
+      "core": true,
+      "planned_ui_route": "Karakter / Petkezelés / pet delete"
+    },
+    {
+      "command": "pet learn",
+      "core": true,
+      "planned_ui_route": "Karakter / Petkezelés / pet learn"
+    },
+    {
+      "command": "pet list",
+      "core": true,
+      "planned_ui_route": "Karakter / Petkezelés / pet list"
+    },
+    {
+      "command": "pet rename",
+      "core": true,
+      "planned_ui_route": "Karakter / Petkezelés / pet rename"
+    },
+    {
+      "command": "pet unlearn",
+      "core": true,
+      "planned_ui_route": "Karakter / Petkezelés / pet unlearn"
+    },
+    {
+      "command": "player learn",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / player learn"
+    },
+    {
+      "command": "player unlearn",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / player unlearn"
+    },
+    {
+      "command": "settings announcer",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / settings announcer"
+    },
+    {
+      "command": "pool info",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / pool info"
+    },
+    {
+      "command": "pool lookup",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / pool lookup"
+    },
+    {
+      "command": "pooltools start",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / pooltools start"
+    },
+    {
+      "command": "pooltools def",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / pooltools def"
+    },
+    {
+      "command": "pooltools add",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / pooltools add"
+    },
+    {
+      "command": "pooltools remove",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / pooltools remove"
+    },
+    {
+      "command": "pooltools end",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / pooltools end"
+    },
+    {
+      "command": "pooltools clear",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / pooltools clear"
+    },
+    {
+      "command": "quest add",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / quest add"
+    },
+    {
+      "command": "quest complete",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / quest complete"
+    },
+    {
+      "command": "quest remove",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / quest remove"
+    },
+    {
+      "command": "quest reward",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / quest reward"
+    },
+    {
+      "command": "quest status",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / quest status"
+    },
+    {
+      "command": "rbac account list",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / rbac account list"
+    },
+    {
+      "command": "rbac account grant",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / rbac account grant"
+    },
+    {
+      "command": "rbac account deny",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / rbac account deny"
+    },
+    {
+      "command": "rbac account revoke",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / rbac account revoke"
+    },
+    {
+      "command": "rbac list",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Account és jogosultság / rbac list"
+    },
+    {
+      "command": "reload antidos_opcode_policies",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload antidos_opcode_policies"
+    },
+    {
+      "command": "reload auctions",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload auctions"
+    },
+    {
+      "command": "reload dungeon_access_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload dungeon_access_template"
+    },
+    {
+      "command": "reload dungeon_access_requirements",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload dungeon_access_requirements"
+    },
+    {
+      "command": "reload achievement_criteria_data",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload achievement_criteria_data"
+    },
+    {
+      "command": "reload achievement_reward",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload achievement_reward"
+    },
+    {
+      "command": "reload all achievement",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all achievement"
+    },
+    {
+      "command": "reload all area",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all area"
+    },
+    {
+      "command": "reload all gossips",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all gossips"
+    },
+    {
+      "command": "reload all item",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all item"
+    },
+    {
+      "command": "reload all locales",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all locales"
+    },
+    {
+      "command": "reload all loot",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all loot"
+    },
+    {
+      "command": "reload all npc",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all npc"
+    },
+    {
+      "command": "reload all quest",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all quest"
+    },
+    {
+      "command": "reload all scripts",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all scripts"
+    },
+    {
+      "command": "reload all spell",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all spell"
+    },
+    {
+      "command": "reload all",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload all"
+    },
+    {
+      "command": "reload areatrigger",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload areatrigger"
+    },
+    {
+      "command": "reload areatrigger_involvedrelation",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload areatrigger_involvedrelation"
+    },
+    {
+      "command": "reload areatrigger_tavern",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload areatrigger_tavern"
+    },
+    {
+      "command": "reload areatrigger_teleport",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload areatrigger_teleport"
+    },
+    {
+      "command": "reload autobroadcast",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload autobroadcast"
+    },
+    {
+      "command": "reload motd",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload motd"
+    },
+    {
+      "command": "reload broadcast_text",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload broadcast_text"
+    },
+    {
+      "command": "reload battleground_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload battleground_template"
+    },
+    {
+      "command": "reload command",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload command"
+    },
+    {
+      "command": "reload conditions",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload conditions"
+    },
+    {
+      "command": "reload config",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload config"
+    },
+    {
+      "command": "reload creature_text",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_text"
+    },
+    {
+      "command": "reload creature_questender",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_questender"
+    },
+    {
+      "command": "reload creature_linked_respawn",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_linked_respawn"
+    },
+    {
+      "command": "reload creature_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_loot_template"
+    },
+    {
+      "command": "reload creature_movement_override",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_movement_override"
+    },
+    {
+      "command": "reload creature_onkill_reputation",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_onkill_reputation"
+    },
+    {
+      "command": "reload creature_queststarter",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_queststarter"
+    },
+    {
+      "command": "reload creature_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_template"
+    },
+    {
+      "command": "reload disables",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload disables"
+    },
+    {
+      "command": "reload disenchant_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload disenchant_loot_template"
+    },
+    {
+      "command": "reload event_scripts",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload event_scripts"
+    },
+    {
+      "command": "reload fishing_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload fishing_loot_template"
+    },
+    {
+      "command": "reload game_graveyard",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload game_graveyard"
+    },
+    {
+      "command": "reload graveyard_zone",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload graveyard_zone"
+    },
+    {
+      "command": "reload game_tele",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload game_tele"
+    },
+    {
+      "command": "reload gameobject_questender",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload gameobject_questender"
+    },
+    {
+      "command": "reload gameobject_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload gameobject_loot_template"
+    },
+    {
+      "command": "reload gameobject_queststarter",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload gameobject_queststarter"
+    },
+    {
+      "command": "reload gm_tickets",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload gm_tickets"
+    },
+    {
+      "command": "reload gossip_menu",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload gossip_menu"
+    },
+    {
+      "command": "reload gossip_menu_option",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload gossip_menu_option"
+    },
+    {
+      "command": "reload item_enchantment_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload item_enchantment_template"
+    },
+    {
+      "command": "reload item_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload item_loot_template"
+    },
+    {
+      "command": "reload item_set_names",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload item_set_names"
+    },
+    {
+      "command": "reload lfg_dungeon_rewards",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload lfg_dungeon_rewards"
+    },
+    {
+      "command": "reload achievement_reward_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload achievement_reward_locale"
+    },
+    {
+      "command": "reload creature_template_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_template_locale"
+    },
+    {
+      "command": "reload creature_text_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload creature_text_locale"
+    },
+    {
+      "command": "reload gameobject_template_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload gameobject_template_locale"
+    },
+    {
+      "command": "reload gossip_menu_option_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload gossip_menu_option_locale"
+    },
+    {
+      "command": "reload item_template_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload item_template_locale"
+    },
+    {
+      "command": "reload item_set_name_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload item_set_name_locale"
+    },
+    {
+      "command": "reload npc_text_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload npc_text_locale"
+    },
+    {
+      "command": "reload page_text_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload page_text_locale"
+    },
+    {
+      "command": "reload points_of_interest_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload points_of_interest_locale"
+    },
+    {
+      "command": "reload quest_template_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload quest_template_locale"
+    },
+    {
+      "command": "reload quest_offer_reward_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload quest_offer_reward_locale"
+    },
+    {
+      "command": "reload quest_request_item_locale",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload quest_request_item_locale"
+    },
+    {
+      "command": "reload mail_level_reward",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload mail_level_reward"
+    },
+    {
+      "command": "reload mail_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload mail_loot_template"
+    },
+    {
+      "command": "reload mail_server_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload mail_server_template"
+    },
+    {
+      "command": "reload milling_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload milling_loot_template"
+    },
+    {
+      "command": "reload npc_spellclick_spells",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload npc_spellclick_spells"
+    },
+    {
+      "command": "reload trainer",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload trainer"
+    },
+    {
+      "command": "reload npc_vendor",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload npc_vendor"
+    },
+    {
+      "command": "reload game_event_npc_vendor",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload game_event_npc_vendor"
+    },
+    {
+      "command": "reload page_text",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload page_text"
+    },
+    {
+      "command": "reload pickpocketing_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload pickpocketing_loot_template"
+    },
+    {
+      "command": "reload points_of_interest",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload points_of_interest"
+    },
+    {
+      "command": "reload prospecting_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload prospecting_loot_template"
+    },
+    {
+      "command": "reload quest_greeting",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload quest_greeting"
+    },
+    {
+      "command": "reload quest_poi",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload quest_poi"
+    },
+    {
+      "command": "reload quest_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload quest_template"
+    },
+    {
+      "command": "reload rbac",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload rbac"
+    },
+    {
+      "command": "reload reference_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload reference_loot_template"
+    },
+    {
+      "command": "reload reserved_name",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload reserved_name"
+    },
+    {
+      "command": "reload profanity_name",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload profanity_name"
+    },
+    {
+      "command": "reload chat_filter",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload chat_filter"
+    },
+    {
+      "command": "reload reputation_reward_rate",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload reputation_reward_rate"
+    },
+    {
+      "command": "reload reputation_spillover_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload reputation_spillover_template"
+    },
+    {
+      "command": "reload skill_discovery_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload skill_discovery_template"
+    },
+    {
+      "command": "reload skill_extra_item_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload skill_extra_item_template"
+    },
+    {
+      "command": "reload skill_fishing_base_level",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload skill_fishing_base_level"
+    },
+    {
+      "command": "reload skinning_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload skinning_loot_template"
+    },
+    {
+      "command": "reload smart_scripts",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload smart_scripts"
+    },
+    {
+      "command": "reload spawn_group",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spawn_group"
+    },
+    {
+      "command": "reload spell_required",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_required"
+    },
+    {
+      "command": "reload spell_area",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_area"
+    },
+    {
+      "command": "reload spell_bonus_data",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_bonus_data"
+    },
+    {
+      "command": "reload spell_group",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_group"
+    },
+    {
+      "command": "reload spell_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_loot_template"
+    },
+    {
+      "command": "reload spell_linked_spell",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_linked_spell"
+    },
+    {
+      "command": "reload spell_pet_auras",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_pet_auras"
+    },
+    {
+      "command": "reload spell_proc",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_proc"
+    },
+    {
+      "command": "reload spell_scripts",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_scripts"
+    },
+    {
+      "command": "reload spell_target_position",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_target_position"
+    },
+    {
+      "command": "reload spell_cone",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_cone"
+    },
+    {
+      "command": "reload spell_threats",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_threats"
+    },
+    {
+      "command": "reload spell_group_stack_rules",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload spell_group_stack_rules"
+    },
+    {
+      "command": "reload player_loot_template",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload player_loot_template"
+    },
+    {
+      "command": "reload module_string",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload module_string"
+    },
+    {
+      "command": "reload acore_string",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload acore_string"
+    },
+    {
+      "command": "reload warden_action",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload warden_action"
+    },
+    {
+      "command": "reload waypoint_scripts",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload waypoint_scripts"
+    },
+    {
+      "command": "reload waypoint_data",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload waypoint_data"
+    },
+    {
+      "command": "reload vehicle_accessory",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload vehicle_accessory"
+    },
+    {
+      "command": "reload vehicle_template_accessory",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / reload vehicle_template_accessory"
+    },
+    {
+      "command": "reset achievements",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset achievements"
+    },
+    {
+      "command": "reset honor",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset honor"
+    },
+    {
+      "command": "reset level",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset level"
+    },
+    {
+      "command": "reset spells",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset spells"
+    },
+    {
+      "command": "reset stats",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset stats"
+    },
+    {
+      "command": "reset talents",
+      "core": true,
+      "planned_ui_route": "Karakter / Level és Talent / Talent reset"
+    },
+    {
+      "command": "reset items equipped",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset items equipped"
+    },
+    {
+      "command": "reset items bags",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset items bags"
+    },
+    {
+      "command": "reset items bank",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset items bank"
+    },
+    {
+      "command": "reset items keyring",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset items keyring"
+    },
+    {
+      "command": "reset items currency",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset items currency"
+    },
+    {
+      "command": "reset items vendor_buyback",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset items vendor_buyback"
+    },
+    {
+      "command": "reset items all",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset items all"
+    },
+    {
+      "command": "reset items allbags",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset items allbags"
+    },
+    {
+      "command": "reset all",
+      "core": true,
+      "planned_ui_route": "Karakter / Karakter és karbantartás / reset all"
+    },
+    {
+      "command": "send items",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / send items"
+    },
+    {
+      "command": "send mail",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / send mail"
+    },
+    {
+      "command": "send message",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / send message"
+    },
+    {
+      "command": "send money",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Kommunikáció és posta / send money"
+    },
+    {
+      "command": "server corpses",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server corpses"
+    },
+    {
+      "command": "server debug",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server debug"
+    },
+    {
+      "command": "server exit",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server exit"
+    },
+    {
+      "command": "server idlerestart cancel",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server idlerestart cancel"
+    },
+    {
+      "command": "server idlerestart",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server idlerestart"
+    },
+    {
+      "command": "server idleshutdown cancel",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server idleshutdown cancel"
+    },
+    {
+      "command": "server idleshutdown",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server idleshutdown"
+    },
+    {
+      "command": "server info",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server info"
+    },
+    {
+      "command": "server motd",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server motd"
+    },
+    {
+      "command": "server restart cancel",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server restart cancel"
+    },
+    {
+      "command": "server restart",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server restart"
+    },
+    {
+      "command": "server shutdown cancel",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server shutdown cancel"
+    },
+    {
+      "command": "server shutdown",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server shutdown"
+    },
+    {
+      "command": "server set loglevel",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server set loglevel"
+    },
+    {
+      "command": "server set motd",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server set motd"
+    },
+    {
+      "command": "server set closed",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server set closed"
+    },
+    {
+      "command": "server set security",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Szerver és adatkarbantartás / server set security"
+    },
+    {
+      "command": "spect version",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / spect version"
+    },
+    {
+      "command": "spect reset",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / spect reset"
+    },
+    {
+      "command": "spect spectate",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / spect spectate"
+    },
+    {
+      "command": "spect watch",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / spect watch"
+    },
+    {
+      "command": "spect leave",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / spect leave"
+    },
+    {
+      "command": "spect",
+      "core": true,
+      "planned_ui_route": "Csoportok és PvP / PvP, Arena, BG és LFG / spect"
+    },
+    {
+      "command": "spellinfo attributes",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / spellinfo attributes"
+    },
+    {
+      "command": "spellinfo effects",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / spellinfo effects"
+    },
+    {
+      "command": "spellinfo targets",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / spellinfo targets"
+    },
+    {
+      "command": "spellinfo all",
+      "core": true,
+      "planned_ui_route": "Diagnosztika és keresés / Keresés és azonosítás / spellinfo all"
+    },
+    {
+      "command": "teleport add",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / teleport add"
+    },
+    {
+      "command": "teleport del",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / teleport del"
+    },
+    {
+      "command": "teleport name npc id",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / teleport name npc id"
+    },
+    {
+      "command": "teleport name npc guid",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / teleport name npc guid"
+    },
+    {
+      "command": "teleport name npc name",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / teleport name npc name"
+    },
+    {
+      "command": "teleport name",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / teleport name"
+    },
+    {
+      "command": "teleport group",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / teleport group"
+    },
+    {
+      "command": "teleport",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Utazás és pozíció / teleport"
+    },
+    {
+      "command": "ticket assign",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket assign"
+    },
+    {
+      "command": "ticket close",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket close"
+    },
+    {
+      "command": "ticket closedlist",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket closedlist"
+    },
+    {
+      "command": "ticket comment",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket comment"
+    },
+    {
+      "command": "ticket complete",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket complete"
+    },
+    {
+      "command": "ticket delete",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket delete"
+    },
+    {
+      "command": "ticket escalate",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket escalate"
+    },
+    {
+      "command": "ticket escalatedlist",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket escalatedlist"
+    },
+    {
+      "command": "ticket list",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket list"
+    },
+    {
+      "command": "ticket onlinelist",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket onlinelist"
+    },
+    {
+      "command": "ticket reset",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket reset"
+    },
+    {
+      "command": "ticket response append",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket response append"
+    },
+    {
+      "command": "ticket response appendln",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket response appendln"
+    },
+    {
+      "command": "ticket response delete",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket response delete"
+    },
+    {
+      "command": "ticket response show",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket response show"
+    },
+    {
+      "command": "ticket togglesystem",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket togglesystem"
+    },
+    {
+      "command": "ticket unassign",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket unassign"
+    },
+    {
+      "command": "ticket viewid",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket viewid"
+    },
+    {
+      "command": "ticket viewname",
+      "core": true,
+      "planned_ui_route": "Üzemeltetés / Tickets / ticket viewname"
+    },
+    {
+      "command": "titles add",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / titles add"
+    },
+    {
+      "command": "titles current",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / titles current"
+    },
+    {
+      "command": "titles remove",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / titles remove"
+    },
+    {
+      "command": "titles set mask",
+      "core": true,
+      "planned_ui_route": "Karakter / Quest és fejlődés / titles set mask"
+    },
+    {
+      "command": "worldstate sunsreach status",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate sunsreach status"
+    },
+    {
+      "command": "worldstate sunsreach phase",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate sunsreach phase"
+    },
+    {
+      "command": "worldstate sunsreach subphase",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate sunsreach subphase"
+    },
+    {
+      "command": "worldstate sunsreach counter",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate sunsreach counter"
+    },
+    {
+      "command": "worldstate sunsreach gate",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate sunsreach gate"
+    },
+    {
+      "command": "worldstate sunsreach gatecounter",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate sunsreach gatecounter"
+    },
+    {
+      "command": "worldstate scourgeinvasion show",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate scourgeinvasion show"
+    },
+    {
+      "command": "worldstate scourgeinvasion state",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate scourgeinvasion state"
+    },
+    {
+      "command": "worldstate scourgeinvasion battleswon",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate scourgeinvasion battleswon"
+    },
+    {
+      "command": "worldstate scourgeinvasion startzone",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Spawn, Pool és esemény / worldstate scourgeinvasion startzone"
+    },
+    {
+      "command": "wp add",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wp add"
+    },
+    {
+      "command": "wp event",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wp event"
+    },
+    {
+      "command": "wp load",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wp load"
+    },
+    {
+      "command": "wp modify",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wp modify"
+    },
+    {
+      "command": "wp unload",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wp unload"
+    },
+    {
+      "command": "wp reload",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wp reload"
+    },
+    {
+      "command": "wp show",
+      "core": true,
+      "planned_ui_route": "Világ és utazás / Waypoint és mozgás / wp show"
+    }
+  ]
+}

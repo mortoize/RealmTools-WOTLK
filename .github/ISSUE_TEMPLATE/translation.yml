@@ -1,0 +1,10 @@
+name: Translation or layout
+description: Report terminology, glyph or control layout
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: Language, control and proposed correction
+      description: Keep actual Class/Spec/Spell/Item/Quest names unchanged; redact personal data.
+    validations:
+      required: true

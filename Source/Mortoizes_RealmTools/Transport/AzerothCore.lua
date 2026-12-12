@@ -1,0 +1,92 @@
+local _, ns = ...
+local RT=ns.RT
+local B={queue={},issued=0,seed=math.random(0,65535),maxQueue=32,maxBytes=65536,maxLines=512,timeout=5,prefix="AzerothCore"}
+RT.Broker=B
+
+function B:Wake()
+    if not self.driver then return end
+    if self.active or #self.queue>0 then
+        self.driver:SetScript("OnUpdate",function() B:Tick() end)
+    else self.driver:SetScript("OnUpdate",nil) end
+end
+
+function B:Finish(state)
+    local op=self.active;if not op then return end
+    self.active=nil;op.state=state;RT.runtime.lastOperation=op
+    RT:Record(op,state)
+    if op.callback then
+        local ok,err=pcall(op.callback,op)
+        if not ok then RT:Print(tostring(err)) end
+    end
+    self:Pump();self:Wake()
+end
+
+function B:Submit(op)
+    if type(op)~="table" or type(op.command)~="string" or op.command:find("[%c]") or op.command:sub(1,1)=="." then return nil,"invalid_command" end
+    if #self.prefix+1+5+#op.command>255 then return nil,"packet_too_long" end
+    if #self.queue+(self.active and 1 or 0)>=self.maxQueue then return nil,"queue_full" end
+    if self.issued>=65536 then return nil,"counter_exhausted" end
+    op.identity=RT:Identity();op.state="pending";op.lines={};op.bytes=0
+    self.queue[#self.queue+1]=op;self:Pump();self:Wake();RT:Changed()
+    return op
+end
+
+function B:Pump()
+    if self.active or #self.queue==0 then return end
+    local op=table.remove(self.queue,1);self.active=op
+    if op.identity~=RT:Identity() or not RT:TargetStillValid(op.target) then self:Finish("stale_target");return end
+    if op.guard then
+        local called,ok,reason=pcall(op.guard)
+        if not called or not ok then self:Finish(called and (reason or "preflight_failed") or "preflight_failed");return end
+    end
+    if not op.ping and RT.runtime.connection~="present" then self:Finish("connection_unknown");return end
+    if self.issued>=65536 then self:Finish("counter_exhausted");return end
+    self.issued=self.issued+1
+    op.counter=string.format("%04x",(self.seed+self.issued)%65536)
+    op.state="sent";op.deadline=GetTime()+self.timeout
+    local ok=pcall(SendAddonMessage,self.prefix,(op.ping and "p" or "i")..op.counter..op.command,"WHISPER",UnitName("player"))
+    if not ok then self:Finish("send_failed") end
+end
+
+function B:Receive(prefix,message,channel,sender)
+    local op=self.active
+    if prefix~=self.prefix or channel~="WHISPER" or type(message)~="string" or not op or op.identity~=RT:Identity() then return end
+    local own=UnitName("player");local realm=(GetRealmName() or ""):gsub("%s","")
+    if sender~=own and sender~=own.."-"..realm then return end
+    if #message<5 or message:sub(2,5)~=op.counter then return end
+    local kind=message:sub(1,1)
+    if kind=="a" then
+        op.acked=true
+        if op.ping then RT.runtime.connection="present";self:Finish("handler_complete") end
+    elseif op.acked and kind=="m" then
+        local line=message:sub(6):gsub("||","|")
+        op.bytes=op.bytes+#line
+        if op.bytes>self.maxBytes or #op.lines>=self.maxLines then self:Finish("response_limit");return end
+        op.lines[#op.lines+1]=line
+    elseif op.acked and (kind=="o" or kind=="f") then
+        self:Finish(kind=="o" and "handler_complete" or "handler_failed")
+    end
+end
+
+function B:Tick()
+    if self.active and GetTime()>=self.active.deadline then
+        if self.active.ping then RT.runtime.connection="unknown" end
+        self:Finish("timeout")
+    end
+end
+
+function B:Stop()
+    local queue=self.queue;self.queue={}
+    for _,op in ipairs(queue) do op.state="cancelled";RT:Record(op,"cancelled") end
+    self:Wake();RT:Changed()
+end
+
+function B:Reset()
+    self:Stop();RT.runtime.connection="unknown"
+    if self.active then self:Finish("session_changed") end
+    for _,module in pairs(RT.modules) do module.presence="unknown";module.observedAt=nil end
+end
+
+function B:Ping(callback)
+    return self:Submit({action="connection.ping",command="",ping=true,callback=callback})
+end

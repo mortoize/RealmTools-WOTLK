@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "original_client": {
+    "build": 12340,
+    "interface": 30300,
+    "lua": "5.1"
+  },
+  "products": {
+    "Mortoizes_RealmTools": {
+      "repository": "mortoize/RealmTools-WOTLK",
+      "main_toc": "Mortoizes_RealmTools/Mortoizes_RealmTools.toc",
+      "roots": {
+        "Mortoizes_RealmTools": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": [
+            "MortoizesRealmToolsDB"
+          ]
+        }
+      },
+      "responsibility": "Moduláris, játékból elérhető GM/Playerbots/FastForward/Dungeon Master munkafolyamatok saját kezelőfelülete.",
+      "module_responsibilities": "Core: regiszter, target és saját állapot; Transport: natív AzerothCore korlátos single-flight; GM: felülvizsgált műveletek; DM: 12 natív út; PB: lifecycle/kézi kontroll/helyi terv; FF: olvasó profil/Spec/preview/status; UI/Help: saját ElvUI felület.",
+      "storage_semantics": "MortoizesRealmToolsDB schema1 karakterhelyi beállítások; draft, GUID/counter, szerverválasz és korlátos műveleti előzmény csak RAM. Újabb séma változatlanul megőrzött, a munkamenet olvasó.",
+      "absence_and_takeover": "ElvUI hard dependency. Nem támogatott vagy megtagadott szerveradapter ismeretlen, nem hiány. Nincs InspectData-inspect, GearLens GS/GLS vagy MRC invite átvétel, és nincs idegen SavedVariables-írás. Native PB addclass saját szerveres lifecycle; nincs kliensoldali automatikus groupépítés."
+    }
+  },
+  "external_boundaries": {
+    "ElvUI": "Native module registration, skins, profile fonts and own AceConfig group; hard dependency.",
+    "AzerothCore": "Own-sender addon whisper correlation; native permissions remain authoritative.",
+    "InspectData_GearLens_MRC": "No consumer/writer routes implemented in alpha1; no takeover."
+  }
+}

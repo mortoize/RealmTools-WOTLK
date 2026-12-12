@@ -1,0 +1,23 @@
+## Interface: 30300
+## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dRealm Tools|r
+## Notes: Modular GM, Playerbots, FastForward and Dungeon Master tools for original WotLK.
+## Author: Mortoize
+## Version: 0.1.0-alpha1
+## Dependencies: ElvUI
+## SavedVariablesPerCharacter: MortoizesRealmToolsDB
+
+Core\Bootstrap.lua
+Locales\Messages.lua
+Core\Validation.lua
+Transport\AzerothCore.lua
+Core\Actions.lua
+Data\Catalog.lua
+Modules\GM.lua
+Modules\DungeonMaster.lua
+Modules\Playerbots.lua
+Modules\FastForward.lua
+UI\Widgets.lua
+UI\Window.lua
+UI\Options.lua
+Help\Manual.lua
+Core\Initialize.lua

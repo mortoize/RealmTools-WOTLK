@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "product": "Mortoizes_RealmTools",
+  "version": "0.1.0-alpha1",
+  "interface": 30300,
+  "lua": "5.1",
+  "runtime_mapping": {
+    "Source/Mortoizes_RealmTools": "Mortoizes_RealmTools"
+  },
+  "extra_runtime_files": [
+    "LICENSE"
+  ],
+  "generated_runtime_metadata": [
+    "build-manifest.json"
+  ],
+  "native_acceptance": "pending",
+  "prerelease": true,
+  "files": {
+    "Mortoizes_RealmTools/Mortoizes_RealmTools.toc": "Source/Mortoizes_RealmTools/Mortoizes_RealmTools.toc",
+    "Mortoizes_RealmTools/Core/Bootstrap.lua": "Source/Mortoizes_RealmTools/Core/Bootstrap.lua",
+    "Mortoizes_RealmTools/Locales/Messages.lua": "Source/Mortoizes_RealmTools/Locales/Messages.lua",
+    "Mortoizes_RealmTools/Core/Validation.lua": "Source/Mortoizes_RealmTools/Core/Validation.lua",
+    "Mortoizes_RealmTools/Transport/AzerothCore.lua": "Source/Mortoizes_RealmTools/Transport/AzerothCore.lua",
+    "Mortoizes_RealmTools/Core/Actions.lua": "Source/Mortoizes_RealmTools/Core/Actions.lua",
+    "Mortoizes_RealmTools/Data/Catalog.lua": "Source/Mortoizes_RealmTools/Data/Catalog.lua",
+    "Mortoizes_RealmTools/Modules/GM.lua": "Source/Mortoizes_RealmTools/Modules/GM.lua",
+    "Mortoizes_RealmTools/Modules/DungeonMaster.lua": "Source/Mortoizes_RealmTools/Modules/DungeonMaster.lua",
+    "Mortoizes_RealmTools/Modules/Playerbots.lua": "Source/Mortoizes_RealmTools/Modules/Playerbots.lua",
+    "Mortoizes_RealmTools/Modules/FastForward.lua": "Source/Mortoizes_RealmTools/Modules/FastForward.lua",
+    "Mortoizes_RealmTools/UI/Widgets.lua": "Source/Mortoizes_RealmTools/UI/Widgets.lua",
+    "Mortoizes_RealmTools/UI/Window.lua": "Source/Mortoizes_RealmTools/UI/Window.lua",
+    "Mortoizes_RealmTools/UI/Options.lua": "Source/Mortoizes_RealmTools/UI/Options.lua",
+    "Mortoizes_RealmTools/Help/Manual.lua": "Source/Mortoizes_RealmTools/Help/Manual.lua",
+    "Mortoizes_RealmTools/Core/Initialize.lua": "Source/Mortoizes_RealmTools/Core/Initialize.lua",
+    "Mortoizes_RealmTools/LICENSE": "LICENSE"
+  }
+}

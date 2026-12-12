@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "runtime_compatibility": "API/capability based; peer release labels are reproducibility evidence only",
+  "required_peers": {
+    "ElvUI": {
+      "url": "https://github.com/mortoize/ElvUI/releases/download/v2026.12.11-RC1/ElvUI-Mortoize-2026.12.11-RC1.zip",
+      "sha256": "df3b449c887e2431a5e7660a042ed55789855428fef2621103639952d1cdd42b",
+      "source_commit": "e6d174f1910609b3dce1249e375c74ff011d1525",
+      "installer_path": "ElvUI/Modules/Skins/Skins.lua",
+      "engine_path": "ElvUI/Core/Core.lua",
+      "tested_methods": ["HandleButton", "HandleEditBox"]
+    }
+  }
+}
