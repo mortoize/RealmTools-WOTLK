@@ -26,6 +26,8 @@ def validate():
     toc=(source/'Mortoizes_RealmTools.toc').read_text(encoding='utf-8')
     metadata=dict(re.findall(r'^## ([^:]+):\s*(.*?)$',toc,re.M))
     if metadata['Interface']!='30300' or metadata['Version']!=release['version']:raise ValueError('TOC/version mismatch')
+    bootstrap=(source/'Core/Bootstrap.lua').read_text(encoding='utf-8')
+    if 'RT.E, RT.addon, RT.version = E, addon, "'+release['version']+'"' not in bootstrap:raise ValueError('runtime version mismatch')
     contract=read('Development/integration-architecture.json')['products']['Mortoizes_RealmTools']['roots']['Mortoizes_RealmTools']
     if contract['dependencies']!=['ElvUI'] or metadata['Dependencies']!='ElvUI':raise ValueError('dependency drift')
     if re.findall(r'[^,\s]+',metadata.get('OptionalDeps',''))!=contract['optional_dependencies']:raise ValueError('optional dependency drift')
@@ -60,7 +62,7 @@ def validate():
 
 
 def run_tests(source,report,peer=None):
-    command=[sys.executable,str(ROOT/'Development/regression.py'),'--source',str(source),'--report-dir',str(report)]
+    command=[sys.executable,'-X','utf8',str(ROOT/'Development/regression.py'),'--source',str(source),'--report-dir',str(report)]
     if peer:command+=['--peer-zip',str(peer)]
     result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
     report.mkdir(parents=True,exist_ok=True)

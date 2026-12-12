@@ -327,7 +327,7 @@ class RuntimeTests(unittest.TestCase):
 
     def test_manual_locales_and_search_describe_shipped_scope(self):
         self.r.db.language='huHU';text=self.r.Manual(self.r,'ff','')
-        self.assertIn('0.2.0-alpha1',text);self.assertIn('foglalás',text);self.assertNotIn('nem végrehajtható',text)
+        self.assertIn(self.r.version,text);self.assertIn('foglalás',text);self.assertNotIn('nem végrehajtható',text)
         self.r.db.language='deDE';self.assertIn('WotLK',self.r.Manual(self.r,'start',''))
         self.r.db.language='huHU';self.assertIn('Talent',self.r.Manual(self.r,'start','Talent'))
 
