@@ -9,7 +9,7 @@
 [![Issues](https://img.shields.io/github/issues/mortoize/RealmTools-WOTLK)](https://github.com/mortoize/RealmTools-WOTLK/issues)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-ffdd00)](https://buymeacoffee.com/mortoize)
 
-One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.3.0-alpha2** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
+One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.3.0-alpha3** implements the reviewed GM, Playerbots, FastForward, Dungeon Master, Treasure and Instance Tools surfaces. The alpha label records pending native game acceptance; it does not disable FastForward Apply or the team builder.
 
 | Area | Available tools |
 |---|---|
@@ -24,11 +24,12 @@ One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0
 Download the **installer ZIP** from [Releases](https://github.com/mortoize/RealmTools-WOTLK/releases), then place `Mortoizes_RealmTools` next to **ElvUI** in `Interface/AddOns`. The repository source ZIP is for development. Restart the client after installing new TOC files. A compatible native AzerothCore addon command channel is required; server permissions remain authoritative.
 
 1. Left-click the minimap icon or run `/mrealm` to open the last workspace without sending requests. Right-click opens ElvUI settings; there is no launcher menu.
-2. Open **More / Továbbiak -> Modules / Modulok** to check server modules explicitly. Denied or missing evidence stays unknown.
-3. Enable **GM mode / GM mód** to reveal GM tools. This checkbox changes the local view; it never sends `.gm on/off` or grants permissions.
-4. Pick a module and a task in its short left navigation. Target controls appear when needed; type existing names or choose Self/Selected/Name without changing the native target.
-5. Check group-bot checkboxes before Follow/Stay/Flee. `/mrealm botbar` toggles an independent compact bar using those exact recipients.
-6. `/mrealm help` opens the ElvUI manual; `/mrealm history` shows the last100 action states; `/mrealm stop` stops unsent work.
+2. `/mrealm minimap` shows the icon. With an addon dock, look for the blue/gold wrench in its launcher tray; Settings reports the current icon location.
+3. Open **More / Továbbiak -> Modules / Modulok** to check server modules explicitly. Denied or missing evidence stays unknown.
+4. Enable **GM mode / GM mód** to reveal GM tools. This checkbox changes the local view; it never sends `.gm on/off` or grants permissions.
+5. Pick a module and a task in its short left navigation. Target controls appear when needed; type existing names or choose Self/Selected/Name without changing the native target.
+6. Check group-bot checkboxes before Follow/Stay/Flee. `/mrealm botbar` toggles an independent compact bar using those exact recipients.
+7. `/mrealm help` opens the ElvUI manual; `/mrealm history` shows the last100 action states; `/mrealm stop` stops unsent work.
 
 Shortcuts: `/mrealm gm`, `bots`, `ff`, `dm`, `instances`, `treasure`, `modules`, `check`. Opening a page, selecting a result or preparing a composition never recruits, teaches or teleports by itself.
 

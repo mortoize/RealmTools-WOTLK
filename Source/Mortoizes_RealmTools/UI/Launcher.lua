@@ -8,6 +8,18 @@ function RT:LauncherSettings()
  if not self.Validate.Integer(d.minimapPos,-360,360) then d.minimapPos=220 end
  return d
 end
+function RT:LauncherLocation()
+ local b=self.launcher
+ if not b then return self:Text("unknown") end
+ if self:LauncherSettings().hide then return self:Text("r7_icon_hidden") end
+ if b:GetParent()~=Minimap then return self:Text(b:IsVisible() and "r7_icon_dock" or "r7_icon_dock_closed") end
+ return self:Text("r7_icon_minimap")
+end
+function RT:ShowLauncher()
+ if self.readOnly then self:ShowError("readonly");return end
+ self:LauncherSettings().hide=false;self:UpdateLauncher()
+ self:Print(self:LauncherLocation());self:Changed()
+end
 function RT:ToggleWindow()
  if self.window and self.window:IsShown() then self.window:Hide() else self:Open() end
 end

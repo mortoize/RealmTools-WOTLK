@@ -100,8 +100,17 @@
           "storage_owner": "Realm Tools character-local ui.minimap only; dock retains its geometry/order/settings",
           "capability": "Original native Button OnClick/drag; optional structural LDB GetDataObjectByName/NewDataObject and dock IsLauncher/RegisterButton/Place/Release; no release-label gate",
           "freshness": "One stable own native button per login; drag only while parent is Minimap and out of combat; no idle OnUpdate",
-          "absence": "No broker/dock required. Incompatible LDB ignored. No global widget patch, DBIcon dependency, menu or foreign SV write",
+          "absence": "No broker/dock required. Incompatible LDB ignored. No global widget patch, DBIcon dependency, menu or foreign SV write Options failure cannot prevent native icon creation; late Minimap recovers on PLAYER_ENTERING_WORLD without a ticker. Explicit Show changes own hide only; current dock/closed-dock location is reported.",
           "native_owner_return": "Late ADDON_LOADED may register LDB object without replacing/duplicating button; a dock owns parent/scale/anchors while docked; native owner Release restores saved parent/points and own minimap positioning resumes"
+        },
+        "elvui_options": {
+          "producer": "Actual native ElvUI AceConfigRegistry/ConfigDialog group grammar and FeedGroup, AceGUI native InlineGroup/EditBox",
+          "consumer": "Realm Tools own options subtree: valid native inline groups and private input; owned instance color lease after own FeedGroup path only",
+          "storage_owner": "Only own character-local settings. Border restoration and original OnRelease capture RAM only; no foreign SavedVariables",
+          "capability": "Original-WotLK group supports inline/guiInline, not dialogControl. Private input dialogControl remains valid; hard required ElvUI, no release-label gate",
+          "freshness": "Current dialog instance checked by identity; path[1] must be mortoizesRealmTools; active child widgets only, no polling or global widget prototype override",
+          "absence": "No private widget owner uses native input; absent/incompatible dialog hook leaves valid native groups; launcher initializes before options",
+          "native_owner_return": "Rebuilt options rebind compatible dialog once; release restores original native border/OnRelease before pooled reuse; foreign paths unchanged"
         }
       }
     }

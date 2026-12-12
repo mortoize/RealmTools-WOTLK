@@ -1,4 +1,4 @@
-# Implementation and acceptance: 0.3.0-alpha2
+# Implementation and acceptance: 0.3.0-alpha3
 
 R7 UI implementation, 2026-12-12: replaced the rejected oversized layout with the approved compact workspace across all modules. Native GM-mode checkbox, module/local navigation, contextual target row, custom native selectors, focus-safe asynchronous refresh, GUID-bound bot selection, team pages, FastForward pages/detail tabs, DM pages, own32px launcher and optional independent botbar are implemented. The checkbox controls local visibility only, never server permissions or `.gm on/off`. Source/installer tests are distinct from native rendering/caret/combat/server/performance acceptance. See [the approved design](UI_REDESIGN_R7_HU.md).
 
@@ -35,3 +35,5 @@ Native constraints remain explicit:
 Native original-client loading, actual server/RBAC outcomes, first-login completion, combat/taint, font/caret/rendering and measured CPU/frame/heap/latency acceptance remain pending. The release gate therefore permits an alpha prerelease; offline source/installer and actual-peer tests do not stand in for those observations.
 
 Native first-open check found an alpha1 error: an empty raw Button has no FontString until explicitly created/bound. Alpha2 fixes the producer and the inaccurate primitive fixture; the new regression checks empty buttons before styling and after reuse. Native retest of alpha2 is required; alpha1 is superseded.
+
+Alpha3 fixes the alpha2 AceConfig group grammar error using valid native inline groups; native Registry/Dialog source tests now cover the actual producer and all page/locale rebuilds. Launcher creation is independent of options and has explicit display/location/dock status. The user starts and controls the client; no game launch/control is permitted unless explicitly handed over. Native acceptance remains pending user testing.

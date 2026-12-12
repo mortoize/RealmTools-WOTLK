@@ -284,7 +284,8 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(tuple(w.edit.backdrop.border.values()),original);self.assertFalse(w.edit.focus);self.assertEqual(w.edit.blink,.7)
 
     def test_options_widgets_restore_shared_native_border(self):
-        gui=self.r.E.Libs.AceGUI;w=gui.Create(gui,'MRealmGroup')
+        gui=self.r.E.Libs.AceGUI;w=gui.Create(gui,'InlineGroup')
+        self.r.StyleOptionGroups(self.r,self.h.table(children=self.h.lua.table_from([w])))
         self.assertAlmostEqual(w.border.border[1],215/255)
         gui.Release(gui,w);self.assertEqual(tuple(w.border.border.values()),(.2,.3,.4,1))
         edit=gui.Create(gui,'MRealmInput');edit.editbox.SetFocus(edit.editbox)

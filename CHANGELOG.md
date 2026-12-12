@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0-alpha3
+
+Fixed the original-ElvUI AceConfig group grammar error that prevented opening configuration: groups now use native InlineGroup without the unsupported dialogControl field. Gold section styling is leased only to own native widget instances and restored on shared-pool release; valid custom input focus and every operational callback remain. Added complete reviewed ElvUI Registry/Dialog tests for all own pages and ten locale rebuilds. The launcher initializes before options, recovers on the native world event if Minimap was late, and provides /mrealm minimap plus location/hidden-dock status. Dock geometry and foreign settings remain owned by the dock. The native alpha1 empty-button fix is retained.
+
 ## 0.3.0-alpha2
 
 Fixed the native first-open error found during real-client testing of alpha1: original-WotLK Button:GetFontString() may return nil for an empty button. Buttons, selectors and picker rows now explicitly create and bind their own FontString before styling. Corrected the primitive fixture and added a regression for empty navigation buttons and reuse. The complete compact R7 interface remains available; alpha1 is superseded. Native retesting remains distinct from offline regression.

@@ -36,27 +36,51 @@ function RT:OptionWidgets()
             return w
         end,1)
     end
-    if not gui:GetWidgetVersion("MRealmGroup") then
-        gui:RegisterWidgetType("MRealmGroup",function()
-            local w=gui:Create("InlineGroup");w.type="MRealmGroup"
-            local acquire,release,title=w.OnAcquire,w.OnRelease,w.SetTitle
-            local border=w.content:GetParent();local rest
-            w.OnAcquire=function(self) if acquire then acquire(self) end;rest={border:GetBackdropBorderColor()};border:SetBackdropBorderColor(unpack(RT.gold)) end
-            w.OnRelease=function(self) if rest then border:SetBackdropBorderColor(unpack(rest)) end;if release then release(self) end end
-            w.SetTitle=function(self,value) title(self,"|cffd7b56d"..(value or "").."|r") end
-            return w
-        end,1)
-    end
     return true
+end
+
+-- AceConfig's group grammar has no dialogControl. Let its native dialog create
+-- InlineGroup; lease styling only on our current widget instances, then restore
+-- both the border and native OnRelease before the shared pool can reuse them.
+function RT:StyleOptionGroups(container)
+    for _,widget in ipairs(container and container.children or {}) do
+        if widget.type=="InlineGroup" then
+            local border=widget.content and widget.content:GetParent()
+            if border and border.GetBackdropBorderColor and border.SetBackdropBorderColor then
+                if not widget.mrealmBorderLease then
+                    local previous=widget.OnRelease;local rest={border:GetBackdropBorderColor()}
+                    widget.mrealmBorderLease=true
+                    local release
+                    release=function(self)
+                        border:SetBackdropBorderColor(unpack(rest));self.mrealmBorderLease=nil
+                        if self.OnRelease==release then self.OnRelease=previous end
+                        if previous then previous(self) end
+                    end
+                    widget.OnRelease=release
+                end
+                border:SetBackdropBorderColor(unpack(RT.gold))
+            end
+        end
+        self:StyleOptionGroups(widget)
+    end
+end
+function RT:HookOptionSections()
+    local dialog=self.E.Libs and self.E.Libs.AceConfigDialog
+    if not (hooksecurefunc and dialog and type(dialog.FeedGroup)=="function") or self.runtime.sectionDialog==dialog then return end
+    self.runtime.sectionDialog=dialog
+    hooksecurefunc(dialog,"FeedGroup",function(owner,appName,options,container,rootframe,path)
+        if RT.E.Libs.AceConfigDialog==owner and appName=="ElvUI" and type(path)=="table" and path[1]=="mortoizesRealmTools" then RT:StyleOptionGroups(container) end
+    end)
 end
 
 function RT:InstallOptions()
     local function install()
         local E=self.E
         if not E.Options or not E.Options.args then return end
+        self:HookOptionSections()
         local styled=self:OptionWidgets()
         local function section(label,order,args)
-            return {type="group",name=label,order=order,inline=true,guiInline=true,dialogControl=styled and "MRealmGroup" or nil,args=args}
+            return {type="group",name="|cffd7b56d"..label.."|r",order=order,inline=true,guiInline=true,args=args}
         end
         local function text(key) return self:Text(key) end
         local moduleArgs={note={type="description",name=text("probe_note"),order=1}}
@@ -87,6 +111,8 @@ function RT:InstallOptions()
             appearance={type="group",name=text("r7_settings"),order=0,args={
                 appearance=section(text("r7_settings"),1,{
                     gmView={type="toggle",name=text("r7_gm_mode"),desc=text("r7_gm_tip"),order=1,disabled=function() return self.readOnly end,get=function() return self.db.gmView==true end,set=function(_,v) self:SetGMView(v) end},
+                    iconLocation={type="description",name=function() return text("r7_icon_location")..": "..self:LauncherLocation() end,order=0},
+                    showIcon={type="execute",name=text("r7_show_icon"),order=6,disabled=function() return self.readOnly end,func=function() self:ShowLauncher() end},
                     minimap={type="toggle",name=text("r7_minimap"),order=2,disabled=function() return self.readOnly end,get=function() return not self:LauncherSettings().hide end,set=function(_,v) self:LauncherSettings().hide=not v;self:UpdateLauncher() end},
                     lock={type="toggle",name=text("r7_icon_lock"),order=3,disabled=function() return self.readOnly end,get=function() return self:LauncherSettings().lock==true end,set=function(_,v) self:LauncherSettings().lock=v end},
                     resetIcon={type="execute",name=text("r7_reset_icon"),order=4,disabled=function() return self.readOnly end,func=function() self:LauncherSettings().minimapPos=220;self:PlaceLauncher() end},
@@ -107,6 +133,7 @@ function RT:InstallOptions()
             })}},help=help
         }}
     end
+    self:HookOptionSections()
     self.installOptions=install
     local plugin=LibStub("LibElvUIPlugin-1.0",true)
     if plugin and not self.pluginRegistered then plugin:RegisterPlugin(self.addon,install);self.pluginRegistered=true end

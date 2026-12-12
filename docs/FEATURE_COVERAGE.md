@@ -1,6 +1,6 @@
 # Feature coverage and evidence
 
-Version0.3.0-alpha2 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
+Version0.3.0-alpha3 targets original3.3.5a/12340, Lua5.1. Evidence is obtained from the TOC-ordered candidate and extracted installer. Native game acceptance is separate; the historical229native scenarios are not marked passed by these models.
 
 | Requirement | Evidence |
 |---|---|
@@ -20,6 +20,9 @@ Version0.3.0-alpha2 targets original3.3.5a/12340, Lua5.1. Evidence is obtained f
 | Visible UI clock does not send requests or survive pool reuse | `FastForwardTests.test_visible_preview_clock_expires_without_sending_or_rebuilding_and_releases_on_navigation` |
 
 | Native empty buttons bind their own FontString before styling | `CompactUITests.test_empty_native_button_font_is_explicitly_bound_before_styling_and_reuse` |
+| Native ElvUI options grammar and all own pages/locales | `NativeOptionsTests.test_native_registry_rejects_legacy_group_dialogcontrol_but_accepts_fixed_entire_tree`; `test_actual_dialog_feeds_every_own_page_after_locale_rebuild_with_native_groups` |
+| Own gold sections restore native widget ownership | `NativeOptionsTests.test_native_group_style_lease_restores_callback_border_and_does_not_style_foreign_tree` |
+| Launcher survives options failure and late Minimap | `LauncherTests.test_launcher_initializes_before_options_failure_without_server_requests`; `test_late_minimap_creation_recovers_on_native_world_event_without_polling` |
 | Native GM checkbox, both ways, no server GM command | `CompactUITests.test_native_checkbox_toggles_both_ways_without_gm_command_or_authority` |
 | Compact migration and bounded workspaces | `CompactUITests.test_layout_migrates_once_keeps_recovery_and_respects_small_screen`; `test_module_local_workspaces_reuse_frames_without_queries_and_restore_only_valid_pages` |
 | Typed/selected/self context without selecting another unit | `CompactUITests.test_target_scope_self_selected_named_never_selects_or_keeps_vanished_target` |

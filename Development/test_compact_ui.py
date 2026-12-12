@@ -153,6 +153,38 @@ class LauncherTests(unittest.TestCase):
         self.h.lua.execute('Minimap=CreateFrame("Frame","Minimap",UIParent);Minimap:SetSize(140,140)')
         self.r.CreateLauncher(self.r);self.b=self.r.launcher
 
+    def test_launcher_initializes_before_options_failure_without_server_requests(self):
+        h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));r=h.rt
+        h.lua.execute('Minimap=CreateFrame("Frame","Minimap",UIParent);Minimap:SetSize(140,140)')
+        r.initialized=None;r.InstallOptions=h.eval('function() error("deliberate native options failure") end')
+        ok,error=h.eval('function(r) return pcall(r.Initialize,r) end')(r)
+        self.assertFalse(ok);self.assertIn('deliberate native options failure',error)
+        self.assertIsNotNone(r.launcher);self.assertTrue(r.launcher.IsShown(r.launcher))
+        self.assertEqual(r.launcher.GetWidth(r.launcher),32);self.assertEqual(len(h.lua.globals().sent),0)
+
+    def test_late_minimap_creation_recovers_on_native_world_event_without_polling(self):
+        h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));r=h.rt;self.assertIsNone(r.launcher)
+        h.lua.execute('Minimap=CreateFrame("Frame","Minimap",UIParent);Minimap:SetSize(140,140)')
+        driver=r.Broker.driver;driver.GetScript(driver,'OnEvent')(driver,'PLAYER_ENTERING_WORLD')
+        self.assertIsNotNone(r.launcher);self.assertTrue(r.launcher.IsShown(r.launcher))
+        count=len(h.lua.globals().frames);driver.GetScript(driver,'OnEvent')(driver,'PLAYER_ENTERING_WORLD')
+        self.assertEqual(len(h.lua.globals().frames),count);self.assertIsNone(r.launcher.GetScript(r.launcher,'OnUpdate'))
+        self.assertEqual(len(h.lua.globals().sent),0)
+
+    def test_show_icon_reports_native_dock_hidden_and_visible_without_moving_owner(self):
+        self.r.db.ui.minimap.hide=True;self.r.UpdateLauncher(self.r)
+        self.assertEqual(self.r.LauncherLocation(self.r),self.r.Text(self.r,'r7_icon_hidden'))
+        self.h.lua.execute('tray=CreateFrame("Frame",nil,UIParent);tray:Hide()');tray=self.h.lua.globals().tray
+        self.b.SetParent(self.b,tray);self.b.ClearAllPoints(self.b);self.b.SetPoint(self.b,'CENTER',tray,'CENTER',9,11)
+        self.h.lua.globals().SlashCmdList.MORTOIZEREALMTOOLS('minimap')
+        self.assertFalse(self.r.db.ui.minimap.hide);self.assertTrue(self.b.IsShown(self.b));self.assertFalse(self.b.IsVisible(self.b))
+        self.assertEqual(self.r.LauncherLocation(self.r),self.r.Text(self.r,'r7_icon_dock_closed'))
+        self.assertEqual((self.b.anchor[4],self.b.anchor[5]),(9,11));tray.Show(tray)
+        self.assertEqual(self.r.LauncherLocation(self.r),self.r.Text(self.r,'r7_icon_dock'))
+        self.b.SetParent(self.b,self.h.lua.globals().Minimap)
+        self.assertEqual(self.r.LauncherLocation(self.r),self.r.Text(self.r,'r7_icon_minimap'))
+        self.assertEqual(len(self.h.lua.globals().sent),0);self.assertIsNone(self.b.GetScript(self.b,'OnUpdate'))
+
     def test_original_full32_icon_has_provenance_and_runtime_payload(self):
         raw=(self.h.source/'Media/RealmTools.tga').read_bytes();header=struct.unpack('<BBBHHBHHHHBB',raw[:18])
         self.assertEqual(header[2],2);self.assertEqual(header[8:11],(32,32,32))

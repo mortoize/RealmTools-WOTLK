@@ -13,6 +13,7 @@ function RT:Initialize()
         elseif event=="PLAYER_ENTERING_WORLD" then
             local identity=self:Identity()
             if identity~=self.identity then self.Broker:Reset();self.identity=identity end
+            self:UpdateLauncher()
         elseif event=="PLAYER_TARGET_CHANGED" then self:RefreshStatus();self:RefreshBotbar()
         elseif event=="PLAYER_REGEN_ENABLED" and self.pendingPage then
             local page=self.pendingPage;self.pendingPage=nil
@@ -28,10 +29,11 @@ function RT:Initialize()
         elseif page=="check" then local ok,err=self:ProbeModules();if not ok then self:ShowError(err) end
         elseif page=="stop" then self.Broker:Stop()
         elseif page=="botbar" then self:ToggleBotbar()
+        elseif page=="minimap" then self:ShowLauncher()
         else self:Open(({gm="quick",bots="playerbots",ff="fastforward",dm="dungeonmaster",modules="overview",history="history",instances="instancetools",treasure="treasure"})[page]) end
     end
-    self:InstallOptions()
     self:CreateLauncher()
+    self:InstallOptions()
     if hooksecurefunc and type(self.E.UpdateMedia)=="function" then hooksecurefunc(self.E,"UpdateMedia",function()
         self.Widgets:Restyle()
         if self.botbar then self.Widgets.Font(self.botbar.scope);self.botbar:SetHeight(math.max(68,self.Widgets:RowHeight()*2+20));self:RefreshBotbar() end

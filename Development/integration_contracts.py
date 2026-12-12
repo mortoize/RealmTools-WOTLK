@@ -88,6 +88,12 @@ def prepare_peer(peer_zip=None):
             if hashlib.sha256(body).hexdigest()!=expected:raise ValueError('broker source drift')
             target=folder/Path(name).name;target.write_bytes(body);broker_paths.append(str(target))
         os.environ['REALMTOOLS_LDB_SOURCES']=json.dumps(broker_paths)
+        option_paths={}
+        for name,expected in peer['options_sources'].items():
+            body=archive.read(name)
+            if hashlib.sha256(body).hexdigest()!=expected:raise ValueError('native options source drift')
+            target=folder/Path(name).name;target.write_bytes(body);option_paths[Path(name).stem]=str(target)
+        os.environ['REALMTOOLS_OPTIONS_SOURCES']=json.dumps(option_paths)
     source=raw.decode('utf-8-sig');methods=[]
     for name in peer['tested_methods']:
         match=re.search(r'function S:'+re.escape(name)+r'\([^\n]*\).*?\nend',source,re.S)
@@ -98,5 +104,5 @@ def prepare_peer(peer_zip=None):
     if not registration:raise ValueError('native registration method missing')
     path.write_text('local S=nativeSkins\nlocal E=ElvUI[1]\n'+'\n'.join(methods)+'\n'+registration.group()+'\n',encoding='utf-8',newline='\n')
     os.environ['REALMTOOLS_ELVUI_SKINS']=str(path)
-    return {'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule','optional_invite_peer':prepare_invite_peer(lock,folder),'optional_inspect_peer':prepare_inspect_peer(lock,folder),'optional_dock_peer':prepare_dock_peer(lock,folder),'broker_source_hashes':peer['broker_sources'],
+    return {'peer_installer_sha256':digest,'skin_source_sha256':hashlib.sha256(raw).hexdigest(),'engine_source_sha256':hashlib.sha256(engine).hexdigest(),'registration':'actual_E_RegisterModule','optional_invite_peer':prepare_invite_peer(lock,folder),'optional_inspect_peer':prepare_inspect_peer(lock,folder),'optional_dock_peer':prepare_dock_peer(lock,folder),'broker_source_hashes':peer['broker_sources'],'options_source_hashes':peer['options_sources'],
             'methods':peer['tested_methods'],'native_client_primitives':'modelled','native_game_acceptance':False}

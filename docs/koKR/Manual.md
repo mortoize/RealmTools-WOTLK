@@ -2,7 +2,7 @@
 
 ## 시작하기
 
-Mortoize's Realm Tools 0.3.0-alpha2: 원본 WotLK 3.3.5a/12340용 900 x 560 ElvUI 작업창입니다. /mrealm 또는 미니맵 아이콘 왼쪽 클릭은 요청 없이 마지막 페이지를 열고, 오른쪽 클릭은 ElvUI 설정을 엽니다. GM mode 체크박스는 GM 도구 표시만 바꾸며 .gm on/off 명령이나 권한을 부여하지 않습니다. 위에서 모듈, 왼쪽에서 작업을 선택합니다. 필요한 경우에만 대상 입력이 표시됩니다. 기존 이름은 입력하고 새 Class는 목록에서 선택합니다. More -> Modules에서 수동 검색합니다. /mrealm botbar는 명시적으로 체크한 그룹 봇만 제어합니다. /mrealm help: 설명서; history/stop도 사용할 수 있습니다. 실제 화면, 커서, 전투와 성능 검증은 별도입니다.
+Mortoize's Realm Tools 0.3.0-alpha3: 원본 WotLK 3.3.5a/12340용 900 x 560 ElvUI 작업창입니다. /mrealm 또는 미니맵 아이콘 왼쪽 클릭은 요청 없이 마지막 페이지를 열고, 오른쪽 클릭은 ElvUI 설정을 엽니다. GM mode 체크박스는 GM 도구 표시만 바꾸며 .gm on/off 명령이나 권한을 부여하지 않습니다. 위에서 모듈, 왼쪽에서 작업을 선택합니다. 필요한 경우에만 대상 입력이 표시됩니다. 기존 이름은 입력하고 새 Class는 목록에서 선택합니다. More -> Modules에서 수동 검색합니다. /mrealm botbar는 명시적으로 체크한 그룹 봇만 제어합니다. /mrealm help: 설명서; history/stop도 사용할 수 있습니다. 실제 화면, 커서, 전투와 성능 검증은 별도입니다.
 
 ## GM 작업
 
@@ -14,7 +14,7 @@ Playerbots는 제어·목록·팀·고급·InspectData/GearLens·초대·세계 
 
 ## FastForward
 
-FastForward 0.3.0-alpha2는 기존 캐릭터의 Preview와 Apply, 새 캐릭터 예약, Status 및 Cancel을 지원합니다. 먼저 Specs를 조회하고 서버의 역할/Spec 조합을 선택하세요. Apply에는 30초 이내의 일치하는 Preview가 필요합니다. 새 캐릭터는 계정 이름을 입력하고 목록에서 Class를 선택한 뒤 예약합니다(Administrator 권한). 캐릭터는 직접 생성하며 첫 로그인 때 준비가 시작됩니다. 그 전에는 전체 장비 Preview가 없습니다. 서버는 Apply 수락 시 계획을 다시 계산하며 해시 변경은 수락 후 표시됩니다. 요청 ID는 UI 재시작 후에도 유지됩니다. Status는 수동 조회이며 시간 초과 시 자동 재시도하지 않습니다. Cancel은 최근 확인된 queued/reserved 작업만 가능합니다. 로컬 기록 삭제는 서버 작업을 취소하지 않습니다. 계정 이름과 전체 응답은 저장하지 않습니다. 구조화된 미리보기는 장비·Talents·강화·서버 cap 목표를 표시합니다. 보이는 시계가30초 유효기간을 따르며 필드 변경 시 일치하는 새 미리보기가 필요합니다. Cap은 AI 준비 증명이 아닙니다.
+FastForward 0.3.0-alpha3는 기존 캐릭터의 Preview와 Apply, 새 캐릭터 예약, Status 및 Cancel을 지원합니다. 먼저 Specs를 조회하고 서버의 역할/Spec 조합을 선택하세요. Apply에는 30초 이내의 일치하는 Preview가 필요합니다. 새 캐릭터는 계정 이름을 입력하고 목록에서 Class를 선택한 뒤 예약합니다(Administrator 권한). 캐릭터는 직접 생성하며 첫 로그인 때 준비가 시작됩니다. 그 전에는 전체 장비 Preview가 없습니다. 서버는 Apply 수락 시 계획을 다시 계산하며 해시 변경은 수락 후 표시됩니다. 요청 ID는 UI 재시작 후에도 유지됩니다. Status는 수동 조회이며 시간 초과 시 자동 재시도하지 않습니다. Cancel은 최근 확인된 queued/reserved 작업만 가능합니다. 로컬 기록 삭제는 서버 작업을 취소하지 않습니다. 계정 이름과 전체 응답은 저장하지 않습니다. 구조화된 미리보기는 장비·Talents·강화·서버 cap 목표를 표시합니다. 보이는 시계가30초 유효기간을 따르며 필드 변경 시 일치하는 새 미리보기가 필요합니다. Cap은 AI 준비 증명이 아닙니다.
 
 ## Dungeon Master와 모듈
 
