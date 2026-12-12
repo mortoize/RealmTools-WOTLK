@@ -95,8 +95,8 @@ def ci(output,peer):
     stream=io.BytesIO()
     with zipfile.ZipFile(stream,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for name,raw in sorted(payload.items()):
-            info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
-            archive.writestr(info,raw)
+            info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.create_system=3;info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
+            archive.writestr(info,raw,compresslevel=9)
     raw=stream.getvalue();digest=sha(raw)
     extracted=BUILD/'zip-runtime'/digest[:16]
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
