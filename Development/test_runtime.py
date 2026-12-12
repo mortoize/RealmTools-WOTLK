@@ -128,6 +128,18 @@ class RuntimeTests(unittest.TestCase):
         self.h.reply('36909 - |cffffffff|Hitem:36909:0|h[Cobalt Ore]|h|r')
         self.assertEqual(self.r.runtime.itemResults.query,'Cobalt')
 
+    def test_returned_item_pages_do_not_send_new_lookup_or_change_target(self):
+        self.r.Open(self.r,'items')
+        rows=self.h.lua.table_from([self.h.table(id=36900+i,name='Sample '+str(i)) for i in range(12)])
+        self.r.runtime.itemResults=self.h.table(query='Sample',items=rows,capped=False)
+        self.r.Render(self.r,'items');name=self.r.window.name.edit.GetText(self.r.window.name.edit)
+        button=next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)=='->')
+        button.callback()
+        self.assertEqual(self.r.runtime.drafts['items'].itemOffset,10)
+        self.assertEqual(self.r.window.name.edit.GetText(self.r.window.name.edit),name)
+        self.assertEqual(len(self.h.lua.globals().sent),0)
+        self.assertTrue(any(w.kind=='button' and 'Sample 11' in w.GetText(w) for _,w in self.r.Widgets.active.items()))
+
     def test_level_set_delta_and_talent_pool_are_distinct(self):
         self.assertEqual(self.prepare('gm.level',name='Tester',value=80).command,'character level Tester 80')
         self.assertEqual(self.prepare('gm.level_delta',name='Tester',value=-5).command,'levelup Tester -5')

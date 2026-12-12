@@ -142,6 +142,7 @@ function RT:Render(page)
         self:Field(s,2,1,"Item ID / item link","item","")
         local function search()
             local op,err=self:SearchItems(draft.query,function()
+                draft.itemOffset=0
                 if self.window:IsShown() and self.page=="items" then self:Render() end
             end)
             if not op then self:ShowError(err) end
@@ -150,13 +151,20 @@ function RT:Render(page)
         self:Control(s,2,2,"ID / link",function() local id,err=self.Validate.Item(draft.item);if id then draft.item=id else self:ShowError(err) end end)
         local result=self.runtime.itemResults
         if result then
-            local rows=math.min(10,#result.items)
-            local r=self:Section(self:Text("search")..": "..result.query,100+rows*36)
+            local offset=tonumber(draft.itemOffset) or 0
+            if offset>=#result.items then offset=0 end
+            local rows=math.min(10,#result.items-offset)
+            local r=self:Section(self:Text("search")..": "..result.query.." ("..#result.items..")",100+rows*36+(#result.items>10 and 50 or 0))
             if result.capped then self:Note(r,1,self:Text("lookup_cap")) elseif rows==0 then self:Note(r,1,self:Text("no_results")) end
             for i=1,rows do
-                local item=result.items[i]
+                local item=result.items[offset+i]
                 local button=W:Button(r,item.id.." · "..item.name,function() draft.item=item.id;self:Render() end,r:GetWidth()-28)
                 anchor(button,r,14,-88-(i-1)*36)
+            end
+            if #result.items>10 then
+                local width=(r:GetWidth()-42)/2
+                anchor(W:Button(r,"<-",function() draft.itemOffset=math.max(0,offset-10);self:Render() end,width),r,14,-88-rows*36)
+                anchor(W:Button(r,"->",function() if offset+10<#result.items then draft.itemOffset=offset+10;self:Render() end end,width),r,width+28,-88-rows*36)
             end
         end
         local give=self:Section(self:Text("give"),165)
