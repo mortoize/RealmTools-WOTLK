@@ -27,6 +27,7 @@ function RT:Pager(s,offset,total,limit,callback,y)
 end
 function RT:RequestRender(page)
     if not self.window or not self.window:IsShown() or page and self.page~=page then return end
+    if self.rendering then self.runtime.uiPending=true;return end
     local busy=self.window.review:IsShown() or W.picker and W.picker.owner
     for _,f in ipairs(W.active) do if f.edit and f.edit:HasFocus() then busy=true;break end end
     if self.window.name.edit:HasFocus() then busy=true end
@@ -91,12 +92,19 @@ function RT:CanPresentResult(page)
 end
 function RT:ShowOperationResult(op)
     if not op or op.sensitive then return end
-    self:ShowDetails((op.feature or op.action).."\n"..self:Text(op.state).."\n\n"..table.concat(op.lines or {},"\n"))
+    local key=({["gm.summon"]="summon",["gm.appear"]="appear",["gm.pinfo"]="pinfo",["gm.money"]="money",["gm.setskill"]="skill",["ff.apply"]="ff_existing",["ff.reserve"]="ff_new"})[op.action]
+    local title=key and self:Text(key) or op.feature or op.action
+    if op.target and op.target.name then title=title.." · "..op.target.name end
+    local body=table.concat(op.lines or {},"\n")
+    if body=="" then body=op.businessError and self:Text(op.businessError) or self:Text(op.state) end
+    self:ShowDetails(title.."\n\n"..body)
 end
 function RT:OperationFeedback(op,page,showResult)
     if op.sensitive then return end
-    if op.businessError then self:ShowError(op.businessError);showResult=true
-    elseif op.state~="handler_complete" then self:ShowError(op.state);showResult=true end
+    if op.presentationState=="r10_already_known" then self:RefreshStatus();return end
+    if not self:ContextMatches(op.context) then self:RefreshStatus();return end
+    if op.businessError then self:ShowError(op.businessError,op.context);showResult=true
+    elseif op.state~="handler_complete" then self:ShowError(op.lines and op.lines[1] or op.state,op.context);showResult=true end
     if showResult and self:CanPresentResult(page) then self:ShowOperationResult(op) end
     self:RefreshStatus()
 end

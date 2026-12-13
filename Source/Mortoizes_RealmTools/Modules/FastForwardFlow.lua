@@ -31,6 +31,7 @@ function FF:ResetFlow()
     self:WakeFlow()
 end
 function FF:StopFlow()
+    if self.StopManagement then self:StopManagement() end
     self.flowGeneration=(self.flowGeneration or 0)+1
     self.lookup=nil;self.watches={}
     local pending=self.formPending;self.formPending=nil

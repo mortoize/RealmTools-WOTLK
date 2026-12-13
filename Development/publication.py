@@ -90,7 +90,9 @@ def ci(output,peer):
     if specs.read_bytes()!=before_specs:raise ValueError('generated specialization drift; review and commit generated files')
     from generate_native import generate as generate_native
     from generate_professions import generate as generate_professions
-    for path,generator in [('Data/NativeForms.lua',generate_native),('Data/ProfessionRanks.lua',generate_professions)]:
+    from generate_trainers import generate as generate_trainers
+    from generate_dungeonmaster import generate as generate_dungeonmaster
+    for path,generator in [('Data/NativeForms.lua',generate_native),('Data/ProfessionRanks.lua',generate_professions),('Data/TrainerRecipes.lua',generate_trainers),('Data/DungeonMasterProfile.lua',generate_dungeonmaster)]:
         generated=ROOT/'Source/Mortoizes_RealmTools'/path;previous=generated.read_bytes();generator()
         if generated.read_bytes()!=previous:raise ValueError('generated native facts drift; review and commit '+path)
     manuals=[ROOT/'Source/Mortoizes_RealmTools/Help/Manual.lua']+list((ROOT/'docs').glob('*/Manual.md'))

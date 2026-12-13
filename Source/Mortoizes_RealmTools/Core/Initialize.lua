@@ -17,8 +17,8 @@ function RT:Initialize()
             if not self.runtime.discoveryStarted and UnitGUID("player") then
                 self.runtime.discoveryStarted=true;self:ProbeModules();self.modules.fastforward:ResumeTracking()
             end
-        elseif event=="PLAYER_TARGET_CHANGED" then self.SelfTarget:TargetChanged();self:RefreshStatus();self:RefreshBotbar()
-        elseif event=="PLAYER_REGEN_DISABLED" then self.SelfTarget:Cancel()
+        elseif event=="PLAYER_TARGET_CHANGED" then self.SelfTarget:TargetChanged();if self.Professions.job and not self.Professions:Valid(self.Professions.job) then self.Professions:Stop("stale_target") end;self:RefreshStatus();self:RefreshBotbar()
+        elseif event=="PLAYER_REGEN_DISABLED" then self.SelfTarget:Cancel();self.Professions:Stop("combat")
         elseif event=="PLAYER_REGEN_ENABLED" and self.pendingPage then
             local page=self.pendingPage;self.pendingPage=nil
             if page=="help" then self:OpenHelp(self.pendingConfig) else self:Open(page) end

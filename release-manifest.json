@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.4.0-alpha4",
+  "version": "0.5.0-alpha1",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {
@@ -71,7 +71,11 @@
     "Mortoizes_RealmTools/Modules/FastForwardFlow.lua": "Source/Mortoizes_RealmTools/Modules/FastForwardFlow.lua",
     "Mortoizes_RealmTools/Modules/FastForwardManagement.lua": "Source/Mortoizes_RealmTools/Modules/FastForwardManagement.lua",
     "Mortoizes_RealmTools/Modules/SelfTarget.lua": "Source/Mortoizes_RealmTools/Modules/SelfTarget.lua",
-    "Mortoizes_RealmTools/UI/FastForwardManagement.lua": "Source/Mortoizes_RealmTools/UI/FastForwardManagement.lua"
+    "Mortoizes_RealmTools/UI/FastForwardManagement.lua": "Source/Mortoizes_RealmTools/UI/FastForwardManagement.lua",
+    "Mortoizes_RealmTools/Data/TrainerRecipes.lua": "Source/Mortoizes_RealmTools/Data/TrainerRecipes.lua",
+    "Mortoizes_RealmTools/Data/DungeonMasterProfile.lua": "Source/Mortoizes_RealmTools/Data/DungeonMasterProfile.lua",
+    "Mortoizes_RealmTools/Modules/Professions.lua": "Source/Mortoizes_RealmTools/Modules/Professions.lua",
+    "Mortoizes_RealmTools/UI/Professions.lua": "Source/Mortoizes_RealmTools/UI/Professions.lua"
   },
   "assets": [
     "Media/RealmTools.tga"

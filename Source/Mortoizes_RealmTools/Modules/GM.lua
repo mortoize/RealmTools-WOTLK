@@ -93,6 +93,7 @@ for _,row in ipairs({{"revive","revive"},{"appear","appear"},{"summon","summon"}
     local id,command=row[1],row[2]
     register(id,id~="pinfo",function(a)
         local target,err=named(a);if not target then return nil,err end
+        if (id=="summon" or id=="appear") and target.name:lower()==(UnitName("player") or ""):lower() then return nil,"r10_self_teleport" end
         return command.." "..target.name,target
     end)
 end

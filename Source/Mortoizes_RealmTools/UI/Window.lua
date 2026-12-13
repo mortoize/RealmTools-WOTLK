@@ -5,7 +5,7 @@ local menus={
  gm={{"quick","r7_quick"},{"character","r7_character"},{"items","items"},{"skills","professions"},{"world","r7_world"},{"groups","r7_groups"},{"admin","r7_admin"},{"catalog","r7_diagnostics"}},
  bots={{"roster","r7_bots"},{"team","comp_control"},{"advanced","bot_advanced"},{"world","bot_world"},{"accounts","r7_accounts",true}},
  ff={{"apply","ff_existing"},{"reserve","ff_new"},{"jobs","ff_jobs"}},
- dm={{"player","dm_player"},{"npc","gossip_live"},{"gm","dm_admin",true}},
+ dm={{"player","r10_dm_current"},{"start","r10_dm_expedition",true},{"rogue","Roguelike",true},{"npc","r10_dm_npc"},{"gm","r7_admin",true}},
  more={{"instances","instancetools"},{"treasure","treasure",true},{"modules","modules"}}
 }
 RT.uiMenus=menus
@@ -40,10 +40,12 @@ function RT:SetGMView(value)
  if self.readOnly then self:ShowError("readonly");return end
  self.db.gmView=value and true or false
  if not self.window then return end
- if not value and (self.uiModule=="gm" or self.uiModule=="ff" or self.uiModule=="dm" and self.uiPage=="gm" or self.uiModule=="bots" and self.uiPage=="accounts" or self.uiModule=="more" and self.uiPage=="treasure") then self:Navigate("bots","roster") else self:Render() end
+ if not value and (self.uiModule=="gm" or self.uiModule=="ff" or self.uiModule=="dm" and self.uiPage~="player" and self.uiPage~="npc" or self.uiModule=="bots" and self.uiPage=="accounts" or self.uiModule=="more" and self.uiPage=="treasure") then self:Navigate("bots","roster") else self:Render() end
 end
 function RT:Navigate(module,page)
- if not self.db.gmView and (module=="gm" or module=="ff" or module=="dm" and page=="gm" or module=="bots" and page=="accounts" or module=="more" and page=="treasure") then self:ShowError("r7_gm_view_required");return end
+ if not self.db.gmView and (module=="gm" or module=="ff" or module=="dm" and page~="player" and page~="npc" or module=="bots" and page=="accounts" or module=="more" and page=="treasure") then self:ShowError("r7_gm_view_required");return end
+ if self.uiModule~=module or self.uiPage~=page then self.runtime.uiError=nil;self.runtime.uiErrorScope=nil;self.Professions:Stop("cancelled") end
+ self.runtime.viewEpoch=(self.runtime.viewEpoch or 0)+1
  self.uiModule=module;self.uiPage=page
  if module=="bots" then self.runtime.drafts.playerbots=self.runtime.drafts.playerbots or {};self.runtime.drafts.playerbots.panel=page;self.page="playerbots"
  elseif module=="ff" then self.runtime.drafts.fastforward=self.runtime.drafts.fastforward or {};self.runtime.drafts.fastforward.mode=page;self.page="fastforward"
@@ -56,9 +58,10 @@ function RT:Navigate(module,page)
 end
 function RT:RefreshStatus()
  local f=self.window;if not f then return end
- local active=self.Broker.active;local op=active or self.runtime.lastOperation
- local pb=self.modules.playerbots;local running=active or self.SelfTarget.pending or #self.Broker.queue>0 or pb:IsTeamActive(pb.teamJob) or pb.controlRun
- local text=self.runtime.uiError or (op and (op.businessState and self:Text("ff_"..op.businessState) or self:Text(op.state)).." · "..(op.feature or op.action) or self:Text("idle"))
+ local active=self.Broker.active;local op=active and self:ContextMatches(active.context) and active or self.runtime.contextResults and self.runtime.contextResults[self:ContextKey()]
+ local pb=self.modules.playerbots;local running=active or self.SelfTarget.pending or #self.Broker.queue>0 or pb:IsTeamActive(pb.teamJob) or pb.controlRun or self.Professions.job and not self.Professions.job.done
+ local text=self:ContextMatches(self.runtime.uiErrorScope) and self.runtime.uiError or nil
+ text=text or (op and (op.businessError or op.presentationState and self:Text(op.presentationState) or op.businessState and self:Text("ff_"..op.businessState) or self:Text(op.state)).." · "..(op.feature or op.action) or self:Text("idle"))
  f.connectControl:SetText(self:Text(active and "flow_checking" or self.runtime.connection=="present" and "flow_connected" or "flow_connect"))
  if active or #self.Broker.queue>0 then f.connectControl:Disable() else f.connectControl:Enable() end
  local result=self.runtime.lastOperation
@@ -71,6 +74,7 @@ function RT:RefreshStatus()
  if self.runtime.uiPending then f.refreshControl:Show() else f.refreshControl:Hide() end
  f.status:SetWidth(math.max(60,f:GetWidth()-285-(result and not result.sensitive and 90 or 0)-(running and 105 or 0)-(self.runtime.uiPending and 110 or 0)))
  f.targetState:SetText(self:Text("selected")..": "..(UnitName("target") or "-"))
+ if self.page=="fastforward" then f.targetState:SetText("") end
  if self:UseTargetMode() then
   local scope=self.runtime.targetScope or "named";local name=scope=="self" and UnitName("player") or scope=="selected" and UnitName("target")
   if scope~="named" and (name or "")~=f.name.edit:GetText() then f.name.edit:SetText(name or "") end
@@ -78,7 +82,9 @@ function RT:RefreshStatus()
  end
  self:RefreshSelfRestore()
 end
-function RT:ShowError(code)
+function RT:ShowError(code,context)
+ if context and not self:ContextMatches(context) then return end
+ self.runtime.uiErrorScope=context or self:FeedbackContext()
  self.runtime.uiError=self:Text(code or "unknown");self:Print(self.runtime.uiError)
  if UIErrorsFrame then UIErrorsFrame:AddMessage(self.runtime.uiError,1,.3,.2,1) end
  if self.window then self:RefreshStatus() end
@@ -90,10 +96,25 @@ function RT:ReviewLocal(text,callback)
  callback()
 end
 function RT:ShowDetails(text)
- self.reviewOperation=nil;self.reviewLocal=nil;self.window.review.send:Hide();self:ShowReviewText(text);self.window.review:Show()
+ self.reviewOperation=nil;self.reviewLocal=nil;local r=self.window.review;r.send:Hide();r.cancel:ClearAllPoints();r.cancel:SetPoint("BOTTOMRIGHT",r,"BOTTOMRIGHT",-12,12);self:ShowReviewText(text);r:Show()
 end
 function RT:ShowReviewText(text)
- local r=self.window.review;r.text:SetText(text);r.content:SetHeight(math.max(80,r.text:GetStringHeight()+12));r.scroll:SetVerticalScroll(0)
+ local r=self.window.review;r.text:SetText(text);self:SizeResult();r.scroll:SetVerticalScroll(0)
+end
+function RT:SizeResult()
+ local f=self.window;if not f or not f.review then return end
+ local r=f.review;W.Font(r.text);r.text:SetWordWrap(true)
+ local maxWidth=math.max(180,math.min(560,f:GetWidth()-32,UIParent:GetWidth()-40))
+ r.text:SetWidth(maxWidth-40)
+ local natural=r.text.GetStringWidth and r.text:GetStringWidth() or maxWidth-40
+ local width=math.max(math.min(280,maxWidth),math.min(maxWidth,natural+40))
+ r.text:SetWidth(width-40);local textHeight=r.text:GetStringHeight()+4
+ local maxHeight=math.max(80,math.min(f:GetHeight()-32,UIParent:GetHeight()-48))
+ local height=math.min(maxHeight,math.max(96,textHeight+72))
+ r:SetSize(width,height);r.content:SetWidth(width-40);r.content:SetHeight(textHeight)
+ local bar=r.scroll.ScrollBar or _G.RealmToolsReviewScrollScrollBar
+ r.overflow=textHeight>height-68
+ if bar then if r.overflow then bar:Show() else bar:Hide() end end
 end
 function RT:CreateWindow()
  if self.window then return end
@@ -122,6 +143,7 @@ function RT:CreateWindow()
  f.context=CreateFrame("Frame",nil,f);f.context:SetHeight(32)
  self:CreateSelfRestore()
  f.name=W:InlineInput(f.context,UnitName("player"),function(value)
+  if self.RefreshQuickControls then self:RefreshQuickControls() end
   self.reviewOperation=nil;self.reviewLocal=nil;if f.review then f.review:Hide() end
   self.runtime.ffPreview=nil;self.runtime.ffPreviewSerial=(self.runtime.ffPreviewSerial or 0)+1
   local draft=self.runtime.drafts.fastforward
@@ -139,7 +161,7 @@ function RT:CreateWindow()
   self:Render();self:RefreshStatus()
  end,105);W:Persist()
  f.scopeName=f.context:CreateFontString(nil,"OVERLAY");W.Font(f.scopeName);f.scopeName:SetJustifyH("LEFT")
- f.useControl=W:Button(f.context,self:Text("selected"),function() f.name.edit:SetText(UnitName("target") or UnitName("player")) end,110);W:Persist()
+ f.useControl=W:Button(f.context,self:Text("selected"),function() f.name.edit:SetText(self.page=="fastforward" and UnitName("player") or UnitName("target") or UnitName("player")) end,110);W:Persist()
  f.targetState=f.context:CreateFontString(nil,"OVERLAY");W.Font(f.targetState);f.targetState:SetJustifyH("LEFT")
  f.scroll=CreateFrame("ScrollFrame","RealmToolsScrollFrame",f,"UIPanelScrollFrameTemplate");self.E:GetModule("Skins"):HandleScrollBar(f.scroll.ScrollBar or _G.RealmToolsScrollFrameScrollBar)
  f.body=CreateFrame("Frame",nil,f.scroll);f.body:SetSize(700,400);f.scroll:SetScrollChild(f.body)
@@ -152,12 +174,14 @@ function RT:CreateWindow()
  local shade=CreateFrame("Button",nil,f);f.reviewShade=shade;shade:SetAllPoints(f);shade:SetFrameStrata("FULLSCREEN_DIALOG");shade:SetScript("OnClick",function() end);shade:Hide()
  local review=CreateFrame("Frame",nil,f);f.review=review;review:SetTemplate("Default");review:SetFrameStrata("FULLSCREEN_DIALOG");review:SetFrameLevel(shade:GetFrameLevel()+2);review:SetSize(560,330);review:SetPoint("CENTER");review:EnableMouse(true);review:SetBackdropBorderColor(unpack(self.gold))
  review.scroll=CreateFrame("ScrollFrame","RealmToolsReviewScroll",review,"UIPanelScrollFrameTemplate");review.scroll:SetPoint("TOPLEFT",14,-14);review.scroll:SetPoint("BOTTOMRIGHT",-32,54);self.E:GetModule("Skins"):HandleScrollBar(review.scroll.ScrollBar or _G.RealmToolsReviewScrollScrollBar)
+ review.scroll:HookScript("OnScrollRangeChanged",function(scroll) local bar=scroll.ScrollBar or _G.RealmToolsReviewScrollScrollBar;if review.overflow then bar:Show() else bar:Hide() end end)
  review.content=CreateFrame("Frame",nil,review.scroll);review.content:SetSize(500,260);review.scroll:SetScrollChild(review.content)
  review.text=review.content:CreateFontString(nil,"OVERLAY");W.Font(review.text);review.text:SetPoint("TOPLEFT");review.text:SetJustifyH("LEFT");review.text:SetJustifyV("TOP")
  review.send=W:Button(review,self:Text("execute"),function() local op,callback=self.reviewOperation,self.reviewLocal;self.reviewOperation=nil;self.reviewLocal=nil;review:Hide();if callback then callback() else local page=self.page;local ok,err=self:Execute(op,function(result) self:OperationFeedback(result,page,not result.mutates) end);if not ok then self:ShowError(err) end end end,170);review.send:SetPoint("BOTTOMRIGHT",-14,12);W:Persist()
  review.cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;self.reviewLocal=nil;review:Hide() end,120);review.cancel:SetPoint("RIGHT",review.send,"LEFT",-8,0);W:Persist()
  review:SetScript("OnShow",function() shade:Show() end);review:SetScript("OnHide",function() shade:Hide() end);review:Hide()
  f:SetScript("OnHide",function()
+  self.Professions:Stop("cancelled")
   self.SelfTarget:Cancel()
   self.modules.fastforward:StopFlow()
   f:SetScript("OnUpdate",nil);f.name.edit:ClearFocus();W:CloseSelect()
@@ -191,7 +215,7 @@ function RT:RefreshWindowStrings()
  f.scopeChoice.options={{"self",self:Text("r7_target_self")},{"selected",self:Text("r7_target_selected")},{"named",self:Text("r7_target_named")}}
  for _,entry in ipairs(f.scopeChoice.options) do if entry[1]==(self.runtime.targetScope or "named") then f.scopeChoice.menu:SetText(entry[2]) end end
  f.resultControl:SetText(self:Text("flow_result"));f.refreshControl:SetText(self:Text("r7_fresh"));f.gmCheck.tooltip=self:Text("r7_gm_tip")
- f.useControl:SetText(self:Text("selected"));f.helpControl.tooltip=self:Text("help");f.optionsControl:SetText(self:Text("r7_settings"));f.historyControl:SetText(self:Text("history"));f.stopControl:SetText(self:Text("stop_short"));f.review.send:SetText(self:Text("execute"));f.review.cancel:SetText(self:Text("cancel"))
+ f.useControl:SetText(self:Text(self.page=="fastforward" and "r8_self" or "selected"));f.helpControl.tooltip=self:Text("help");f.optionsControl:SetText(self:Text("r7_settings"));f.historyControl:SetText(self:Text("history"));f.stopControl:SetText(self:Text("stop_short"));f.review.send:SetText(self:Text("execute"));f.review.cancel:SetText(self:Text("r10_close"))
 end
 function RT:HasContext()
  if self.page=="items" or self.page=="level" or self.page=="money" or self.page=="skills" or self.page=="quick" then return true end
@@ -229,7 +253,7 @@ function RT:LayoutWindow(render)
  else f.context:Hide() end
  f.scroll:ClearAllPoints();f.scroll:SetPoint("TOPLEFT",f,"TOPLEFT",left,-y);f.scroll:SetPoint("BOTTOMRIGHT",f,"BOTTOMRIGHT",-27,39);f.body:SetWidth(f:GetWidth()-left-32);f.viewportHeight=f:GetHeight()-y-39
  f.status:ClearAllPoints();f.status:SetPoint("LEFT",f.connectControl,"RIGHT",8,0);f.status:SetWidth(math.max(60,f:GetWidth()-245));f.status:SetHeight(height)
- local rw=math.min(560,f:GetWidth()-30);local rh=math.min(360,f:GetHeight()-30);f.review:SetSize(rw,rh);f.review.content:SetWidth(rw-50);f.review.text:SetWidth(rw-58)
+ self:SizeResult()
  self.layingOut=nil;self:RefreshNavigation();self:RefreshStatus();if render then self:SaveWindowGeometry();if self.page then self:Render() end end
 end
 -- All content uses this compact row/grid contract; native fields and long notes
@@ -268,7 +292,7 @@ function RT:ReflowSections()
   for _,c in ipairs(s.layoutRows) do heights[c.row]=math.max(heights[c.row] or 0,c.frame:GetHeight());max=math.max(max,c.row) end
     local y=s.plain and 0 or W:FontSize()+14
   for row=1,max do local h=heights[row]
-   if h then for _,c in ipairs(s.layoutRows) do if c.row==row then local width=(s:GetWidth()-18-(c.columns-1)*9)/c.columns;c.frame:SetWidth(c.frame.kind=="button" and math.min(210,width) or width);at(c.frame,s,9+(c.col-1)*(width+9),-y);if c.frame.edit then W:SyncInput(c.frame) end end end;y=y+h+7 end
+   if h then for _,c in ipairs(s.layoutRows) do if c.row==row then local width=(s:GetWidth()-18-(c.columns-1)*9)/c.columns;c.frame:SetWidth(c.frame.kind=="button" and math.min(210,width) or width);local offset=(c.frame.kind=="button" or c.frame.align=="bottom") and math.max(0,h-c.frame:GetHeight()) or 0;at(c.frame,s,9+(c.col-1)*(width+9),-y-offset);if c.frame.edit then W:SyncInput(c.frame) end end end;y=y+h+7 end
   end
   s:SetHeight(math.max(y+2,s.manualHeight or 0));at(s,self.window.body,0,-cursor);cursor=cursor+s:GetHeight()+9
  end
@@ -276,8 +300,9 @@ function RT:ReflowSections()
 end
 function RT:Render(page)
  if InCombatLockdown() then self.pendingRender=page or self.page;return end
- self:CreateWindow()
+ self:CreateWindow();self.rendering=true
  if page then
+  if page~=self.page then self.runtime.uiError=nil;self.runtime.uiErrorScope=nil end
   if page=="playerbots" then self.uiModule="bots";self.uiPage=self.runtime.drafts.playerbots and self.runtime.drafts.playerbots.panel or "roster"
   elseif page=="fastforward" then self.uiModule="ff";self.uiPage=self.runtime.drafts.fastforward and self.runtime.drafts.fastforward.mode or "apply"
   elseif page=="dungeonmaster" then self.uiModule="dm";self.uiPage=self.runtime.drafts.dungeonmaster and self.runtime.drafts.dungeonmaster.tab or "player"
@@ -291,7 +316,7 @@ function RT:Render(page)
  if self.ClearSensitiveDrafts then self:ClearSensitiveDrafts() end
  W:ReleaseAll();for _,s in ipairs(self.window.sections) do s:Hide() end
  self.window.review:Hide();self.reviewOperation=nil;self.reviewLocal=nil
- for _,key in ipairs({"ffApply","ffChoice","ffClassNote","ffJobSummary","teamSummary","botSummary","inspectSummary"}) do self.window[key]=nil end
+ for _,key in ipairs({"ffApply","ffChoice","ffClassNote","ffJobSummary","teamSummary","botSummary","inspectSummary","professionProgress"}) do self.window[key]=nil end
  self.sectionIndex=0;self.cursorY=0
  self:RefreshWindowStrings();self:LayoutWindow(false)
  if self.page=="overview" then self:RenderOverview()
@@ -304,11 +329,12 @@ function RT:Render(page)
  elseif self.page=="instancetools" then self:RenderGossip("instancetools")
  elseif self.page=="treasure" then self:RenderTreasure()
  else self:RenderGM() end
- self:ReflowSections();self.window.body:SetHeight(math.max(1,self.cursorY));self.window.scroll:SetVerticalScroll(0);self:RefreshNavigation();self:RefreshStatus()
+ self:ReflowSections();self.window.body:SetHeight(math.max(1,self.cursorY));self.window.scroll:SetVerticalScroll(0);self:RefreshNavigation();self:RefreshStatus();self.rendering=nil
 end
 function RT:Open(page)
  if InCombatLockdown() then self.pendingPage=page or self.page;return end
  if not self.initialized then return end
+ self.runtime.viewEpoch=(self.runtime.viewEpoch or 0)+1
  self:CreateWindow();self.window:Show()
  if page then
   if legacy[page] and legacy[page][1]=="gm" or page=="fastforward" or page=="quick" then if not self.readOnly then self.db.gmView=true end end

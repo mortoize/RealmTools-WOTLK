@@ -16,7 +16,12 @@ local function matches(data,wanted)
     for _,field in ipairs({"level","gear","role","spec","raid"}) do if data[field]~=wanted[field] then return false end end
     return true
 end
-local function read(op) return FF:ReadReply(op) end
+local function read(op)
+    local data,err=FF:ReadReply(op)
+    if not data and op.state=="handler_failed" then op.businessError=table.concat(op.lines or {},"\n");if op.businessError=="" then op.businessError=RT:Text("handler_failed") end
+    elseif not data and op.state=="handler_complete" then op.businessError=RT:Text("r10_invalid_reply") end
+    return data,err
+end
 local function jobShape(data) return FF:ValidEnvelope(data) and hash(data.planHash) and FF:ValidPlan(data,true) end
 function FF:NewKey()
     if RT.readOnly then return nil,"readonly" end
@@ -89,6 +94,11 @@ local function consume(entry,data)
     entry.errorCode=type(data.errorCode)=="string" and data.errorCode:match("^[A-Z_]*$") and data.errorCode or nil
     return true
 end
+function FF:UpdateTrackedJob(data)
+    local jobs=self:Journal();local entry=jobs and jobs[data.requestId]
+    if not RT.readOnly and entry and self:IsVisible(entry) then return consume(entry,data) end
+    return false
+end
 local function mutation(mode,a)
     local query,name
     if mode=="apply" then name=V.Name(a.name);query=name
@@ -134,11 +144,12 @@ local function mutation(mode,a)
             local data=read(op)
             if data and data.requestId==id and consume(entry,data) then
                 op.businessState=entry.state
-                FF:Notify(RT:Text(entry.planChanged and "ff_plan_changed" or "ff_"..entry.state))
+                if data.status=="failed" then op.businessError=FF:ResponseError(data,"handler_failed") end
+                FF:Notify(op.businessError or RT:Text(entry.planChanged and "ff_plan_changed" or "ff_"..entry.state))
                 if FF.Watch and not a.requirePreview and generation==(FF.flowGeneration or 0) then FF:Watch(id) end
             elseif data and data.ok==false and (not data.requestId or data.requestId=="") then
                 entry.state="rejected";op.businessError=FF:ResponseError(data,"handler_failed");FF:Notify(op.businessError)
-            else entry.state="uncertain";FF:Notify(RT:Text("ff_uncertain")) end
+            else entry.state="uncertain";if data then op.businessError=RT:Text("r10_wrong_reply") end;FF:Notify(op.businessError or RT:Text("ff_uncertain")) end
         end
     }
 end

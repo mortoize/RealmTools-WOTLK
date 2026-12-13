@@ -16,6 +16,9 @@ function UnitInRaid() return nil end
 function GetNumPartyMembers() return 0 end
 function GetNumRaidMembers() return 0 end
 function UnitClass() return "Paladin","PALADIN" end
+function UnitRace() return "Human","Human" end
+knownSpells={}
+function IsSpellKnown(id) return knownSpells[id]==true end
 function UnitLevel() return 80 end
 function GetInstanceInfo() return "World","none",0 end
 function GetPartyLeaderIndex() return 0 end
@@ -70,7 +73,14 @@ function methods:SetCheckedTexture(value) self.checkedTexture=value end
 function methods:SetPassword(value) self.password=value end
 function methods:SetMultiLine(value) self.multiline=value end
 function methods:HighlightText() self.highlighted=true end
-function methods:GetStringHeight() return math.max(13,math.ceil(#(self.nativeText or "")/70)*13) end
+function methods:GetStringWidth()
+ local max=0;for line in ((self.nativeText or "").."\n"):gmatch("(.-)\n") do max=math.max(max,#line:gsub("[\128-\191]","")*((self.font and self.font[2] or 13)*.55)) end;return max
+end
+function methods:GetStringHeight()
+ local font=self.font and self.font[2] or 13;local lines=0
+ for line in ((self.nativeText or "").."\n"):gmatch("(.-)\n") do lines=lines+math.max(1,math.ceil(#line:gsub("[\128-\191]","")*font*.55/math.max(1,self.width or 300))) end
+ return math.max(font,lines*font)
+end
 function methods:SetTemplate() self.border={.2,.3,.4,1} end
 function methods:SetBackdropBorderColor(...) self.border={...} end
 function methods:GetBackdropBorderColor() return unpack(self.border) end

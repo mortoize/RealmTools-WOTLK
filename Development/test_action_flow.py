@@ -83,7 +83,7 @@ class ActionFlowTests(unittest.TestCase):
         self.click(self.control('skill'));self.assertEqual(self.r.Broker.active.command,'guid');self.reply('GUID Full: 0x000000000000002a Type: Player Low: 42');self.assertEqual(self.r.Broker.active.command,'setskill 171 450 450')
         self.reply('Exact Skill failure',False)
         self.assertIn('Exact Skill failure',self.r.window.review.text.GetText(self.r.window.review.text))
-        self.assertEqual(self.r.runtime.uiError,self.r.Text(self.r,'handler_failed'))
+        self.assertEqual(self.r.runtime.uiError,'Exact Skill failure')
 
     def test_direct_ff_apply_has_no_preview_or_read_specs_gate_and_follows_native_completion(self):
         self.boot();self.r.Navigate(self.r,'ff','apply')
@@ -131,7 +131,7 @@ class ActionFlowTests(unittest.TestCase):
         self.h.lua.globals().clock=5;self.r.Broker.Tick(self.r.Broker);self.assertEqual(self.r.runtime.lastOperation.state,'timeout')
         self.h.lua.globals().clock=100;self.r.Broker.Tick(self.r.Broker);self.assertEqual(len(self.h.lua.globals().sent),1)
         self.h.lua.execute('SendAddonMessage=function() error("deliberate transport failure") end')
-        self.click(self.r.window.review.cancel);self.click(self.control('summon'))
+        self.click(self.r.window.review.cancel);self.r.window.name.edit.SetText(self.r.window.name.edit,'Other');self.click(self.control('summon'))
         self.assertEqual(self.r.runtime.lastOperation.state,'send_failed');self.assertEqual(self.r.runtime.uiError,self.r.Text(self.r,'send_failed'))
 
     def test_async_read_preserves_focused_input_and_private_results_remain_separate(self):

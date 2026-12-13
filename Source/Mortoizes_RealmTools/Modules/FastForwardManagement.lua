@@ -8,7 +8,7 @@ local function ref(a)
     local key=a.key;return type(key)=="string" and #key>=1 and #key<=64 and key:match("^[%w_.%-]+$") and key:sub(1,1)~="-" and " --request-id "..key or nil
 end
 function FF:ServerCache()
-    if not self.server or self.server.identity~=RT:Identity() then self.server={identity=RT:Identity(),rows={},filters={state="open",kind="all"},back={},serial=0} end
+    if not self.server or self.server.identity~=RT:Identity() then self.server={identity=RT:Identity(),rows={},filters={state="all",kind="all"},back={},serial=0} end
     return self.server
 end
 function FF:ValidServerJob(d,detail)
@@ -29,18 +29,19 @@ function FF:ObserveServerJob(data,key)
     if not self:ValidServerJob(data,true) then return false end
     if key and tostring(data.jobId)~=tostring(key) and data.requestId~=key then return false end
     local c=self:ServerCache();c.supported=true;c.detail=data;c.detailAt=GetTime();c.selected=data.jobId;c.error=nil
+    if self.UpdateTrackedJob then self:UpdateTrackedJob(data) end
     for i,row in ipairs(c.rows) do if row.jobId==data.jobId then c.rows[i]=data;break end end
     return true
 end
 local function parse(op)
     if op.state~="handler_complete" and op.state~="handler_failed" then return nil,op.state end
     local data=J.Decode(table.concat(op.lines or {},"\n"))
-    if not J.IsObject(data) or type(data.ok)~="boolean" then return nil,"ff_invalid_response" end
+    if not J.IsObject(data) or type(data.ok)~="boolean" then return nil,op.state=="handler_failed" and (#(op.lines or {})>0 and table.concat(op.lines,"\n") or "handler_failed") or "r10_invalid_reply" end
     if not data.ok and not data.requestId then return nil,FF:ResponseError(data) end
     return data
 end
 local function notify(c,err)
-    c.error=err;RT:Changed();if RT.page=="fastforward" then RT:RequestRender("fastforward") end
+    c.error=err;RT:Changed();if RT.page=="fastforward" and RT.runtime.drafts.fastforward.mode=="jobs" then RT:RequestRender("fastforward") end
 end
 RT:RegisterAction("ff.list",{module="fastforward",discovery=true,build=function(a)
     local command="ff list --format json --limit 20"
@@ -67,11 +68,18 @@ RT:RegisterAction("ff.server_history",{module="fastforward",discovery=true,build
     return "ff history"..r.." --format json --limit 20"..(a.before and " --before "..a.before or "")
 end})
 function FF:ReadServerList(filters,before,back)
-    local c=self:ServerCache();if c.listPending then return c.listPending end
+    local c=self:ServerCache()
     local args={};for k,v in pairs(filters or c.filters) do args[k]=v end;args.before=before
+    if c.listPending then
+        c.nextList={filters=args,before=before,back=back};c.serial=c.serial+1;return c.listPending
+    end
+    c.listAttempted=true;c.attemptAt=GetTime()
     c.serial=c.serial+1;local serial=c.serial;local identity=RT:Identity()
     local op,err=RT:Run("ff.list",args,function(result)
-        c.listPending=nil;if identity~=RT:Identity() or self.server~=c or serial~=c.serial then return end
+        c.listPending=nil;if identity~=RT:Identity() or self.server~=c then return end
+        local wanted=c.nextList;c.nextList=nil
+        if wanted then self:ReadServerList(wanted.filters,wanted.before,wanted.back);return end
+        if serial~=c.serial then return end
         local data,e=parse(result)
         local valid=data and data.ok and V.Integer(data.total,0,4294967295) and J.IsObject(data.states) and J.IsArray(data.jobs) and #data.jobs<=20 and data.limit==20 and type(data.hasMore)=="boolean"
         local last=before or 4294967296;local seen={}
@@ -80,17 +88,22 @@ function FF:ReadServerList(filters,before,back)
         if valid then for state,count in pairs(data.states) do if not states[state] or state=="open" or state=="all" or not V.Integer(count,0,4294967295) then valid=false;break end end end
         if not valid then notify(c,e or "ff_invalid_response");return end
         c.supported=true;c.rows=data.jobs;c.total=data.total;c.states=data.states;c.hasMore=data.hasMore;c.nextBefore=data.nextBefore~=J.null and data.nextBefore or nil
-        c.before=before;c.filters={};for k,v in pairs(args) do if k~="before" then c.filters[k]=v end end;c.back=back or {};notify(c)
+        c.before=before;c.filters={};for k,v in pairs(args) do if k~="before" then c.filters[k]=v end end;c.back=back or {};c.loadedAt=GetTime();notify(c)
     end)
     c.listPending=op;if not op then notify(c,err) end;return op,err
 end
-function FF:ReadServerStatus(id)
-    local c=self:ServerCache();c.selected=id;c.history=nil;c.detailAt=nil
+function FF:EnsureServerList()
+    local c=self:ServerCache();local epoch=RT.runtime.viewEpoch or 0
+    if c.ensuredEpoch==epoch then return end;c.ensuredEpoch=epoch
+    if not c.listAttempted or not c.listPending and GetTime()-(c.attemptAt or 0)>30 then return self:ReadServerList(c.filters) end
+end
+function FF:ReadServerStatus(id,callback)
+    local c=self:ServerCache();if c.selected~=id then c.history=nil end;c.selected=id;c.detailAt=nil
     local identity=RT:Identity();local op,err=RT:Run("ff.server_status",{id=id},function(result)
-        if identity~=RT:Identity() or self.server~=c or c.selected~=id then return end
+        if identity~=RT:Identity() or self.server~=c or c.selected~=id then if callback then callback(false,result) end;return end
         local data,e=parse(result)
-        if not data or data.jobId~=id or not self:ObserveServerJob(data,tostring(id)) then c.detailAt=nil;notify(c,e or "ff_invalid_response");return end
-        result.businessState=data.status;notify(c)
+        if not data or data.jobId~=id or not self:ObserveServerJob(data,tostring(id)) then c.detailAt=nil;result.businessError=e or "ff_invalid_response";notify(c,result.businessError);if callback then callback(false,result) end;return end
+        result.businessState=data.status;notify(c);if callback then callback(true,result) end
     end)
     if not op then notify(c,err) end;return op,err
 end
@@ -136,11 +149,34 @@ for _,kind in ipairs({"cancel","retry","restore"}) do
 end
 function FF:ManageServer(action,reason)
     local c=self:ServerCache();local d=c.detail
-    if c.actionPending then return c.actionPending end
+    if c.actionIntent then return c.actionPending end
     if not d then RT:ShowError("r9_refresh_status");return end
-    local op,err=RT:Run("ff.server_"..action,{id=d.jobId,revision=d.revision,reason=reason},function(result)
-        c.actionPending=nil;RT:OperationFeedback(result,"fastforward",false)
-        if result.businessError and (result.state=="timeout" or result.state=="send_failed" or result.state=="response_limit") and FF.server==c and c.identity==RT:Identity() and c.selected==d.jobId then FF:ReadServerStatus(d.jobId) end
+    if not ({cancel=true,retry=true,restore=true})[action] then RT:ShowError("unreviewed");return end
+    local intent={context=RT:FeedbackContext(),id=d.jobId,request=d.requestId,guid=d.characterGuid,revision=RT.runtime.inputRevision,action=action};c.actionIntent=intent
+    local function valid()
+        return c.actionIntent==intent and FF.server==c and RT:ContextMatches(intent.context) and (not RT.window or RT.window:IsShown()) and c.selected==intent.id and RT.runtime.inputRevision==intent.revision
+    end
+    local function send()
+        local job=c.detail
+        if not valid() or not job or job.jobId~=intent.id or job.requestId~=intent.request or job.characterGuid~=intent.guid then c.actionIntent=nil;c.actionPending=nil;RT:ShowError("r10_job_changed",intent.context);return end
+        local flag="can"..action:sub(1,1):upper()..action:sub(2)
+        if not job[flag] then c.actionIntent=nil;c.actionPending=nil;RT:ShowError(RT:Text("r10_not_applicable").." "..RT:Text("ff_"..job.status),intent.context);notify(c);return end
+        local op,err=RT:Run("ff.server_"..action,{id=job.jobId,revision=job.revision,reason=reason},function(result)
+            c.actionIntent=nil;c.actionPending=nil;RT:OperationFeedback(result,"fastforward",false)
+            if result.businessError and (result.state=="timeout" or result.state=="send_failed" or result.state=="response_limit") and FF.server==c and c.identity==RT:Identity() and c.selected==job.jobId then FF:ReadServerStatus(job.jobId) end
+        end)
+        if not op then c.actionIntent=nil;RT:ShowError(err,intent.context) elseif op.state=="sent" or op.state=="pending" then c.actionPending=op end
+        return op,err
+    end
+    if c.detailAt and GetTime()-c.detailAt>=0 and GetTime()-c.detailAt<=30 then return send() end
+    local op,err=self:ReadServerStatus(d.jobId,function(ok,result)
+        c.actionPending=nil
+        if ok then send() else c.actionIntent=nil;RT:ShowError(result.businessError or result.state,intent.context) end
     end)
-    if not op then RT:ShowError(err) elseif op.state=="sent" or op.state=="pending" then c.actionPending=op end;return op,err
+    if not op then c.actionIntent=nil;RT:ShowError(err,intent.context) else c.actionPending=op end
+    return op,err
+end
+function FF:StopManagement()
+    local c=self.server;if not c then return end;c.actionIntent=nil
+    local op=c.actionPending;c.actionPending=nil;if op then RT.Broker:CancelQueued(op) end
 end

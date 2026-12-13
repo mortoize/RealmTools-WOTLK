@@ -118,16 +118,16 @@ class FFManagementTests(unittest.TestCase):
 
     def test_selected_job_opens_separate_detail_and_back_preserves_filters_without_request(self):
         self.r.Open(self.r,'fastforward');self.r.Navigate(self.r,'ff','jobs')
-        self.ff.ReadServerList(self.ff,self.h.table(state='all',kind='all',account='ACCOUNT'));self.reply(listing([job()]))
-        label=self.ff.JobLabel(self.ff,self.cache().rows[1]);button=next(f for _,f in self.r.Widgets.active.items() if f.kind=='button' and f.GetText(f)==label)
+        self.reply(listing([]));self.ff.ReadServerList(self.ff,self.h.table(state='all',kind='all',account='ACCOUNT'));self.reply(listing([job()]))
+        button=next(f for _,f in self.r.Widgets.active.items() if f.kind=='button' and f.jobId==17)
         button.callback();self.assertTrue(self.r.runtime.drafts.fastforward.serverDetail);self.assertEqual(self.r.Broker.active.command,'ff status --job-id 17 --format json')
-        self.reply(job());back=next(f for _,f in self.r.Widgets.active.items() if f.kind=='button' and f.GetText(f)==self.r.Text(self.r,'r7_previous')+' · '+self.r.Text(self.r,'r9_server_jobs'))
+        self.reply(job());back=next(f for _,f in self.r.Widgets.active.items() if f.kind=='button' and f.GetText(f)==self.r.Text(self.r,'r7_previous')+' · '+self.r.Text(self.r,'r10_jobs'))
         back.callback();self.assertFalse(self.r.runtime.drafts.fastforward.serverDetail)
-        self.assertEqual(self.cache().filters.account,'ACCOUNT');self.assertEqual(len(self.h.lua.globals().sent),2)
+        self.assertEqual(self.cache().filters.account,'ACCOUNT');self.assertEqual(len(self.h.lua.globals().sent),3)
 
     def test_jobs_ui_is_compact_localized_bounded_and_idle_without_network_or_timer(self):
-        self.r.Open(self.r,'fastforward');self.r.Navigate(self.r,'ff','jobs');self.assertEqual(len(self.h.lua.globals().sent),0)
-        self.ff.ReadServerList(self.ff);self.reply(listing([job(i) for i in range(30,10,-1)]));self.detail(**{'class':11},spec='druid.restoration')
+        self.r.Open(self.r,'fastforward');self.r.Navigate(self.r,'ff','jobs');self.assertEqual(len(self.h.lua.globals().sent),1)
+        self.reply(listing([job(i) for i in range(30,10,-1)]));self.detail(**{'class':11},spec='druid.restoration')
         self.r.Render(self.r);self.assertIn('Druid',self.ff.JobLabel(self.ff,self.cache().detail))
         self.assertLess(len(self.r.Widgets.active),70)
         self.r.E.db.general.fontSize=20;self.r.window.SetSize(self.r.window,680,480);self.r.Render(self.r)

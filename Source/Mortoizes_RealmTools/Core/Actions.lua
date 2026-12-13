@@ -1,6 +1,32 @@
 local _, ns=...
 local RT=ns.RT
 
+function RT:FeedbackDetail()
+    local d=self.runtime.drafts[self.page] or {}
+    if self.page=="native" then local id=self.runtime.nativeSelected;local draft=self.runtime.nativeDrafts and self.runtime.nativeDrafts[id];return tostring(id)..":"..tostring(draft and draft.form) end
+    if self.page=="skills" or self.page=="level" or self.page=="money" then return d.panel end
+    if self.page=="dungeonmaster" and self.uiPage=="gm" then return d.gmTask end
+    if self.page=="fastforward" and d.mode=="jobs" then return d.serverDetail and tostring(self.modules.fastforward:ServerCache().selected) or "list" end
+end
+function RT:FeedbackContext()
+    return {identity=self:Identity(),page=self.page,workspace=self.uiPage,detail=self:FeedbackDetail()}
+end
+function RT:ContextMatches(context)
+    return not context or context.identity==self:Identity() and context.page==self.page and context.workspace==self.uiPage and context.detail==self:FeedbackDetail()
+end
+function RT:ContextKey(context)
+    context=context or self:FeedbackContext();return tostring(context.page)..":"..tostring(context.workspace)..":"..tostring(context.detail)
+end
+function RT:RememberResult(op)
+    if op.sensitive or not op.context or op.context.identity~=self:Identity() then return end
+    local cache=self.runtime.contextResults or {};self.runtime.contextResults=cache
+    local order=self.runtime.contextOrder or {};self.runtime.contextOrder=order
+    local key=self:ContextKey(op.context)
+    if not cache[key] then order[#order+1]=key end
+    cache[key]=op
+    if #order>32 then cache[table.remove(order,1)]=nil end
+end
+
 function RT:RegisterAction(id, descriptor)
     assert(not self.actions[id],"duplicate RealmTools action")
     descriptor.id=id;self.actions[id]=descriptor
@@ -23,7 +49,7 @@ function RT:Prepare(id,args)
         if guard then return guard() end
         return true
     end
-    return {action=id,command=command,target=target,guard=preflight,background=action.discovery==true,mutates=action.mutates==true,identity=self:Identity(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete,feature=lifecycle and lifecycle.feature,sensitive=lifecycle and lifecycle.sensitive,reviewText=lifecycle and lifecycle.reviewText,output=lifecycle and lifecycle.output}
+    return {action=id,command=command,target=target,guard=preflight,background=action.discovery==true,mutates=action.mutates==true,identity=self:Identity(),context=self:FeedbackContext(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete,feature=lifecycle and lifecycle.feature,sensitive=lifecycle and lifecycle.sensitive,reviewText=lifecycle and lifecycle.reviewText,output=lifecycle and lifecycle.output}
 end
 
 function RT:Execute(prepared,callback)

@@ -106,7 +106,8 @@ function W:Acquire(kind,parent)
         end)
         f:HookScript("OnLeave",function() if GameTooltip and (f.tooltip or f.itemLink) then GameTooltip:Hide() end end)
     end
-    f.callback=nil;f.enter=nil;f.tooltip=nil;f.itemLink=nil;f.disabled=false;f.selected=nil;f.inline=nil;f.lease=(f.lease or 0)+1;f:SetParent(parent);f:ClearAllPoints();f:Show()
+    f.callback=nil;f.enter=nil;f.tooltip=nil;f.itemLink=nil;f.disabled=false;f.selected=nil;f.inline=nil;f.align=nil;f.quickTeleport=nil;f.jobId=nil;f.lease=(f.lease or 0)+1;f:SetParent(parent);f:ClearAllPoints();f:Show()
+    for _,region in ipairs(f.tableRegions or {}) do region:Hide() end
     if f.edit then f.edit:SetPassword(false);f.sensitive=nil end
     self.active[#self.active+1]=f
     return f
@@ -126,7 +127,7 @@ function W:Persist()
     local f=table.remove(self.active);self.persistent[#self.persistent+1]=f;return f
 end
 function W:Input(parent,label,value,callback,width)
-    local f=self:Acquire("input",parent);f.customInputHeight=nil;f:SetSize(width or 320,math.max(42,self:FontSize()*2+13))
+    local f=self:Acquire("input",parent);f.customInputHeight=nil;f:SetSize(width or 320,math.max(42,self:FontSize()*2+15))
     font(f.label);font(f.edit);f.label:Show();f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.edit:SetText(tostring(value or ""));f.callback=callback;f.tooltip=label;self:SyncInput(f)
     return f
 end
@@ -140,7 +141,7 @@ function W:Label(parent,text,width,height)
     return f
 end
 function W:Select(parent,label,options,value,callback,width)
-    local f=self:Acquire("select",parent);f:SetSize(width or 240,math.max(42,self:FontSize()*2+13));font(f.label);f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.tooltip=label
+    local f=self:Acquire("select",parent);f:SetSize(width or 240,math.max(42,self:FontSize()*2+15));font(f.label);f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.tooltip=label
     f.label:Show();f.menu:ClearAllPoints();f.menu:SetPoint("TOPLEFT",f,"TOPLEFT",0,-f.label:GetHeight()-3);f.menu:SetPoint("BOTTOMRIGHT",f,"BOTTOMRIGHT",0,0)
     f.valueText:ClearAllPoints();f.valueText:SetPoint("LEFT",f.menu,"LEFT",7,0);f.valueText:SetPoint("RIGHT",f.menu,"RIGHT",-22,0);font(f.valueText);font(f.arrow);self:TextColor(f.valueText)
     f.options=options;f.value=value;f.callback=callback
@@ -152,7 +153,7 @@ end
 function W:Restyle()
     local function apply(f)
         if f.label then font(f.label) end
-        if f.edit then font(f.edit);f.label:SetHeight(W:FontSize()+5);f:SetHeight(f.inline and W:RowHeight() or math.max(f.customInputHeight or 42,W:FontSize()*2+13));W:SyncInput(f);f.paint() end
+        if f.edit then font(f.edit);f.label:SetHeight(W:FontSize()+5);f:SetHeight(f.inline and W:RowHeight() or math.max(f.customInputHeight or 42,W:FontSize()*2+15));W:SyncInput(f);f.paint() end
         if f.kind=="check" then f:SetHeight(W:RowHeight()) end
         if f.menu then font(f.valueText);font(f.arrow);W:TextColor(f.valueText) end
         if f.text then font(f.text) end

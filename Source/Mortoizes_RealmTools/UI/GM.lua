@@ -1,10 +1,20 @@
 local _,ns=...
 local RT=ns.RT;local W=RT.Widgets
+function RT:RefreshQuickControls()
+ if self.page~="quick" or not self.window then return end
+ for _,b in ipairs(W.active) do if b.quickTeleport then
+  if self.window.name.edit:GetText():lower()==(UnitName("player") or ""):lower() then b:Disable();b.tooltip=self:Text("r10_self_teleport") else b:Enable();b.tooltip=nil end
+ end end
+end
 function RT:RenderGM()
     local d=self.runtime.drafts[self.page]
     if self.page=="quick" then
         local s=self:Section(self:Text("r7_quick"))
-        for i,id in ipairs({"revive","appear","summon","pinfo"}) do self:Control(s,(i-1)%2+1,math.floor((i-1)/2)+1,self:Text(id),function() self:Review("gm."..id,{}) end) end
+        for i,id in ipairs({"revive","appear","summon","pinfo"}) do
+            local b=self:Control(s,(i-1)%2+1,math.floor((i-1)/2)+1,self:Text(id),function() self:Review("gm."..id,{}) end)
+            b.quickTeleport=id=="summon" or id=="appear"
+        end
+        self:RefreshQuickControls()
         local favorites={};for id,on in pairs(self.db.favorites or {}) do if on and self.Native.byId[id] then favorites[#favorites+1]=self.Native.byId[id] end end
         table.sort(favorites,function(a,b) return a.command<b.command end)
         if #favorites>0 then local f=self:Section(self:Text("native_favorites"));for i=1,math.min(6,#favorites) do local entry=favorites[i];self:ListRow(f,i,entry.command,function() self:OpenNative(entry.id) end) end end
@@ -33,36 +43,7 @@ function RT:RenderGM()
         self:RelatedLinks({{"additem set",self:Text("related_itemset")},{"gear repair",self:Text("related_repair")},{"send items",self:Text("related_send_items")}})
         return
     end
-    if self.page=="skills" then
-        if d.value==nil then d.value="" end;if d.maximum==nil then d.maximum="" end
-        d.panel=d.panel or "rank"
-        self:Strip({{"rank",self:Text("r7_rank_tab")},{"skill",self:Text("r7_skill_tab")},{"recipes",self:Text("r7_recipe_tab")},{"other",self:Text("r7_more")}},d.panel,function(value) d.panel=value;self:Render() end)
-        local s=self:Section(self:Text("professions"));local professions={};for _,p in ipairs(self.modules.gm.professions) do professions[#professions+1]={p[1],p[2]} end
-        local profession=self:Choice(s,1,1,self:Text("professions"),"skill",professions,171)
-        profession.callback=function(value) d.skill=value;d.rank=0;d.value="";d.maximum="";self:Render() end
-        local ranks=self.ProfessionRanks[tonumber(d.skill)] or self.ProfessionRanks[171];local choices={{0,self:Text("profession_choose_rank")}}
-        for i,r in ipairs(ranks) do choices[#choices+1]={i,r.label.." · "..r.cap} end
-        if not ranks[tonumber(d.rank)] then d.rank=0 end
-        if d.panel=="rank" then
-            local rank=self:Choice(s,2,1,self:Text("r7_rank"),"rank",choices,0)
-            rank.callback=function(value) d.rank=value;d.maximum=ranks[value] and ranks[value].cap or "";d.value=d.maximum;self:Render() end
-            self:Control(s,1,2,self:Text("profession_rank"),function() self:Review("gm.profession_rank",d) end)
-            self:Control(s,2,2,self:Text("r7_details"),function() self:ShowDetails(self:Text("profession_rank_hint")) end)
-        elseif d.panel=="skill" then
-            self:Field(s,1,2,self:Text("skills_current"),"value","");self:Field(s,2,2,self:Text("skills_max"),"maximum","")
-            self:Control(s,1,3,self:Text("skill"),function() self:Review("gm.setskill",d) end)
-        elseif d.panel=="recipes" then
-            self:Control(s,1,2,self:Text("recipes"),function() self:Review("gm.recipes",d) end)
-            self:Note(s,3,self:Text("recipes")..": rank + Skill + recipes.")
-        else
-            self:Control(s,1,2,self:Text("maxskill"),function() self:Review("gm.maxskill",d) end)
-            self:Control(s,2,2,self:Text("crafts"),function() self:Review("gm.crafts",{}) end)
-            self:Field(s,1,3,self:Text("search"),"skillQuery","");self:Control(s,2,3,self:Text("search"),function() self:RunRead("gm.lookup_skill",{query=d.skillQuery}) end)
-            self:Field(s,1,4,"Skill ID","customSkill","");self:Control(s,2,4,self:Text("skill"),function() self:Review("gm.setskill",{skill=d.customSkill,value=d.value,maximum=d.maximum}) end)
-            self:RelatedLinks({{"character check profession",self:Text("related_professions")},{"learn","Spell / Skill"},{"unlearn",self:Text("remove")}})
-        end
-        return
-    end
+    if self.page=="skills" then self:RenderProfessions(d);return end
     d.panel=d.panel or (self.page=="money" and "money" or "level")
     self:Strip({{"level",self:Text("level")},{"talent","Talent"},{"money",self:Text("money")},{"other","Spell / Quest / Pet"}},d.panel,function(value) d.panel=value;self:Render() end)
     local s=self:Section(self:Text(d.panel=="money" and "money" or d.panel=="level" and "level" or "r7_actions"))

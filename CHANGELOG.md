@@ -1,3 +1,11 @@
+# 0.5.0-alpha1 — R10 native feedback fixes
+
+- Unified all-state FF server list with automatic read, full-list filters, exact request recovery and automatic pre-action Status.
+- Aligned action rows, content-sized results and native errors isolated by workspace.
+- Profession setup with lazy reviewed trainer recipe catalog and bounded, stoppable native command sequence; separate all-recipes/max teaching.
+- Dungeon Master task workspaces, named profile selectors and random theme0; exact session administration.
+- Existing addon-only SELF proof preserved; no server changes or game automation. Native acceptance remains pending.
+
 # Changelog
 
 ## 0.4.0-alpha4

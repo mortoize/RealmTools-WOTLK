@@ -1,0 +1,7 @@
+{
+  "profile": "azerothcore-playerbot-20261213",
+  "source": "Read-only deployed mod_dungeon_master.conf; module cd8150584b930f8c164b2876d273c6d10917f4c2",
+  "difficulties": [[1,"Novice",10,19],[2,"Apprentice",20,29],[3,"Journeyman",30,44],[4,"Expert",45,59],[5,"Master",60,69],[6,"Grandmaster",70,80]],
+  "themes": [[1,"Beast Hunt"],[2,"Dragon's Lair"],[3,"Demonic Invasion"],[4,"Elemental Chaos"],[5,"Giant's Keep"],[6,"Undead Rising"],[7,"Humanoid Stronghold"],[8,"Mechanical Mayhem"],[9,"Random Chaos"]],
+  "affixTiers": [3,7,10]
+}

@@ -24,7 +24,9 @@ end
 function DM:ObserveOperation(op)
     if op.state~="handler_complete" then return end
     local command=op.command or ""
-    if command=="dm in" or command=="dm out" or command:match("^dm start (%S+)")==UnitName("player") or command:match("^dm rogue (%S+)")==UnitName("player") then self:MarkActive(true) end
+    local owner=command:match("^dm start (%S+)") or command:match("^dm rogue (%S+)")
+    if command=="dm in" or command=="dm out" or owner and owner:lower()==(UnitName("player") or ""):lower() then self:MarkActive(true);self.lastOwn={text=table.concat(op.lines,"\n"),identity=RT:Identity(),at=GetTime()} end
+    if command=="dm leave" then self:MarkActive(false);self.lastOwn={text=table.concat(op.lines,"\n"),identity=RT:Identity(),at=GetTime()} end
     if command=="dm status" then
         self.globalStatus={text=table.concat(op.lines,"\n"),at=GetTime()}
         local enabled,active,maximum
@@ -61,7 +63,7 @@ action("start",true,function(a)
     return "dm start "..name.." "..mode.." "..tier,{mode="named",name=name}
 end)
 action("rogue",true,function(a)
-    local name=V.Name(a.name);local difficulty=V.Integer(a.difficulty,1,4294967295);local theme=V.Integer(a.theme,1,4294967295)
+    local name=V.Name(a.name);local difficulty=V.Integer(a.difficulty,1,4294967295);local theme=V.Integer(a.theme,0,4294967295)
     if not name or not difficulty or not theme then return nil,"invalid_roguelike" end
     return "dm rogue "..name.." "..string.format("%.0f %.0f",difficulty,theme),{mode="named",name=name}
 end)

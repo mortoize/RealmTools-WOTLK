@@ -15,29 +15,55 @@ end
 function RT:RenderDungeonMaster()
  local d=self.runtime.drafts.dungeonmaster;local tab=d.tab or "player"
  if tab=="npc" then self:RenderGossip("dungeonmaster");return end
- if tab~="gm" then
-  local s=self:Section(self:Text("dm_player"));self:Control(s,1,1,self:Text("dm_in"),function() self:Review("dm.in",{}) end);self:Control(s,2,1,self:Text("dm_out"),function() self:Review("dm.out",{}) end)
-  self:Control(s,1,2,self:Text("dm_leave"),function() self:Review("dm.leave",{}) end);self:Control(s,2,2,self:Text("gossip_live"),function() self:Navigate("dm","npc") end)
-  local allowed=DM:TeamChangeAllowed();self:Note(s,3,self:Text(not allowed and "team_dm_active" or "dm_activity_note"));return
+ if tab=="player" then
+  local s=self:Section(self:Text("r10_dm_current"))
+  self:Control(s,1,1,self:Text("dm_in"),function() self:Perform("dm.in",{}) end);self:Control(s,2,1,self:Text("dm_out"),function() self:Perform("dm.out",{}) end)
+  self:Control(s,1,2,self:Text("dm_leave"),function() self:Perform("dm.leave",{}) end);self:Control(s,2,2,self:Text("r10_dm_npc"),function() self:Navigate("dm","npc") end)
+  self:Note(s,3,self:Text("dm_activity_note"))
+  if DM.lastOwn and DM.lastOwn.identity==self:Identity() then
+   local observed=self:Section(self:Text("r10_dm_observed"));self:Note(observed,1,DM.lastOwn.text)
+  elseif DM.lastGossip and DM.npcIdentity==self:Identity() then self:Note(self:Section(self:Text("r10_dm_observed")),1,DM.lastGossip.text) end
+  return
  end
  if not self.db.gmView then self:ShowError("r7_gm_view_required");return end
- d.gmTask=d.gmTask or "travel"
- self:Strip({{"travel",self:Text("dm_admin")},{"session",self:Text("session")},{"global",self:Text("dm_global")},{"start",self:Text("start")},{"rogue","Roguelike"},{"admin",self:Text("r7_admin")}},d.gmTask,function(value) d.gmTask=value;self:Render() end)
- local s=self:Section(self:Text("dm_admin"))
- if d.gmTask=="travel" then self:Control(s,1,1,self:Text("dm_travel_in"),function() self:Review("dm.travel",{direction="in"}) end);self:Control(s,2,1,self:Text("dm_travel_out"),function() self:Review("dm.travel",{direction="out"}) end)
- elseif d.gmTask=="session" then
-  self:Field(s,1,1,self:Text("session"),"session","");self:Control(s,2,1,self:Text("inspect"),function() self:RunRead("dm.inspect",d) end)
-  self:Control(s,1,2,self:Text("dm_gear"),function() self:RunRead("dm.gear",{name=self.window.name.edit:GetText()}) end);self:Control(s,2,2,self:Text("session_end"),function() self:Review("dm.end",d) end)
- elseif d.gmTask=="global" then
-  self:Control(s,1,1,self:Text("status"),function() self:RunRead("dm.status",{}) end);self:Control(s,2,1,self:Text("session_count"),function() self:RunRead("dm.list",{}) end)
-  self:Note(s,2,self:Text("dm_global_note"));if DM.globalStatus then self:Control(s,1,3,self:Text("r7_details"),function() self:ShowDetails(DM.globalStatus.text) end) end
- elseif d.gmTask=="start" then
-  self:Choice(s,1,1,self:Text("mode"),"mode",{{0,"Party 5"},{1,"Raid 10"},{2,"Raid 25"}},0);self:Choice(s,2,1,self:Text("tier"),"tier",{{0,"Normal"},{1,"Heroic"},{2,"Mythic"}},0)
-  self:Control(s,2,2,self:Text("start"),function() self:Review("dm.start",d) end)
- elseif d.gmTask=="rogue" then
-  self:Field(s,1,1,"Difficulty ID","difficulty",1);self:Field(s,2,1,"Theme ID","theme",1);self:Control(s,2,2,"Roguelike",function() self:Review("dm.rogue",d) end)
- else self:Control(s,1,1,self:Text("dm_cooldown"),function() self:Review("dm.clearcooldown",{}) end);self:Control(s,2,1,self:Text("dm_reload"),function() self:Review("dm.reload",{}) end) end
- self:Strip({{"routes",self:Text("dm_commands")}},nil,function() self.runtime.drafts.catalog={query="dm ",group="",offset=0};self:Open("catalog") end)
+ if tab=="start" then
+  local s=self:Section(self:Text("r10_dm_expedition"))
+  local mode=self:Choice(s,1,1,self:Text("mode"),"mode",{{0,"Party 5"},{1,"Raid 10"},{2,"Raid 25"}},0);local tier=self:Choice(s,2,1,self:Text("tier"),"tier",{{0,"Normal"},{1,"Heroic"},{2,"Mythic"}},0)
+  mode.callback=function(value) d.mode=value;self:Render() end;tier.callback=function(value) d.tier=value;self:Render() end
+  self:Note(s,2,self.window.name.edit:GetText().." · "..({[0]="Party 5",[1]="Raid 10",[2]="Raid 25"})[d.mode].." · "..({[0]="Normal",[1]="Heroic",[2]="Mythic"})[d.tier])
+  self:Control(s,2,3,self:Text("start"),function() self:Perform("dm.start",d) end)
+ elseif tab=="rogue" then
+  local s=self:Section("Roguelike");local profile=self.DungeonMasterProfile
+  if d.customIDs then self:Field(s,1,1,"Difficulty ID","difficulty",1);self:Field(s,2,1,"Theme ID","theme",0)
+  else
+   local difficulties={};for _,r in ipairs(profile.difficulties) do difficulties[#difficulties+1]={r[1],r[2].." · "..r[3].."-"..r[4]} end
+   local themes={{0,self:Text("r10_dm_random")}};for _,r in ipairs(profile.themes) do themes[#themes+1]=r end
+   local function contains(options,value) for _,v in ipairs(options) do if value==v[1] then return true end end end
+   if not contains(difficulties,d.difficulty) then d.difficulty=1 end;if not contains(themes,d.theme) then d.theme=0 end
+   self:Choice(s,1,1,self:Text("r10_dm_difficulty"),"difficulty",difficulties,1);self:Choice(s,2,1,self:Text("r10_dm_theme"),"theme",themes,0)
+  end
+  self:Control(s,2,2,self:Text("start"),function() self:Perform("dm.rogue",d) end)
+  local info=self:Section(self:Text("r10_dm_profile"));self:Note(info,1,self:Text("r10_dm_profile_note"));self:Note(info,2,self:Text("r10_dm_scaling"))
+  self:Cell(info,1,3,W:Check(info,self:Text("r10_dm_custom"),d.customIDs,function(on) d.customIDs=on;self:Render() end,info:GetWidth()-18))
+ else
+  d.gmTask=d.gmTask or "travel"
+  self:Strip({{"travel",self:Text("dm_admin")},{"session",self:Text("session")},{"global",self:Text("dm_global")},{"admin",self:Text("r7_admin")}},d.gmTask,function(value) d.gmTask=value;self:Render() end)
+  local s=self:Section(self:Text("dm_admin"))
+  if d.gmTask=="travel" then
+   self:Control(s,1,1,self:Text("dm_travel_in"),function() self:Perform("dm.travel",{direction="in"}) end);self:Control(s,2,1,self:Text("dm_travel_out"),function() self:Perform("dm.travel",{direction="out"}) end)
+  elseif d.gmTask=="session" then
+   self:Field(s,1,1,"Session ID","session","");self:Control(s,2,1,self:Text("inspect"),function() self:RunRead("dm.inspect",d) end)
+   self:Control(s,1,2,self:Text("dm_gear"),function() self:RunRead("dm.gear",{name=self.window.name.edit:GetText()}) end);self:Control(s,2,2,self:Text("r10_dm_end_exact"),function() self:Perform("dm.end",d) end)
+   self:Note(s,3,self:Text("r10_dm_count_note"))
+  elseif d.gmTask=="global" then
+   self:Control(s,1,1,self:Text("status"),function() self:RunRead("dm.status",{}) end);self:Control(s,2,1,self:Text("session_count"),function() self:RunRead("dm.list",{}) end)
+   self:Note(s,2,self:Text("r10_dm_count_note"));if DM.globalStatus then self:Control(s,1,3,self:Text("r7_details"),function() self:ShowDetails(DM.globalStatus.text) end) end
+  else
+   self:Note(s,1,self:Text("r10_dm_cooldown_scope"));self:Control(s,1,2,self:Text("dm_cooldown"),function() self:Perform("dm.clearcooldown",{}) end)
+   local config=self:Section(self:Text("r10_dm_profile"));self:Control(config,1,1,self:Text("dm_reload"),function() self:Perform("dm.reload",{}) end)
+  end
+ end
+ if self.runtime.gmMode and (tab=="start" or tab=="rogue") then self:Note(self:Section("GM"),1,self:Text("r10_dm_gm_warning")) end
 end
 function RT:RenderTreasure()
  local s=self:Section("Treasure");local d=self.runtime.drafts.treasure

@@ -120,7 +120,7 @@ class CompactUITests(unittest.TestCase):
         for _ in range(3):
             for module,page in routes:self.r.Navigate(self.r,module,page)
         self.assertEqual(len(self.h.lua.globals().frames),baseline)
-        self.assertEqual(len(self.h.lua.globals().sent),0);self.assertEqual(len(self.h.lua.globals().chat),0)
+        self.assertEqual(len(self.h.lua.globals().sent),1);self.assertEqual(self.r.Broker.active.command,'ff list --format json --limit 20');self.assertEqual(len(self.h.lua.globals().chat),0)
         h=Harness(saved={'schema':1,'gmView':False,'ui':{'lastModule':'dm','lastPage':'gm'}})
         h.rt.Open(h.rt);self.assertEqual(h.rt.uiModule,'bots');self.assertEqual(h.rt.uiPage,'roster')
 

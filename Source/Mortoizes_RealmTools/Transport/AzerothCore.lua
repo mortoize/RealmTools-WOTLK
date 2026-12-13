@@ -16,6 +16,7 @@ function B:Finish(state)
     if RT.modules.dungeonmaster.ObserveOperation then RT.modules.dungeonmaster:ObserveOperation(op) end
     if op.state=="handler_complete" and (op.command or ""):match("^treasure ") then RT:SetEvidence("treasure",true,op.state) end
     RT.runtime.lastOperation=op.sensitive and {action=op.action,feature=op.feature,state=state,lines={},command="<hidden>",sensitive=true} or op
+    RT:RememberResult(op)
     RT:Record(op,state)
     if op.callback then
         local ok,err=pcall(op.callback,op)
@@ -33,7 +34,7 @@ function B:Submit(op)
     if #self.prefix+1+5+#op.command>255 then return nil,"packet_too_long" end
     if #self.queue+(self.active and 1 or 0)>=self.maxQueue then return nil,"queue_full" end
     if self.issued>=65536 then return nil,"counter_exhausted" end
-    op.identity=RT:Identity();op.state="pending";op.lines={};op.bytes=0
+    op.identity=RT:Identity();op.context=op.context or RT:FeedbackContext();op.state="pending";op.lines={};op.bytes=0
     local index=#self.queue+1
     if op.priority=="self" then index=1
     elseif not op.background then for i,queued in ipairs(self.queue) do if queued.background then index=i;break end end end
@@ -90,6 +91,7 @@ function B:Tick()
 end
 
 function B:Stop()
+    if RT.Professions then RT.Professions:Stop() end
     if RT.SelfTarget then RT.SelfTarget:Cancel() end
     if RT.modules.fastforward.StopFlow then RT.modules.fastforward:StopFlow() end
     if RT.modules.playerbots.StopTeam then RT.modules.playerbots:StopTeam() end
@@ -109,6 +111,7 @@ end
 function B:Reset()
     RT.modules.fastforward:ResetFlow()
     self:Stop();RT.runtime.connection="unknown"
+    RT.runtime.contextResults={};RT.runtime.contextOrder={};RT.runtime.uiError=nil;RT.runtime.uiErrorScope=nil
     RT.runtime.gmMode=nil;RT.runtime.gmModePending=nil;RT.runtime.connectionAttempt=nil;RT.runtime.discoveryStarted=nil
     if self.active then self:Finish("session_changed") end
     for _,module in pairs(RT.modules) do module.presence="unknown";module.observedAt=nil end

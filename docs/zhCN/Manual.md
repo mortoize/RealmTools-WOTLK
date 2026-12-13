@@ -2,11 +2,11 @@
 
 ## 开始使用
 
-Realm Tools 0.4.0-alpha4 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。
+Realm Tools 0.5.0-alpha1 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。
 
 ## GM功能
 
-目录覆盖714条已审查原生命令：665条Core和44条模块注册。提供分类、搜索、收藏及类型化表单。Item搜索需手动触发；缓存不全时仍可使用ID/链接。依赖选中目标的操作在发送前检查身份。专业等级使用88个已验证Spell：先选择并学习等级，再单独设置current/max。配方、all-crafts与unlearn分开；Riding上限300。金钱采用Gold/Silver/Copper增减。服务器上限缺陷使向其他角色直接加钱及危险的自身边界操作被阻止；可改用邮件。权限和业务规则由服务器决定。 SELF 通过原版安全按钮选中自己，用现有 guid 命令确认服务器目标后仅发送一次原命令。执行期间不要切换目标；恢复上个目标需单独点击。无需修改服务器，仅限脱战使用。
+714条已审查原生命令：本地搜索、表单、收藏和帮助；提供Item、Level/Talent及受保护的金钱工具。专业设置组合等级、当前/最大Skill及默认开启的trainer配方。先选择已验证的服务器目录。1477个Spell按专业按需加载；未知前置条件将跳过，无法读取其他玩家的Spellbook。这是GM教学。全部配方+最大Skill是独立原生操作，也包含有效的Quest/drop/vendor配方。Riding最高300。SELF使用原始安全硬件点击及guid验证。Stop、目标/表单/页面变更、战斗、错误或timeout会停止后续步骤，保留部分结果且不重发。之前目标需单独点击恢复。禁止对自己Summon/Appear。结果窗口按内容调整，显示实际服务器错误，并按工作区隔离。权限仍由服务器判断。
 
 ## Playerbots与队伍
 
@@ -14,11 +14,11 @@ Playerbots分为控制、名单、组队、高级、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.4.0-alpha4: FastForward：输入已有角色名或选择自己，设置 Level、装备和 Spec 后 Apply。Class 在本地或自动解析，Spec 决定职责；Preview 可选。新角色需填写账号、Class/Spec 并 Prepare；角色由你创建，首次符合条件的登录开始准备。预约永久有效，不会到期。服务器任务列表可按账号、角色、Class、状态和来源筛选，每页20条，手动刷新并进入独立详情。Status 显示修订、尝试次数、使用状态、缺失目标及 UTC 时间。历史记录独立分页并标记不完整旧记录。只有最新服务器标志允许的 Cancel/Retry/Restore 才可用，权限由服务器判断。每项操作使用唯一 operationID；超时仅查询 Status，不重发修改。旧到期预约需明确 Restore。本地跟踪独立，最多32条；Forget 只删除本地跟踪。新机器人内部 Preview/GUID 检查保留。
+FastForward 0.5.0-alpha1：已有名字或自己，选择Level/装备/Spec后Apply。新角色使用账号/Class/Spec和Prepare；角色由你创建，首次符合条件的登录开始准备。预约不会过期。统一任务列表打开时自动读取所有状态（有效期30秒），服务器范围筛选角色/状态/Class/账号/来源，每页20行。Cancel/Retry/Restore需要时自动刷新Status，然后以唯一ID执行一次。Timeout不重发修改。旧过期记录需明确Restore。保留UTC、修订、尝试和分页历史。本地最多32条记录；未确认请求按准确ID核对，Forget只删除本地跟踪。新机器人保留Preview/GUID检查。
 
 ## Dungeon Master与模块
 
-Dungeon Master区分玩家传送/当前NPC对话与GM管理。In/Out保留远征，Leave按服务器规则请求结束。创建远征、选择难度及查看统计前需与NPC交谈。插件只在相同NPC GUID及未变菜单上发送一次明确审阅的选项。全局Status不是个人状态。Inspect需要sessionID；Gear检查指定在线角色。已观察到的活动远征在暂时离开后仍会阻止组队，结束后请再次与NPC交谈。Instance Tools仅跟随已打开的Reset/VoA菜单及原生价格、限制。Treasure提供5条真实命令。
+Dungeon Master分为远征、Roguelike、当前进度、NPC/记录及管理。选择队长、Party5/Raid10/Raid25、Normal/Heroic/Mythic。已验证静态配置提供6个具名难度范围、9种主题及随机0，其他服务器可明确输入自定义ID。进度tier独立上升，Affix阈值3/7/10。Status仅提供总数，不提供会话列表或配置验证。In/Out保留进度，Leave结束自己的远征；其他会话Inspect/End需准确ID。最后观察不代表实时状态。NPC/记录需要打开对话且GUID/菜单不变。清除Cooldown影响全部在线队友，未组队则只影响自己。不自动切换GM。Instance Tools遵循NPC价格，Treasure提供5条命令。
 
 ## 数据与恢复
 
