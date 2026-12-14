@@ -102,8 +102,8 @@ function A:Path(id,args,command)
 end
 function A:Native(row)
  if not row then return false end
- local path=key(row.command);local m=owner[path:match("^(%S+)")]
- return self:Module(m) and self:Command(path) and (not path:match("^playerbots bot") or self:Use("playerbots"))
+ local path=key(row.command);local allowed=self:AllowedPath(path,"gm.native")
+ return allowed and (not path:match("^playerbots bot") or self:Use("playerbots")) or false
 end
 function A:Allowed(id,args,command)
  local path=self:Path(id,args,command)

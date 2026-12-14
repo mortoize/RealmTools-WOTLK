@@ -53,6 +53,18 @@ class AvailabilityUITests(unittest.TestCase):
         self.assertEqual(self.r.uiModule,"ff")
         self.assertTrue(self.r.window.gmCheck.IsShown(self.r.window.gmCheck))
 
+    def test_native_search_and_direct_forms_respect_internal_ff_rank_and_dm_use(self):
+        self.h.connect();self.a.rank=2;self.r.Open(self.r,"fastforward")
+        for path in ["ff reserve","ff restore"]:
+            route=self.r.Native.byCommand[path]
+            self.assertFalse(self.a.Native(self.a,self.r.Native.byId[route]))
+            self.assertEqual(self.r.OpenNative(self.r,route)[1],"r12_no_permission")
+            self.assertEqual(self.r.uiModule,"ff")
+        self.a.rank=3
+        self.assertTrue(self.a.Native(self.a,self.r.Native.byId[self.r.Native.byCommand["ff reserve"]]))
+        access=self.r.modules.dungeonmaster.access;access.ownAccess=False;access.groupCoverage=False
+        self.assertFalse(self.a.Native(self.a,self.r.Native.byId[self.r.Native.byCommand["dm start"]]))
+
     def test_partial_rbac_hides_checkbox_and_money_without_hiding_other_grants(self):
         self.h.connect()
         for path in ["gm on","gm off","modify money"]:self.a.commands[path].allowed=False
