@@ -27,16 +27,15 @@ class ActionFlowTests(unittest.TestCase):
     def world(self):
         d=self.r.Broker.driver;d.GetScript(d,'OnEvent')(d,'PLAYER_ENTERING_WORLD')
     def drain(self):
-        for _ in range(12):
-            op=self.r.Broker.active
-            if op is None:break
-            if op.action=='connection.ping':self.receive('a');continue
-            body={'dm.status':'=== Dungeon Master Status ===','bots.list':'Bot roster: ','ff.profiles':'FastForward levels: 60 70 80','treasure.discover':'.treasure list basic/rare/epic','ff.catalog':'paladin: --role heal --spec holy (configured Playerbots PvE template 0)'}[op.action]
-            self.reply(body)
+        for _ in range(100):
+            if self.r.Broker.active is None:break
+            self.assertTrue(self.h.discovery_reply())
         self.assertIsNone(self.r.Broker.active)
     def boot(self):
         self.r.Open(self.r,'quick');self.assertEqual(len(self.h.lua.globals().sent),0);self.world();self.drain()
-        self.assertEqual(self.r.runtime.connection,'present');self.assertEqual(len(self.h.lua.globals().sent),6)
+        self.assertEqual(self.r.runtime.connection,'present')
+        self.wire_boot=len(self.h.lua.globals().sent)
+        self.assertTrue(self.r.Access.Allowed(self.r.Access,'gm.money'))
     def native_job(self,state='queued',guid=42):
         source=json.loads((Path(__file__).parent/'Fixtures/ff-native-blueprints.json').read_text())
         blueprint=next(x['blueprint'] for x in source['blueprints'] if x['class']==2)
@@ -50,14 +49,14 @@ class ActionFlowTests(unittest.TestCase):
         self.assertIsNone(self.r.actions["gm.tools"]);self.assertIsNone(self.r.actions["gm.self"]);self.assertIsNone(self.r.runtime.gmMode)
 
     def test_first_gm_click_waits_for_active_ping_then_sends_before_background_probes(self):
-        self.r.Open(self.r,'quick');self.world();check=self.r.window.gmCheck.check;check.SetChecked(check,True);self.click(check)
+        self.h.connect();self.r.Open(self.r,'quick');self.r.Broker.Ping(self.r.Broker);check=self.r.window.gmCheck.check;check.SetChecked(check,True);self.click(check)
         self.assertEqual(len(self.h.lua.globals().sent),1);self.assertTrue(self.r.runtime.gmModePending)
         self.receive('a');self.assertEqual(self.r.Broker.active.command,'gm on')
         self.assertFalse(check.GetChecked(check));self.reply();self.assertTrue(check.GetChecked(check))
-        self.assertEqual(self.r.Broker.active.action,'dm.status')
+        self.assertIsNone(self.r.Broker.active)
 
     def test_gm_click_without_manual_connection_check_sends_immediately_and_reverts_denial(self):
-        self.r.Open(self.r,'quick');check=self.r.window.gmCheck.check;check.SetChecked(check,True);self.click(check)
+        self.h.authorize();self.r.Open(self.r,'quick');check=self.r.window.gmCheck.check;check.SetChecked(check,True);self.click(check)
         self.assertEqual(self.r.Broker.active.command,'gm on');self.assertEqual(len(self.h.lua.globals().sent),1)
         self.reply('Permission denied',False);self.assertFalse(check.GetChecked(check));self.assertIsNone(self.r.runtime.gmMode)
         self.assertIn('Permission denied',self.r.window.review.text.GetText(self.r.window.review.text))
@@ -79,7 +78,7 @@ class ActionFlowTests(unittest.TestCase):
 
     def test_self_skill_failure_shows_full_native_error_without_another_confirmation(self):
         self.boot();self.r.Open(self.r,'skills');self.r.runtime.targetScope='self'
-        d=self.r.runtime.drafts.skills;d.panel='skill';d.value=450;d.maximum=450;self.r.Render(self.r)
+        d=self.r.runtime.drafts.skills;d.panel='other';d.value=450;d.maximum=450;self.r.Render(self.r)
         self.click(self.control('skill'));self.assertEqual(self.r.Broker.active.command,'guid');self.reply('GUID Full: 0x000000000000002a Type: Player Low: 42');self.assertEqual(self.r.Broker.active.command,'setskill 171 450 450')
         self.reply('Exact Skill failure',False)
         self.assertIn('Exact Skill failure',self.r.window.review.text.GetText(self.r.window.review.text))
@@ -90,7 +89,7 @@ class ActionFlowTests(unittest.TestCase):
         d=self.r.runtime.drafts.fastforward;d.build='heal/holy';self.r.UpdateFFForm(self.r)
         self.assertFalse(self.r.window.ffApply.disabled);self.click(self.r.window.ffApply)
         self.assertEqual(self.r.Broker.active.action,'ff.apply');self.assertIn('--role heal --spec holy',self.r.Broker.active.command)
-        self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(len(self.h.lua.globals().sent),7)
+        self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(len(self.h.lua.globals().sent),self.wire_boot+1)
         self.reply(self.native_job());key=self.r.runtime.ffSelectedKey;self.assertEqual(self.r.accountDB.ffJobs[key].state,'queued')
         ff=self.r.modules.fastforward;self.h.lua.globals().clock=1.1;ff.FlowTick(ff)
         self.assertEqual(self.r.Broker.active.action,'ff.status');self.reply(self.native_job('completed'))
@@ -115,7 +114,7 @@ class ActionFlowTests(unittest.TestCase):
         self.r.RunRead(self.r,'gm.pinfo',self.h.table(name='Tester'))
         op=self.h.build('gm.setskill',name='Tester',skill=171,value=450,maximum=450);self.r.Execute(self.r,op)
         self.h.lua.globals().targetGUID='Player-2';self.h.lua.globals().targetName='Other'
-        self.reply('Player: Tester');self.assertEqual(op.state,'stale_target');self.assertEqual(len(self.h.lua.globals().sent),7)
+        self.reply('Player: Tester');self.assertEqual(op.state,'stale_target');self.assertEqual(len(self.h.lua.globals().sent),self.wire_boot+1)
 
     def test_direct_team_buttons_start_one_class_request_for5_10_25(self):
         for size in [5,10,25]:
@@ -124,10 +123,10 @@ class ActionFlowTests(unittest.TestCase):
                 if size!=5:self.click(self.control('Raid '+str(size)))
                 self.click(self.control('preview'))
                 self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(self.r.modules.playerbots.teamJob.plan.size,size)
-                self.assertTrue(self.r.Broker.active.command.startswith('playerbots bot addclass '));self.assertEqual(len(self.h.lua.globals().sent),7)
+                self.assertTrue(self.r.Broker.active.command.startswith('playerbots bot addclass '));self.assertEqual(len(self.h.lua.globals().sent),self.wire_boot+1)
 
     def test_timeout_and_local_send_failure_never_retry_native_mutation(self):
-        self.r.Open(self.r,'quick');self.click(self.control('revive'));self.assertEqual(self.r.Broker.active.command,'revive Tester')
+        self.h.authorize();self.r.Open(self.r,'quick');self.click(self.control('revive'));self.assertEqual(self.r.Broker.active.command,'revive Tester')
         self.h.lua.globals().clock=5;self.r.Broker.Tick(self.r.Broker);self.assertEqual(self.r.runtime.lastOperation.state,'timeout')
         self.h.lua.globals().clock=100;self.r.Broker.Tick(self.r.Broker);self.assertEqual(len(self.h.lua.globals().sent),1)
         self.h.lua.execute('SendAddonMessage=function() error("deliberate transport failure") end')
@@ -144,7 +143,7 @@ class ActionFlowTests(unittest.TestCase):
         self.r.RefreshStatus(self.r);self.assertFalse(self.r.window.resultControl.IsShown(self.r.window.resultControl))
 
     def test_stopping_queued_gm_click_releases_pending_checkbox_without_sending(self):
-        self.r.Open(self.r,'quick');self.world();check=self.r.window.gmCheck.check;check.SetChecked(check,True);self.click(check)
+        self.h.connect();self.r.Open(self.r,'quick');self.r.Broker.Ping(self.r.Broker);check=self.r.window.gmCheck.check;check.SetChecked(check,True);self.click(check)
         self.r.Broker.Stop(self.r.Broker);self.assertFalse(self.r.runtime.gmModePending);self.assertFalse(check.disabled)
         self.assertEqual(len(self.h.lua.globals().sent),1);self.receive('a')
         self.assertFalse(any(row[2][5:]=='gm on' for _,row in self.h.lua.globals().sent.items()))

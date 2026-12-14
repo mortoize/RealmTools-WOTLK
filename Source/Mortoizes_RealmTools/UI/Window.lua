@@ -2,8 +2,8 @@ local _,ns=...
 local RT=ns.RT;local W=RT.Widgets
 local top={{"gm","GM",true},{"bots","playerbots"},{"ff","fastforward",true},{"dm","dungeonmaster"},{"more","r7_more"}}
 local menus={
- gm={{"quick","r7_quick"},{"character","r7_character"},{"items","items"},{"skills","professions"},{"world","r7_world"},{"groups","r7_groups"},{"admin","r7_admin"},{"catalog","r7_diagnostics"}},
- bots={{"roster","r7_bots"},{"team","comp_control"},{"advanced","bot_advanced"},{"world","bot_world"},{"accounts","r7_accounts",true}},
+ gm={{"quick","r7_quick"},{"character","r7_character"},{"items","items"},{"skills","professions"},{"world","r7_world"},{"groups","r7_groups"},{"rights","r11_rights"},{"admin","r7_admin"},{"catalog","r7_diagnostics"}},
+ bots={{"roster","r7_bots"},{"team","comp_control"},{"catalog","r11_bot_catalog"},{"advanced","bot_advanced"},{"world","bot_world"},{"accounts","r7_accounts",true}},
  ff={{"apply","ff_existing"},{"reserve","ff_new"},{"jobs","ff_jobs"}},
  dm={{"player","r10_dm_current"},{"start","r10_dm_expedition",true},{"rogue","Roguelike",true},{"npc","r10_dm_npc"},{"gm","r7_admin",true}},
  more={{"instances","instancetools"},{"treasure","treasure",true},{"modules","modules"}}
@@ -13,11 +13,23 @@ local legacy={items={"gm","items"},level={"gm","character"},money={"gm","charact
 local function at(f,p,x,y) f:ClearAllPoints();f:SetPoint("TOPLEFT",p,"TOPLEFT",x,y);return f end
 function RT:SetGMMode(enabled)
  if self.runtime.gmModePending then self:RefreshGMMode();return end
+ if not self.Access:Allowed("gm.mode",{enabled=enabled}) and self.Access:WasAllowed("gm.mode",{enabled=enabled}) then
+  if self.runtime.permissionIntent then return nil,"busy" end
+  local ticket={identity=self:Identity(),context=self:FeedbackContext(),gm=true};self.runtime.permissionIntent=ticket;self.runtime.gmModePending=true
+  local op,e=self.Access:Renew(self.Access:Path("gm.mode",{enabled=enabled}),"gm.mode",function(allowed)
+   if self.runtime.permissionIntent~=ticket then return end
+   self.runtime.permissionIntent=nil;self.runtime.gmModePending=nil
+   if allowed and ticket.identity==self:Identity() and self:ContextMatches(ticket.context) and self.window:IsShown() and not InCombatLockdown() then self:SetGMMode(enabled)
+   else self:RefreshGMMode() end
+  end)
+  if not op then self.runtime.permissionIntent=nil;self.runtime.gmModePending=nil;self:ShowError(e) end
+  return
+ end
  self.runtime.gmModePending=true
  local op,err=self:Run("gm.mode",{enabled=enabled and true or false},function(result)
   self.runtime.gmModePending=nil
   if result.state=="handler_complete" then
-   self.runtime.gmMode=enabled and true or false;self:SetGMView(enabled)
+   self.runtime.gmMode=enabled and true or false
   elseif result.state=="timeout" or result.state=="send_failed" or result.state=="session_changed" then self.runtime.gmMode=nil end
   self:OperationFeedback(result,nil,result.state~="handler_complete");self:RefreshGMMode()
  end)
@@ -27,6 +39,8 @@ end
 function RT:RefreshGMMode()
  if not self.window then return end
  local f=self.window.gmCheck
+ if not self.Access:Feature("gm.mode") then f:Hide();f.disabled=true;f.check:Disable();return end
+ f:Show()
  f.check:SetChecked(self.runtime.gmMode==true);f.disabled=self.runtime.gmModePending and true or false
  if f.disabled then f.check:Disable() else f.check:Enable() end
  f.tooltip=self:Text("r7_gm_tip").."\n"..self:Text(self.runtime.gmModePending and "sent" or self.runtime.gmMode==nil and "unknown" or self.runtime.gmMode and "native_on" or "native_off")
@@ -40,10 +54,12 @@ function RT:SetGMView(value)
  if self.readOnly then self:ShowError("readonly");return end
  self.db.gmView=value and true or false
  if not self.window then return end
- if not value and (self.uiModule=="gm" or self.uiModule=="ff" or self.uiModule=="dm" and self.uiPage~="player" and self.uiPage~="npc" or self.uiModule=="bots" and self.uiPage=="accounts" or self.uiModule=="more" and self.uiPage=="treasure") then self:Navigate("bots","roster") else self:Render() end
+ self:Render()
 end
-function RT:Navigate(module,page)
- if not self.db.gmView and (module=="gm" or module=="ff" or module=="dm" and page~="player" and page~="npc" or module=="bots" and page=="accounts" or module=="more" and page=="treasure") then self:ShowError("r7_gm_view_required");return end
+function RT:Navigate(module,page,automatic)
+ if not self:PageAvailable(module,page) then self:ShowError("r12_no_permission");return nil,"r12_no_permission" end
+ if module=="more" and page=="modules" then module="core" end
+ self.runtime.accessFallback=automatic and module=="core" or nil
  if self.uiModule~=module or self.uiPage~=page then self.runtime.uiError=nil;self.runtime.uiErrorScope=nil;self.Professions:Stop("cancelled") end
  self.runtime.viewEpoch=(self.runtime.viewEpoch or 0)+1
  self.uiModule=module;self.uiPage=page
@@ -52,8 +68,9 @@ function RT:Navigate(module,page)
  elseif module=="dm" then self.runtime.drafts.dungeonmaster=self.runtime.drafts.dungeonmaster or {};self.runtime.drafts.dungeonmaster.tab=page;self.page="dungeonmaster"
  elseif module=="more" then self.page=({instances="instancetools",treasure="treasure",modules="overview"})[page]
  elseif module=="history" then self.page="history"
- elseif module=="gm" then self.page=({quick="quick",character="level",items="items",skills="skills",world="catalog",groups="catalog",admin="catalog",catalog="catalog",native="native"})[page];self.runtime.drafts.catalog=self.runtime.drafts.catalog or {};self.runtime.drafts.catalog.area=({world="world",groups="groups",admin="admin"})[page] end
- if not self.readOnly then self.db.ui.lastModule=module;self.db.ui.lastPage=page end
+ elseif module=="core" then self.page="overview"
+ elseif module=="gm" then self.page=({quick="quick",character="level",items="items",skills="skills",rights="rights",world="catalog",groups="catalog",admin="catalog",catalog="catalog",native="native"})[page];self.runtime.drafts.catalog=self.runtime.drafts.catalog or {};self.runtime.drafts.catalog.area=({world="world",groups="groups",admin="admin"})[page] end
+ if not self.readOnly and module~="core" then self.db.ui.lastModule=module;self.db.ui.lastPage=page end
  self:Render()
 end
 function RT:RefreshStatus()
@@ -136,7 +153,11 @@ function RT:CreateWindow()
  f.gmCheck=W:Check(f,self:Text("r7_gm_mode"),self.runtime.gmMode==true,function(value) self:SetGMMode(value) end,98);W:Persist();f.gmCheck:SetPoint("RIGHT",f.optionsControl,"LEFT",-12,0)
  f.gmCheck.tooltip=self:Text("r7_gm_tip")
  f.moduleBar=CreateFrame("Frame",nil,f);at(f.moduleBar,f,7,-34);f.moduleBar:SetHeight(29)
- for _,row in ipairs(top) do local id,key=row[1],row[2];local b=W:Button(f.moduleBar,key,function() local list=menus[id];local selected=self.db.ui.modules and self.db.ui.modules[id];self:Navigate(id,selected or list[1][1]) end,110);W:Persist();f.moduleButtons[id]=b end
+ for _,row in ipairs(top) do local id,key=row[1],row[2];local b=W:Button(f.moduleBar,key,function()
+  local list=menus[id];local selected=self.db.ui.modules and self.db.ui.modules[id]
+  if not selected or not self:PageAvailable(id,selected) then for _,entry in ipairs(list) do if self:PageAvailable(id,entry[1]) then selected=entry[1];break end end end
+  if selected then self:Navigate(id,selected) end
+ end,110);W:Persist();f.moduleButtons[id]=b end
  f.navBody=CreateFrame("Frame",nil,f);f.navBody:SetSize(152,380)
  for i=1,10 do local b=W:Button(f.navBody,"",function() end,144);W:Persist();f.navSlots[i]=b end
  f.pageTitle=f:CreateFontString(nil,"OVERLAY");W.Font(f.pageTitle);f.pageTitle:SetJustifyH("LEFT")
@@ -181,6 +202,7 @@ function RT:CreateWindow()
  review.cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;self.reviewLocal=nil;review:Hide() end,120);review.cancel:SetPoint("RIGHT",review.send,"LEFT",-8,0);W:Persist()
  review:SetScript("OnShow",function() shade:Show() end);review:SetScript("OnHide",function() shade:Hide() end);review:Hide()
  f:SetScript("OnHide",function()
+  self.Admin:Stop()
   self.Professions:Stop("cancelled")
   self.SelfTarget:Cancel()
   self.modules.fastforward:StopFlow()
@@ -197,11 +219,11 @@ end
 function RT:RefreshNavigation()
  local f=self.window;local x=0;local row=W:RowHeight()
  for _,entry in ipairs(top) do local b=f.moduleButtons[entry[1]]
-  if not entry[3] or self.db.gmView then b:SetText(self:Text(entry[2]));local width=entry[1]=="dm" and 132 or entry[1]=="ff" and 114 or entry[1]=="bots" and 108 or 80;b:SetSize(width,row);at(b,f.moduleBar,x,0);x=x+width+3;b:Show();W:Selected(b,self.uiModule==entry[1]) else b:Hide() end
+  if self:ModuleAvailable(entry[1]) then b:SetText(self:Text(entry[2]));local width=entry[1]=="dm" and 132 or entry[1]=="ff" and 114 or entry[1]=="bots" and 108 or 80;b:SetSize(width,row);at(b,f.moduleBar,x,0);x=x+width+3;b:Show();W:Selected(b,self.uiModule==entry[1]) else b:Hide() end
  end
- self:RefreshGMMode();f.gmCheck.label:SetText(self:Text("r7_gm_mode"));f.navigation={}
+ self:RefreshGMMode();f.gmCheck.label:SetText(self:Text(self.runtime.gmMode==nil and "r12_gm_unknown" or "r7_gm_mode"));f.navigation={}
  local index=0
- for _,entry in ipairs(menus[self.uiModule] or {}) do if not entry[3] or self.db.gmView then
+ for _,entry in ipairs(menus[self.uiModule] or {}) do if self:PageAvailable(self.uiModule,entry[1]) then
   index=index+1;local b=f.navSlots[index];local module,page=self.uiModule,entry[1];b:SetText(self:Text(entry[2]));b.tooltip=self:Text(entry[2]);b.callback=function() self:Navigate(module,page) end;at(b,f.navBody,0,-(index-1)*(row+3));b:SetSize(f.navBody:GetWidth()-4,row);b:Show();W:Selected(b,self.uiPage==page or module=="bots" and page=="roster" and (self.uiPage=="detail" or self.uiPage=="inspect" or self.uiPage=="invite" or self.uiPage=="control" or self.uiPage=="recruit"));f.navigation[page]=b
  end end
  for i=index+1,#f.navSlots do f.navSlots[i]:Hide() end
@@ -312,6 +334,9 @@ function RT:Render(page)
   self.page=page
  end
  self.page=self.page or "playerbots";self.uiModule=self.uiModule or "bots";self.uiPage=self.uiPage or "roster"
+ if not self:PageAvailable(self.uiModule,self.uiPage) then
+  local module,leaf=self:AvailableFallback();self.rendering=nil;self:Navigate(module,leaf,true);return
+ end
  self.runtime.drafts[self.page]=self.runtime.drafts[self.page] or {}
  if self.ClearSensitiveDrafts then self:ClearSensitiveDrafts() end
  W:ReleaseAll();for _,s in ipairs(self.window.sections) do s:Hide() end
@@ -319,7 +344,7 @@ function RT:Render(page)
  for _,key in ipairs({"ffApply","ffChoice","ffClassNote","ffJobSummary","teamSummary","botSummary","inspectSummary","professionProgress"}) do self.window[key]=nil end
  self.sectionIndex=0;self.cursorY=0
  self:RefreshWindowStrings();self:LayoutWindow(false)
- if self.page=="overview" then self:RenderOverview()
+ if self.page=="overview" then self:RenderAvailability()
  elseif self.page=="history" then self:RenderHistory()
  elseif self.page=="catalog" then self:RenderNativeCatalog()
  elseif self.page=="native" then self:RenderNativeForm()
@@ -328,21 +353,22 @@ function RT:Render(page)
  elseif self.page=="dungeonmaster" then self:RenderDungeonMaster()
  elseif self.page=="instancetools" then self:RenderGossip("instancetools")
  elseif self.page=="treasure" then self:RenderTreasure()
+ elseif self.page=="rights" then self:RenderModuleRights()
  else self:RenderGM() end
  self:ReflowSections();self.window.body:SetHeight(math.max(1,self.cursorY));self.window.scroll:SetVerticalScroll(0);self:RefreshNavigation();self:RefreshStatus();self.rendering=nil
 end
 function RT:Open(page)
  if InCombatLockdown() then self.pendingPage=page or self.page;return end
  if not self.initialized then return end
+ if self.Access.lastProbeAt and GetTime()-self.Access.lastProbeAt>self.Access.ttl and not self.Broker.active then self:ProbeModules() end
  self.runtime.viewEpoch=(self.runtime.viewEpoch or 0)+1
  self:CreateWindow();self.window:Show()
+ self.Admin:Resume()
  if page then
-  if legacy[page] and legacy[page][1]=="gm" or page=="fastforward" or page=="quick" then if not self.readOnly then self.db.gmView=true end end
   self:Render(page)
  elseif not self.page then
   local module=self.db.ui.lastModule;local leaf=self.db.ui.lastPage
-  local valid=false;for _,entry in ipairs(menus[module] or {}) do if entry[1]==leaf and (not entry[3] or self.db.gmView) then valid=true end end
-  if not valid or (module=="gm" or module=="ff") and not self.db.gmView then module=self.db.gmView and "gm" or "bots";leaf=module=="gm" and "quick" or "roster" end
-  self:Navigate(module,leaf or menus[module][1][1])
+  if not module or not self:PageAvailable(module,leaf) then module,leaf=self:AvailableFallback() end
+  self:Navigate(module,leaf)
  else self:Render() end
 end

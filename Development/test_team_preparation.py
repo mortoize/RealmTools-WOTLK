@@ -9,6 +9,7 @@ class TeamPreparationTests(unittest.TestCase):
     def setUp(self):
         self.h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));self.r=self.h.rt;self.pb=self.r.modules.playerbots;self.h.connect()
         self.members=[dict(name='Tester',guid='0x0000000000000001',**{'class':'paladin'})];install_group(self.h,self.members)
+        self.h.authorize()  # Bind fixture evidence to the final actor GUID.
         self.roles=self.h.table(**{self.members[0]['guid']:'tank'})
 
     def plan(self,enabled=True,**changes):

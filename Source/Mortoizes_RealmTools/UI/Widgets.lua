@@ -35,7 +35,7 @@ function W:Acquire(kind,parent)
     local pool=self.pools[kind] or {};self.pools[kind]=pool
     local f=table.remove(pool)
     if not f then
-        local button=kind=="button" or kind=="selfbutton"
+        local button=kind=="button" or kind=="selfbutton" or kind=="tablebutton"
         f=CreateFrame(button and "Button" or "Frame",nil,parent,kind=="selfbutton" and "SecureActionButtonTemplate" or nil)
         f.kind=button and "button" or kind;f.poolKind=kind
         if button then
@@ -106,7 +106,7 @@ function W:Acquire(kind,parent)
         end)
         f:HookScript("OnLeave",function() if GameTooltip and (f.tooltip or f.itemLink) then GameTooltip:Hide() end end)
     end
-    f.callback=nil;f.enter=nil;f.tooltip=nil;f.itemLink=nil;f.disabled=false;f.selected=nil;f.inline=nil;f.align=nil;f.quickTeleport=nil;f.jobId=nil;f.lease=(f.lease or 0)+1;f:SetParent(parent);f:ClearAllPoints();f:Show()
+    f.callback=nil;f.enter=nil;f.tooltip=nil;f.itemLink=nil;f.accessAction=nil;f.accessArgs=nil;f.disabled=false;f.selected=nil;f.inline=nil;f.align=nil;f.quickTeleport=nil;f.jobId=nil;f.lease=(f.lease or 0)+1;f:SetParent(parent);f:ClearAllPoints();f:Show()
     for _,region in ipairs(f.tableRegions or {}) do region:Hide() end
     if f.edit then f.edit:SetPassword(false);f.sensitive=nil end
     self.active[#self.active+1]=f
@@ -131,8 +131,8 @@ function W:Input(parent,label,value,callback,width)
     font(f.label);font(f.edit);f.label:Show();f.label:SetHeight(self:FontSize()+5);f.label:SetWordWrap(false);f.label:SetText(label);f.edit:SetText(tostring(value or ""));f.callback=callback;f.tooltip=label;self:SyncInput(f)
     return f
 end
-function W:Button(parent,label,callback,width,secure)
-    local f=self:Acquire(secure and "selfbutton" or "button",parent);f:SetSize(width or 120,math.max(24,self:FontSize()+11));f:SetText(label);font(f:GetFontString());f:GetFontString():SetWidth((width or 120)-12);f:GetFontString():SetWordWrap(false);f.callback=callback;f.tooltip=label;f:Enable()
+function W:Button(parent,label,callback,width,secure,poolKind)
+    local f=self:Acquire(secure and "selfbutton" or poolKind=="tablebutton" and "tablebutton" or "button",parent);f:SetSize(width or 120,math.max(24,self:FontSize()+11));f:SetText(label);font(f:GetFontString());f:GetFontString():SetWidth((width or 120)-12);f:GetFontString():SetWordWrap(false);f.callback=callback;f.tooltip=label;f:Enable()
     self:TextColor(f:GetFontString())
     return f
 end

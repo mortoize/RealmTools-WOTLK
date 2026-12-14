@@ -49,7 +49,11 @@ function N:Build(args,readonly)
     if entry.delegate then return nil,entry.unavailable or "native_use_specialized" end
     if (entry.readonly==true)~=readonly then return nil,"unreviewed" end
     local owner=({dm="dungeonmaster",playerbots="playerbots",treasure="treasure"})[entry.command:match("^(%S+)")]
-    local function moduleGuard() if owner and RT.db.modules[owner]==false then return false,"disabled" end;return true end
+    local function moduleGuard()
+        if owner and RT.db.modules[owner]==false then return false,"disabled" end
+        if not RT.Access:Native(entry) then return false,"r12_no_permission" end
+        return true
+    end
     local allowed,disabled=moduleGuard();if not allowed then return nil,disabled end
     local form=self:Form(entry,args.form);if not form then return nil,"unreviewed" end
     local required=form.confirmation or entry.confirmation

@@ -13,6 +13,7 @@ function RT:TeamSuggestion(d,id)
  local plan,err=self:PrepareUITeam(d);if not plan then self:ShowError(err) end
 end
 function RT:ReviewUITeam(d)
+ if self:RenewBotIntent(function() self:ReviewUITeam(d) end,d.teamFF) then return end
  local plan,err=self:PrepareUITeam(d);if not plan then self:ShowError(err);return end
  local lines={self:Text("team_review"),self:Text("team_dm_unknown"),"Party / Raid "..plan.size.." · +"..plan.missing}
  if plan.ff then lines[#lines+1]=self:Text("team_ff_review").."\nLevel "..plan.ff.level.." / "..plan.ff.gear end
@@ -24,7 +25,16 @@ function RT:RenderTeamBuilder(d)
  self:Strip({{5,"Party 5"},{10,"Raid 10"},{25,"Raid 25"}},d.size or 5,function(size) self:TeamSuggestion(d,size==5 and "party5" or size==10 and "raid10" or "raid25");d.teamPane="plan";self:Render() end)
  local profileOptions={};for _,p in ipairs(PB.teamProfiles) do profileOptions[#profileOptions+1]={p.id,p.label} end
  if not d.counts then self:TeamSuggestion(d,d.profile) end
- self:Strip({{"plan",self:Text("r7_team_slots")},{"members",self:Text("r7_team_members")},{"edit",self:Text("r7_team_edit")},{"ff",self:Text("team_preparation")}},d.teamPane,function(value) d.teamPane=value;self:Render() end)
+ local tabs={{"plan",self:Text("r7_team_slots")},{"members",self:Text("r7_team_members")},{"edit",self:Text("r7_team_edit")}}
+ if self.Access:Feature("pb.ff") then tabs[#tabs+1]={"ff",self:Text("team_preparation")}
+ else
+  if d.teamPane=="ff" then d.teamPane="plan" end
+  if d.teamFF then
+   local notice=self:Section(self:Text("status"));self:Note(notice,1,self:Text("r11_ff_lost"))
+   self:Control(notice,1,2,self:Text("r11_without_ff"),function() d.teamFF=false;PB.teamPlan=nil;self:Render() end)
+  end
+ end
+ self:Strip(tabs,d.teamPane,function(value) d.teamPane=value;self:Render() end)
  local group,err=PB:GroupSnapshot();if not group then self:Note(self:Section(self:Text("status")),1,self:Text(err));return end
  local function invalidate() PB.teamPlan=nil end
  if d.teamPane=="members" then
@@ -68,7 +78,7 @@ function RT:RenderTeamBuilder(d)
     d.specEdits=d.specEdits or {};d.specEdits[index..":"..slot.class..":"..slot.role]=value
    end,(s:GetWidth()-27)/2))
    self:Note(s,2,self:Text("r7_preserved"));self:Control(s,1,3,self:Text("r7_previous"),function() d.teamPane="plan";self:Render() end)
-   if slot.member then self:Control(s,2,3,"FastForward",function() self.window.name.edit:SetText(slot.member.name);self:Open("fastforward") end) end
+   if slot.member and self.Access:Allowed("ff.apply") then self:Control(s,2,3,"FastForward",function() self.window.name.edit:SetText(slot.member.name);self:Open("fastforward") end) end
   end
  else
   local plan=PB.teamPlan

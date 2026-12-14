@@ -11,8 +11,9 @@ local function utf8(n)
     elseif n<65536 then return string.char(224+math.floor(n/4096),128+math.floor(n/64)%64,128+n%64)
     else return string.char(240+math.floor(n/262144),128+math.floor(n/4096)%64,128+math.floor(n/64)%64,128+n%64) end
 end
-function J.Decode(text)
-    if type(text)~="string" or #text>65536 then return nil,"json_limit" end
+function J.Decode(text,maximum)
+    maximum=maximum==131072 and 131072 or 65536
+    if type(text)~="string" or #text>maximum then return nil,"json_limit" end
     local pos,count=1,0
     local function fail() error("invalid_json",0) end
     local function space() local _,last=text:find("^[ \n\r\t]*",pos);pos=(last or pos-1)+1 end

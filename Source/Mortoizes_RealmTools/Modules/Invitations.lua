@@ -6,6 +6,7 @@ function PB:InviteOwner()
     return owner
 end
 function PB:PrepareInvite(name,maximum)
+    if not RT.Access:Feature("pb.control") then return nil,"r12_no_permission" end
     name=V.Name(name);maximum=V.Integer(maximum,2,40)
     if not name or not maximum then return nil,"invalid_name" end
     local unit=self:UnitByName(name,true);if not unit then return nil,"bot_unit_unknown" end
@@ -15,6 +16,7 @@ function PB:PrepareInvite(name,maximum)
     self.inviteIntent=intent;return intent
 end
 function PB:RunInvite(intent)
+    if not RT.Access:Feature("pb.control") then return nil,"r12_no_permission" end
     if RT.readOnly then return nil,"readonly" end
     if not intent or intent~=self.inviteIntent or intent.used or intent.identity~=RT:Identity() or GetTime()-intent.at>30 then return nil,"team_plan_changed" end
     local owner=self:InviteOwner();local unit=self:UnitByName(intent.name,true)

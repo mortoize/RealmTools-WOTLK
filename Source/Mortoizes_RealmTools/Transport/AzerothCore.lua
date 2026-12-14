@@ -5,14 +5,14 @@ RT.Broker=B
 
 function B:Wake()
     if not self.driver then return end
-    if self.active or #self.queue>0 then
+    if self.active or #self.queue>0 or RT.Access and RT.Access.coverageDue or RT.Admin and next(RT.Admin.watches) then
         self.driver:SetScript("OnUpdate",function() B:Tick() end)
     else self.driver:SetScript("OnUpdate",nil) end
 end
 
 function B:Finish(state)
     local op=self.active;if not op then return end
-    self.active=nil;op.state=state
+    self.active=nil;op.state=state;op.jsonStream=nil
     if RT.modules.dungeonmaster.ObserveOperation then RT.modules.dungeonmaster:ObserveOperation(op) end
     if op.state=="handler_complete" and (op.command or ""):match("^treasure ") then RT:SetEvidence("treasure",true,op.state) end
     RT.runtime.lastOperation=op.sensitive and {action=op.action,feature=op.feature,state=state,lines={},command="<hidden>",sensitive=true} or op
@@ -53,7 +53,7 @@ function B:Pump()
     if self.issued>=65536 then self:Finish("counter_exhausted");return end
     self.issued=self.issued+1
     op.counter=string.format("%04x",(self.seed+self.issued)%65536)
-    op.state="sent";op.deadline=GetTime()+self.timeout
+    op.state="sent";op.deadline=GetTime()+(op.deferred and RT.Deferred.timeout or self.timeout)
     if op.beforeSend then
         local called,ok,reason=pcall(op.beforeSend,op)
         if not called or not ok then self:Finish(called and (reason or "preflight_failed") or "preflight_failed");return end
@@ -76,21 +76,28 @@ function B:Receive(prefix,message,channel,sender)
     elseif op.acked and kind=="m" then
         local line=message:sub(6):gsub("||","|")
         op.bytes=op.bytes+#line
-        if op.bytes>self.maxBytes or #op.lines>=self.maxLines then self:Finish("response_limit");return end
+        if op.bytes>(op.deferred and RT.Deferred.maximum or self.maxBytes) or #op.lines>=(op.deferred and RT.Deferred.maxChunks or self.maxLines) then self:Finish("response_limit");return end
         op.lines[#op.lines+1]=line
     elseif op.acked and (kind=="o" or kind=="f") then
-        self:Finish(kind=="o" and "handler_complete" or "handler_failed")
+        if op.deferred then RT.Deferred:TransportComplete(op,kind=="f")
+        else self:Finish(kind=="o" and "handler_complete" or "handler_failed") end
     end
 end
 
 function B:Tick()
+    RT.Access:Tick()
+    RT.Admin:Tick()
     if self.active and GetTime()>=self.active.deadline then
         if self.active.ping then RT.runtime.connection="unknown" end
         self:Finish("timeout")
     end
+    self:Wake()
 end
 
 function B:Stop()
+    RT.Admin:Stop()
+    if RT.runtime.permissionIntent and RT.runtime.permissionIntent.gm then RT.runtime.gmModePending=nil end
+    RT.runtime.permissionIntent=nil;RT.Access.renewing=nil
     if RT.Professions then RT.Professions:Stop() end
     if RT.SelfTarget then RT.SelfTarget:Cancel() end
     if RT.modules.fastforward.StopFlow then RT.modules.fastforward:StopFlow() end
@@ -109,6 +116,7 @@ function B:CancelQueued(operation)
 end
 
 function B:Reset()
+    RT.Access:Reset()
     RT.modules.fastforward:ResetFlow()
     self:Stop();RT.runtime.connection="unknown"
     RT.runtime.contextResults={};RT.runtime.contextOrder={};RT.runtime.uiError=nil;RT.runtime.uiErrorScope=nil

@@ -87,12 +87,14 @@ function RT:ResetCompactWindow()
 end
 function RT:RefreshBotbar()
  local f=self.botbar;if not f then return end
+ if not self.Access:Feature("pb.control") then f:Hide();return end
  local count=0;for _ in pairs(self.runtime.botSelection or {}) do count=count+1 end
  f.scope:SetText(string.format(self:Text("r7_selected_bots"),count))
  local pb=self.modules.playerbots;local valid=count>0 and pb.presence=="present" and pb.rosterValid and pb.identity==self:Identity() and GetTime()-(pb.rosterAt or 0)<=30
  for id,b in pairs(f.buttons) do if valid and (id~="attack" or count==1 and UnitExists("target")) then b:Enable() else b:Disable() end end
 end
 function RT:ToggleBotbar()
+ if not self.Access:Feature("pb.control") then self:ShowError("r12_no_permission");return nil,"r12_no_permission" end
  if not self.botbar then
   local f=CreateFrame("Frame","RealmToolsBotbar",UIParent);self.botbar=f;f:SetTemplate("Default");f:SetFrameStrata("DIALOG");f:SetSize(344,68);f:SetClampedToScreen(true);f:SetMovable(true);f:EnableMouse(true);f:SetPoint("CENTER",UIParent,"CENTER",0,-210);f.buttons={}
   local saved=self.db.ui.botbar

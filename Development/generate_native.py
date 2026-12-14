@@ -36,9 +36,9 @@ def generate():
         for form in row.get('forms',[{'id':'default','prefix':'','fields':row['fields']}]):
             if form['id'] in form_ids:raise ValueError('duplicate native subform '+row['command'])
             form_ids.add(form['id']);copy=dict(form);copy['fields']=[field(f) for f in form['fields']];forms.append(copy)
-        runtime={k:row[k] for k in ['id','command','group','selection','sensitive','readonly','scope','confirmation','delegate','unavailable','output','syntax'] if k in row}
+        runtime={k:row[k] for k in ['id','command','group','permission','selection','sensitive','readonly','scope','confirmation','delegate','unavailable','output','syntax'] if k in row}
         runtime['forms']=forms;groups[row['group']].append(runtime)
-        index.append({k:runtime[k] for k in ['id','command','group','delegate','unavailable'] if k in runtime})
+        index.append({k:runtime[k] for k in ['id','command','group','permission','syntax','delegate','unavailable'] if k in runtime})
     lines=['-- Generated from reviewed source protocol facts. Never edit generated output.','local _,ns=...','local RT=ns.RT','RT.NativeIndex='+lua(index),'RT.NativeFactories={']
     for group,entries in groups.items():lines.append(' ['+lua(group)+']=function() return '+lua(entries)+' end,')
     lines.append('}')

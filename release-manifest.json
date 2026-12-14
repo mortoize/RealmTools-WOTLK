@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.5.0-alpha1",
+  "version": "0.6.0-RC1",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {
@@ -75,7 +75,14 @@
     "Mortoizes_RealmTools/Data/TrainerRecipes.lua": "Source/Mortoizes_RealmTools/Data/TrainerRecipes.lua",
     "Mortoizes_RealmTools/Data/DungeonMasterProfile.lua": "Source/Mortoizes_RealmTools/Data/DungeonMasterProfile.lua",
     "Mortoizes_RealmTools/Modules/Professions.lua": "Source/Mortoizes_RealmTools/Modules/Professions.lua",
-    "Mortoizes_RealmTools/UI/Professions.lua": "Source/Mortoizes_RealmTools/UI/Professions.lua"
+    "Mortoizes_RealmTools/UI/Professions.lua": "Source/Mortoizes_RealmTools/UI/Professions.lua",
+    "Mortoizes_RealmTools/Locales/Access.lua": "Source/Mortoizes_RealmTools/Locales/Access.lua",
+    "Mortoizes_RealmTools/Transport/Deferred.lua": "Source/Mortoizes_RealmTools/Transport/Deferred.lua",
+    "Mortoizes_RealmTools/Core/Access.lua": "Source/Mortoizes_RealmTools/Core/Access.lua",
+    "Mortoizes_RealmTools/Modules/AdminProtocol.lua": "Source/Mortoizes_RealmTools/Modules/AdminProtocol.lua",
+    "Mortoizes_RealmTools/Modules/Admin.lua": "Source/Mortoizes_RealmTools/Modules/Admin.lua",
+    "Mortoizes_RealmTools/UI/Availability.lua": "Source/Mortoizes_RealmTools/UI/Availability.lua",
+    "Mortoizes_RealmTools/UI/Admin.lua": "Source/Mortoizes_RealmTools/UI/Admin.lua"
   },
   "assets": [
     "Media/RealmTools.tga"

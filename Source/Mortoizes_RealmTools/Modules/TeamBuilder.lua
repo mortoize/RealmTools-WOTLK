@@ -158,6 +158,8 @@ function PB:TeamSummary()
     return text
 end
 function PB:TeamGuard(plan,group)
+    if plan.ff and not RT.Access:Module("fastforward") then return false,"module_note" end
+    if not RT.Access:Feature("pb.team") or plan.ff and not RT.Access:Feature("pb.ff") then return false,"r12_no_permission" end
     if RT.readOnly or self.presence~="present" or RT.db.modules.playerbots==false or RT.runtime.connection~="present" then return false,"unavailable" end
     if plan.identity~=RT:Identity() or seal(plan)~=plan.seal then return false,"team_plan_changed" end
     if InCombatLockdown() then return false,"combat" end
@@ -192,6 +194,7 @@ end
 function PB:CheckTeamReadback(job)
     if self.teamJob~=job or not active[job.state] then return end
     if not job.sent then return end
+    if self:RenewTeamAccess(job,function() self:CheckTeamReadback(job) end) then return end
     local group,err=self:GroupSnapshot();if not group then self:StopTeam("uncertain");return end
     local ok=self:TeamGuard(job.plan,group);if not ok then self:StopTeam("uncertain");return end
     local member,reason=delta(group,job.baseline.rows,job.slot.class)
@@ -217,6 +220,7 @@ function PB:RequestTeamReadback(job)
 end
 function PB:NextTeamStep(job)
     if self.teamJob~=job or not active[job.state] then return end
+    if self:RenewTeamAccess(job,function() self:NextTeamStep(job) end) then return end
     local group=self:GroupSnapshot();local ok,err=self:TeamGuard(job.plan,group)
     if not ok or not group or group.stamp~=job.baseline.stamp then self:StopTeam("changed");return end
     local slot
@@ -248,6 +252,21 @@ function PB:NextTeamStep(job)
     end
     job.operation=operation
     local submitted=RT:Execute(operation);if not submitted then self:StopTeam("changed") end
+end
+function PB:RenewTeamAccess(job,resume)
+    local A=RT.Access
+    local id=not A:Feature("pb.team") and "bots.addclass" or job.plan.ff and not A:Feature("pb.ff") and "ff.apply" or nil
+    if not id then return false end
+    if job.accessPending then return true end
+    if not A:WasAllowed(id) then self:StopTeam("uncertain");return true end
+    job.accessPending=true
+    local op,e=A:Renew(A:Path(id),id,function(allowed)
+        job.accessPending=nil
+        if self.teamJob~=job or not active[job.state] then return end
+        if allowed then resume() else self:StopTeam("uncertain");self:TeamNotify("r12_no_permission") end
+    end)
+    if not op then job.accessPending=nil;self:StopTeam("uncertain");self:TeamNotify(e) end
+    return true
 end
 function PB:StartTeam(plan)
     if self.teamJob and active[self.teamJob.state] then return nil,"busy" end

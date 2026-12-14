@@ -22,6 +22,7 @@ def read(name):return json.loads((ROOT/name).read_text(encoding='utf-8-sig'))
 
 def validate():
     release=read('release-manifest.json')
+    release_channel(release)
     source=ROOT/'Source/Mortoizes_RealmTools'
     toc=(source/'Mortoizes_RealmTools.toc').read_text(encoding='utf-8')
     metadata=dict(re.findall(r'^## ([^:]+):\s*(.*?)$',toc,re.M))
@@ -106,7 +107,7 @@ def ci(output,peer):
     release,payload=validate()
     source_evidence=run_tests(ROOT/'Source/Mortoizes_RealmTools',BUILD/'source',peer)
     manifest={'schema':1,'product':release['product'],'version':release['version'],'interface':30300,'lua':'5.1',
-              'source_commit':commit(),'native_acceptance':'pending',
+              'source_commit':commit(),'native_acceptance':release['native_acceptance'],
               'files':{name:sha(raw) for name,raw in sorted(payload.items())},
               'architecture_sha256':sha((ROOT/'Development/integration-architecture.json').read_bytes()),
               'peer_contract':source_evidence['peer_contract']}
@@ -143,17 +144,31 @@ def ci(output,peer):
     print(json.dumps(evidence,indent=2))
 
 
+def release_channel(release):
+    version=release['version']
+    candidate=bool(re.fullmatch(r'\d+\.\d+\.\d+-(?:alpha|beta|RC)[1-9]\d*',version))
+    stable=bool(re.fullmatch(r'\d+\.\d+\.\d+',version))
+    if not (candidate or stable) or release['prerelease']!=candidate:raise ValueError('release channel mismatch')
+    if stable and release['native_acceptance']!='accepted':raise ValueError('stable release needs native acceptance')
+    return 'prerelease' if candidate else 'stable'
+
+
 def release_gate(tag):
     release,payload=validate();evidence=read('Development/Build/ci-results.json')
     if tag!='v'+release['version'] or not evidence['passed']:raise ValueError('release tag/evidence mismatch')
-    if release['native_acceptance']!='accepted' and '-alpha' not in release['version']:raise ValueError('non-alpha release needs native acceptance')
+    channel=release_channel(release)
     path=Path(evidence['installer'])
     if sha(path.read_bytes())!=evidence['installer_sha256']:raise ValueError('candidate changed after verification')
     with zipfile.ZipFile(path) as archive:
+        manifest=json.loads(archive.read('Mortoizes_RealmTools/build-manifest.json'))
+        revision=manifest.get('source_commit')
+        if not revision or not re.fullmatch(r'[0-9a-f]{40}',revision):raise ValueError('release needs a committed source revision')
+        check=subprocess.run(['git','-C',str(ROOT),'merge-base','--is-ancestor',revision,'origin/main'],capture_output=True)
+        if check.returncode:raise ValueError('release revision is not integrated into own origin/main')
         for name,raw in payload.items():
             if archive.read(name)!=raw:raise ValueError('source changed after verification')
     if evidence['architecture_sha256']!=sha((ROOT/'Development/integration-architecture.json').read_bytes()):raise ValueError('architecture changed after verification')
-    print('Verified alpha prerelease gate passed; native acceptance remains explicit.')
+    print('Verified '+channel+' gate passed; native acceptance: '+release['native_acceptance'])
 
 
 def main():

@@ -47,3 +47,7 @@ R8 evidence (native client acceptance remains separate):
 | Native repeated-ID TalentSteps | `FFProtocolTests.test_real_native_paladin_and_priest_blueprints_accept_repeated_talent_ids`; `test_client_samples_all31_profiles_and_levels_preserve_point_steps` |
 | Own DK, stale forms, bounded name/status reads | `R8FlowTests.test_own_death_knight_uses_native_class_token_and_direct_apply`; `test_discovery_retains_one_apply_and_aborts_if_form_changes`; `test_queued_watch_stops_after_five_reads_and_disabled_module_sends_nothing` |
 | Account migration and character-switch completion | `FFStorageTests.test_legacy_migration_is_idempotent_and_preserves_newer_account_state`; `R8FlowTests.test_reload_resumes_only_four_read_watches_and_completed_job_does_not_replay` |
+
+## R11/R12 automatic access and basic administration
+
+See [the implemented behavior](../Planning/R11_R12_IMPLEMENTATION_HU.md). The existing714 reviewed-form catalog is retained; new dedicated PB inventory/four-action and PB/DM account-access workflows use the current native endpoints. Broader PB automation remains outside the addon. Visibility is automatic and shared across all entry points; the server remains authoritative. Source/installer models do not establish native game acceptance.

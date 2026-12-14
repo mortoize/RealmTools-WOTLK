@@ -49,6 +49,22 @@ function RT:Perform(action,args)
             values.name=scope=="self" and UnitName("player") or scope=="selected" and UnitName("target") or self.window.name.edit:GetText()
         else values.name=values.name or self.window.name.edit:GetText() end
     end
+    if not self.Access:Allowed(action,values) and self.Access:WasAllowed(action,values) then
+        if self.runtime.permissionIntent then return nil,"busy" end
+        local ticket={state="checking",identity=self:Identity(),context=self:FeedbackContext(),target=UnitGUID("target"),
+            revision=self.runtime.inputRevision,name=self.window and self.window.name.edit:GetText()}
+        self.runtime.permissionIntent=ticket
+        local renew,e=self.Access:Renew(self.Access:Path(action,values),action,function(allowed)
+            if self.runtime.permissionIntent~=ticket then return end
+            self.runtime.permissionIntent=nil
+            if ticket.identity~=self:Identity() or not self:ContextMatches(ticket.context) or ticket.target~=UnitGUID("target")
+                or ticket.revision~=self.runtime.inputRevision or not self.window or not self.window:IsShown()
+                or ticket.name~=self.window.name.edit:GetText() or InCombatLockdown() then return end
+            if allowed then self:Perform(action,values) else self:ShowError("r12_no_permission",ticket.context) end
+        end)
+        if not renew then self.runtime.permissionIntent=nil;self:ShowError(e);return nil,e end
+        return ticket
+    end
     local prepared,err=self:Prepare(action,values)
     if not prepared then
         self:ShowError(err);return nil,err
@@ -113,5 +129,30 @@ function RT:NativeLink(command,label)
 end
 function RT:RelatedLinks(rows)
     if not rows then return end
-    self:Strip(rows,nil,function(command) local id=self.Native.byCommand[command];if id then self:OpenNative(id) end end)
+    local visible={};for _,row in ipairs(rows) do local id=self.Native.byCommand[row[1]];if id and self.Access:Native(self.Native.byId[id]) then visible[#visible+1]=row end end
+    if #visible>0 then self:Strip(visible,nil,function(command) local id=self.Native.byCommand[command];if id then self:OpenNative(id) end end) end
+end
+function RT:RenewBotIntent(callback,withFF)
+    local A=self.Access;local id=not A:Feature("pb.control") and "bots.addclass" or withFF and not A:Feature("pb.ff") and "ff.apply" or nil
+    if not id or not A:WasAllowed(id) then return false end
+    if self.runtime.permissionIntent then self:ShowError("busy");return true end
+    local PB=self.modules.playerbots;local group=PB:GroupSnapshot()
+    local ticket={identity=self:Identity(),context=self:FeedbackContext(),target=UnitGUID("target"),revision=self.runtime.inputRevision,group=group and group.stamp}
+    self.runtime.permissionIntent=ticket
+    local function finish(ok)
+        if self.runtime.permissionIntent~=ticket then return end
+        self.runtime.permissionIntent=nil
+        local current=PB:GroupSnapshot()
+        if not ok or ticket.identity~=self:Identity() or not self:ContextMatches(ticket.context) or ticket.target~=UnitGUID("target")
+            or ticket.revision~=self.runtime.inputRevision or ticket.group~=(current and current.stamp) or not self.window:IsShown() or InCombatLockdown() then return end
+        callback()
+    end
+    local op,e=A:Renew(A:Path(id),id,function(allowed)
+        if not allowed then finish(false);self:ShowError("r12_no_permission");return end
+        if id=="bots.addclass" and (not PB.rosterAt or GetTime()-PB.rosterAt>30) then
+            local read,err=PB:ReadRoster(finish);if not read then finish(false);self:ShowError(err) end
+        else finish(true) end
+    end)
+    if not op then self.runtime.permissionIntent=nil;self:ShowError(e) end
+    return true
 end

@@ -4,10 +4,11 @@ local G={epoch=0,entries={[500000]="dungeonmaster",[987456]="instancetools",[987
 RT:RegisterModule("instancetools",{})
 local treasure={};RT:RegisterModule("treasure",treasure)
 RT:RegisterAction("treasure.discover",{module="treasure",discovery=true,build=function() return "treasure list" end})
-function treasure:Probe()
+function treasure:Probe(callback)
     return RT:Run("treasure.discover",{},function(op)
         local known=table.concat(op.lines,"\n"):find(".treasure list basic/rare/epic",1,true)~=nil
         RT:SetEvidence("treasure",known,op.state)
+        if callback then callback(known,op) end
     end)
 end
 function G:Read()
