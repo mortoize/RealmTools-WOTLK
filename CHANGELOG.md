@@ -1,3 +1,7 @@
+## 0.6.0-RC2 - 2026-12-14
+
+Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.
+
 # 0.6.0-RC1 — automatic access and basic PB/DM tools
 
 - Automatically filter module tabs, pages, actions, search, favourites, native forms and shortcuts using fresh native command/access evidence. Remove the role-like GM view setting; GM mode is a separately authorised server checkbox.
