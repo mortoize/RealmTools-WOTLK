@@ -9,7 +9,7 @@ function FF:JobLabel(job)
  return "#"..job.jobId.." · "..job.accountName.." / "..(job.characterName~="" and job.characterName or self:ClassLabel(token)).." · "..self:SpecLabel(job.spec:match("%.(.+)$") or job.spec).." · "..RT:Text("ff_"..job.status)
 end
 function RT:FFJobRow(s,index,columns,callback,header)
- local row=W:FontSize()*2+20;local b=W:Button(s,"",callback,s:GetWidth()-18);b:SetHeight(header and W:RowHeight() or row)
+ local row=W:FontSize()*2+20;local b=W:Button(s,"",callback,s:GetWidth()-18,false,"tablebutton");b:SetHeight(header and W:RowHeight() or row)
  b.tableRegions=b.tableRegions or {};local widths={.36,.34,.30};local x=7
  for i,text in ipairs(columns) do
   local region=b.tableRegions[i];if not region then region=b:CreateFontString(nil,"OVERLAY");b.tableRegions[i]=region end
@@ -85,8 +85,11 @@ function RT:RenderFastForwardJobs(d)
  self:Note(section,1,table.concat(lines,"\n"));local actions=self:Section(self:Text("r7_actions"))
  self:Control(actions,1,1,self:Text("r9_refresh"),function() FF:ReadServerStatus(job.jobId) end);self:Control(actions,2,1,self:Text("r9_native_history"),function() FF:ReadServerHistory(job.jobId) end)
  for i,kind in ipairs({"cancel","retry","restore"}) do
-  local action=kind;local b=self:Control(actions,(i-1)%2+1,math.floor((i-1)/2)+2,self:Text("r9_"..action),function() FF:ManageServer(action) end);local flag="can"..action:sub(1,1):upper()..action:sub(2)
-  if not job[flag] or c.actionIntent or c.mutation then b:Disable();b.tooltip=self:Text("r10_not_applicable").." "..self:Text("ff_"..job.status) end
+  local action=kind;local flag="can"..action:sub(1,1):upper()..action:sub(2)
+  if job[flag] then
+   local b=self:ActionControl(actions,(i-1)%2+1,math.floor((i-1)/2)+2,self:Text("r9_"..action),"ff.server_"..action,{},function() FF:ManageServer(action) end)
+   if b and (c.actionIntent or c.mutation) then b:Disable() end
+  end
  end
  local ledger=FF:Journal();local tracked=ledger and ledger[job.requestId]
  if tracked and FF:IsVisible(tracked) then self:Control(actions,2,3,self:Text("ff_forget"),function() local ok,err=FF:Forget(job.requestId);if ok then self:Render() else self:ShowError(err) end end) end

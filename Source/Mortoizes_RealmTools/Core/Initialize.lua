@@ -6,16 +6,18 @@ function RT:Initialize()
     self:InitializeGossip()
     local frame=CreateFrame("Frame")
     self.Broker.driver=frame
-    frame:RegisterEvent("ADDON_LOADED");frame:RegisterEvent("CHAT_MSG_ADDON");frame:RegisterEvent("PLAYER_ENTERING_WORLD");frame:RegisterEvent("PLAYER_TARGET_CHANGED");frame:RegisterEvent("PLAYER_REGEN_ENABLED");frame:RegisterEvent("PLAYER_REGEN_DISABLED")
+    frame:RegisterEvent("ADDON_LOADED");frame:RegisterEvent("CHAT_MSG_ADDON");frame:RegisterEvent("CHAT_MSG_SYSTEM");frame:RegisterEvent("PARTY_MEMBERS_CHANGED");frame:RegisterEvent("RAID_ROSTER_UPDATE");frame:RegisterEvent("PLAYER_ENTERING_WORLD");frame:RegisterEvent("PLAYER_TARGET_CHANGED");frame:RegisterEvent("PLAYER_REGEN_ENABLED");frame:RegisterEvent("PLAYER_REGEN_DISABLED")
     frame:SetScript("OnEvent",function(_,event,...)
         if event=="ADDON_LOADED" then self:RefreshLauncherBroker()
         elseif event=="CHAT_MSG_ADDON" then self.Broker:Receive(...)
+        elseif event=="CHAT_MSG_SYSTEM" then self.Deferred:Receive(...)
+        elseif event=="PARTY_MEMBERS_CHANGED" or event=="RAID_ROSTER_UPDATE" then self.Access:GroupChanged()
         elseif event=="PLAYER_ENTERING_WORLD" then
             local identity=self:Identity()
             if identity~=self.identity then self.Broker:Reset();self.identity=identity end
             self:UpdateLauncher()
             if not self.runtime.discoveryStarted and UnitGUID("player") then
-                self.runtime.discoveryStarted=true;self:ProbeModules();self.modules.fastforward:ResumeTracking()
+                self.runtime.discoveryStarted=true;self:ProbeModules()
             end
         elseif event=="PLAYER_TARGET_CHANGED" then self.SelfTarget:TargetChanged();if self.Professions.job and not self.Professions:Valid(self.Professions.job) then self.Professions:Stop("stale_target") end;self:RefreshStatus();self:RefreshBotbar()
         elseif event=="PLAYER_REGEN_DISABLED" then self.SelfTarget:Cancel();self.Professions:Stop("combat")
@@ -39,6 +41,7 @@ function RT:Initialize()
     end
     self:CreateLauncher()
     self:InstallOptions()
+    if type(IsLoggedIn)=="function" and IsLoggedIn() and UnitGUID("player") then self.runtime.discoveryStarted=true;self:ProbeModules() end
     if hooksecurefunc and type(self.E.UpdateMedia)=="function" then hooksecurefunc(self.E,"UpdateMedia",function()
         self.Widgets:Restyle()
         if self.botbar then self.Widgets.Font(self.botbar.scope);self.botbar:SetHeight(math.max(68,self.Widgets:RowHeight()*2+20));self:RefreshBotbar() end

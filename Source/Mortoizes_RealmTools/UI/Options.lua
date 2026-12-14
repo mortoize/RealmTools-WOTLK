@@ -87,9 +87,10 @@ function RT:InstallOptions()
         for i,id in ipairs({"playerbots","fastforward","dungeonmaster","instancetools","treasure"}) do
             local moduleID=id
             moduleArgs[id]={type="toggle",name=function() return text(moduleID)..": "..text(self.modules[moduleID].presence) end,order=i+1,
+                hidden=function() return not self.Access:SettingsModule(moduleID) end,
                 disabled=function() return self.readOnly end,
                 get=function() return self.db.modules[moduleID]~=false end,
-                set=function(_,value) self.db.modules[moduleID]=value;self:Changed() end}
+                set=function(_,value) self.db.modules[moduleID]=value;self:RefreshAccessUI() end}
         end
         local chapters={"start","gm","bots","ff","dm","limits"}
         local function reader(chapter)
@@ -110,7 +111,6 @@ function RT:InstallOptions()
         E.Options.args.mortoizesRealmTools={type="group",name=self.title,order=119,childGroups="tree",args={
             appearance={type="group",name=text("r7_settings"),order=0,args={
                 appearance=section(text("r7_settings"),1,{
-                    gmView={type="toggle",name=text("r7_gm_mode"),desc=text("r7_gm_tip"),order=1,disabled=function() return self.readOnly end,get=function() return self.db.gmView==true end,set=function(_,v) self:SetGMView(v) end},
                     iconLocation={type="description",name=function() return text("r7_icon_location")..": "..self:LauncherLocation() end,order=0},
                     showIcon={type="execute",name=text("r7_show_icon"),order=6,disabled=function() return self.readOnly end,func=function() self:ShowLauncher() end},
                     minimap={type="toggle",name=text("r7_minimap"),order=2,disabled=function() return self.readOnly end,get=function() return not self:LauncherSettings().hide end,set=function(_,v) self:LauncherSettings().hide=not v;self:UpdateLauncher() end},

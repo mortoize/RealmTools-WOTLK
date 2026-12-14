@@ -12,6 +12,8 @@ class R8FlowTests(unittest.TestCase):
         self.h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));self.r=self.h.rt;self.ff=self.r.modules.fastforward
         self.h.connect();self.h.lua.execute('local f=UnitGUID;UnitGUID=function(u) if u=="player" then return "0x000000000000002A" end;return f(u) end')
 
+        self.h.authorize()  # Bind fixture evidence to the final actor GUID.
+
     def tick(self,now):self.h.lua.globals().clock=now;self.ff.FlowTick(self.ff)
     def args(self):return self.h.table(name='Tester',level=80,gear='pre-raid',role='heal',spec='holy')
     def seed(self,**changes):

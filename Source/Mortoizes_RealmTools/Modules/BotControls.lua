@@ -56,6 +56,7 @@ function PB:BotNotify(code,name)
     RT:Changed()
 end
 function PB:Observe(name,query)
+    if not RT.Access:Feature("pb.control") then return nil,"r12_no_permission" end
     name=V.Name(name)
     if not name or not ({who=true,co=true,nc=true,de=true})[query] then return nil,"invalid_bot_command" end
     if self.query then return nil,"busy" end
@@ -124,6 +125,7 @@ local function controlSeal(plan)
     return table.concat(out,"|")
 end
 function PB:PrepareControls(names,id,args)
+    if not RT.Access:Feature("pb.control") then return nil,"r12_no_permission" end
     local command,err=self:ControlCommand(id,args);if not command then return nil,err end
     if type(names)~="table" or #names<1 or #names>40 then return nil,"invalid_bot_command" end
     local rows,seen={},{}
@@ -140,6 +142,7 @@ function PB:PrepareControls(names,id,args)
     self.controlPlan=plan;self.controlSeal=controlSeal(plan);return plan
 end
 function PB:RunControls(plan)
+    if not RT.Access:Feature("pb.control") then return nil,"r12_no_permission" end
     if RT.readOnly then return nil,"readonly" end
     if not plan or plan~=self.controlPlan or plan.used or plan.identity~=RT:Identity() or controlSeal(plan)~=self.controlSeal or GetTime()-plan.at>30 then return nil,"team_plan_changed" end
     if self.controlRun then return nil,"busy" end
@@ -154,7 +157,7 @@ function PB:BotTick()
     if self.query and GetTime()>=self.query.deadline then local name=self.query.name;self.query=nil;self:BotNotify("timeout",name) end
     local run=self.controlRun
     if run and GetTime()>=run.nextAt then
-        if run.identity~=RT:Identity() or RT.readOnly or self.presence~="present" or RT.db.modules.playerbots==false then self:StopControls();return end
+        if run.identity~=RT:Identity() or RT.readOnly or not RT.Access:Feature("pb.control") then self:StopControls();return end
         local group=self:GroupSnapshot();if not group or group.stamp~=run.groupStamp then self:BotNotify("team_roster_changed");self:StopControls();return end
         local row=run.rows[run.index];local unit=self:UnitByName(row.name,false);local state="stale_target"
         if unit and unit.guid==row.guid and unit.class==row.class and (not run.target or UnitGUID("target")==run.target) then

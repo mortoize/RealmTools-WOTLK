@@ -1,3 +1,13 @@
+# 0.6.0-RC1 — automatic access and basic PB/DM tools
+
+- Automatically filter module tabs, pages, actions, search, favourites, native forms and shortcuts using fresh native command/access evidence. Remove the role-like GM view setting; GM mode is a separately authorised server checkbox.
+- Add online/offline Bot inventory, server filters,20-row cursor pages, basic/AI detail and exactly four actions: login, logout, summon here, revive. Exclude humans, unverified/stale sessions and unsuitable contexts.
+- Add compact PB/DM account status and local-realm grant/revoke. Keep effective access, local grant and deny separate; native security stays authoritative.
+- Track own asynchronous operations without calling transport ACK a completed result. Verify request/actor/target/payload, require both logout save receipts, keep16 minimal own records and bound read-only monitoring. Stop/close never replays or cancels accepted server work.
+- Read DM group coverage automatically and reject late group replies. Preserve native earned rewards/leave after coverage loss. Keep the Class builder when optional FF is unavailable; stop old FF intent explicitly.
+- Preserve secure addon-only SELF, existing FF jobs/professions and optional native ownership adapters. Pool table rows separately to avoid repeated font-region allocation.
+- Update ten manuals and release policy for numbered RC prereleases. Original-client rendering/combat/server acceptance remains pending. No server code changes.
+
 # 0.5.0-alpha1 — R10 native feedback fixes
 
 - Unified all-state FF server list with automatic read, full-list filters, exact request recovery and automatic pre-action Status.

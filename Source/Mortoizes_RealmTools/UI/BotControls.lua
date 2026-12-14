@@ -1,6 +1,7 @@
 local _,ns=...
 local RT=ns.RT;local W=RT.Widgets;local PB=RT.modules.playerbots
 function RT:ReviewBotControl(id,d,args)
+ if self:RenewBotIntent(function() self:ReviewBotControl(id,d,args) end) then return end
  local names,errorCode=self:BotScope(d);if not names then self:ShowError(errorCode);return end
  local plan,err=PB:PrepareControls(names,id,args);if not plan then self:ShowError(err);return end
  local text=self:Text("bot_control_review").."\n\n"..table.concat(names,", ").."\n\n"..plan.command..(plan.target and "\nTarget: "..tostring(plan.targetName or "?").." · "..plan.target or "")
@@ -8,7 +9,8 @@ function RT:ReviewBotControl(id,d,args)
 end
 function RT:RenderBotControls(d,panel)
  if panel=="detail" then
-  self:Strip({{"detail",self:Text("r7_details")},{"advanced","Strategy"},{"inspect",self:Text("r7_equipment")},{"invite",self:Text("bot_invite")},{"control",self:Text("r7_more_controls")}},nil,function(value) self:Navigate("bots",value) end)
+  local links={};for _,v in ipairs({{"detail",self:Text("r7_details")},{"advanced","Strategy"},{"inspect",self:Text("r7_equipment")},{"invite",self:Text("bot_invite")},{"control",self:Text("r7_more_controls")}}) do if self:PageAvailable("bots",v[1]) then links[#links+1]=v end end
+  self:Strip(links,nil,function(value) self:Navigate("bots",value) end)
   local s=self:Section(self.window.name.edit:GetText())
   self:Control(s,1,1,"Who",function() local ok,err=PB:Observe(self.window.name.edit:GetText(),"who");if not ok then self:ShowError(err) end end)
   self:Control(s,2,1,self:Text("roster"),function() self:Navigate("bots","roster") end)

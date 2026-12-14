@@ -70,6 +70,7 @@ function PB:Whisper(name,command,structured)
     name=V.Name(name)
     if not name or (not self.simpleCommands[command] and not structured) or type(command)~="string" or #command>230 or command:find("[%c]") or (not structured and command:find("|",1,true)) then return nil,"invalid_bot_command" end
     if self.presence~="present" or RT.db.modules.playerbots==false or RT.readOnly then return nil,"unavailable" end
+    if not RT.Access:Feature("pb.control") then return nil,"r12_no_permission" end
     if not self.rosterValid or not self.roster or not self.roster[name] or self.identity~=RT:Identity() or GetTime()-(self.rosterAt or 0)>30 then return nil,"bot_roster_stale" end
     if not UnitInParty(name) and not UnitInRaid(name) then return nil,"not_in_group" end
     local current=GetTime()

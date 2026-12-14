@@ -16,6 +16,7 @@ function RT:BotScope(d)
  return names
 end
 function RT:DispatchSelectedBots(id)
+ if self:RenewBotIntent(function() self:DispatchSelectedBots(id) end) then return end
  local names,err=self:BotScope({botScope="selected"});if not names then self:ShowError(err);return end
  local plan,errorCode=PB:PrepareControls(names,id);if not plan then self:ShowError(errorCode);return end
  if id=="follow" or id=="stay" or id=="flee" then local run,e=PB:RunControls(plan);if not run then self:ShowError(e) end
@@ -86,7 +87,8 @@ function RT:RenderBotRoster(d)
 end
 function RT:RenderPlayerbots()
  local d=self.runtime.drafts.playerbots;local panel=d.panel or "roster"
- if panel=="roster" then self:RenderBotRoster(d)
+ if panel=="catalog" or panel=="adminDetail" then self:RenderAdminBots(d,panel=="adminDetail")
+ elseif panel=="roster" then self:RenderBotRoster(d)
  elseif panel=="team" then self:RenderTeamBuilder(d)
  elseif panel=="inspect" then self:RenderInspectAdapter()
  elseif panel=="world" or panel=="accounts" then self:RenderWorldBots(panel)
@@ -105,5 +107,5 @@ function RT:RenderWorldBots(panel)
   self:Control(s,1,2,self:Text("bot_invite"),function() self:Navigate("bots","invite") end)
   self:Control(s,2,2,self:Text("r7_details"),function() self:ShowDetails(self:Text("bot_world_note")) end)
  end
- if self.db.gmView then self:RelatedLinks({{"playerbots rndbot","Random bots"},{"playerbots bot",self:Text("r7_accounts")},{"playerbots account setKey","Account key"},{"playerbots account link","Account link"},{"playerbots account unlink","Account unlink"},{"playerbots inspect","Inspect"},{"playerbots gtask","GTask"},{"playerbots pmon","PMon"},{"playerbots debug bg","BG"}}) end
+ self:RelatedLinks({{"playerbots account linkedaccounts",self:Text("r7_accounts")},{"playerbots inspect","Inspect"}})
 end

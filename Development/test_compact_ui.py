@@ -34,19 +34,19 @@ class CompactUITests(unittest.TestCase):
         self.assertIsNotNone(self.r.Broker.active);self.assertEqual(self.r.Broker.active.command,'gm on')
         self.assertFalse(check.GetChecked(check));self.assertTrue(check.disabled)
         self.h.reply()
-        self.assertTrue(check.GetChecked(check));self.assertTrue(self.r.db.gmView)
+        self.assertTrue(check.GetChecked(check));self.assertIsNone(self.r.db.gmView)
         self.r.Navigate(self.r,'ff','apply')
         check.SetChecked(check,False);check.GetScript(check,'OnClick')()
         self.assertEqual(self.r.Broker.active.command,'gm off');self.assertTrue(check.GetChecked(check))
         self.h.reply()
-        self.assertFalse(check.GetChecked(check));self.assertFalse(self.r.db.gmView);self.assertEqual(self.r.uiModule,'bots')
+        self.assertFalse(check.GetChecked(check));self.assertIsNone(self.r.db.gmView);self.assertEqual(self.r.uiModule,'ff')
         self.assertEqual(self.r.modules.gm.authority,'unknown')
         self.assertEqual(len(self.h.lua.globals().sent),2);self.assertEqual(len(self.h.lua.globals().chat),0)
 
-    def test_gm_view_blocks_restricted_navigation_and_future_schema_stays_untouched(self):
+    def test_saved_gm_view_cannot_remove_verified_rights_and_future_schema_stays_untouched(self):
         self.r.Open(self.r,'playerbots')
         for module,page in [('gm','quick'),('ff','apply'),('bots','accounts'),('dm','gm'),('more','treasure')]:
-            self.r.Navigate(self.r,module,page);self.assertEqual(self.r.uiModule,'bots');self.assertEqual(self.r.uiPage,'roster')
+            self.r.Navigate(self.r,module,page);self.assertEqual(self.r.uiModule,module);self.assertEqual(self.r.uiPage,page)
         h=Harness(saved={'schema':99,'gmView':True,'ui':{'minimap':{'hide':True}}})
         h.rt.Open(h.rt,'playerbots');h.rt.SetGMView(h.rt,False)
         saved=h.lua.globals().MortoizesRealmToolsDB
@@ -115,14 +115,15 @@ class CompactUITests(unittest.TestCase):
     def test_module_local_workspaces_reuse_frames_without_queries_and_restore_only_valid_pages(self):
         self.r.Open(self.r,'items')
         routes=[(m,row[1]) for m,rows in self.r.uiMenus.items() for _,row in rows.items()]
-        for module,page in routes:self.r.Navigate(self.r,module,page)
+        for _ in range(2):
+            for module,page in routes:self.r.Navigate(self.r,module,page)
         baseline=len(self.h.lua.globals().frames)
         for _ in range(3):
             for module,page in routes:self.r.Navigate(self.r,module,page)
         self.assertEqual(len(self.h.lua.globals().frames),baseline)
-        self.assertEqual(len(self.h.lua.globals().sent),1);self.assertEqual(self.r.Broker.active.command,'ff list --format json --limit 20');self.assertEqual(len(self.h.lua.globals().chat),0)
+        self.assertEqual(len(self.h.lua.globals().sent),1);self.assertEqual(sorted([self.r.Broker.active.action]+[op.action for _,op in self.r.Broker.queue.items()]),['admin.list','ff.list']);self.assertEqual(len(self.h.lua.globals().chat),0)
         h=Harness(saved={'schema':1,'gmView':False,'ui':{'lastModule':'dm','lastPage':'gm'}})
-        h.rt.Open(h.rt);self.assertEqual(h.rt.uiModule,'bots');self.assertEqual(h.rt.uiPage,'roster')
+        h.rt.Open(h.rt);self.assertEqual(h.rt.uiModule,'core');self.assertEqual(h.rt.uiPage,'modules')
 
     def test_catalog_money_search_is_specific_and_native_back_returns_to_origin(self):
         n=self.r.Native
@@ -247,6 +248,7 @@ class LauncherTests(unittest.TestCase):
         self.assertIsNone(item.target);self.r.PlaceLauncher(self.r);self.assertIsNone(self.b.GetScript(self.b,'OnUpdate'))
 
     def test_botbar_requires_explicit_selection_survives_main_close_without_polling(self):
+        self.h.connect()
         self.r.ToggleBotbar(self.r);bar=self.r.botbar
         self.assertTrue(bar.IsShown(bar));self.assertTrue(bar.buttons.follow.disabled)
         self.r.Open(self.r,'playerbots');self.r.window.Hide(self.r.window);self.assertTrue(bar.IsShown(bar))

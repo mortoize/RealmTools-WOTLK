@@ -12,6 +12,7 @@ class SelfTargetTests(unittest.TestCase):
     def setUp(self):
         self.h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));self.r=self.h.rt;self.h.connect()
         self.h.lua.execute('local f=UnitGUID;UnitGUID=function(u) if u=="player" then return "0x000000000000002A" end;return f(u) end;targetName="Other";targetGUID="0x0000000000000063"')
+        self.h.authorize()  # Bind fixture evidence to the final actor GUID.
         self.r.Open(self.r,'money');self.r.runtime.targetScope='self';self.r.runtime.drafts.money.gold=10;self.r.Render(self.r)
 
     def button(self,key):return next(f for _,f in self.r.Widgets.active.items() if f.kind=='button' and f.GetText(f)==self.r.Text(self.r,key))

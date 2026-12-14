@@ -21,19 +21,20 @@ class UILayoutTests(unittest.TestCase):
 
     def test_player_gm_mode_caption_click_waits_for_server_and_does_not_grant_rights(self):
         self.r.Open(self.r,'overview');f=self.r.window
-        self.assertFalse(f.moduleButtons.gm.IsShown(f.moduleButtons.gm));self.assertTrue(f.moduleButtons.bots.IsShown(f.moduleButtons.bots))
+        self.assertTrue(f.moduleButtons.gm.IsShown(f.moduleButtons.gm));self.assertTrue(f.moduleButtons.bots.IsShown(f.moduleButtons.bots))
         self.assertEqual(f.gmCheck.check.kind,'CheckButton');self.assertFalse(f.gmCheck.check.GetChecked(f.gmCheck.check))
         f.gmCheck.check.SetChecked(f.gmCheck.check,True);f.gmCheck.check.GetScript(f.gmCheck.check,'OnClick')()
         self.assertEqual(self.r.Broker.active.command,'gm on');self.h.reply()
-        self.assertTrue(self.r.db.gmView);self.assertTrue(f.moduleButtons.gm.IsShown(f.moduleButtons.gm))
+        self.assertIsNone(self.r.db.gmView);self.assertTrue(self.r.runtime.gmMode);self.assertTrue(f.moduleButtons.gm.IsShown(f.moduleButtons.gm))
         self.r.Navigate(self.r,'gm','items');f.gmCheck.GetScript(f.gmCheck,'OnMouseDown')(f.gmCheck,'LeftButton')
         self.assertEqual(self.r.Broker.active.command,'gm off');self.h.reply()
-        self.assertFalse(self.r.db.gmView);self.assertEqual(self.r.uiModule,'bots');self.assertFalse(f.moduleButtons.ff.IsShown(f.moduleButtons.ff))
+        self.assertIsNone(self.r.db.gmView);self.assertFalse(self.r.runtime.gmMode);self.assertEqual(self.r.uiModule,'gm');self.assertTrue(f.moduleButtons.ff.IsShown(f.moduleButtons.ff))
         self.assertEqual(self.r.modules.gm.authority,'unknown');self.assertEqual(len(self.h.lua.globals().sent),2)
 
     def test_all_bot_subviews_are_reachable_and_drafts_survive_switching(self):
         self.r.Open(self.r,'playerbots');draft=self.r.runtime.drafts.playerbots;draft.strategy='frost'
-        views=['roster','team','advanced','invite','world','control']
+        self.assertFalse(self.r.PageAvailable(self.r,'bots','invite'))  # Native owner is absent.
+        views=['roster','team','advanced','world','control']
         for view in views:
             self.r.Navigate(self.r,'bots',view);self.assertEqual(draft.panel,view);self.assertEqual(draft.strategy,'frost')
         self.assertEqual(len(self.h.lua.globals().sent),0)
@@ -50,7 +51,7 @@ class UILayoutTests(unittest.TestCase):
         self.r.Open(self.r,'items');f=self.r.window
         edit=f.name.edit;edit.SetFocus(edit);self.assertAlmostEqual(edit.backdrop.border[1],118/255)
         self.r.db.language='enUS';self.r.Render(self.r)
-        self.assertEqual(f.gmCheck.label.GetText(f.gmCheck.label),'GM mode')
+        self.assertEqual(f.gmCheck.label.GetText(f.gmCheck.label),'GM mode (?)')
         self.assertEqual(f.useControl.GetText(f.useControl),self.r.Text(self.r,'selected'))
         self.assertEqual(f.navigation['items'].tooltip,self.r.Text(self.r,'items'))
         f.Hide(f);self.assertFalse(edit.HasFocus(edit));self.assertAlmostEqual(edit.backdrop.border[1],.2)

@@ -19,6 +19,7 @@ function PB:TeamFFGuard(job)
     return true
 end
 function PB:TeamFFOperation(job,state,action,args,callback)
+    if self:RenewTeamAccess(job,function() self:TeamFFOperation(job,state,action,args,callback) end) then return end
     local ok=self:TeamFFGuard(job);if not ok then self:StopTeam("ff_uncertain");return end
     job.state=state
     local op,err=RT:Prepare(action,args);if not op then self:StopTeam("ff_failed");self:TeamNotify(err);return end
@@ -79,6 +80,7 @@ function PB:ReadTeamPreparation(job)
     end)
 end
 function PB:TeamFFTick(job)
+    if self:RenewTeamAccess(job,function() self:TeamFFTick(job) end) then return end
     if GetTime()>=job.ffDeadline then self:StopTeam("ff_uncertain");return end
     if GetTime()>=job.ffNextRead and job.state=="ff_waiting" and not job.ffReadback and job.ffReads<4 then job.ffNextRead=GetTime()+8;self:ReadTeamPreparation(job) end
 end

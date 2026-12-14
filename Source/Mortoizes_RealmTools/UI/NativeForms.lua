@@ -3,16 +3,19 @@ local RT=ns.RT;local W=RT.Widgets;local N=RT.Native
 local function caption(key) local t="native_field_"..key;local text=RT:Text(t);return text~=t and text or key:gsub("^_",""):gsub("(%l)(%u)","%1 %2") end
 function RT:OpenNative(id)
  local entry,err=N:Get(id);if not entry then self:ShowError(err);return end
+ if not self.Access:Native(entry) then self:ShowError("r12_no_permission");return nil,"r12_no_permission" end
  if entry.unavailable then self:ShowError(entry.unavailable) end
  if entry.delegate then self:Open(entry.delegate);return end
  if self.page~="native" then self.runtime.nativeOrigin={module=self.uiModule,page=self.uiPage} end
  self.runtime.nativeSelected=id;self:Open("native")
 end
 local areas={world={go=true,tele=true,npc=true,gobject=true,summon=true,appear=true,recall=true,event=true,pool=true,wp=true,waypoint=true,worldstate=true,disable=true,spawn=true,spawngroup=true},groups={group=true,guild=true,instance=true,arena=true,bg=true,battlefield=true,lfg=true,spectator=true,deserter=true},admin={account=true,rbac=true,server=true,reload=true,ban=true,unban=true,baninfo=true,banlist=true,ticket=true,send=true,gm=true,cheat=true,save=true,pdump=true,mute=true,unmute=true}}
+RT.NativeAreas=areas
 function RT:RenderNativeCatalog()
+ self.Access:ExploreCatalog()
  local d=self.runtime.drafts.catalog;d.query=d.query or "";d.group=d.group or ""
  local groups={{"",self:Text("native_all_groups")}};local seen={}
- for _,row in ipairs(self.NativeIndex) do if not seen[row.group] then seen[row.group]=true;groups[#groups+1]={row.group,self:Text("native_group_"..row.group)} end end
+ for _,row in ipairs(self.NativeIndex) do if self.Access:Native(row) and not seen[row.group] then seen[row.group]=true;groups[#groups+1]={row.group,self:Text("native_group_"..row.group)} end end
  table.sort(groups,function(a,b) if a[1]==b[1] then return false elseif a[1]=="" then return true elseif b[1]=="" then return false else return a[2]<b[2] end end)
  local s=self:Section(self:Text("catalog"))
  local query=self:Field(s,1,1,self:Text("search"),"query","");query.enter=function() d.offset=0;self:Render() end
@@ -21,7 +24,7 @@ function RT:RenderNativeCatalog()
  self:Control(s,2,2,self:Text("native_favorites"),function() d.favorites=not d.favorites;d.offset=0;self:Render() end)
  local rows={};local area=areas[d.area];local folded=self:FoldSearch(d.query)
  for _,row in ipairs(self.NativeIndex) do
-  if (not area or area[row.command:match("^(%S+)")]) and (d.group=="" or d.group==row.group) and N:Search(row,d.query) and (not d.favorites or self.db.favorites and self.db.favorites[row.id]) then
+  if self.Access:Native(row) and (not area or area[row.command:match("^(%S+)")]) and (d.group=="" or d.group==row.group) and N:Search(row,d.query) and (not d.favorites or self.db.favorites and self.db.favorites[row.id]) then
    rows[#rows+1]=row
   end
  end

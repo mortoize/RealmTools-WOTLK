@@ -8,6 +8,7 @@ class RuntimeTests(unittest.TestCase):
     def setUp(self):
         self.h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'))
         self.r=self.h.rt
+        self.h.authorize()  # Stable command-rights fixture; module presence stays unknown.
 
     def prepare(self,action,**args):
         result=self.h.build(action,**args)
@@ -201,7 +202,7 @@ class RuntimeTests(unittest.TestCase):
 
     def test_unknown_module_does_not_enable_mutations(self):
         self.error('dm.out','module_note')
-        self.assertEqual(self.prepare('dm.status').command,'dm status')
+        self.error('dm.status','module_note')
 
     def test_playerbot_addclass_and_size_role_preview(self):
         self.h.connect();self.assertEqual(self.prepare('bots.addclass',**{'class':'paladin'}).command,'playerbots bot addclass paladin')
@@ -314,6 +315,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertAlmostEqual(button.border[1],118/255)
 
     def test_empty_dropdown_clears_previous_pooled_selection(self):
+        self.h.connect()
         self.r.Open(self.r,'skills');self.r.Render(self.r,'fastforward')
         self.r.window.name.edit.SetText(self.r.window.name.edit,'Unknownchar')
         selectors=[w for _,w in self.r.Widgets.active.items() if w.kind=='select']

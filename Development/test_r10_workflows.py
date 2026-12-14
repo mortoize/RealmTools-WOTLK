@@ -121,7 +121,7 @@ class R10WorkflowTests(unittest.TestCase):
         labels=[f.text.GetText(f.text) for _,f in self.r.Widgets.active.items() if f.kind=='label']
         self.assertTrue(any(self.r.Text(self.r,'r10_old_expired') in t for t in labels))
         self.assertFalse(any(self.r.Text(self.r,'r9_permanent') in t for t in labels))
-        self.assertTrue(self.control('r9_cancel').disabled);self.assertFalse(self.control('r9_restore').disabled)
+        self.assertFalse(any(f.kind=='button' and f.GetText(f)==self.r.Text(self.r,'r9_cancel') for _,f in self.r.Widgets.active.items()));self.assertFalse(self.control('r9_restore').disabled)
 
     def test_unconfirmed_request_reconciles_exact_record_and_forget_stays_local(self):
         self.r.Open(self.r,'fastforward');args=self.h.table(name='Tester',level=80,gear='pre-raid',role='heal',spec='holy')

@@ -42,6 +42,23 @@ class TeamTests(unittest.TestCase):
         self.add_member(job);self.h.reply('Add class '+job.slot['class'])
         self.assertEqual(self.r.Broker.active.action,'bots.list');self.h.reply(self.roster())
 
+    def test_long_build_renews_read_only_access_between_original_class_steps(self):
+        self.r.Access.ttl=30;self.h.lua.globals().clock=20
+        job=self.start();first=job.slot['class'];self.add_member(job)
+        self.h.reply('Add class '+first)
+        self.assertEqual(self.r.Broker.active.action,'bots.list')
+        self.h.lua.globals().clock=31;self.h.reply(self.roster())
+        self.assertEqual(self.r.Broker.active.command,'help playerbots')
+        self.assertEqual(job.confirmed,0)
+        for _ in range(5):
+            if self.r.Broker.active.action.startswith('bots.'):break
+            self.assertTrue(self.h.discovery_reply())
+        self.assertEqual(job.confirmed,1)
+        self.assertEqual(self.r.Broker.active.command,'playerbots bot addclass '+job.slot['class'])
+        commands=[row[2][5:] for _,row in self.h.lua.globals().sent.items()]
+        self.assertEqual(sum(c.startswith('playerbots bot addclass ') for c in commands),2)
+        self.assertEqual(commands[2:4],['help playerbots','playerbots access status --format json'])
+
     def test_native_roster_preserves_online_offline_classes_and_duplicate_random_bot(self):
         rows,online=self.pb.ParseRoster(self.pb,'Bot roster: +Botname DeathKnight, -Offline Priest, +Botname DeathKnight')
         self.assertEqual(rows.Botname['class'],'dk');self.assertTrue(online.Botname);self.assertFalse(rows.Offline.online)

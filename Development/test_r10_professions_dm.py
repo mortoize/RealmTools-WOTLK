@@ -65,6 +65,7 @@ class R10ProfessionDungeonTests(unittest.TestCase):
         self.small_catalog();self.h.lua.execute('local f=UnitGUID;UnitGUID=function(u) if u=="player" then return "0x000000000000002A" end;return f(u) end;targetName="Other";targetGUID="0x0000000000000063"')
         d=self.r.runtime.drafts.skills
         for k,v in dict(skill=171,rank=1,value=75,maximum=75,trainer=True,catalogProfile=self.r.TrainerCatalog.profile).items():d[k]=v
+        self.h.authorize()  # Actor GUID is now the source-shaped self fixture.
         self.r.runtime.targetScope='self';self.r.Render(self.r)
         self.h.lua.globals().HardwareClick(self.button('ff_apply'));self.assertEqual(self.r.Broker.active.command,'guid')
         self.h.reply('GUID Full: 0x000000000000002a Type: Player Low: 42');self.assertEqual(self.r.Broker.active.command,'learn 2259')

@@ -1,4 +1,4 @@
-# Implementation and acceptance: 0.5.0-alpha1
+# Implementation and acceptance: 0.6.0-RC1
 
 R7 UI implementation, 2026-12-12: replaced the rejected oversized layout with the approved compact workspace across all modules. Native GM-mode checkbox, module/local navigation, contextual target row, custom native selectors, focus-safe asynchronous refresh, GUID-bound bot selection, team pages, FastForward pages/detail tabs, DM pages, own32px launcher and optional independent botbar are implemented. The current checkbox sends native `gm on/off`, confirms the checkmark only after handler completion, and does not create account permissions. `/mrealm gm` independently opens GM tools. Source/installer tests are distinct from native rendering/caret/combat/server/performance acceptance. See [the approved design](UI_REDESIGN_R7_HU.md).
 
@@ -34,7 +34,7 @@ Native constraints remain explicit:
 - Bot whisper replies lack a request ID. Unknown, stale, denied and partial data remain distinguishable; no fabricated empty roster or zero metric is used.
 - Normal WoW reload/logout persists recovery; a crash before saving can lose it. Stop cancels unsent own work and cannot roll back server effects.
 
-Native original-client loading, actual server/RBAC outcomes, first-login completion, combat/taint, font/caret/rendering and measured CPU/frame/heap/latency acceptance remain pending. The release gate therefore permits an alpha prerelease; offline source/installer and actual-peer tests do not stand in for those observations.
+Native original-client loading, actual server/RBAC outcomes, first-login completion, combat/taint, font/caret/rendering and measured CPU/frame/heap/latency acceptance remain pending. The release gate therefore permits a numbered RC prerelease; offline source/installer and actual-peer tests do not stand in for those observations.
 
 Native first-open check found an alpha1 error: an empty raw Button has no FontString until explicitly created/bound. Alpha2 fixes the producer and the inaccurate primitive fixture; the new regression checks empty buttons before styling and after reuse. Native retest of alpha2 is required; alpha1 is superseded.
 
@@ -43,3 +43,5 @@ Alpha3 fixes the alpha2 AceConfig group grammar error using valid native inline 
 R9 implements [the FF/SELF plan](R9_FF_MANAGEMENT_SELF_HU.md): existing native permanent reservations and server list/status/history/Cancel/Retry/Restore, native capability flags, RAM-only server metadata, source-proven selected-Player SELF via secure click + existing guid proof. No server source/build/deployment change. The new FF audit contributes5 routes, bringing the current665 Core +49 module total to714. Source/ZIP and native-game evidence remain separate.
 
 R10 implementation follows R10_NATIVE_FEEDBACK_REDESIGN_HU.md: automatic unified FF jobs, pre-action status, content-sized/scoped results, reviewed trainer acquisition batch, named DM profile and task workspaces. Source/installer/public-ZIP checks and native client acceptance remain distinct.
+
+R11/R12 implements automatic native capability visibility and before-wire authorization, no role selector, PB inventory/detail plus exactly four basic actions, compact PB/DM access management, group-generation-bound DM coverage, reviewed deferred system JSON and an additive16-record private own operation journal. See [the implementation contract](R11_R12_IMPLEMENTATION_HU.md). Offline verification is recorded by the current source/ZIP CI evidence; native UI/server acceptance remains pending. Earlier alpha notes below/above are historical.
