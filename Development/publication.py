@@ -59,6 +59,8 @@ def validate():
         relative=path.relative_to(ROOT).as_posix()
         if any(fnmatch.fnmatch(relative,p) for p in policy['excluded']) or '.git' in path.relative_to(ROOT).parts:continue
         if not any(fnmatch.fnmatch(relative,p) for p in policy['allowed']):raise ValueError('unreviewed public input: '+relative)
+    from lua_compat import validate_lua
+    validate_lua(payload)
     return release,payload
 
 
