@@ -61,3 +61,9 @@ Implemented FastForward Apply and new-character reservation with an account text
 ## 0.1.0-alpha1
 
 First local implementation milestone. Added the shared transport/action/target services, reviewed GM workflows, all twelve Dungeon Master command routes, basic Playerbots lifecycle/control and role preview, read-only FastForward workflows, complete static command index, native ElvUI window and configuration help. Added portable Lua 5.1 behaviour checks and ZIP verification. Native acceptance and remaining planned workflows are pending.
+
+## 0.6.1-RC1 development candidate
+
+Chunk scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.

@@ -35,3 +35,9 @@ R11/R12 adds source-shaped nested deferred JSON tests, whole-message UTF-8 chunk
 The native deferred system channel has no universal request nonce. Shape/identity/request checks reduce ambiguity; an uncorrelated generic mutation error remains uncertain. The suite does not claim cryptographic correlation, live RBAC acceptance, native fonts/cursor/combat/CPU, or actual server-side effects. No test starts WoW, writes server state, deploys or publishes.
 
 Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.
+
+## 0.6.1-RC1 development candidate
+
+Chunk scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.

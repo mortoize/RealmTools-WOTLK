@@ -24,7 +24,11 @@ function J.Decode(text,maximum)
     local function str()
         pos=pos+1;local result={};local start=pos
         while pos<=#text do
-            local c=text:sub(pos,pos)
+            -- Skip ordinary UTF-8 bytes in one native pattern scan.
+            -- Quote, backslash and every forbidden control still use the same parser.
+            local nextSpecial=text:find('[%z\1-\31\\"]',pos)
+            if not nextSpecial then fail()end
+            pos=nextSpecial;local c=text:sub(pos,pos)
             if c=='"' then result[#result+1]=text:sub(start,pos-1);pos=pos+1;return table.concat(result) end
             if c:byte()<32 then fail() end
             if c=='\\' then

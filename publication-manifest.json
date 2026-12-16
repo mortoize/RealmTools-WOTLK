@@ -17,7 +17,8 @@
     ".gitattributes",
     ".editorconfig",
     "Development/Fixtures/ff-native-blueprints.json",
-    "Development/Fixtures/ff-client-plans.json"
+    "Development/Fixtures/ff-client-plans.json",
+    "Development/luajit_reference/JSON.lua"
   ],
   "excluded": [
     "Development/Build/**",
