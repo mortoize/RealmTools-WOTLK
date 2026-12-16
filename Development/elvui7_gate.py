@@ -6,7 +6,7 @@ candidate=Path(os.environ['ELVUI7_CORE_PATH'])if os.environ.get('ELVUI7_CORE_PAT
 assert candidate and(candidate/'Development/own_widgets.py').is_file(),'Missing pinned Mortoize ElvUI7 CI peer'
 sys.path.insert(0,str(candidate/'Development'))
 from own_widgets import PATHS,probe,Lua51,LuaJIT
-config=json.loads((ROOT/'release-manifest.json').read_text('utf-8-sig'));name=config.get('addon',ROOT.name)
+config=json.loads((ROOT/'release-manifest.json').read_text('utf-8-sig'));name=config.get('addon',config.get('product',ROOT.name))
 counts={}
 if name in PATHS:
  payload={src:(ROOT/src).read_bytes() for src in config['files'].values()}
