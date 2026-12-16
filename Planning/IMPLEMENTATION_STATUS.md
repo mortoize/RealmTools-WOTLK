@@ -46,4 +46,4 @@ R10 implementation follows R10_NATIVE_FEEDBACK_REDESIGN_HU.md: automatic unified
 
 R11/R12 implements automatic native capability visibility and before-wire authorization, no role selector, PB inventory/detail plus exactly four basic actions, compact PB/DM access management, group-generation-bound DM coverage, reviewed deferred system JSON and an additive16-record private own operation journal. See [the implementation contract](R11_R12_IMPLEMENTATION_HU.md). Offline verification is recorded by the current source/ZIP CI evidence; native UI/server acceptance remains pending. Earlier alpha notes below/above are historical.
 
-0.6.1-RC1: JSON string chunk scan implemented; parser/limit/error/identity equivalence on both engines; native client/server acceptance pending. Original actions and transport unchanged.
+0.6.1-RC1: JSON string byte scan implemented; parser/limit/error/identity equivalence on both engines; native client/server acceptance pending. Original actions and transport unchanged.

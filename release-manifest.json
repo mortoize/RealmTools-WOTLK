@@ -88,5 +88,5 @@
     "Media/RealmTools.tga"
   ],
   "previous_version": "0.6.0-RC2",
-  "release_notes": "Chunk scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending."
+  "release_notes": "Allocation-free byte scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending."
 }

@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/branding/realm-tools.svg" width="640" alt="Mortoize's Realm Tools"></p>
 
-Development candidate **0.6.1-RC1**: Chunk scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change. Native client acceptance pending.
+Development candidate **0.6.1-RC1**: Allocation-free byte scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change. Native client acceptance pending.
 
 # Mortoize's Realm Tools
 
