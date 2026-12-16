@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local _,ns=...
 local RT=ns.RT
 
@@ -6,7 +11,7 @@ function RT:OptionWidgets()
     if not gui then return end
     if not gui:GetWidgetVersion("MRealmInput") then
         gui:RegisterWidgetType("MRealmInput",function()
-            local w=gui:Create("EditBox");w.type="MRealmInput"
+            local w=gui:Create(MortoizeNativeWidget(gui,"EditBox"));w.type="MRealmInput"
             local edit=w.editbox;local release,disabled=w.OnRelease,w.SetDisabled
             local rest,active,painting,off,blink
             local function paint(blur)
@@ -144,7 +149,7 @@ function RT:OpenHelp(section)
     section=section or "help"
     if InCombatLockdown() then self.pendingPage="help";self.pendingConfig=section;self:Print(self:Text("combat"));return end
     local E=self.E;local dialog=E.Libs and E.Libs.AceConfigDialog
-    if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then E:ToggleOptionsUI() end
+    if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then E:MortoizeOpenOptions() end
     if self.installOptions then self.installOptions() end
     dialog=E.Libs and E.Libs.AceConfigDialog
     if dialog and dialog.SelectGroup then dialog:SelectGroup("ElvUI","mortoizesRealmTools",section) end

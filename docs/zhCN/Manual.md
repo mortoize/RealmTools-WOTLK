@@ -14,7 +14,7 @@ Playerbots分为控制、名单、组队、高级、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.6.1-RC1：已有名字或自己，选择Level/装备/Spec后Apply。新角色使用账号/Class/Spec和Prepare；角色由你创建，首次符合条件的登录开始准备。预约不会过期。统一任务列表打开时自动读取所有状态（有效期30秒），服务器范围筛选角色/状态/Class/账号/来源，每页20行。Cancel/Retry/Restore需要时自动刷新Status，然后以唯一ID执行一次。Timeout不重发修改。旧过期记录需明确Restore。保留UTC、修订、尝试和分页历史。本地最多32条记录；未确认请求按准确ID核对，Forget只删除本地跟踪。新机器人保留Preview/GUID检查。 FF Apply/查询权限与管理员Reserve/Restore权限分开。缺少FF时Class组队仍保留，但旧FF计划停止。
+FastForward 0.6.2-RC1：已有名字或自己，选择Level/装备/Spec后Apply。新角色使用账号/Class/Spec和Prepare；角色由你创建，首次符合条件的登录开始准备。预约不会过期。统一任务列表打开时自动读取所有状态（有效期30秒），服务器范围筛选角色/状态/Class/账号/来源，每页20行。Cancel/Retry/Restore需要时自动刷新Status，然后以唯一ID执行一次。Timeout不重发修改。旧过期记录需明确Restore。保留UTC、修订、尝试和分页历史。本地最多32条记录；未确认请求按准确ID核对，Forget只删除本地跟踪。新机器人保留Preview/GUID检查。 FF Apply/查询权限与管理员Reserve/Restore权限分开。缺少FF时Class组队仍保留，但旧FF计划停止。
 
 ## Dungeon Master与模块
 

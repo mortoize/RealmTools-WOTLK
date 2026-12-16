@@ -107,6 +107,7 @@ def ci(output,peer):
     subprocess.run([sys.executable,str(ROOT/'Development/generate_catalog.py'),str(ROOT/'Development/catalog-input.json')],check=True,cwd=ROOT)
     if [p.read_bytes() for p in catalog_files]!=before_catalog:raise ValueError('generated catalog drift; review and commit generated files')
     release,payload=validate()
+    subprocess.run([sys.executable,'-X','utf8','-B',str(ROOT/'Development/elvui7_gate.py')],cwd=ROOT,check=True)
     source_evidence=run_tests(ROOT/'Source/Mortoizes_RealmTools',BUILD/'source',peer)
     manifest={'schema':1,'product':release['product'],'version':release['version'],'interface':30300,'lua':'5.1',
               'source_commit':commit(),'native_acceptance':release['native_acceptance'],

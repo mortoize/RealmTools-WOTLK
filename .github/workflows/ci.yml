@@ -2,11 +2,24 @@ name: Portable CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+env:
+  ELVUI7_CORE_PATH: ${{ github.workspace }}/_ElvUI7
+defaults:
+  run:
+    working-directory: addon
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: addon
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: mortoize/ElvUI
+          ref: 52afcbcd0429596157ebaeb90d04e7b1916e48c0
+          path: _ElvUI7
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -16,5 +29,5 @@ jobs:
         if: always()
         with:
           name: RealmTools-alpha-evidence
-          path: Development/Build/
+          path: addon/Development/Build/
           if-no-files-found: error

@@ -1,3 +1,5 @@
+ElvUI7 feature candidate: native input selection and current options root adapted; source/installer validation in progress, native acceptance pending. See [compatibility](../COMPATIBILITY.md).
+
 # Implementation and acceptance: 0.6.0-RC1
 
 R7 UI implementation, 2026-12-12: replaced the rejected oversized layout with the approved compact workspace across all modules. Native GM-mode checkbox, module/local navigation, contextual target row, custom native selectors, focus-safe asynchronous refresh, GUID-bound bot selection, team pages, FastForward pages/detail tabs, DM pages, own32px launcher and optional independent botbar are implemented. The current checkbox sends native `gm on/off`, confirms the checkmark only after handler completion, and does not create account permissions. `/mrealm gm` independently opens GM tools. Source/installer tests are distinct from native rendering/caret/combat/server/performance acceptance. See [the approved design](UI_REDESIGN_R7_HU.md).

@@ -139,7 +139,7 @@ function E:CallLoadedModule(name) self.moduleMap[name]:Initialize() end
 function E:RegisterModule(name) self.registered=name end
 function E:GetModule(name) assert(name=="Skins");return skins end
 function E:UpdateMedia() end
-function E:ToggleOptionsUI() self.toggleCount=(self.toggleCount or 0)+1;self.Libs.AceConfigDialog.OpenFrames.ElvUI={} end
+function E:MortoizeOpenOptions() self.toggleCount=(self.toggleCount or 0)+1;self.Libs.AceConfigDialog.OpenFrames.ElvUI={} end
 E.Libs.AceConfigRegistry={NotifyChange=function() end}
 E.Libs.AceConfigDialog={OpenFrames={},SelectGroup=function(self,...) self.selected={...} end}
 ElvUI={E}

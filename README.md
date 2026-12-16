@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/branding/realm-tools.svg" width="640" alt="Mortoize's Realm Tools"></p>
 
-Development candidate **0.6.1-RC1**: Allocation-free byte scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change. Native client acceptance pending.
+Development candidate **0.6.2-RC1**: Allocation-free byte scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change. Native client acceptance pending.
 
 # Mortoize's Realm Tools
 
@@ -61,3 +61,5 @@ SELF uses an original secure action button to select your character, then the ex
 R10 adds content-sized result dialogs, context-scoped native errors, aligned FF action rows, and separate Dungeon Master Expedition/Roguelike/Current run/NPC/Admin workspaces. The reviewed non-live profile has6 named difficulty bands and9 themes plus random0; custom IDs remain available. Native global counts never become a fabricated session roster.
 
 Profession setup combines rank/current/max Skill with default-on trainer recipes from a selected reviewed profile. The1477 acquisition records load lazily with at most2 skill groups cached. Serial existing learn/setskill commands stop on failure/timeout/Stop/target/input/navigation/combat/close. Unknown prerequisites are skipped; another player’s Spellbook is unavailable. This is GM catalog teaching, not trainer purchases. Native all-recipes/max teaching remains separate. See [R10 design](Planning/R10_NATIVE_FEEDBACK_REDESIGN_HU.md).
+
+ElvUI7 candidate compatibility: [required versions and upgrade guidance](COMPATIBILITY.md). Native acceptance pending.

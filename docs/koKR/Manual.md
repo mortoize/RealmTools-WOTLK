@@ -14,7 +14,7 @@ Playerbots는 제어·목록·팀·고급·InspectData/GearLens·초대·세계 
 
 ## FastForward
 
-FastForward 0.6.1-RC1: 기존 이름 또는 내 캐릭터를 선택하고 Level/장비/Spec 후 Apply. 신규 캐릭터는 계정/Class/Spec과 Prepare를 사용하고 직접 생성합니다. 첫 조건 일치 로그인이 준비를 시작하며 예약은 만료되지 않습니다. 통합 목록은 열 때 모든 상태를 자동 조회합니다(신선도30초). 서버 전체에 캐릭터/상태/Class/계정/출처 필터를 적용하며 페이지당20행입니다. Cancel/Retry/Restore는 필요할 때 Status를 자동 갱신하고 고유 ID로 한 번 실행합니다. Timeout은 변경을 재전송하지 않습니다. 오래된 만료 기록은 명시적 Restore가 필요합니다. UTC, 리비전, 시도 및 이력을 보존합니다. 로컬 추적은 최대32개이며 미확인 요청은 정확한 ID로 대조합니다. Forget은 로컬 추적만 삭제합니다. 신규 봇의 Preview/GUID는 유지됩니다. FF Apply/조회와 관리자 Reserve/Restore 권한은 구분됩니다. FF가 없어도 Class 팀 구성은 남지만 이전 FF 계획은 중지됩니다.
+FastForward 0.6.2-RC1: 기존 이름 또는 내 캐릭터를 선택하고 Level/장비/Spec 후 Apply. 신규 캐릭터는 계정/Class/Spec과 Prepare를 사용하고 직접 생성합니다. 첫 조건 일치 로그인이 준비를 시작하며 예약은 만료되지 않습니다. 통합 목록은 열 때 모든 상태를 자동 조회합니다(신선도30초). 서버 전체에 캐릭터/상태/Class/계정/출처 필터를 적용하며 페이지당20행입니다. Cancel/Retry/Restore는 필요할 때 Status를 자동 갱신하고 고유 ID로 한 번 실행합니다. Timeout은 변경을 재전송하지 않습니다. 오래된 만료 기록은 명시적 Restore가 필요합니다. UTC, 리비전, 시도 및 이력을 보존합니다. 로컬 추적은 최대32개이며 미확인 요청은 정확한 ID로 대조합니다. Forget은 로컬 추적만 삭제합니다. 신규 봇의 Preview/GUID는 유지됩니다. FF Apply/조회와 관리자 Reserve/Restore 권한은 구분됩니다. FF가 없어도 Class 팀 구성은 남지만 이전 FF 계획은 중지됩니다.
 
 ## Dungeon Master와 모듈
 
