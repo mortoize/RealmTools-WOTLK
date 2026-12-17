@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.6.2-RC1",
+  "version": "0.6.3-RC1",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {
@@ -87,10 +87,14 @@
   "assets": [
     "Media/RealmTools.tga"
   ],
-  "previous_version": "0.6.1-RC1",
-  "release_notes": "Allocation-free byte scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
+  "previous_version": "0.6.2-RC1",
+  "release_notes": "ElvUI7 EC presentation: native product navigation, bounded topic pages and preserved operational callbacks. Optional optionsNavigation API1; reviewed core 2026.12.17-Mortoize-RC4 / 690863b950af8e8dbc40f799b5273ffed6795882. Native acceptance pending. See COMPATIBILITY.md.",
   "compatibility": {
     "elvui_api": 1,
-    "cohort": "2026.12.16-Mortoize-ElvUI7-RC1"
+    "cohort": "2026.12.17-Mortoize-EC-RC1",
+    "preferred_capabilities": {
+      "optionsNavigation": 1
+    },
+    "source_commit": "690863b950af8e8dbc40f799b5273ffed6795882"
   }
 }

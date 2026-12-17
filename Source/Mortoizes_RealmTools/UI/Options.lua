@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 -- Select only at the native constructor boundary; base retains its semantic kind.
 local function MortoizeNativeWidget(gui,kind)
  if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
@@ -152,6 +161,6 @@ function RT:OpenHelp(section)
     if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) then E:MortoizeOpenOptions() end
     if self.installOptions then self.installOptions() end
     dialog=E.Libs and E.Libs.AceConfigDialog
-    if dialog and dialog.SelectGroup then dialog:SelectGroup("ElvUI","mortoizesRealmTools",section) end
+    if dialog and dialog.SelectGroup then MortoizeSelectGroup(dialog, "ElvUI","mortoizesRealmTools",section) end
     self.pendingConfig=nil
 end

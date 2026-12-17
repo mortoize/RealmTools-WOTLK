@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: mortoize/ElvUI
-          ref: 52afcbcd0429596157ebaeb90d04e7b1916e48c0
+          ref: 690863b950af8e8dbc40f799b5273ffed6795882
           path: _ElvUI7
           persist-credentials: false
       - uses: actions/setup-python@v5
