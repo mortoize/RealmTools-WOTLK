@@ -6,8 +6,10 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def generate():
     data=json.loads((ROOT/'Development/guide-source.json').read_text(encoding='utf-8'))
+    version=json.loads((ROOT/'release-manifest.json').read_text(encoding='utf-8'))['version']
     lines=['-- Generated from Development/guide-source.json.','local _,ns=...','local guides={']
     for locale,paragraphs in data['locales'].items():
+        paragraphs=[text.replace('{version}',version) for text in paragraphs]
         if len(paragraphs)!=len(data['chapters']): raise ValueError('incomplete guide')
         titles=data['titles'][locale]
         if len(titles)!=len(paragraphs):raise ValueError('incomplete guide titles')

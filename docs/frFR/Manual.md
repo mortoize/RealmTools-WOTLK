@@ -2,7 +2,7 @@
 
 ## Démarrage
 
-Realm Tools 0.6.1-RC1 fournit un espace ElvUI compact pour WotLK3.3.5a/12340. /mrealm ou l’icône bleue/dorée l’ouvre; clic droit ouvre les réglages. La connexion et les modules sont vérifiés une fois automatiquement à la connexion. GM mode envoie .gm on/off directement; le serveur confirme la case. Apply/OK exécute sans seconde confirmation.  Les noms existants sont saisis; Class d’un nouveau personnage est une liste déroulante. Modules et outils filtrés automatiquement selon les droits natifs, sans sélecteur de rôle. Désactiver GM ne retire aucun droit.
+Realm Tools 0.6.3-RC1 fournit un espace ElvUI compact pour WotLK3.3.5a/12340. /mrealm ou l’icône bleue/dorée l’ouvre; clic droit ouvre les réglages. La connexion et les modules sont vérifiés une fois automatiquement à la connexion. GM mode envoie .gm on/off directement; le serveur confirme la case. Apply/OK exécute sans seconde confirmation.  Les noms existants sont saisis; Class d’un nouveau personnage est une liste déroulante. Modules et outils filtrés automatiquement selon les droits natifs, sans sélecteur de rôle. Désactiver GM ne retire aucun droit.
 
 ## Fonctions GM
 
@@ -14,7 +14,7 @@ Playerbots sépare commandes, liste, équipe, outils avancés, InspectData/GearL
 
 ## FastForward
 
-FastForward 0.6.2-RC1 : nom existant ou personnage propre, Level/équipement/Spec puis Apply. Pour un nouveau personnage, compte/Class/Spec puis Prepare ; créez-le vous-même, sa première connexion compatible lance la préparation. Les réservations n’expirent pas. Une liste unifiée lit automatiquement tous les états à l’ouverture (fraîcheur30s), filtres serveur personnage/état/Class/compte/origine,20 lignes par page. Cancel/Retry/Restore actualisent Status au besoin puis envoient une seule opération identifiée. Aucun changement répété après timeout. Les anciennes réservations expirées attendent Restore explicite. UTC, révision, essais et historique paginé sont conservés.32 suivis locaux maximum ; rapprochement des requêtes non confirmées par ID exact, Forget ne supprime que le suivi local. Les nouveaux bots gardent Preview/GUID. Les droits FF Apply/lecture sont distincts de Reserve/Restore administratifs. Sans FF, la composition Class reste ; un ancien plan FF s’arrête.
+FastForward 0.6.3-RC1 : nom existant ou personnage propre, Level/équipement/Spec puis Apply. Pour un nouveau personnage, compte/Class/Spec puis Prepare ; créez-le vous-même, sa première connexion compatible lance la préparation. Les réservations n’expirent pas. Une liste unifiée lit automatiquement tous les états à l’ouverture (fraîcheur30s), filtres serveur personnage/état/Class/compte/origine,20 lignes par page. Cancel/Retry/Restore actualisent Status au besoin puis envoient une seule opération identifiée. Aucun changement répété après timeout. Les anciennes réservations expirées attendent Restore explicite. UTC, révision, essais et historique paginé sont conservés.32 suivis locaux maximum ; rapprochement des requêtes non confirmées par ID exact, Forget ne supprime que le suivi local. Les nouveaux bots gardent Preview/GUID. Les droits FF Apply/lecture sont distincts de Reserve/Restore administratifs. Sans FF, la composition Class reste ; un ancien plan FF s’arrête.
 
 ## Dungeon Master et modules
 

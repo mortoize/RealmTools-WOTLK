@@ -2,7 +2,7 @@
 
 ## 开始使用
 
-Realm Tools 0.6.1-RC1 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。 模块和工具根据服务器权限自动显示，无角色选择器。关闭GM模式不会移除账户权限。
+Realm Tools 0.6.3-RC1 为 WotLK3.3.5a/12340 提供紧凑的 ElvUI 工作区。用 /mrealm 或蓝金色小地图图标打开，右键打开设置。登录时自动检查一次连接和模块。GM mode 直接发送 .gm on/off，由服务器确认勾选。Apply/OK 无需二次确认即可执行。已有角色名手动输入，新角色 Class 使用下拉框。 模块和工具根据服务器权限自动显示，无角色选择器。关闭GM模式不会移除账户权限。
 
 ## GM功能
 
@@ -14,7 +14,7 @@ Playerbots分为控制、名单、组队、高级、InspectData/GearLens、邀�
 
 ## FastForward
 
-FastForward 0.6.2-RC1：已有名字或自己，选择Level/装备/Spec后Apply。新角色使用账号/Class/Spec和Prepare；角色由你创建，首次符合条件的登录开始准备。预约不会过期。统一任务列表打开时自动读取所有状态（有效期30秒），服务器范围筛选角色/状态/Class/账号/来源，每页20行。Cancel/Retry/Restore需要时自动刷新Status，然后以唯一ID执行一次。Timeout不重发修改。旧过期记录需明确Restore。保留UTC、修订、尝试和分页历史。本地最多32条记录；未确认请求按准确ID核对，Forget只删除本地跟踪。新机器人保留Preview/GUID检查。 FF Apply/查询权限与管理员Reserve/Restore权限分开。缺少FF时Class组队仍保留，但旧FF计划停止。
+FastForward 0.6.3-RC1：已有名字或自己，选择Level/装备/Spec后Apply。新角色使用账号/Class/Spec和Prepare；角色由你创建，首次符合条件的登录开始准备。预约不会过期。统一任务列表打开时自动读取所有状态（有效期30秒），服务器范围筛选角色/状态/Class/账号/来源，每页20行。Cancel/Retry/Restore需要时自动刷新Status，然后以唯一ID执行一次。Timeout不重发修改。旧过期记录需明确Restore。保留UTC、修订、尝试和分页历史。本地最多32条记录；未确认请求按准确ID核对，Forget只删除本地跟踪。新机器人保留Preview/GUID检查。 FF Apply/查询权限与管理员Reserve/Restore权限分开。缺少FF时Class组队仍保留，但旧FF计划停止。
 
 ## Dungeon Master与模块
 
