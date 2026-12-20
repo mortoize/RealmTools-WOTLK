@@ -103,7 +103,8 @@ end
 function RT:RenderWorldBots(panel)
  local d=self.runtime.drafts.playerbots
  if panel~="accounts" then
-  local s=self:Section(self:Text("bot_world"));self:Control(s,1,1,"Who",function() local ok,err=PB:Observe(self.window.name.edit:GetText(),"who");if not ok then self:ShowError(err) end end)
+  local s=self:Section(self:Text("bot_world"));self:ActionControl(s,1,1,self:Text("simple_open_inventory"),"admin.list",{},function() self:Navigate("bots","catalog") end)
+  self:Note(s,3,self:Text("simple_world_note"))
   self:Control(s,2,1,self:Text("r7_details"),function() self:Navigate("bots","detail") end)
   self:Control(s,1,2,self:Text("bot_invite"),function() self:Navigate("bots","invite") end)
   self:Control(s,2,2,self:Text("r7_details"),function() self:ShowDetails(self:Text("bot_world_note")) end)

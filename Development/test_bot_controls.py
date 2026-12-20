@@ -62,6 +62,7 @@ class BotControlTests(unittest.TestCase):
         self.assertIsNone(self.pb.ParseStrategies(self.pb,'Strategies: +attack'))
 
     def test_who_query_is_readonly_and_world_observation_does_not_authorize_control(self):
+        self.h.lua.globals().targetGUID='World-Enemy'
         self.assertTrue(self.pb.Observe(self.pb,'Enemy','who'));self.assertEqual(self.h.lua.globals().chat[1][4],'Enemy')
         self.assertEqual(self.pb.PrepareControls(self.pb,self.names('Enemy'),'follow',self.h.table())[1],'bot_roster_stale')
         self.assertIsNone(self.pb.observations.Enemy)

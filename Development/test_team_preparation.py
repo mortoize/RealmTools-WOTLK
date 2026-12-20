@@ -108,12 +108,13 @@ class TeamPreparationTests(unittest.TestCase):
             self.assertIsNone(self.r.Validate.PlayerGUIDLow(value))
 
     def test_edited_ff_mode_invalidates_previously_generated_ui_plan(self):
+        self.h.lua.execute('function GetTalentTabInfo(i) return "Tree", "icon", i==2 and 71 or 0 end')
         self.r.Open(self.r,'playerbots');self.r.runtime.drafts.playerbots.panel='team';self.r.Render(self.r)
         def button(key):return next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,key))
-        button('team_suggest').callback();self.assertIsNotNone(self.pb.teamPlan)
-        button('team_preparation').callback()
+        button('simple_reset').callback();old=self.pb.teamPlan;self.assertIsNotNone(old)
         mode=next(w for _,w in self.r.Widgets.active.items() if w.kind=='check')
-        mode.callback(True);self.assertIsNone(self.pb.teamPlan);self.assertEqual(len(self.h.lua.globals().sent),0)
+        mode.callback(True);self.assertIsNotNone(self.pb.teamPlan.ff)
+        self.assertEqual(self.pb.StartTeam(self.pb,old)[1],'team_plan_changed');self.assertEqual(len(self.h.lua.globals().sent),0)
 
     def test_entire_party_prepares_only_four_new_bots_and_waits_for_each_completion(self):
         job=self.pb.StartTeam(self.pb,self.plan());steps=0

@@ -119,9 +119,9 @@ class ActionFlowTests(unittest.TestCase):
     def test_direct_team_buttons_start_one_class_request_for5_10_25(self):
         for size in [5,10,25]:
             with self.subTest(size=size):
-                self.setUp();self.boot();self.r.Navigate(self.r,'bots','team')
-                if size!=5:self.click(self.control('Raid '+str(size)))
-                self.click(self.control('preview'))
+                self.setUp();self.boot();self.h.lua.execute('function GetTalentTabInfo(i) return "Tree", "icon", i==2 and 71 or 0 end');self.r.Navigate(self.r,'bots','team')
+                self.click(self.control('Party 5' if size==5 else 'Raid '+str(size)))
+                self.click(self.control('simple_build'))
                 self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(self.r.modules.playerbots.teamJob.plan.size,size)
                 self.assertTrue(self.r.Broker.active.command.startswith('playerbots bot addclass '));self.assertEqual(len(self.h.lua.globals().sent),self.wire_boot+1)
 

@@ -57,6 +57,7 @@ function RT:SetGMView(value)
  self:Render()
 end
 function RT:Navigate(module,page,automatic)
+ if self.uiModule=="ff" and self.uiPage=="jobs" and (module~="ff" or page~="jobs") then self.modules.fastforward:StopManagement() end
  if self.modules.playerbots.specFlow and (module~="bots" or page~="specgear") then self.modules.playerbots:StopSpecGear("cancelled") end
  if not automatic and not self:PageAvailable(module,page) and self:HoldAccessView(module,page,true) then return true end
  if not self:PageAvailable(module,page) then self:ShowError("r12_no_permission");return nil,"r12_no_permission" end

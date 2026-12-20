@@ -244,11 +244,12 @@ class TeamTests(unittest.TestCase):
         self.h.lua.globals().clock=30;self.pb.TeamTick(self.pb);self.assertEqual(job.state,'uncertain')
 
     def test_team_ui_defaults_and_planning_send_nothing_and_long_review_scrolls(self):
+        self.h.lua.execute('function GetTalentTabInfo(i) return "Talent", "icon", i==2 and 71 or 0 end')
         self.r.Open(self.r,'playerbots');self.r.runtime.drafts.playerbots.panel='team';self.r.Render(self.r)
         def button(key):return next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,key))
-        button('team_suggest').callback();self.assertEqual(len(self.h.lua.globals().sent),0)
-        button('preview').callback()
-        self.assertEqual(self.pb.teamPlan.missing,4);self.assertEqual(len(self.h.lua.globals().sent),1)
+        button('simple_reset').callback();self.assertEqual(len(self.h.lua.globals().sent),0)
+        button('simple_build').callback()
+        self.assertEqual(self.pb.teamPlan.missing,9);self.assertEqual(len(self.h.lua.globals().sent),1)
         self.r.ShowDetails(self.r,'X'*5000)
         self.assertGreater(self.r.window.review.content.GetHeight(self.r.window.review.content),260)
         self.assertEqual(len(self.h.lua.globals().sent),1)
