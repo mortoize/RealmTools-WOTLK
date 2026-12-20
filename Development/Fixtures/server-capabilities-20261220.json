@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "evidence": "Source-transcribed native grammar with a deliberately limited RBAC view; not a captured live reply and not generated from the client catalog.",
+  "evidence": "Corrected source-transcribed native grammar: ResolveNames emits full command paths for nested help entries. The original short-leaf transcription missed this and concealed the discovery regression. Limited RBAC view; not a captured live reply or generated from client catalog.",
   "pins": {
     "core": "57cb2dc51d0b7575d939ad42a2439838714bf415",
     "playerbots": "61f6a5f99c4cdc56a8f77a6f7f2b007991d64ece",
@@ -19,12 +19,57 @@
     "dungeonmaster:src/scripts/dm_command_script.cpp"
   ],
   "help": {
-    "": ["Available commands:", "|- account ...", "|- dm ...", "|- ff ...", "|- gm ...", "|- help", "|- lookup ...", "|- playerbots ...", "|- revive"],
-    "gm": ["Possible subcommands:", "|- on", "|- off"],
-    "lookup": ["Possible subcommands:", "|- item"],
-    "playerbots": ["Possible subcommands:", "|- bot", "|- admin", "|- access"],
-    "ff": ["Possible subcommands:", "|- apply", "|- preview", "|- reserve", "|- profiles", "|- specs", "|- list", "|- history", "|- status", "|- cancel", "|- retry", "|- restore"],
-    "dm": ["Possible subcommands:", "|- access", "|- in", "|- out", "|- leave", "|- status", "|- list", "|- start", "|- rogue"]
+    "": [
+      "Available commands:",
+      "|- account ...",
+      "|- dm ...",
+      "|- ff ...",
+      "|- gm ...",
+      "|- help",
+      "|- lookup ...",
+      "|- playerbots ...",
+      "|- revive"
+    ],
+    "gm": [
+      "Possible subcommands:",
+      "|- gm on",
+      "|- gm off"
+    ],
+    "lookup": [
+      "Possible subcommands:",
+      "|- lookup item"
+    ],
+    "playerbots": [
+      "Possible subcommands:",
+      "|- playerbots bot",
+      "|- playerbots admin",
+      "|- playerbots access"
+    ],
+    "ff": [
+      "Possible subcommands:",
+      "|- ff apply",
+      "|- ff preview",
+      "|- ff reserve",
+      "|- ff profiles",
+      "|- ff specs",
+      "|- ff list",
+      "|- ff history",
+      "|- ff status",
+      "|- ff cancel",
+      "|- ff retry",
+      "|- ff restore"
+    ],
+    "dm": [
+      "Possible subcommands:",
+      "|- dm access",
+      "|- dm in",
+      "|- dm out",
+      "|- dm leave",
+      "|- dm status",
+      "|- dm list",
+      "|- dm start",
+      "|- dm rogue"
+    ]
   },
   "profiles": "FastForward levels: 60 / 70 / 80. normal: normal dungeon loot; heroic: heroic dungeon loot (70/80 only); pre-raid: non-raid dungeon/quest/crafting/PvE emblem-vendor sources. Targets: 60 molten-core, 70 karazhan, 80 icc. Preview validates the complete equipment and active talent plan before a job can be queued.",
   "specs": "paladin: --role heal --spec holy (configured Playerbots PvE template 0)",

@@ -77,6 +77,13 @@ def prepare_peer(peer_zip=None):
         secure.write_bytes(raw)
     if hashlib.sha256(secure.read_bytes()).hexdigest()!=client['sha256']:raise ValueError('client secure source drift')
     os.environ['REALMTOOLS_SECURE_TEMPLATES']=str(secure)
+    popup_client=lock['original_client_sources']['UnitPopup.lua'];popup=folder/'UnitPopup.lua'
+    if not popup.exists():
+        with urllib.request.urlopen(popup_client['url'],timeout=30) as response:raw=response.read(500_001)
+        if len(raw)>500_000:raise ValueError('client popup source size limit')
+        popup.write_bytes(raw)
+    if hashlib.sha256(popup.read_bytes()).hexdigest()!=popup_client['sha256']:raise ValueError('client popup source drift')
+    os.environ['REALMTOOLS_UNIT_POPUP']=str(popup)
     package=Path(peer_zip) if peer_zip else folder/'ElvUI.zip'
     if not package.exists():
         request=urllib.request.Request(peer['url'],headers={'User-Agent':'RealmTools-compatibility-CI'})

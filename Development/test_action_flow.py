@@ -119,11 +119,16 @@ class ActionFlowTests(unittest.TestCase):
     def test_direct_team_buttons_start_one_class_request_for5_10_25(self):
         for size in [5,10,25]:
             with self.subTest(size=size):
-                self.setUp();self.boot();self.r.Navigate(self.r,'bots','team')
-                if size!=5:self.click(self.control('Raid '+str(size)))
-                self.click(self.control('preview'))
+                self.setUp();self.boot();self.h.lua.execute('function GetTalentTabInfo(i) return "Tree", "icon", i==2 and 71 or 0 end');self.r.Navigate(self.r,'bots','team')
+                self.click(self.control('Party 5' if size==5 else 'Raid '+str(size)))
+                if not os.environ.get('REALMTOOLS_INSPECTDATA_CORE'):
+                    from integration_contracts import prepare_peer
+                    prepare_peer()
+                self.h.lua.execute(Path(os.environ['REALMTOOLS_INSPECTDATA_CORE']).read_text(encoding='utf-8'));self.r.Render(self.r)
+                self.click(self.control('simple_build'))
+                self.assertEqual(self.r.Broker.active.action,'bots.list');self.reply('Bot roster: ')
                 self.assertFalse(self.r.window.review.IsShown(self.r.window.review));self.assertEqual(self.r.modules.playerbots.teamJob.plan.size,size)
-                self.assertTrue(self.r.Broker.active.command.startswith('playerbots bot addclass '));self.assertEqual(len(self.h.lua.globals().sent),self.wire_boot+1)
+                self.assertTrue(self.r.Broker.active.command.startswith('playerbots bot addclass '));self.assertEqual(len(self.h.lua.globals().sent),self.wire_boot+2)
 
     def test_timeout_and_local_send_failure_never_retry_native_mutation(self):
         self.h.authorize();self.r.Open(self.r,'quick');self.click(self.control('revive'));self.assertEqual(self.r.Broker.active.command,'revive Tester')

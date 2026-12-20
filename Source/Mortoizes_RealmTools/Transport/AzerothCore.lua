@@ -13,11 +13,14 @@ end
 function B:Finish(state)
     local op=self.active;if not op then return end
     self.active=nil;op.state=state;op.jsonStream=nil
+    if RT.Deferred.ReleaseStatus then RT.Deferred:ReleaseStatus(op,false) end
     if RT.modules.dungeonmaster.ObserveOperation then RT.modules.dungeonmaster:ObserveOperation(op) end
     if op.state=="handler_complete" and (op.command or ""):match("^treasure ") then RT:SetEvidence("treasure",true,op.state) end
-    RT.runtime.lastOperation=op.sensitive and {action=op.action,feature=op.feature,state=state,lines={},command="<hidden>",sensitive=true} or op
-    RT:RememberResult(op)
-    RT:Record(op,state)
+    if not (op.internalRead and op.state=="handler_complete") then
+        RT.runtime.lastOperation=op.sensitive and {action=op.action,feature=op.feature,state=state,lines={},command="<hidden>",sensitive=true} or op
+        RT:RememberResult(op)
+        RT:Record(op,state)
+    end
     if op.callback then
         local ok,err=pcall(op.callback,op)
         if not ok then RT:Print(tostring(err)) end

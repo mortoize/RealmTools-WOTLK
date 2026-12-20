@@ -1,3 +1,13 @@
+> Current version **0.8.0-RC2**. The user accepted all accumulated RealmTools changes and requested own-main merge and an RC release. Scope includes native full-path discovery, bounded FF/deferred replies, simplified Premade/own Talent recognition, and mandatory coupled bot Talent/AI/gear assignment with native context-menu access. Numbered RC/prerelease status remains; detailed native client/server/raid acceptance is separate. Earlier candidate/pending-merge statements below are historical. See COUPLED_BOT_ROLES_HU.md.
+
+> Current candidate0.8.0-RC2 implements the user requirement that actual bot role assignment always includes Talent/AI/gear. Premade is one list; existing bot Spec selection runs immediately, assembly prepares all owned/new bots, original character menus reuse the same flow. Gear acknowledgement and fresh native capture required. Earlier RC1 plan-only/FF-checkbox statements are historical. See COUPLED_BOT_ROLES_HU.md.
+
+> Current candidate0.8.0-RC1: simple exact Class/Spec/count team planner and own active Talent recognition; requested editable nine-bot Raid10 suggestion. World Bots opens native inventory; self bot queries rejected. Prerequisite0.7.1-RC2 fixes merged into the feature branch only. User acceptance/main merge/new Release pending. See SIMPLE_TEAM_PLANNER_HU.md.
+
+> Current candidate0.7.1-RC2 addresses the native crash trace while ChatFrame processed an approximately15.7KB FF list packet. Native one-record list/history reads retain20-row UI pages. Chunked owned JSON is validated before suppression, with failure replay and quiet background results. Source/ZIP and native retest evidence are separate; see NATIVE_REPLY_FIX_HU.md.
+
+> 0.7.1-RC1 fixes native full-path help discovery and matched own-status chat output after a user-reported0.7.0 regression. Candidate awaiting native retest; earlier acceptance/release statements below describe0.7.0.
+
 > Current release: **0.7.0-RC1**. The user accepted the installed Spec/AI/gear workflow and explicitly requested own-main integration and an RC release. It includes the capability recovery prerequisite. Offline source/installer and exact-commit CI evidence accompanies the release; detailed native client/server/ICC acceptance remains separate. See [Spec and equipment](BOT_SPEC_GEAR_HU.md) and [capability recovery](SERVER_CAPABILITY_RECOVERY_HU.md). Earlier candidate and ElvUI7/RC notes below are historical.
 
 # Implementation and acceptance: 0.6.0-RC1

@@ -2,7 +2,7 @@
 
 ## 시작하기
 
-Realm Tools 0.7.0-RC1은 WotLK3.3.5a/12340용 소형 ElvUI 작업창입니다. /mrealm 또는 파란색/금색 미니맵 아이콘으로 열고 우클릭으로 설정을 엽니다. 로그인 시 연결과 모듈을 한 번 자동 확인합니다. GM mode는 .gm on/off를 바로 보내며 서버 응답으로 체크를 확정합니다. Apply/OK는 추가 확인 없이 실행합니다.  기존 이름은 입력하고 신규 Class는 목록에서 선택합니다. 모듈과 도구는 서버 권한에 따라 자동으로 표시되며 역할 선택기는 없습니다. GM 모드를 꺼도 계정 권한은 유지됩니다.
+Realm Tools 0.8.0-RC2은 WotLK3.3.5a/12340용 소형 ElvUI 작업창입니다. /mrealm 또는 파란색/금색 미니맵 아이콘으로 열고 우클릭으로 설정을 엽니다. 로그인 시 연결과 모듈을 한 번 자동 확인합니다. GM mode는 .gm on/off를 바로 보내며 서버 응답으로 체크를 확정합니다. Apply/OK는 추가 확인 없이 실행합니다.  기존 이름은 입력하고 신규 Class는 목록에서 선택합니다. 모듈과 도구는 서버 권한에 따라 자동으로 표시되며 역할 선택기는 없습니다. GM 모드를 꺼도 계정 권한은 유지됩니다.
 
 만료된 권한은 읽기 전용 요청으로 갱신하며 열린 입력 양식은 유지합니다. 초기화 중인 PB/DM 모듈은 창이 열린 동안 최대 세 번 다시 확인합니다. 창을 닫거나 Stop을 누르면 중단합니다. 모듈 진단에는 상태 코드와 관찰 후 경과 시간만 포함됩니다.
 
@@ -12,13 +12,11 @@ Realm Tools 0.7.0-RC1은 WotLK3.3.5a/12340용 소형 ElvUI 작업창입니다. /
 
 ## Playerbots와 팀
 
-Playerbots는 제어·목록·팀·고급·InspectData/GearLens·초대·세계 봇/account 보기로 나뉩니다. Party 5/Raid 10/Raid 25의 편집 가능한6개 역할 틀에 기존 인원이 포함됩니다. Class 수와 역할·예정 Spec을 확인합니다. addclass는 일치하는 GUID/Class와 새 네이티브 목록을 기다립니다. 계획은 실제 전투 준비 증명이 아닙니다. 선택적 FastForward는 새 봇만 준비하고 각각 완료를 기다립니다. Stop/timeout은 변경을 재전송하지 않으며 미확정 영입은 정상 reload 후 확인할 수 있습니다. InspectData가 inspect/캐시, GearLens가 별도 GS/GLS, 선택적 RaidCooldowns가 초대를 담당합니다. 누락 시 대신 처리하지 않습니다. 일부 결과는 서버 로그에만 표시됩니다. 온라인/오프라인 봇 목록은 서버 필터와20행 페이지를 사용합니다. 상세/AI, 로그인·로그아웃·소환·부활만 지원하며 인간 클라이언트와 미확인 세션은 제외됩니다. 자신의 팀에 자동 편입하지 않습니다. 로그아웃은 캐릭터와 AI 저장 영수증이 모두 필요합니다.
-
-follow는 이전 비전투 자율 이동과 여행 목적지를 지웁니다. 사람 master가 있는 일반 addclass bot은 follow 모드로 시작합니다. stance 명령은 더 이상 지원하지 않습니다. Playerbot 채팅 summon, core GM summon, 오픈 월드 관리자 summon은 서로 다른 경로입니다. Talent build, AI 전략, 장비, raid 역할 지정은 별개입니다.
+Premade는 그룹 크기, 이름/Class/Spec 목록 하나, 구성과 Stop으로 이루어집니다. 내 활성 Talent 트리를 감지합니다. 새 자리는 구성을 누르면 모집됩니다. 기존 소유 봇의 Spec 선택은 Talent, AI, 장비를 즉시 함께 변경합니다. 새 봇도 역할 설정 완료 후 진행합니다. 별도 역할 수량이나 FF 스위치는 없습니다. 캐릭터 우클릭 메뉴도 같은 역할을 제공합니다. 살아 있고 연결된 그룹 내 소유80레벨 봇과 InspectData API3가 필요합니다. Reset은 착용 장비를 지우며 서버 수락 및 최신 완전한 데이터를 확인합니다. 같은 아이템이 다시 선택될 수 있습니다. Stop/닫기/전투/오류는 미전송 단계를 재시도 없이 중지합니다. 사람 캐릭터는 변경하지 않습니다. InspectData는 inspect, GearLens는 GS/GLS, RaidCooldowns는 선택적 초대를 담당합니다. World Bots는 자신에게 Who를 보내지 않고 네이티브 목록을 엽니다. 계정과 FastForward는 별도입니다.
 
 ## FastForward
 
-FastForward 0.7.0-RC1: 기존 이름 또는 내 캐릭터를 선택하고 Level/장비/Spec 후 Apply. 신규 캐릭터는 계정/Class/Spec과 Prepare를 사용하고 직접 생성합니다. 첫 조건 일치 로그인이 준비를 시작하며 예약은 만료되지 않습니다. 통합 목록은 열 때 모든 상태를 자동 조회합니다(신선도30초). 서버 전체에 캐릭터/상태/Class/계정/출처 필터를 적용하며 페이지당20행입니다. Cancel/Retry/Restore는 필요할 때 Status를 자동 갱신하고 고유 ID로 한 번 실행합니다. Timeout은 변경을 재전송하지 않습니다. 오래된 만료 기록은 명시적 Restore가 필요합니다. UTC, 리비전, 시도 및 이력을 보존합니다. 로컬 추적은 최대32개이며 미확인 요청은 정확한 ID로 대조합니다. Forget은 로컬 추적만 삭제합니다. 신규 봇의 Preview/GUID는 유지됩니다. FF Apply/조회와 관리자 Reserve/Restore 권한은 구분됩니다. FF가 없어도 Class 팀 구성은 남지만 이전 FF 계획은 중지됩니다.
+FastForward 0.8.0-RC2: 기존 이름 또는 내 캐릭터를 선택하고 Level/장비/Spec 후 Apply. 신규 캐릭터는 계정/Class/Spec과 Prepare를 사용하고 직접 생성합니다. 첫 조건 일치 로그인이 준비를 시작하며 예약은 만료되지 않습니다. 통합 목록은 열 때 모든 상태를 자동 조회합니다(신선도30초). 서버 전체에 캐릭터/상태/Class/계정/출처 필터를 적용하며 페이지당20행입니다. Cancel/Retry/Restore는 필요할 때 Status를 자동 갱신하고 고유 ID로 한 번 실행합니다. Timeout은 변경을 재전송하지 않습니다. 오래된 만료 기록은 명시적 Restore가 필요합니다. UTC, 리비전, 시도 및 이력을 보존합니다. 로컬 추적은 최대32개이며 미확인 요청은 정확한 ID로 대조합니다. Forget은 로컬 추적만 삭제합니다. 신규 봇의 Preview/GUID는 유지됩니다. FF Apply/조회와 관리자 Reserve/Restore 권한은 구분됩니다. FF가 없어도 Class 팀 구성은 남지만 이전 FF 계획은 중지됩니다.
 
 ## Dungeon Master와 모듈
 

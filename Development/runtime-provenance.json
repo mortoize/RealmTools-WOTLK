@@ -200,5 +200,15 @@
     ],
     "canonical_priest_holy_strategy": "holy heal",
     "raid_instance_restriction": "No instance prohibition in native Talent/AutoGear actions; addon deliberately requires all-group out of combat and fresh native inspect."
+  },
+  "native_discovery_correction": {
+    "core_commit": "e1796dbe3d5f96352bd148c326772e1d3d6ebfd4",
+    "source_sha256": {
+      "src/server/game/Chat/ChatCommands/ChatCommand.cpp": "429439aad9a22a8cbe43a6c160632d0da541416a8aaf2a39e012a234f3523104",
+      "data/sql/base/db_world/acore_string.sql": "4aa649eae698836816d48a5abd10e7892b7c389429a07f3f96929fb13d366d94"
+    },
+    "server_modified": false,
+    "live_server_commit_verified": false,
+    "root_cause": "ResolveNames expands nested child _name; SendCommandHelp emits that full path. Previous fixtures incorrectly shortened it."
   }
 }

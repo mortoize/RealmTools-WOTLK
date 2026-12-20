@@ -63,6 +63,7 @@ function PB:Observe(name,query)
     if self.query then return nil,"busy" end
     if self.presence~="present" or RT.db.modules.playerbots==false then return nil,"unavailable" end
     local unit=self:UnitByName(name,query=="who");if not unit then return nil,"bot_unit_unknown" end
+    if name==UnitName("player") or unit.guid==UnitGUID("player") then return nil,"simple_who_self" end
     if query~="who" and (not self.rosterValid or not self.roster or not self.roster[name] or self.identity~=RT:Identity() or GetTime()-(self.rosterAt or 0)>30) then return nil,"bot_roster_stale" end
     local timeKey=name..":"..query;local previous=self.queryTimes[timeKey]
     if previous and GetTime()-previous<30 then return nil,"bot_query_cooldown" end
@@ -106,6 +107,11 @@ function PB:ControlCommand(id,args)
     args=args or {}
     if self.simpleCommands[id] then return id end
     if id=="strategy" then
+        if args.engine=="co" and (args.change=="add" or args.change=="toggle") then
+            local role=({tank=true,heal=true,healer=true,dps=true,offheal=true,offdps=true})[args.strategy]
+            for _,presets in pairs(RT.BotSpecs) do for _,preset in ipairs(presets) do if preset[4]==args.strategy then role=true end end end
+            if role then return nil,"role_use_spec" end
+        end
         if not ({co=true,nc=true,de=true})[args.engine] or not ({add="+",remove="-",toggle="~"})[args.change] or not word(args.strategy) then return nil,"invalid_bot_command" end
         return args.engine.." "..({add="+",remove="-",toggle="~"})[args.change]..args.strategy
     elseif id=="equip" or id=="unequip" or id=="use" then
@@ -182,9 +188,10 @@ function PB:BotWake()
 end
 function PB:InstallBotService()
     if self.botDriver then return end
-    self.botDriver=CreateFrame("Frame");self.botDriver:RegisterEvent("CHAT_MSG_WHISPER");self.botDriver:RegisterEvent("PLAYER_ENTERING_WORLD")
+    self.botDriver=CreateFrame("Frame");self.botDriver:RegisterEvent("CHAT_MSG_WHISPER");self.botDriver:RegisterEvent("CHAT_MSG_SYSTEM");self.botDriver:RegisterEvent("PLAYER_ENTERING_WORLD")
     self.botDriver:SetScript("OnEvent",function(_,event,...)
         if event=="CHAT_MSG_WHISPER" then if PB.ReceiveSpecGear then PB:ReceiveSpecGear(...) end;PB:ReceiveObservation(...)
+        elseif event=="CHAT_MSG_SYSTEM" then if PB.ReceiveSpecSystem then PB:ReceiveSpecSystem(...) end
         else PB:InvalidateObservations();PB:StopControls() end
     end)
 end

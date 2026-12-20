@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.7.0-RC1",
+  "version": "0.8.0-RC2",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {
@@ -87,7 +87,8 @@
     "Mortoizes_RealmTools/Locales/BotSpecs.lua": "Source/Mortoizes_RealmTools/Locales/BotSpecs.lua",
     "Mortoizes_RealmTools/Data/BotSpecs.lua": "Source/Mortoizes_RealmTools/Data/BotSpecs.lua",
     "Mortoizes_RealmTools/Modules/BotSpecGear.lua": "Source/Mortoizes_RealmTools/Modules/BotSpecGear.lua",
-    "Mortoizes_RealmTools/UI/BotSpecGear.lua": "Source/Mortoizes_RealmTools/UI/BotSpecGear.lua"
+    "Mortoizes_RealmTools/UI/BotSpecGear.lua": "Source/Mortoizes_RealmTools/UI/BotSpecGear.lua",
+    "Mortoizes_RealmTools/UI/BotRoles.lua": "Source/Mortoizes_RealmTools/UI/BotRoles.lua"
   },
   "assets": [
     "Media/RealmTools.tga"

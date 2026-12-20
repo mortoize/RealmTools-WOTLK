@@ -74,6 +74,15 @@
         "SecureButton_GetModifiedAttribute",
         "SECURE_ACTIONS.macro"
       ]
+    },
+    "UnitPopup.lua": {
+      "url": "https://raw.githubusercontent.com/wowgaming/3.3.5-interface-files/d0339b17b0221db76e6acd2dc2915d224a5b62ca/UnitPopup.lua",
+      "sha256": "ed3f60d1152d7054fb846afce1febf3249494c89ebff42fe88e5c09b6be40209",
+      "commit": "d0339b17b0221db76e6acd2dc2915d224a5b62ca",
+      "tested_methods": [
+        "UnitPopup_ShowMenu"
+      ],
+      "primitives": "Dropdown widgets and unrelated permission visibility modelled; actual native menu producer executed"
     }
   }
 }

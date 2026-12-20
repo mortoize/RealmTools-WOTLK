@@ -107,13 +107,13 @@ class TeamPreparationTests(unittest.TestCase):
         for value in ['0xF13000000000ABCD','Player-1','0x0000000000000000','x','0x00000000000000001']:
             self.assertIsNone(self.r.Validate.PlayerGUIDLow(value))
 
-    def test_edited_ff_mode_invalidates_previously_generated_ui_plan(self):
-        self.r.Open(self.r,'playerbots');self.r.runtime.drafts.playerbots.panel='team';self.r.Render(self.r)
-        def button(key):return next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,key))
-        button('team_suggest').callback();self.assertIsNotNone(self.pb.teamPlan)
-        button('team_preparation').callback()
-        mode=next(w for _,w in self.r.Widgets.active.items() if w.kind=='check')
-        mode.callback(True);self.assertIsNone(self.pb.teamPlan);self.assertEqual(len(self.h.lua.globals().sent),0)
+    def test_premade_ui_enforces_complete_role_setup_without_an_ff_switch(self):
+        self.h.lua.execute('function GetTalentTabInfo(i) return "Tree", "icon", i==2 and 71 or 0 end')
+        self.r.Open(self.r,'playerbots');self.r.Navigate(self.r,'bots','team')
+        plan=self.r.PrepareUITeam(self.r,self.r.runtime.drafts.playerbots)
+        self.assertTrue(plan.enforceRoles);self.assertIsNone(plan.ff)
+        self.assertFalse(any(w.kind=='check' for w in self.r.Widgets.active.values()))
+        self.assertEqual(len(self.h.lua.globals().sent),0)
 
     def test_entire_party_prepares_only_four_new_bots_and_waits_for_each_completion(self):
         job=self.pb.StartTeam(self.pb,self.plan());steps=0

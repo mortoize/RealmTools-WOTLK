@@ -69,6 +69,7 @@ class SpecGearContract:
         elif kind=='presets':
             for line in self.presets:self.reply(line)
         elif kind=='pick':self.reply(self.pick)
+        elif kind=='gear':self.reply("I'm erasing my gear and regearing from scratch (Epic, up to item level 232).")
         elif kind=='inspect' and w.requested:
             self.h.lua.execute('nativeRecord.stamp=time()')
             if flow.talentSent:
@@ -241,8 +242,9 @@ class SpecGearContract:
         flow=self.start();self.drive(flow,lambda r:r.gearSent)
         self.reply(F['gear_start']);self.assertEqual(flow.state,'running')
         self.drive(flow,lambda r:r.gearSent and r.wait and r.wait.kind=='inspect' and r.wait.requested)
+        self.tick();self.assertEqual(flow.state,'running')  # An announcement and stale capture are insufficient.
         self.h.lua.execute('nativeRecord.stamp=time()');self.tick()
-        self.assertEqual(flow.error,'spec_inspect_mismatch');self.assertNotEqual(flow.state,'observed')
+        self.drive(flow);self.assertEqual(flow.state,'observed');self.assertFalse(flow.gearChanged)
 
     def test_incomplete_equipment_never_claims_completed(self):
         flow=self.start();self.drive(flow,lambda r:r.gearSent and r.wait and r.wait.kind=='inspect' and r.wait.requested)

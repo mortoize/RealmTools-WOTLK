@@ -28,10 +28,30 @@ def history(id=17):
                 events=[dict(eventId=12,revision=3,attempt=0,event='reservation_created',**{'from':'','to':'reserved'},at='2026-12-12T13:00:00Z',actor='GM',actorAccountId=1,source='command',reason='',operationId=None)])
 
 
+
+def reply_pages(h,data,final='o'):
+    """Independent native one-record pages feeding one logical UI page."""
+    action=h.rt.Broker.active.action if h.rt.Broker.active else None
+    field='jobs' if action=='ff.list' and 'jobs' in data else 'events' if action=='ff.server_history' and 'events' in data else None
+    if field:
+        rows=data[field]
+        if not rows:
+            page=copy.deepcopy(data)
+            if field=='jobs':page['limit']=1
+            h.reply(json.dumps(page,separators=(',',':')),final=final);return
+        for i,row in enumerate(rows):
+            if not h.rt.Broker.active or h.rt.Broker.active.action!=action:return
+            page=copy.deepcopy(data);page[field]=[row]
+            if field=='jobs':page['limit']=1
+            page['hasMore']=i<len(rows)-1 or data.get('hasMore',False)
+            page['nextBefore']=row.get('jobId' if field=='jobs' else 'eventId') if i<len(rows)-1 else data.get('nextBefore')
+            h.reply(json.dumps(page,separators=(',',':')),final=final)
+    else:h.reply(json.dumps(data,separators=(',',':')),final=final)
+
 class FFManagementTests(unittest.TestCase):
     def setUp(self):
         self.h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));self.r=self.h.rt;self.h.connect();self.ff=self.r.modules.fastforward
-    def reply(self,data,final='o'):self.h.reply(json.dumps(data,separators=(',',':')),final=final)
+    def reply(self,data,final='o'):reply_pages(self.h,data,final)
     def cache(self):return self.ff.ServerCache(self.ff)
     def detail(self,**changes):
         self.ff.ReadServerStatus(self.ff,17);self.reply(job(**changes));self.assertIsNotNone(self.cache().detailAt)
@@ -56,8 +76,8 @@ class FFManagementTests(unittest.TestCase):
     def test_list_filters_descending_cursor_and_empty_page_are_server_owned(self):
         filters=self.h.table(state='open',kind='reservation',account='ACCOUNT',character='Tester',**{'class':'priest'})
         self.ff.ReadServerList(self.ff,filters);command=self.r.Broker.active.command
-        self.assertEqual(command,'ff list --format json --limit 20 --state open --kind reservation --class priest --account ACCOUNT --character Tester')
-        self.reply(listing([job(19),job(17)],True,17));c=self.cache();self.assertEqual(c.total,2);self.assertEqual(c.nextBefore,17)
+        self.assertEqual(command,'ff list --format json --limit 1 --state open --kind reservation --class priest --account ACCOUNT --character Tester')
+        page=listing([job(i) for i in range(36,16,-1)],True,17);page["total"]=21;self.reply(page);c=self.cache();self.assertEqual(c.total,21);self.assertEqual(c.nextBefore,17)
         self.ff.ReadServerList(self.ff,filters,17,self.h.lua.table_from([0]));self.assertIn('--before 17',self.r.Broker.active.command)
         self.reply(listing([]));self.assertEqual(len(c.rows),0);self.assertFalse(c.hasMore);self.assertEqual(c.back[1],0)
         self.assertEqual(len(self.r.accountDB.ffJobs),0)
@@ -71,8 +91,8 @@ class FFManagementTests(unittest.TestCase):
 
     def test_exact_status_and_history_use_explicit_job_id_and_native_event_cursor(self):
         self.detail();self.assertEqual(self.r.runtime.lastOperation.command,'ff status --job-id 17 --format json')
-        self.ff.ReadServerHistory(self.ff,17);self.assertEqual(self.r.Broker.active.command,'ff history --job-id 17 --format json --limit 20')
-        d=history();d.update(hasMore=True,nextBefore=12);self.reply(d);c=self.cache()
+        self.ff.ReadServerHistory(self.ff,17);self.assertEqual(self.r.Broker.active.command,'ff history --job-id 17 --format json --limit 1')
+        d=history();event=d['events'][0];d['events']=[dict(event,eventId=i) for i in range(31,11,-1)];d.update(hasMore=True,nextBefore=12);self.reply(d);c=self.cache()
         self.assertFalse(c.history.historyComplete);self.assertEqual(c.history.nextBefore,12)
         self.ff.ReadServerHistory(self.ff,17,12,self.h.lua.table_from([0]));self.assertIn('--before 12',self.r.Broker.active.command)
         d=history();d['events']=[];self.reply(d);self.assertEqual(len(c.history.events),0)
@@ -134,4 +154,4 @@ class FFManagementTests(unittest.TestCase):
         for _,frame in self.r.Widgets.active.items():
             self.assertIsNone(frame.GetScript(frame,'OnUpdate'))
             if frame.kind=='button':self.assertGreater(frame.GetWidth(frame),50);self.assertNotIn('r9_',frame.GetText(frame))
-        self.assertIsNone(self.r.window.GetScript(self.r.window,'OnUpdate'));self.assertEqual(len(self.h.lua.globals().sent),2)
+        self.assertIsNone(self.r.window.GetScript(self.r.window,'OnUpdate'));self.assertEqual(len(self.h.lua.globals().sent),21)
