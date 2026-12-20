@@ -188,9 +188,10 @@ function PB:BotWake()
 end
 function PB:InstallBotService()
     if self.botDriver then return end
-    self.botDriver=CreateFrame("Frame");self.botDriver:RegisterEvent("CHAT_MSG_WHISPER");self.botDriver:RegisterEvent("PLAYER_ENTERING_WORLD")
+    self.botDriver=CreateFrame("Frame");self.botDriver:RegisterEvent("CHAT_MSG_WHISPER");self.botDriver:RegisterEvent("CHAT_MSG_SYSTEM");self.botDriver:RegisterEvent("PLAYER_ENTERING_WORLD")
     self.botDriver:SetScript("OnEvent",function(_,event,...)
         if event=="CHAT_MSG_WHISPER" then if PB.ReceiveSpecGear then PB:ReceiveSpecGear(...) end;PB:ReceiveObservation(...)
+        elseif event=="CHAT_MSG_SYSTEM" then if PB.ReceiveSpecSystem then PB:ReceiveSpecSystem(...) end
         else PB:InvalidateObservations();PB:StopControls() end
     end)
 end

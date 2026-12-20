@@ -74,6 +74,17 @@ class RoleContract:
  def test_builder_requires_inspect_owner_before_any_recruitment(self):
   d=self.premade();p=self.r.PrepareUITeam(self.r,d);self.r.E.InspectData=None
   self.assertEqual(self.pb.StartTeam(self.pb,p)[1],'inspect_missing');self.assertIsNone(self.r.Broker.active);self.assertEqual(self.chat(),[])
+ def test_native_batched_system_error_matches_only_the_active_bot(self):
+  flow=self.select();self.drive(flow,lambda r:r.gearSent)
+  driver=self.pb.botDriver;event=driver.GetScript(driver,'OnEvent')
+  event(driver,'CHAT_MSG_SYSTEM','OtherBot|cfff00000: You cannot use autogear on alt bots.');self.assertEqual(flow.state,'running')
+  event(driver,'CHAT_MSG_SYSTEM','Another, Botname|cfff00000: You cannot use autogear on alt bots.')
+  self.assertEqual(flow.error,'spec_gear_denied');self.assertEqual(self.chat().count('autogear reset'),1)
+ def test_unrelated_or_malformed_system_text_does_not_finish_the_role(self):
+  flow=self.select();self.drive(flow,lambda r:r.gearSent)
+  for text in ['Botname: Ordinary server message','Botnamex: You cannot use autogear on alt bots.','Botname, : You cannot use autogear on alt bots.']:
+   self.pb.ReceiveSpecSystem(self.pb,text);self.assertEqual(flow.state,'running')
+  self.reply(F['gear_start']);self.drive(flow);self.assertEqual(flow.state,'observed')
  def popup(self):
   self.h.lua.execute('\n   format=string.format;strmatch=string.match;strsub=string.sub;strlen=string.len\n   YES="Yes";NO="No";OPT_OUT_LOOT_TITLE="Opt out: %s"\n   UIDROPDOWNMENU_MENU_LEVEL=1;OPEN_DROPDOWNMENUS={};ITEM_QUALITY_COLORS={[2]={hex="ffffff"}}\n   function GetLootMethod() return "group" end\n   function GetLootThreshold() return 2 end\n   function HasLFGRestrictions() return false end\n   function GetOptOutOfLoot() return false end\n   function GetSummonFriendCooldown() return 0,0 end\n   function PlaySound() end\n   function UIDropDownMenu_CreateInfo() return {} end\n   nativeButtons={}\n   function UIDropDownMenu_AddButton(info,level) local row={};for k,v in pairs(info) do row[k]=v end;nativeButtons[#nativeButtons+1]=row end\n  ')
   self.h.lua.execute(Path(os.environ['REALMTOOLS_UNIT_POPUP']).read_text(encoding='utf-8-sig'))

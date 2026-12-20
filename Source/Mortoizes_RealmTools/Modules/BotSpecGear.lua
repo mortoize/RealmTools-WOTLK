@@ -166,6 +166,19 @@ function PB:ReceiveSpecGear(text,sender)
  self:SpecAdvance(r)
  if w.kind=="gear" then r.nextAt=GetTime()+2 end
 end
+function PB:ReceiveSpecSystem(text)
+ local r=self.specFlow;local w=r and r.wait
+ if not w or w.kind~="gear" or GetTime()>=w.deadline then return end
+ text=clean(text);local names,message=text and text:match("^([^:]+): (.+)$")
+ if not names or (message~="autogear command is not allowed, please check the configuration." and message~="You cannot use autogear on alt bots.") then return end
+ local count,found=0,false
+ for name in (names..", "):gmatch("(.-), ") do
+  count=count+1;if count>40 or not V.Name(name) then return end
+  if name==r.name then found=true end
+ end
+ if not found then return end
+ local good,err=self:SpecGuard(r);self:StopSpecGear(good and "spec_gear_denied" or err)
+end
 function PB:SpecRefresh(r)
  if r.renewing then return true end
  if not RT.Access:Feature("pb.control") then
