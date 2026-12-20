@@ -34,6 +34,20 @@ local hu={
 for k,v in pairs(en) do ns.RT.messages.enUS[k]=v end
 for k,v in pairs(hu) do ns.RT.messages.huHU[k]=v end
 local more={
+ recovery_checking={"Refreshing available tools. Actions wait for current server permissions.","Az elérhető eszközök frissítése folyamatban. A műveletek az aktuális szerverjogra várnak."},
+ recovery_available={"Available","Elérhető"},recovery_guest={"Available through the group","A csoport révén elérhető"},
+ recovery_initializing={"The module is still initializing","A modul még inicializál"},
+ recovery_initializing_wait={"The module is initializing. A bounded read-only check will retry while this window is open.","A modul még inicializál. Nyitott ablaknál korlátos, csak olvasó ellenőrzés próbálkozik újra."},
+ recovery_disabled={"Disabled on the server","Szerveren kikapcsolva"},recovery_local_disabled={"Disabled in this addon","Az addonban kikapcsolva"},
+ recovery_denied={"Use permission was not granted","Nincs használati jog"},recovery_unknown={"No verified response yet","Még nincs igazolt válasz"},
+ recovery_expired={"The observation expired; refresh is required","A megfigyelés lejárt; frissítés szükséges"},
+ recovery_unsupported={"The server response is not supported","A szerver válaszformátuma nem támogatott"},
+ recovery_timeout={"The read timed out","A lekérdezés időtúllépéssel zárult"},recovery_connection_error={"The native read failed","A natív lekérdezés sikertelen"},
+ recovery_diagnostics={"Copy diagnostics","Diagnózis másolása"},recovery_last_success={"Last successful observation: %d s ago","Utolsó sikeres megfigyelés: %d másodperce"},
+ recovery_copy_hint={"Ctrl+C: copy; Escape: close","Ctrl+C: másolás; Escape: bezárás"},
+ recovery_command_list={"Last native command-list read","Utolsó natív parancslista-lekérdezés"},recovery_command_gate={"Command permission","Parancsjog"},
+ recovery_copy_note={"Select the text and copy it with Ctrl+C. This report contains only tool status and observation ages.","Jelöld ki a szöveget, és másold Ctrl+C-vel. A riport csak az eszközök állapotát és az adatok korát tartalmazza."},
+ recovery_stance_removed={"Stance is no longer supported by this server module. Choose a supported action; the saved value was not converted.","A Stance parancsot ez a szervermodul már nem támogatja. Válassz támogatott műveletet; a korábbi értéket nem alakítottuk át."},
  r11_cursor_expired={"The list snapshot expired. Refresh with the current filters.","A lista pillanatképe lejárt. Frissíts az aktuális szűrőkkel."},
  r11_bot_stale={"Requires fresh, verified bot data and the matching online/offline state outside combat.","Friss, igazolt botadat és megfelelő online/offline állapot szükséges, harcon kívül."},
  r11_access_stale={"Read this account's current access before changing it.","A módosítás előtt kérdezd le ennek az accountnak az aktuális jogait."},

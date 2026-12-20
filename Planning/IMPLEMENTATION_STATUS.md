@@ -1,4 +1,4 @@
-ElvUI7 feature candidate: native input selection and current options root adapted; source/installer validation in progress, native acceptance pending. See [compatibility](../COMPATIBILITY.md).
+Current candidate: **0.6.4-RC1**, `fix/server-capability-refresh`. Bounded read-only server capability recovery, preserved open/requested forms and unsupported stance removal are implemented. See [current behavior and acceptance](SERVER_CAPABILITY_RECOVERY_HU.md). Earlier ElvUI7/RC notes below are historical. Native client/server acceptance is pending.
 
 # Implementation and acceptance: 0.6.0-RC1
 

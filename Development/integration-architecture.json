@@ -184,6 +184,15 @@
           "freshness": "30s exact-account status; original request/action/actor/target/payload must match detailed operation before completed; queued ID alone is unverified.",
           "absence": "No role fallback, request-ID lookup or fabricated access history. Unknown result is not retried. Inherited/global grants and local denies unchanged.",
           "native_owner_return": "FeatureAccessMgr owns strict operator/target security, realm-local grants, asynchronous operation completion and inheritance."
+        },
+        "capability_recovery": {
+          "producer": "Existing native commands/help/account and PB/DM own status; FF profiles/specs, over the own-sender AzerothCore channel",
+          "consumer": "RealmTools Access/AccessRecovery and Availability/Window; native execution guards remain in Access/Actions",
+          "storage_owner": "Own RAM observations, pending view ticket and bounded recovery batch only; no SavedVariables schema change",
+          "capability": "Current native command permission, own Use/runtimeReady/moduleState/groupCoverage; version labels never grant access",
+          "freshness": "30-second identity-bound permissions; visible stale views coalesce one read-only renewal and retain focused form/draft. Initialization retries at2/5/10 seconds, max3 attempts and120-second batch deadline. Busy broker retains one pending intent. Close/Stop/reset detach retries and stale navigation.",
+          "absence": "Expired/initializing/denied/disabled/unsupported/timeout/connection states remain distinct. Stale controls are covered, no mutation is replayed, and fresh revocation hides execution. Diagnostics contain only fixed status codes and ages.",
+          "native_owner_return": "Core/PB/FF/DM alone authorize and execute; FF jobs, PB admin receipts and DM group-generation guards remain unchanged."
         }
       }
     }

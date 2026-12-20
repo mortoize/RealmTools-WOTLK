@@ -2,7 +2,7 @@ local addon, ns = ...
 local E = ElvUI[1]
 local RT = E:NewModule("Mortoizes_RealmTools", "AceEvent-3.0")
 ns.RT = RT
-RT.E, RT.addon, RT.version = E, addon, "0.6.3-RC1"
+RT.E, RT.addon, RT.version = E, addon, "0.6.4-RC1"
 RT.title = "|cff76b8e7Mortoize's|r |cffd7b56dRealm Tools|r"
 RT.gold, RT.blue = {215/255,181/255,109/255,1}, {118/255,184/255,231/255,1}
 RT.modules, RT.actions, RT.runtime = {}, {}, {}
@@ -36,6 +36,7 @@ function RT:SetEvidence(id, present, detail)
     if not module then return end
     module.presence = present and "present" or "unknown"
     module.observedAt, module.detail = GetTime(), detail
+    if self.Access then self.Access:ModuleObservation(id,present,detail) end
     self:Changed()
     if self.RequestRender then self:RequestRender(self.page=="overview" and "overview" or id=="fastforward" and "fastforward" or id=="playerbots" and "playerbots" or id=="dungeonmaster" and "dungeonmaster" or "overview") end
 end

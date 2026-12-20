@@ -1,3 +1,12 @@
+## 0.6.4-RC1 - 2026-12-20
+
+- Refresh expired native capabilities on the open/requested page with one coalesced read-only batch. Preserve its draft/focus and block actions until current permissions return.
+- Retry initializing PB/DM own status at most three times within a120-second batch. Close, Stop, identity change and newer navigation detach the old intent. Failed discovery does not create an endless refresh loop.
+- Distinguish initialization, expiry, explicit denial, disabled modules, unsupported responses and transport failures. Add copyable diagnostics containing only status codes and observation ages.
+- Remove the retired Playerbot `stance` route; preserve old drafts as unsupported until a new action is selected. Update Follow/addclass/summon guidance and ten manuals from the reviewed native source.
+- Preserve FF JSON/jobs, DM group-generation checks, existing SavedVariables and peer owners. Record current accepted server pins separately from historical catalog snapshots.
+- Native client/server acceptance pending; this is a reviewable RC candidate.
+
 ## 0.6.3-RC1 - 2026-12-17
 
 - Adapt EC navigation and topic pages to ElvUI 7; retain setting owners and operational controls.

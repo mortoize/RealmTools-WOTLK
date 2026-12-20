@@ -56,6 +56,66 @@ function RT:AvailableFallback()
  end
  return "core","modules"
 end
+function RT:CancelAccessView()
+ self.runtime.accessResume=nil
+ if self.window and self.window.accessWait then self.window.accessWait:Hide() end
+end
+function RT:ShowAccessWait()
+ local f=self.window
+ if not f.accessWait then
+  local mask=CreateFrame("Frame",nil,f);f.accessWait=mask
+  mask:SetAllPoints(f.scroll);mask:SetTemplate("Default");mask:SetFrameLevel(f.scroll:GetFrameLevel()+50);mask:EnableMouse(true)
+  mask:SetBackdropBorderColor(unpack(self.gold))
+  mask.text=mask:CreateFontString(nil,"OVERLAY");self.Widgets.Font(mask.text)
+  mask.text:SetPoint("TOPLEFT",12,-15);mask.text:SetJustifyH("LEFT");mask.text:SetWordWrap(true)
+ end
+ local id=self.uiModule=="bots" and "playerbots" or self.uiModule=="dm" and "dungeonmaster"
+ local code=id and A:Diagnostic(id)
+ f.accessWait.text:SetText(self:Text(code=="initializing" and A.readyRecovery and "recovery_initializing_wait" or "recovery_checking"))
+ f.accessWait.text:SetWidth(math.max(120,f.scroll:GetWidth()-24));f.accessWait.text:SetHeight(f.accessWait.text:GetStringHeight()+6)
+ f.accessWait:Show();self:RefreshStatus()
+end
+function RT:HoldAccessView(module,page,explicit)
+ local refresh=A:NeedsViewRefresh(module)
+ local initializing=(module=="bots" or module=="dm") and A.readyRecovery and A:Diagnostic(module=="bots" and "playerbots" or "dungeonmaster")=="initializing"
+ if not refresh and not initializing then return false end
+ local ticket=self.runtime.accessResume
+ if not ticket or explicit then
+  self.runtime.accessResume={identity=self:Identity(),epoch=self.runtime.viewEpoch,module=module,page=page}
+ end
+ if refresh then A:RequestViewRefresh() end
+ self:ShowAccessWait();return true
+end
+function RT:AccessRefreshComplete(code)
+ local ticket=self.runtime.accessResume
+ if not ticket then return end
+ if code=="complete" and not self:PageAvailable(ticket.module,ticket.page) and A.readyRecovery and
+  (ticket.module=="bots" or ticket.module=="dm") and A:Diagnostic(ticket.module=="bots" and "playerbots" or "dungeonmaster")=="initializing" then self:ShowAccessWait();return end
+ self:CancelAccessView()
+ if ticket.identity~=self:Identity() or ticket.epoch~=self.runtime.viewEpoch or not self.window or not self.window:IsShown() then return end
+ if code=="complete" and self:PageAvailable(ticket.module,ticket.page) then
+  if self.uiModule==ticket.module and self.uiPage==ticket.page then self:RequestRender()
+  else self:Navigate(ticket.module,ticket.page) end
+ elseif not self:PageAvailable(self.uiModule,self.uiPage) then
+  local module,page=self:AvailableFallback();self:Navigate(module,page,true)
+ end
+end
+function RT:ShowAccessDiagnostics()
+ local f=self.accessDiagnostics;local W=self.Widgets
+ if not f then
+  f=CreateFrame("Frame","RealmToolsAccessDiagnostics",self.window);self.accessDiagnostics=f
+  f:SetTemplate("Default");f:SetFrameStrata("FULLSCREEN_DIALOG");f:SetPoint("CENTER");f:EnableMouse(true);f:SetClampedToScreen(true)
+  f.input=W:Input(f,self:Text("recovery_copy_hint"),"",nil,540);f.input:SetPoint("TOPLEFT",12,-12);f.input.customInputHeight=230;f.input.tooltip=self:Text("recovery_copy_note")
+  f.input.edit:SetMultiLine(true);f.input.edit:SetMaxLetters(4096);W:Persist()
+  f.input.edit:SetScript("OnTextChanged",function(edit,user) if user then edit:SetText(f.value or "");edit:HighlightText() end end)
+  local close=W:Button(f,self:Text("r10_close"),function() f:Hide() end,120);close:SetPoint("BOTTOMRIGHT",-12,12);W:Persist()
+  f:SetScript("OnHide",function() f.value=nil;f.input.edit:SetText("");f.input.edit:ClearFocus();f.input.paint(true) end)
+  tinsert(UISpecialFrames,"RealmToolsAccessDiagnostics")
+ end
+ local width=math.max(280,math.min(580,UIParent:GetWidth()-32));f:SetSize(width,300)
+ f.input:SetWidth(width-24);f.input:SetHeight(230);W:SyncInput(f.input)
+ f.value=A:DiagnosticText();f.input.edit:SetText(f.value);f:Show();f.input.edit:SetFocus();f.input.edit:HighlightText()
+end
 function RT:RefreshAccessUI()
  if not A:Feature("pb.control") then
   if self.botbar then self.botbar:Hide() end
@@ -64,9 +124,9 @@ function RT:RefreshAccessUI()
  end
  if self.window and self.window:IsShown() then
   for _,widget in ipairs(self.Widgets.active) do
-   if widget.accessAction and not A:Allowed(widget.accessAction,widget.accessArgs) then widget:Hide() end
+   if widget.accessAction then if A:Allowed(widget.accessAction,widget.accessArgs) then widget:Show() else widget:Hide() end end
   end
-  if self.runtime.accessFallback and not InCombatLockdown() then
+  if self.runtime.accessFallback and not self.runtime.accessResume and not InCombatLockdown() then
    local module,page=self:AvailableFallback()
    if module~="core" then self:Navigate(module,page);return end
   end
@@ -85,7 +145,6 @@ function RT:RenderAvailability()
  self:Note(s,1,self:Text((self.Broker.active or #self.Broker.queue>0 or not A.lastProbeAt) and "r12_checking" or "r12_no_tools"))
  self:Control(s,1,2,self:Text("check"),function() self:CheckConnection() end)
  self:Control(s,2,2,self:Text("help"),function() self:OpenHelp() end)
- for _,id in ipairs({"playerbots","fastforward","dungeonmaster","treasure","instancetools"}) do
-  if A:Module(id) then self:Note(s,#s.layoutRows+2,self:Text(id).." · "..self:Text("present")) end
- end
+ self:Note(s,3,A:DiagnosticText())
+ self:Control(s,1,4,self:Text("recovery_diagnostics"),function() self:ShowAccessDiagnostics() end)
 end

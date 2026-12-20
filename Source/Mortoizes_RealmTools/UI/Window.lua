@@ -57,7 +57,9 @@ function RT:SetGMView(value)
  self:Render()
 end
 function RT:Navigate(module,page,automatic)
+ if not automatic and not self:PageAvailable(module,page) and self:HoldAccessView(module,page,true) then return true end
  if not self:PageAvailable(module,page) then self:ShowError("r12_no_permission");return nil,"r12_no_permission" end
+ self:CancelAccessView()
  if module=="more" and page=="modules" then module="core" end
  self.runtime.accessFallback=automatic and module=="core" or nil
  if self.uiModule~=module or self.uiPage~=page then self.runtime.uiError=nil;self.runtime.uiErrorScope=nil;self.Professions:Stop("cancelled") end
@@ -202,6 +204,7 @@ function RT:CreateWindow()
  review.cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;self.reviewLocal=nil;review:Hide() end,120);review.cancel:SetPoint("RIGHT",review.send,"LEFT",-8,0);W:Persist()
  review:SetScript("OnShow",function() shade:Show() end);review:SetScript("OnHide",function() shade:Hide() end);review:Hide()
  f:SetScript("OnHide",function()
+  self.Access:StopRecovery()
   self.Admin:Stop()
   self.Professions:Stop("cancelled")
   self.SelfTarget:Cancel()
@@ -334,10 +337,12 @@ function RT:Render(page)
   self.page=page
  end
  self.page=self.page or "playerbots";self.uiModule=self.uiModule or "bots";self.uiPage=self.uiPage or "roster"
+ self.runtime.drafts[self.page]=self.runtime.drafts[self.page] or {}
  if not self:PageAvailable(self.uiModule,self.uiPage) then
+  if self:HoldAccessView(self.uiModule,self.uiPage,page~=nil) then self.rendering=nil;return end
   local module,leaf=self:AvailableFallback();self.rendering=nil;self:Navigate(module,leaf,true);return
  end
- self.runtime.drafts[self.page]=self.runtime.drafts[self.page] or {}
+ if self.runtime.accessResume and self.runtime.accessResume.module==self.uiModule and self.runtime.accessResume.page==self.uiPage then self:CancelAccessView() end
  if self.ClearSensitiveDrafts then self:ClearSensitiveDrafts() end
  W:ReleaseAll();for _,s in ipairs(self.window.sections) do s:Hide() end
  self.window.review:Hide();self.reviewOperation=nil;self.reviewLocal=nil
@@ -363,6 +368,7 @@ function RT:Open(page)
  if self.Access.lastProbeAt and GetTime()-self.Access.lastProbeAt>self.Access.ttl and not self.Broker.active then self:ProbeModules() end
  self.runtime.viewEpoch=(self.runtime.viewEpoch or 0)+1
  self:CreateWindow();self.window:Show()
+ self.Access:ViewOpened()
  self.Admin:Resume()
  if page then
   self:Render(page)

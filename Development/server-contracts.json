@@ -1,0 +1,594 @@
+{
+  "schema": 1,
+  "observed_date": "2026-12-20",
+  "native_acceptance": "pending",
+  "evidence": "Pinned accepted source objects and independently transcribed response grammar; no fresh Monster wire/config observation.",
+  "historical_inputs": [
+    "runtime-provenance.json",
+    "native-input.json",
+    "catalog-provenance.json"
+  ],
+  "registrations": {
+    "historical_generic_core": 665,
+    "historical_generic_modules": 49,
+    "admin_access": "Separate reviewed R11/R12 descriptors, not added by changing the historical catalog count"
+  },
+  "sources": {
+    "Core": {
+      "branch": "Playerbot",
+      "commit": "57cb2dc51d0b7575d939ad42a2439838714bf415",
+      "files": {
+        "src/server/game/Chat/Chat.cpp": "7a44a05c4cbf9559b81f6025ae0425315c1088a5567a21513d6c1b7d5145fd12",
+        "src/server/game/Chat/ChatCommands/ChatCommand.cpp": "429439aad9a22a8cbe43a6c160632d0da541416a8aaf2a39e012a234f3523104",
+        "src/server/game/Accounts/FeatureAccessCommands.cpp": "6aed88e3d87e86da5e091bb7c55e98dbb905ff54f157d5d85789e6b9c132f4ae",
+        "src/server/game/Accounts/FeatureAccessMgr.cpp": "7d5cbda6041ed3311bd33b9e5776939e235bdf78c97e79236f56b37925dcd484",
+        "src/server/scripts/Commands/cs_gm.cpp": "098ef8afed94e2358f2e5e11c26f19304eb359c5d182e6de5c1f76533ea81681",
+        "src/server/scripts/Commands/cs_item.cpp": "653e36814bb7802a1f04ea319244fd6c24ff104f5fc9217952bac1ea9975a001"
+      }
+    },
+    "Playerbots": {
+      "branch": "master",
+      "commit": "61f6a5f99c4cdc56a8f77a6f7f2b007991d64ece",
+      "files": {
+        "src/Script/PlayerbotCommandScript.cpp": "65754c116228f0d18923edb3e6b76723062c3e636018bf0ecc237610e0762fdb",
+        "src/Mgr/PlayerbotAccess.cpp": "915734cf54b6da1031940e42e5ed643a8e9f11626aefa17b5ea64ad2ebd2a020",
+        "src/Bot/PlayerbotMgr.cpp": "f860c39e7d047ea38ee12ebea289d3b7ef6ad8cb72a02bbab6bcbc8b5bc9c455",
+        "src/Bot/PlayerbotAI.cpp": "9240544b98390ddb150b5c29de971dea60be5e37d9d9e3ff6657b3d77756eb00",
+        "src/Ai/Base/ChatActionContext.h": "6f6df29641151d5a1f100da8ee33f0fc9a85d82b89f8e74c7545a3690369f391",
+        "src/Ai/Base/ChatTriggerContext.h": "3ca8c65372abb50956376b0fcb92b38a08ffd1239390708e2cdfd0f58de21677",
+        "src/Ai/Base/Strategy/ChatCommandHandlerStrategy.cpp": "2fb879885ffbcc38e455997afb624d5dcebee5d048e029f5bbd26c7a8f98fa5a",
+        "src/Ai/Base/Actions/ChatShortcutActions.cpp": "0e24401a90e600a8b6e7843caabcc2256213da933111feb323704c7a551b83cd",
+        "src/Ai/Base/Actions/UseMeetingStoneAction.cpp": "484a67916774e6e3a2a95c6dd68e2ea55b1624aa9a62e187e2aa6a746a331f97",
+        "src/Ai/Base/Actions/ChangeTalentsAction.cpp": "e00c7fe5ea8af895d0b63a027e7051d3fc8589c4b40ebcfc9d6b42094ca13036",
+        "src/Ai/Base/Actions/WhoAction.cpp": "94b9c34f150f2862341d182a679b9f2f98da9f7937f73e2fd7c9c4bd81a3cfc9",
+        "src/Admin/PlayerbotAdminMgr.cpp": "a73fa95eabd63ca9699e13cbc5ea4d0026c075f56fabaa0a7a76ea1f84eaa1d5",
+        "conf/playerbots.conf.dist": "2c5e20714863388a5c66f72bd2ec75bba2cbac34484d87e38a418fe25b2681e6"
+      }
+    },
+    "FastForward": {
+      "branch": "master",
+      "commit": "7ba68768599c881e21ef7c4993b2978c3bf7c3dd",
+      "files": {
+        "src/FastForward.cpp": "4ab071c48bdc03a683f30f8a07e43e3f4b452287ae5ccda320681d69e5a65bdf",
+        "src/FFPreparation.cpp": "21be70f838b42979a0a86dfff3e09bb24d019b7e1e235df2ee5b36f3bf772d39",
+        "src/FFPreparationPolicy.h": "39424760334485707b9e8c2cab189444f5a97bc030935963b61fa54a62579798",
+        "src/FFJobPolicy.h": "3cc72718b91a579d8f95a8b0370622dfa711c0775345ec127d829cc7e51f1cfe",
+        "conf/ff_mod.conf.dist": "9bf6716c06c2efd5942a6ad365b22fa2ba9365e9fc88fa99dc5335e71d1ded63"
+      }
+    },
+    "DungeonMaster": {
+      "branch": "main",
+      "commit": "0a97f93a661dc4172330fe5467c0a9069c646f48",
+      "files": {
+        "src/DMAccess.cpp": "e066048c934174e838c6a9723af9e3df88ecd64cab157b67cb15c0b334370e9f",
+        "src/DMAccessPolicy.h": "7707c606ca18580d0a5fc739ee430bd6e62af5fadbc2b76171f15a7b56f0a443",
+        "src/scripts/dm_command_script.cpp": "2b0822f8fdfb34b97a7a3961dd962b272813596ffd58687aeac4dd94398426ed",
+        "src/scripts/npc_dungeon_master.cpp": "32fba2b274c1382998a9a26606c8ef8ca481d81a996d0cf1dd7e9d205f7b52b5",
+        "conf/mod_dungeon_master.conf.dist": "3764a8f029ba5da9ae98c07813697bcd71aa4c46a094c9eb6cee74180541a9e9"
+      }
+    }
+  },
+  "fastforward": {
+    "previous_commit": "1239791c0d7a55322200c3d9a40d3a577dcaef9b",
+    "accepted_master_commit": "7ba68768599c881e21ef7c4993b2978c3bf7c3dd",
+    "same_tree": true,
+    "envelope": "Existing flat JSON; no schema migration",
+    "presence_does_not_prove": [
+      "FastForward.Enable",
+      "FastForward.Preparation.Enable",
+      "FastForward.Preparation.AllowBots",
+      "target eligibility"
+    ]
+  },
+  "dungeonmaster": {
+    "own_status": "schemaVersion1; own DM.Use/gmBypass/moduleState/groupCoverage",
+    "status_is_global": true,
+    "profile_is_reference_not_live_config": true
+  },
+  "playerbots": {
+    "skill_catalog_sha256": "1d8ba51f8230e5c976cbbb876d4edc1fe27931fbf06935fefb970f5f150a2c89",
+    "removed_control": "stance",
+    "effects_are_not_acknowledged_by_sending": true,
+    "follow": "Clears autonomous non-combat movement and stale travel/stay/return goals; preserves native combat role/encounter ownership",
+    "summon": [
+      "Playerbot chat summon",
+      "Core named summon",
+      "Playerbot admin summon: open world only"
+    ],
+    "talents_queries_are_not_automatic_read_probes": "ChangeTalentsAction may clear custom_glyphs; talent/AI/gear/raid assignment remain separate",
+    "fixed_controls": [
+      "attack",
+      "autogear",
+      "cancel aquatic form",
+      "cancel bear form",
+      "cancel cat form",
+      "cancel dire bear form",
+      "cancel moonkin form",
+      "cancel travel form",
+      "cancel tree form",
+      "drink",
+      "eat",
+      "equip upgrade",
+      "flee",
+      "follow",
+      "give leader",
+      "leave",
+      "maintenance",
+      "pet attack",
+      "quests",
+      "ready",
+      "rebuff",
+      "release",
+      "repair",
+      "reputation",
+      "reset botAI",
+      "revive",
+      "spells",
+      "stats",
+      "stay",
+      "summon",
+      "trainer"
+    ],
+    "reviewed_controls": {
+      "follow": {
+        "binding": "`follow` → `follow chat shortcut`",
+        "implementation": "`FollowChatShortcutAction` (`src/Ai/Base/Actions/ChatShortcutActions.h`)",
+        "trigger_line": 86,
+        "action": "follow chat shortcut",
+        "parser_source": "src/Ai/Base/Actions/ChatShortcutActions.cpp",
+        "parser_sha256": "0e24401a90e600a8b6e7843caabcc2256213da933111feb323704c7a551b83cd",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Movement/strategy state"
+      },
+      "stay": {
+        "binding": "`stay` → `stay chat shortcut`",
+        "implementation": "`StayChatShortcutAction` (`src/Ai/Base/Actions/ChatShortcutActions.h`)",
+        "trigger_line": 88,
+        "action": "stay chat shortcut",
+        "parser_source": "src/Ai/Base/Actions/ChatShortcutActions.cpp",
+        "parser_sha256": "0e24401a90e600a8b6e7843caabcc2256213da933111feb323704c7a551b83cd",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Movement/strategy state"
+      },
+      "attack": {
+        "binding": "`attack` → `attack my target`",
+        "implementation": "`AttackMyTargetAction` (`src/Ai/Base/Actions/AttackAction.h`)",
+        "trigger_line": 71,
+        "action": "attack my target",
+        "parser_source": "src/Ai/Base/Actions/AttackAction.cpp",
+        "parser_sha256": "748a003dd725cc60949c321f6194524ae7adfad61883d7f362a93ee16ddd2c19",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "flee": {
+        "binding": "`flee` → `flee chat shortcut`",
+        "implementation": "`FleeChatShortcutAction` (`src/Ai/Base/Actions/ChatShortcutActions.h`)",
+        "trigger_line": 89,
+        "action": "flee chat shortcut",
+        "parser_source": "src/Ai/Base/Actions/ChatShortcutActions.cpp",
+        "parser_sha256": "0e24401a90e600a8b6e7843caabcc2256213da933111feb323704c7a551b83cd",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Movement/strategy state"
+      },
+      "leave": {
+        "binding": "`leave` → `leave`",
+        "implementation": "`LeaveGroupAction` (`src/Ai/Base/Actions/LeaveGroupAction.h`)",
+        "trigger_line": 25,
+        "action": "leave",
+        "parser_source": "src/Ai/Base/Actions/LeaveGroupAction.cpp",
+        "parser_sha256": "c15929faa9e669073b37e10ab65707a87b42f4b7874abb46e05b2f3d3a004563",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "summon": {
+        "binding": "`summon` → `summon`",
+        "implementation": "`SummonAction` (`src/Ai/Base/Actions/UseMeetingStoneAction.h`)",
+        "trigger_line": 105,
+        "action": "summon",
+        "parser_source": "src/Ai/Base/Actions/UseMeetingStoneAction.cpp",
+        "parser_sha256": "484a67916774e6e3a2a95c6dd68e2ea55b1624aa9a62e187e2aa6a746a331f97",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native teleport eligibility; not a core/admin summon"
+      },
+      "release": {
+        "binding": "`release` → `release`",
+        "implementation": "`ReleaseSpiritAction` (`src/Ai/Base/Actions/ReleaseSpiritAction.h`)",
+        "trigger_line": 41,
+        "action": "release",
+        "parser_source": "src/Ai/Base/Actions/ReleaseSpiritAction.cpp",
+        "parser_sha256": "92dfea6eaa574b1a339327110b37d882d2bd6a186367fa37d32e9a5ed8a99153",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "revive": {
+        "binding": "`revive` → `spirit healer`",
+        "implementation": "`SpiritHealerAction` (`src/Ai/Base/Actions/ReviveFromCorpseAction.h`)",
+        "trigger_line": 101,
+        "action": "spirit healer",
+        "parser_source": "src/Ai/Base/Actions/ReviveFromCorpseAction.cpp",
+        "parser_sha256": "4c7f25de6e3d5df497b7abba12b363df8b7e564de7e442d850e6307903c2830e",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "ready": {
+        "binding": "`ready check` → `ready check`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 123,
+        "action": "ready check",
+        "parser_source": "src/Ai/Base/WorldPacketActionContext.h",
+        "parser_sha256": "9630e953804459786f9a1275b7970132abe868a6ecac8990697b436b556bcef7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "rebuff": {
+        "binding": "`rebuff` → `force rebuff`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 124,
+        "action": "force rebuff",
+        "parser_source": "src/Ai/Base/WorldPacketActionContext.h",
+        "parser_sha256": "9630e953804459786f9a1275b7970132abe868a6ecac8990697b436b556bcef7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "give leader": {
+        "binding": "`give leader` → `give leader`",
+        "implementation": "`GiveLeaderAction` (`src/Ai/Base/Actions/PassLeadershipToMasterAction.h`)",
+        "trigger_line": 134,
+        "action": "give leader",
+        "parser_source": "src/Ai/Base/Actions/PassLeadershipToMasterAction.cpp",
+        "parser_sha256": "ea3095e1f4d73ac286b6711d3ff36e64f4146febee79b33b2fd498fefdd3d750",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "reset botAI": {
+        "binding": "`reset botAI` → `reset botAI`",
+        "implementation": "`ResetAiAction` (`src/Ai/Base/Actions/ResetAiAction.h`)",
+        "trigger_line": 78,
+        "action": "reset botAI",
+        "parser_source": "src/Ai/Base/Actions/ResetAiAction.cpp",
+        "parser_sha256": "08b972913e19a17e028e8ddbc54a21cd7551e2ed18898ff89684331f1188c037",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "repair": {
+        "binding": "`repair` → `repair`",
+        "implementation": "`RepairAllAction` (`src/Ai/Base/Actions/RepairAllAction.h`)",
+        "trigger_line": 44,
+        "action": "repair",
+        "parser_source": "src/Ai/Base/Actions/RepairAllAction.cpp",
+        "parser_sha256": "c004bd77f90a58e4419c908058070708b36a2a788d4bfe36179ce4b1567ef7cb",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "trainer": {
+        "binding": "`trainer` → `trainer`",
+        "implementation": "`TrainerAction` (`src/Ai/Base/Actions/TrainerAction.h`)",
+        "trigger_line": 65,
+        "action": "trainer",
+        "parser_source": "src/Ai/Base/Actions/TrainerAction.cpp",
+        "parser_sha256": "31369fd6f4582104a58a1de2b107d20cb3e0f7e8ec7761ae0cc851b0a12126a2",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "maintenance": {
+        "binding": "`maintenance` → `maintenance`",
+        "implementation": "`MaintenanceAction` (`src/Ai/Base/Actions/TrainerAction.h`)",
+        "trigger_line": 66,
+        "action": "maintenance",
+        "parser_source": "src/Ai/Base/Actions/TrainerAction.cpp",
+        "parser_sha256": "31369fd6f4582104a58a1de2b107d20cb3e0f7e8ec7761ae0cc851b0a12126a2",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "autogear": {
+        "binding": "`autogear` → `autogear`",
+        "implementation": "`AutoGearAction` (`src/Ai/Base/Actions/TrainerAction.h`)",
+        "trigger_line": 68,
+        "action": "autogear",
+        "parser_source": "src/Ai/Base/Actions/TrainerAction.cpp",
+        "parser_sha256": "31369fd6f4582104a58a1de2b107d20cb3e0f7e8ec7761ae0cc851b0a12126a2",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "equip upgrade": {
+        "binding": "`equip upgrade` → `equip upgrade`",
+        "implementation": "`EquipUpgradeAction` (`src/Ai/Base/Actions/EquipAction.h`)",
+        "trigger_line": 70,
+        "action": "equip upgrade",
+        "parser_source": "src/Ai/Base/Actions/EquipAction.cpp",
+        "parser_sha256": "cd937ab14827d37c3db7218d49b605c44bce92c5d346fe0187232976788e64b4",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "cancel tree form": {
+        "binding": "`cancel tree form` → `cancel tree form`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 112,
+        "action": "cancel tree form",
+        "parser_source": "src/Ai/Class/Druid/DruidAiObjectContext.cpp",
+        "requires_class": "druid",
+        "parser_sha256": "5e577640d77250d6ccdd297e41794c8ee550f08e3c77921a925dbf350815f1d7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "cancel travel form": {
+        "binding": "`cancel travel form` → `cancel travel form`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 113,
+        "action": "cancel travel form",
+        "parser_source": "src/Ai/Class/Druid/DruidAiObjectContext.cpp",
+        "requires_class": "druid",
+        "parser_sha256": "5e577640d77250d6ccdd297e41794c8ee550f08e3c77921a925dbf350815f1d7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "cancel bear form": {
+        "binding": "`cancel bear form` → `cancel bear form`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 114,
+        "action": "cancel bear form",
+        "parser_source": "src/Ai/Class/Druid/DruidAiObjectContext.cpp",
+        "requires_class": "druid",
+        "parser_sha256": "5e577640d77250d6ccdd297e41794c8ee550f08e3c77921a925dbf350815f1d7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "cancel dire bear form": {
+        "binding": "`cancel dire bear form` → `cancel dire bear form`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 115,
+        "action": "cancel dire bear form",
+        "parser_source": "src/Ai/Class/Druid/DruidAiObjectContext.cpp",
+        "requires_class": "druid",
+        "parser_sha256": "5e577640d77250d6ccdd297e41794c8ee550f08e3c77921a925dbf350815f1d7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "cancel cat form": {
+        "binding": "`cancel cat form` → `cancel cat form`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 116,
+        "action": "cancel cat form",
+        "parser_source": "src/Ai/Class/Druid/DruidAiObjectContext.cpp",
+        "requires_class": "druid",
+        "parser_sha256": "5e577640d77250d6ccdd297e41794c8ee550f08e3c77921a925dbf350815f1d7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "cancel moonkin form": {
+        "binding": "`cancel moonkin form` → `cancel moonkin form`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 117,
+        "action": "cancel moonkin form",
+        "parser_source": "src/Ai/Class/Druid/DruidAiObjectContext.cpp",
+        "requires_class": "druid",
+        "parser_sha256": "5e577640d77250d6ccdd297e41794c8ee550f08e3c77921a925dbf350815f1d7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "cancel aquatic form": {
+        "binding": "`cancel aquatic form` → `cancel aquatic form`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 118,
+        "action": "cancel aquatic form",
+        "parser_source": "src/Ai/Class/Druid/DruidAiObjectContext.cpp",
+        "requires_class": "druid",
+        "parser_sha256": "5e577640d77250d6ccdd297e41794c8ee550f08e3c77921a925dbf350815f1d7",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "eat": {
+        "binding": "`eat` → `eat`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 143,
+        "action": "eat",
+        "parser_source": "src/Ai/Base/ActionContext.h",
+        "parser_sha256": "d477c063ef9ba9c9586cf760b93bfe46ab62b9479522dfeb489f252a5a6c101e",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "drink": {
+        "binding": "`drink` → `drink`",
+        "implementation": "Más actioncontext / külön feloldandó",
+        "trigger_line": 142,
+        "action": "drink",
+        "parser_source": "src/Ai/Base/ActionContext.h",
+        "parser_sha256": "d477c063ef9ba9c9586cf760b93bfe46ab62b9479522dfeb489f252a5a6c101e",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "spells": {
+        "binding": "`spells` → `spells`",
+        "implementation": "`ListSpellsAction` (`src/Ai/Base/Actions/ListSpellsAction.h`)",
+        "trigger_line": 61,
+        "action": "spells",
+        "parser_source": "src/Ai/Base/Actions/ListSpellsAction.cpp",
+        "parser_sha256": "e25c56d78e1aa55182e41f17784eea9bbf530d96b0fd24c7d8297dc54d3104d1",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native read; partial observation only"
+      },
+      "quests": {
+        "binding": "`quests` → `quests`",
+        "implementation": "`ListQuestsAction` (`src/Ai/Base/Actions/ListQuestsActions.h`)",
+        "trigger_line": 23,
+        "action": "quests",
+        "parser_source": "src/Ai/Base/Actions/ListQuestsActions.cpp",
+        "parser_sha256": "ec34d25bbc268b43c9c45cbee11dd745ef7bf94c7bc01c9d979f35484c8fd552",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native read; partial observation only"
+      },
+      "stats": {
+        "binding": "`stats` → `stats`",
+        "implementation": "`StatsAction` (`src/Ai/Base/Actions/StatsAction.h`)",
+        "trigger_line": 24,
+        "action": "stats",
+        "parser_source": "src/Ai/Base/Actions/StatsAction.cpp",
+        "parser_sha256": "95f45640bebb56b5c86f3059ad1e980bbfb489ca1dd8d7acf91c3704f09ac910",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native read; partial observation only"
+      },
+      "reputation": {
+        "binding": "`reputation` → `reputation`",
+        "implementation": "`TellReputationAction` (`src/Ai/Base/Actions/TellReputationAction.h`)",
+        "trigger_line": 27,
+        "action": "reputation",
+        "parser_source": "src/Ai/Base/Actions/TellReputationAction.cpp",
+        "parser_sha256": "eb1a74fee07f9b308c699f563abe8cb5f75bbc54ec1e8a293164935e5cd98a1e",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native read; partial observation only"
+      },
+      "pet attack": {
+        "binding": "`pet attack` → `pet attack`",
+        "implementation": "`PetsAction` (`src/Ai/Base/Actions/PetsAction.h`)",
+        "trigger_line": 153,
+        "action": "pet attack",
+        "parser_source": "src/Ai/Base/Actions/PetsAction.cpp",
+        "parser_sha256": "5873257a5d9a3b4d5616b4f33c784cd7d5b0e5b6dc5ae619988e9ca54bee7f03",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "who": {
+        "binding": "`who` → `who`",
+        "implementation": "`WhoAction` (`src/Ai/Base/Actions/WhoAction.h`)",
+        "trigger_line": 106,
+        "action": "who",
+        "parser_source": "src/Ai/Base/Actions/WhoAction.cpp",
+        "parser_sha256": "94b9c34f150f2862341d182a679b9f2f98da9f7937f73e2fd7c9c4bd81a3cfc9",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native read; partial observation only"
+      },
+      "co": {
+        "binding": "`co` → `co`",
+        "implementation": "`ChangeCombatStrategyAction` (`src/Ai/Base/Actions/ChangeStrategyAction.h`)",
+        "trigger_line": 62,
+        "action": "co",
+        "parser_source": "src/Ai/Base/Actions/ChangeStrategyAction.cpp",
+        "parser_sha256": "1ac57915c74a6086c903ae509562c376eeccef77c96d56fce71611cee5a85705",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "nc": {
+        "binding": "`nc` → `nc`",
+        "implementation": "`ChangeNonCombatStrategyAction` (`src/Ai/Base/Actions/ChangeStrategyAction.h`)",
+        "trigger_line": 63,
+        "action": "nc",
+        "parser_source": "src/Ai/Base/Actions/ChangeStrategyAction.cpp",
+        "parser_sha256": "1ac57915c74a6086c903ae509562c376eeccef77c96d56fce71611cee5a85705",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "de": {
+        "binding": "`de` → `de`",
+        "implementation": "`ChangeDeadStrategyAction` (`src/Ai/Base/Actions/ChangeStrategyAction.h`)",
+        "trigger_line": 64,
+        "action": "de",
+        "parser_source": "src/Ai/Base/Actions/ChangeStrategyAction.cpp",
+        "parser_sha256": "1ac57915c74a6086c903ae509562c376eeccef77c96d56fce71611cee5a85705",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "e": {
+        "binding": "`e` → `equip`",
+        "implementation": "`EquipAction` (`src/Ai/Base/Actions/EquipAction.h`)",
+        "trigger_line": 52,
+        "action": "equip",
+        "parser_source": "src/Ai/Base/Actions/EquipAction.cpp",
+        "parser_sha256": "cd937ab14827d37c3db7218d49b605c44bce92c5d346fe0187232976788e64b4",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "ue": {
+        "binding": "`ue` → `unequip`",
+        "implementation": "`UnequipAction` (`src/Ai/Base/Actions/UnequipAction.h`)",
+        "trigger_line": 54,
+        "action": "unequip",
+        "parser_source": "src/Ai/Base/Actions/UnequipAction.cpp",
+        "parser_sha256": "8bd6f56dd86ab97df240fb2e901a9ab5fff4628722dfefaa3a3c3250c695efb5",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "u": {
+        "binding": "`use` → `use`",
+        "implementation": "`UseItemAction` (`src/Ai/Base/Actions/UseItemAction.h`)",
+        "trigger_line": 46,
+        "action": "use",
+        "parser_source": "src/Ai/Base/Actions/UseItemAction.cpp",
+        "parser_sha256": "2b5a3a155a4749e882afe44e984b6bb39d7c41f4cd86dcc0b20905cceb510a55",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "spell": {
+        "binding": "`spell` → `spell`",
+        "implementation": "`TellSpellAction` (`src/Ai/Base/Actions/TellCastFailedAction.h`)",
+        "trigger_line": 99,
+        "action": "spell",
+        "parser_source": "src/Ai/Base/Actions/TellCastFailedAction.cpp",
+        "parser_sha256": "b4083e9253ed94e9ee7a8ba6eca2923fdbcad25000eb6f9486ebe0db8a5e7127",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native read; partial observation only"
+      },
+      "cast": {
+        "binding": "`cast` → `cast custom spell`",
+        "implementation": "`CastCustomSpellAction` (`src/Ai/Base/Actions/CastCustomSpellAction.h`)",
+        "trigger_line": 95,
+        "action": "cast custom spell",
+        "parser_source": "src/Ai/Base/Actions/CastCustomSpellAction.cpp",
+        "parser_sha256": "e2dc454680f0ca7aa2dcc2373695c9d7cc50561e1cc1b5d2d2b34adf56e9f011",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "formation": {
+        "binding": "`formation` → `formation`",
+        "implementation": "`SetFormationAction` (`src/Ai/Base/Value/Formations.h`)",
+        "trigger_line": 111,
+        "action": "formation",
+        "parser_source": "src/Ai/Base/Value/Formations.cpp",
+        "parser_sha256": "e2472c8481c56f2f4b7d028db1c2e673bbde55c34453b9d29102fefd7eb40228",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "range": {
+        "binding": "`range` → `range`",
+        "implementation": "`RangeAction` (`src/Ai/Base/Actions/RangeAction.h`)",
+        "trigger_line": 132,
+        "action": "range",
+        "parser_source": "src/Ai/Base/Actions/RangeAction.cpp",
+        "parser_sha256": "71d730ad3c342619b345054cada4e24bb8314f16efc3fd04dd425749c6e68cdc",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      },
+      "rti": {
+        "binding": "`rti` → `rti`",
+        "implementation": "`RtiAction` (`src/Ai/Base/Actions/RtiAction.h`)",
+        "trigger_line": 100,
+        "action": "rti",
+        "parser_source": "src/Ai/Base/Actions/RtiAction.cpp",
+        "parser_sha256": "3188462bd600ec50390ca0d67ec418d6393aff1c4d99bb93e2fd211f17359ed5",
+        "native_security": "Sender access generation, current master/control authority and native action state gates remain authoritative",
+        "effect": "Native action; explicit dispatch is not a completion receipt"
+      }
+    },
+    "force_attack": {
+      "wire": "do attack my target",
+      "parser_source": "src/Bot/PlayerbotAI.cpp",
+      "action_source": "src/Ai/Base/Actions/AttackAction.cpp",
+      "target": "one current frozen selected target; current master/security required"
+    },
+    "review_scope": "Source wiring and parser/native prerequisites; not native gameplay acceptance"
+  },
+  "recovery": {
+    "storage": "RAM only",
+    "permission_ttl_seconds": 30,
+    "maximum_ready_attempts": 3,
+    "ready_delays_seconds": [
+      2,
+      5,
+      10
+    ],
+    "batch_deadline_seconds": 120,
+    "trigger": "User-opened view or stale visible/requested page",
+    "idle_polling": false,
+    "mutation_replay": false,
+    "before_wire_permission_check": true
+  }
+}

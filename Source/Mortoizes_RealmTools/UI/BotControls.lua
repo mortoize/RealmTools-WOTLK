@@ -57,7 +57,8 @@ function RT:RenderBotControls(d,panel)
   self:Field(s,2,1,"Item ID / item link","botItem","");self:Control(s,1,2,self:Text("review"),function() self:ReviewBotControl(d.inventoryAction,d,{item=d.botItem}) end)
   self:Field(s,2,2,"Spell ID","botSpell","");self:Control(s,1,3,self:Text("bot_spell_info"),function() self:ReviewBotControl("spell",d,{spell=d.botSpell}) end);self:Control(s,2,3,self:Text("bot_cast"),function() self:ReviewBotControl("cast",d,{spell=d.botSpell}) end)
  else
-  self:Choice(s,1,1,self:Text("bot_action"),"positionAction",{{"formation","Formation"},{"stance","Stance"},{"range","Range"},{"rti","Raid target icon"}},"formation")
+  if d.positionAction=="stance" then self:Note(s,3,self:Text("recovery_stance_removed")) end
+  self:Choice(s,1,1,self:Text("bot_action"),"positionAction",{{"formation","Formation"},{"range","Range"},{"rti","Raid target icon"}},"formation")
   self:Field(s,2,1,self:Text("name"),"positionValue","");self:Control(s,1,2,self:Text("review"),function() self:ReviewBotControl(d.positionAction,d,{value=d.positionValue}) end)
  end
 end

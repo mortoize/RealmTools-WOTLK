@@ -17389,5 +17389,6 @@
       "fields": []
     }
   ],
-  "source_fastforward_commit": "1239791c0d7a55322200c3d9a40d3a577dcaef9b"
+  "source_fastforward_commit": "1239791c0d7a55322200c3d9a40d3a577dcaef9b",
+  "current_contract_reference": "Development/server-contracts.json"
 }

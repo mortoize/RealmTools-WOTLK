@@ -2,10 +2,14 @@
 
 Python 3.11+ and `python -m pip install -r requirements-dev.txt` are required. Tests run client Lua5.1 and archived JSON fixtures; no C++ compiler, server build or database is used.
 
+For the ElvUI7 route checks, set `ELVUI7_CORE_PATH` to an isolated checkout of the exact reviewed CI peer `mortoize/ElvUI` commit `690863b950af8e8dbc40f799b5273ffed6795882`. The workflow pins this peer explicitly; a missing peer is a failed check. Existing reviewed installer peers in `Development/integration-lock.json` remain separate reproducibility inputs.
+
 ```
 python Development/regression.py
 python Development/publication.py ci
 ```
+
+`python -X utf8 -B -m unittest discover -s Development -p test_access_recovery.py` runs the focused capability recovery contract on both real Lua5.1 and LuaJIT backends. It uses independently transcribed native reply grammar from `Development/Fixtures/server-capabilities-20261220.json`, not a command list generated from the client registry. Client frame/network primitives remain models. It covers repeated expiry, busy coalescing, focused drafts, PB/DM ready retries and their limits, fresh revocation, unsupported replies, Stop/close/reset, latest navigation, removed stance and private-data-free copying. No server/game mutation is executed.
 
 An optional `--peer-zip PATH` supplies the reviewed ElvUI installer instead of downloading it. All selected peer hashes are checked. Tests load actual ElvUI HandleButton/HandleEditBox/HandleCheckBox/registration code, native LibStub/CallbackHandler/LibDataBroker, complete Carbonite MinimapDock.lua, complete native RaidCooldowns Invitations.lua and InspectData Core.lua into modelled original-client primitives, then exercise the product's actual TOC-ordered Lua. Optional peers remain absent in tests unless a contract explicitly installs one. This proves producer/consumer composition, missing/incompatible owner behaviour and recovery without requiring matching release labels.
 

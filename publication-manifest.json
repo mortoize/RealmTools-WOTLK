@@ -18,7 +18,8 @@
     ".editorconfig",
     "Development/Fixtures/ff-native-blueprints.json",
     "Development/Fixtures/ff-client-plans.json",
-    "Development/luajit_reference/JSON.lua"
+    "Development/luajit_reference/JSON.lua",
+    "Development/Fixtures/server-capabilities-20261220.json"
   ],
   "excluded": [
     "Development/Build/**",

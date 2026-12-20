@@ -114,7 +114,7 @@ function PB:ControlCommand(id,args)
         local spell=V.Integer(args.spell,1,2147483647);if not spell then return nil,"invalid_spell" end
         return id.." |Hspell:"..spell.."|h[Spell "..spell.."]|h"
     elseif id=="force_attack" then return "do attack my target"
-    elseif id=="formation" or id=="stance" or id=="range" or id=="rti" then
+    elseif id=="formation" or id=="range" or id=="rti" then
         if not word(args.value,32) then return nil,"invalid_bot_command" end;return id.." "..args.value
     end
     return nil,"invalid_bot_command"

@@ -25,6 +25,8 @@ function A:Changed()
  if RT.RefreshAccessUI then RT:RefreshAccessUI() else RT:Changed() end
 end
 function A:Reset()
+ self.discoveryEpoch=(self.discoveryEpoch or 0)+1
+ self.recovery=nil;self.readyRecovery=nil;self.recoveryStopped=nil;self.recoveryBlocked=nil;self.observations={};self.lastViewRefreshAt=nil;self.readyAttemptSession=nil;self.lastProbeAt=nil
  self.identity=RT:Identity();self.commands={};self.branches={};self.pending={};self.queue={}
  self.rank=nil;self.rankAt=nil;self.accountId=nil;self.realmId=nil;self.started=nil;self.busy=nil;self.renewing=nil
  self.coverageDue=nil;self.groupReadPending=nil;self.groupEpoch=0
@@ -83,6 +85,7 @@ function A:ApplyOwn(id,data,envelope)
  for _,k in ipairs({"ownAccess","gmBypass","moduleState","runtimeReady","groupCoverage","accountId"}) do row[k]=data[k] end
  row.at=GetTime();row.identity=RT:Identity();m.access=row;m.presence="present";m.observedAt=GetTime()
  m.authority=data.ownAccess and "allowed" or "denied"
+ self:OwnObservation(id)
  self:Changed();return true
 end
 function A:Path(id,args,command)
@@ -158,26 +161,28 @@ function A:Read(command,action,callback,descriptor)
  if parent and self.tree and self.tree[key(parent)] then allowed=true end
  if not allowed then return nil,"unreviewed" end
  local identity=RT:Identity()
+ local epoch=self.discoveryEpoch or 0
  local op={command=command,action=action,feature=action,background=true,sensitive=descriptor and descriptor.sensitive,
   suppressSensitivePopup=true,deferred=descriptor and descriptor.deferred,realmId=self.realmId,
-  callback=function(result) if identity==RT:Identity() then callback(result) end end}
+  callback=function(result) if identity==RT:Identity() and epoch==(self.discoveryEpoch or 0) then callback(result) end end}
  return RT.Broker:Submit(op)
 end
 function A:ParseHelp(parent,op)
- if op.state~="handler_complete" then return false end
+ if op.state~="handler_complete" then self:Observe("commands",op.state=="timeout" and "timeout" or "connection_error");return false end
+ local function invalid() self:Observe("commands","unsupported");return false end
  local values={};local count=0
  for _,line in ipairs(op.lines) do
   local token,suffix=line:match("^|%- ([%w_-]+)(.*)$")
   if token then
-   if suffix~="" and suffix~=" ..." then return false end
+   if suffix~="" and suffix~=" ..." then return invalid() end
    token=key(token)
    if self.tree[parent] and self.tree[parent][token] then
-    if values[token]~=nil then return false end
+    if values[token]~=nil then return invalid() end
     values[token]=suffix~=" ...";count=count+1
    end
   end
  end
- if count==0 then return false end
+ if count==0 then return invalid() end
  local at=GetTime();self.branches[parent]={at=at,identity=RT:Identity(),values=values}
  for token in pairs(self.tree[parent] or {}) do
   local path=parent=="" and token or parent.." "..token
@@ -187,7 +192,7 @@ function A:ParseHelp(parent,op)
  if parent~="" and self.defaults[parent] then
   for _,line in ipairs(op.lines) do if line==self.defaults[parent] then self.commands[parent]={allowed=true,at=at,identity=RT:Identity()};break end end
  end
- self:Changed();return true
+ self:Observe("commands","available");self:Changed();return true
 end
 function A:ReadAvailableModules()
  if self.renewing then return end
@@ -268,7 +273,7 @@ function A:ProbeOwn(id,callback)
  return self:Read(root.." access status --format json","access."..id,function(op)
   local applied=false
   if op.state=="handler_complete" and op.data and (id~="dungeonmaster" or groupEpoch==(self.groupEpoch or 0)) then applied=self:ApplyOwn(id,op.data,op.envelope);self:ReadAvailableModules()
-  else local m=RT.modules[id];if m.access then m.access.at=-math.huge end;self:Changed() end
+  else local m=RT.modules[id];if m.access then m.access.at=-math.huge end;self:Observe(id,op.state=="timeout" and "timeout" or (op.state=="handler_complete" or op.state=="invalid_response") and "unsupported" or "connection_error");self:Changed() end
   if callback then callback(applied) end
  end,{deferred={match=function(data) return A:OwnAccess(data,id) end}})
 end
@@ -282,6 +287,7 @@ function A:GroupChanged()
  self:Changed()
 end
 function A:Tick()
+ self:RecoveryTick()
  if not self.coverageDue or GetTime()<self.coverageDue or self.groupReadPending then return end
  self.coverageDue=nil;self.groupReadPending=true
  local epoch=self.groupEpoch

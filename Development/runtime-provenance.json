@@ -46,5 +46,7 @@
     "management": "list/status/history/cancel/delete/retry/restore; native capability flags and operation IDs",
     "server_changed_by_this_addon_work": false,
     "fixture_scope": "source-transcribed JSON, not actual wire captures"
-  }
+  },
+  "current_contract_reference": "Development/server-contracts.json",
+  "historical_snapshot_retained": true
 }

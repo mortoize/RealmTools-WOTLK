@@ -5,7 +5,7 @@ RT.Broker=B
 
 function B:Wake()
     if not self.driver then return end
-    if self.active or #self.queue>0 or RT.Access and RT.Access.coverageDue or RT.Admin and next(RT.Admin.watches) then
+    if self.active or #self.queue>0 or RT.Access and (RT.Access.coverageDue or RT.Access:RecoveryWork()) or RT.Admin and next(RT.Admin.watches) then
         self.driver:SetScript("OnUpdate",function() B:Tick() end)
     else self.driver:SetScript("OnUpdate",nil) end
 end
@@ -95,6 +95,7 @@ function B:Tick()
 end
 
 function B:Stop()
+    RT.Access:StopRecovery(true)
     RT.Admin:Stop()
     if RT.runtime.permissionIntent and RT.runtime.permissionIntent.gm then RT.runtime.gmModePending=nil end
     RT.runtime.permissionIntent=nil;RT.Access.renewing=nil

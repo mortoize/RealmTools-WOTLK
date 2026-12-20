@@ -27,6 +27,7 @@ function RT:Pager(s,offset,total,limit,callback,y)
 end
 function RT:RequestRender(page)
     if not self.window or not self.window:IsShown() or page and self.page~=page then return end
+    if not self:PageAvailable(self.uiModule,self.uiPage) and self:HoldAccessView(self.uiModule,self.uiPage) then return end
     if self.rendering then self.runtime.uiPending=true;return end
     local busy=self.window.review:IsShown() or W.picker and W.picker.owner
     for _,f in ipairs(W.active) do if f.edit and f.edit:HasFocus() then busy=true;break end end
@@ -96,6 +97,7 @@ function RT:RequestActionConnection()
     self.runtime.connectionAttempt=self:Identity();self:CheckConnection()
 end
 function RT:CheckConnection()
+    self.Access:ViewOpened()
     local op,err=self:ProbeModules()
     if not op then self:ShowError(err);return nil,err end
     self.runtime.uiError=nil;self:RefreshStatus();return op
