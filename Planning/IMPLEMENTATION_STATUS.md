@@ -1,3 +1,7 @@
+> Current candidate0.7.1-RC2 addresses the native crash trace while ChatFrame processed an approximately15.7KB FF list packet. Native one-record list/history reads retain20-row UI pages. Chunked owned JSON is validated before suppression, with failure replay and quiet background results. Source/ZIP and native retest evidence are separate; see NATIVE_REPLY_FIX_HU.md.
+
+> 0.7.1-RC1 fixes native full-path help discovery and matched own-status chat output after a user-reported0.7.0 regression. Candidate awaiting native retest; earlier acceptance/release statements below describe0.7.0.
+
 > Current release: **0.7.0-RC1**. The user accepted the installed Spec/AI/gear workflow and explicitly requested own-main integration and an RC release. It includes the capability recovery prerequisite. Offline source/installer and exact-commit CI evidence accompanies the release; detailed native client/server/ICC acceptance remains separate. See [Spec and equipment](BOT_SPEC_GEAR_HU.md) and [capability recovery](SERVER_CAPABILITY_RECOVERY_HU.md). Earlier candidate and ElvUI7/RC notes below are historical.
 
 # Implementation and acceptance: 0.6.0-RC1

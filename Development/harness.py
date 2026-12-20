@@ -83,7 +83,7 @@ class Harness:
             for token,_ in sorted(children.items()):
                 path=token if not parent else parent+" "+token
                 branch=self.rt.Access.tree[path]
-                lines.append("|- "+token+(" ..." if branch is not None and len(branch)>0 else ""))
+                lines.append("|- "+path+(" ..." if branch is not None and len(branch)>0 else ""))
             self.reply(lines);return True
         if op.action=="access.rank":self.reply("Your account level is: 3");return True
         if op.action in ["access.playerbots","access.dungeonmaster"]:

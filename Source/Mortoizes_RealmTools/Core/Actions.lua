@@ -53,7 +53,7 @@ function RT:Prepare(id,args)
         if guard then return guard() end
         return true
     end
-    return {action=id,command=command,target=target,guard=preflight,permissionPath=permissionPath,background=action.discovery==true,mutates=action.mutates==true,identity=self:Identity(),context=self:FeedbackContext(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete,feature=lifecycle and lifecycle.feature,sensitive=lifecycle and lifecycle.sensitive,reviewText=lifecycle and lifecycle.reviewText,output=lifecycle and lifecycle.output,deferred=lifecycle and lifecycle.deferred,realmId=self.Access.realmId}
+    return {action=id,command=command,target=target,guard=preflight,permissionPath=permissionPath,background=action.discovery==true,mutates=action.mutates==true,internalRead=lifecycle and lifecycle.internalRead,identity=self:Identity(),context=self:FeedbackContext(),beforeSend=lifecycle and lifecycle.beforeSend,complete=lifecycle and lifecycle.complete,feature=lifecycle and lifecycle.feature,sensitive=lifecycle and lifecycle.sensitive,reviewText=lifecycle and lifecycle.reviewText,output=lifecycle and lifecycle.output,deferred=lifecycle and lifecycle.deferred,realmId=self.Access.realmId}
 end
 
 function RT:Execute(prepared,callback)

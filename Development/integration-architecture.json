@@ -202,6 +202,24 @@
           "freshness": "Identity/GUID/Class/group/instance/master and all-group combat guards. Single-flight whispers have no request ID and remain partial. Actual fresh verified Talent totals required before gear reset; fresh changed complete gear afterward. Each foreground owner request waits for a strictly newer timestamp. Read-only permissions/roster renewal only; Stop/close/navigation/reload never replay mutations.",
           "absence": "Missing/incompatible/replaced owner or stale/incomplete/mismatched capture blocks further steps. No NotifyInspect, foreign storage/score ownership or mutation retry.",
           "native_owner_return": "Explicit new action can use returned InspectData owner after fresh validation. Server gear/config limits remain authoritative; observed equipment does not prove optimal stats or combat performance."
+        },
+        "native_command_discovery": {
+          "producer": "Core ResolveNames + SendCommandHelp full _name and native LANG_SUBCMDS_LIST_ENTRY/ELLIPSIS; PB/DM own-status JSON",
+          "consumer": "Access parser -> availability/GM/PB/FF/DM controls; Deferred -> owned read chat filter",
+          "storage_owner": "RealmTools RAM command permissions and one bounded identity-bound exact-response receipt (1 second); no SavedVariables/schema change",
+          "capability": "Exact immediate child of requested parent; native branch ellipsis is not invoker permission. Consistent legacy short form remains supported. Optional native ChatFrame filter API absent means visible chat and unchanged status processing.",
+          "freshness": "Identity-bound existing30s permissions, latest native command/access state and before-wire guards. Owned successful JSON hiding requires an acked matching read and complete envelope/module/account/realm/operation validation. Native UTF-8 chunks are staged with bounds; unverified chunks return to their chat owner on failure/timeout. No arbitrary system text suppression.",
+          "absence": "Unknown/denied/invalid/mixed/out-of-parent replies never grant. Errors/manual/unrelated text remain visible; staged incomplete JSON is replayed to each original chat frame on failure/timeout. Missing filter API does not disable processing.",
+          "native_owner_return": "Core remains sole command authority and execution owner; no server changes, implicit rights, foreign SavedVariables, inspect/score or invitation takeover."
+        },
+        "bounded_native_reads": {
+          "producer": "Existing FF List/History flat single-message JSON with limit1/before cursors; Core deferred ClientLines UTF-8 chunks up to240 bytes for PB/DM/admin reads",
+          "consumer": "FF management20-row logical pages and Deferred owned PB/DM status/admin list/show filter",
+          "storage_owner": "RealmTools bounded RAM-only logical page/batch and provisional chat text; native chat frames retain display ownership. No new SavedVariables or peer writes.",
+          "capability": "Native FF list/history supported limit1 and descending cursor. No client-version label gate; all clients use bounded reads. Optional ChatFrame filter API is presentation only.",
+          "freshness": "At most20 sequential read-only requests/120s per page; exact identity, serial, cursor, selection, visible context and before-wire guard. Latest filter coalescing. Stop/close/navigation invalidates unsent reads. Successful internal reads do not replace user result/history; complete logical page records once.",
+          "absence": "Invalid/missing/timed-out response retains previous complete page. No polling/mutation retry. Staged unverified JSON returns to original chat owners; unrelated short messages pass immediately. Receipt valid only for exact accepted response/chunks and identity for1s.",
+          "native_owner_return": "Server remains authorization/business owner; client binary/server source unchanged. Read pages are not an atomic snapshot. Pre-mutation fresh Status remains required. Actual native crash retest pending; no claim that all native crashes are fixed."
         }
       }
     }

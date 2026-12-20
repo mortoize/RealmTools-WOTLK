@@ -1,3 +1,5 @@
+> Development fix `0.7.1-RC2`: preserve native command discovery; request FF list/history one record per native reply while retaining20-row UI pages. Assemble and filter validated owned PB/DM and bot-inventory JSON chunks. Native crash retest pending.
+
 > Playerbots / **Spec and equipment**: repeatable level80 PvE Spec + AI + gear rebuild for an owned group bot, including between raid bosses. Requires InspectData API3 for fresh Talent/equipment verification. Reset destroys worn gear; server limits apply. See [the workflow and limits](Planning/BOT_SPEC_GEAR_HU.md). Native acceptance pending.
 
 > Release `0.7.0-RC1` includes the accepted Spec/AI/equipment workflow and server capability recovery. Expired permissions and initializing PB/DM tools recover without losing the open form; the retired Playerbot `stance` command is removed. Native client/server acceptance remains separate. See [capability recovery](Planning/SERVER_CAPABILITY_RECOVERY_HU.md) and [the Spec workflow](Planning/BOT_SPEC_GEAR_HU.md).

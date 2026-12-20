@@ -2,7 +2,7 @@
 
 ## Primeros pasos
 
-Realm Tools 0.7.0-RC1 ofrece un espacio compacto de ElvUI para WotLK3.3.5a/12340. Ábrelo con /mrealm o el icono azul/dorado; clic derecho abre ajustes. Al entrar se comprueban automáticamente conexión y módulos una vez. GM mode envía .gm on/off directamente; el servidor confirma la marca. Apply/OK ejecuta sin segunda confirmación.  Los nombres existentes se escriben; Class de un personaje nuevo es desplegable. Módulos y herramientas se filtran automáticamente según permisos nativos, sin selector de rol. GM desactivado no quita permisos.
+Realm Tools 0.7.1-RC2 ofrece un espacio compacto de ElvUI para WotLK3.3.5a/12340. Ábrelo con /mrealm o el icono azul/dorado; clic derecho abre ajustes. Al entrar se comprueban automáticamente conexión y módulos una vez. GM mode envía .gm on/off directamente; el servidor confirma la marca. Apply/OK ejecuta sin segunda confirmación.  Los nombres existentes se escriben; Class de un personaje nuevo es desplegable. Módulos y herramientas se filtran automáticamente según permisos nativos, sin selector de rol. GM desactivado no quita permisos.
 
 Los permisos caducados se actualizan con consultas de solo lectura y conservan el formulario abierto. Los módulos PB/DM que se inicializan tienen como máximo tres reintentos mientras la ventana siga abierta. Cerrar o Stop los detiene. El diagnóstico de módulos solo contiene códigos de estado y la antigüedad de las observaciones.
 
@@ -18,7 +18,7 @@ follow elimina los movimientos autónomos fuera de combate y los destinos antigu
 
 ## FastForward
 
-FastForward 0.7.0-RC1: nombre existente o propio, Level/equipo/Spec y Apply. Para nuevo personaje, cuenta/Class/Spec y Prepare; créalo tú, el primer inicio compatible prepara al personaje. Las reservas no caducan. Lista unificada: carga automática de todos los estados al abrir (vigencia30s), filtros del servidor por personaje/estado/Class/cuenta/origen,20 filas por página. Cancel/Retry/Restore consultan Status automáticamente si hace falta y envían una operación con ID único. Timeout no repite cambios. Reservas antiguas caducadas esperan Restore explícito. Se conservan UTC, revisión, intentos e historial paginado. Hasta32 registros locales; concilia solicitudes pendientes por ID exacto, Forget solo elimina seguimiento local. Los nuevos bots conservan Preview/GUID. FF Apply/lectura y Reserve/Restore administrativos son permisos distintos. Sin FF queda el equipo Class; un plan FF previo se detiene.
+FastForward 0.7.1-RC2: nombre existente o propio, Level/equipo/Spec y Apply. Para nuevo personaje, cuenta/Class/Spec y Prepare; créalo tú, el primer inicio compatible prepara al personaje. Las reservas no caducan. Lista unificada: carga automática de todos los estados al abrir (vigencia30s), filtros del servidor por personaje/estado/Class/cuenta/origen,20 filas por página. Cancel/Retry/Restore consultan Status automáticamente si hace falta y envían una operación con ID único. Timeout no repite cambios. Reservas antiguas caducadas esperan Restore explícito. Se conservan UTC, revisión, intentos e historial paginado. Hasta32 registros locales; concilia solicitudes pendientes por ID exacto, Forget solo elimina seguimiento local. Los nuevos bots conservan Preview/GUID. FF Apply/lectura y Reserve/Restore administrativos son permisos distintos. Sin FF queda el equipo Class; un plan FF previo se detiene.
 
 ## Dungeon Master y módulos
 

@@ -1,3 +1,17 @@
+# 0.7.1-RC2
+
+- Avoid the observed oversized native FastForward list reply: fetch list/history one record at a time and assemble up to20 UI rows, with bounded cursors and identity/navigation/Stop guards.
+- Handle native240-byte UTF-8 deferred PB/DM status and bot inventory/detail replies in either chat-event order. Only validated owned reads are suppressed; unverified held text returns to its chat owner on failure/timeout.
+- Keep successful background discovery and per-record FF reads out of user result/history; record one completed logical FF page.
+- Preserve server authorization, existing settings and the Spec/equipment workflow. Native retest pending; no server or client binary changes.
+
+# 0.7.1-RC1
+
+- Fix discovery of native fully qualified command paths (for example gm on and playerbots bot), restoring permission-gated GM, Playerbots, FastForward and Dungeon Master controls.
+- Correct the previously incomplete native help fixture and cold-discovery helper; keep consistent legacy short-path replies supported.
+- Hide only matched successful addon-owned PB/DM own-status JSON from normal chat, preserving capability processing, unrelated messages, errors and unverified chunks.
+- Preserve server authorization, existing settings and the Spec/equipment workflow. Native retest pending.
+
 # 0.7.0-RC1
 
 - Add reusable Playerbots Spec and equipment page for one owned level80 group bot, including raid instances between fights.
