@@ -1,6 +1,6 @@
 # Ismételhető Playerbot Spec- és felszerelésváltás
 
-Felhasználói feladat: meglévő bot Tank/Healer/DPS váltása raidben, például ICC bossok között, kizárólag addonmódosítással. Saját feature/bot-spec-gear ág a saját mainből, a telepített capability-javítás történetének átvételével. Jelölt: 0.7.0-RC1; natív elfogadás külön.
+Felhasználói feladat: meglévő bot Tank/Healer/DPS váltása raidben, például ICC bossok között, kizárólag addonmódosítással. Saját feature/bot-spec-gear ág a saját mainből, a telepített capability-javítás történetének átvételével. A felhasználó a telepített0.7.0-RC1 jelöltet elfogadta, és kifejezetten kérte a saját mainbe merge-et és az RC kiadást. Részletes natív ICC/combat/render elfogadást ez önmagában nem bizonyít.
 
 ## Forrás és korlátok
 

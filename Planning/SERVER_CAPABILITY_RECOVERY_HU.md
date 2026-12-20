@@ -1,6 +1,6 @@
 # RealmTools 0.6.4-RC1: szerverfelismerés és helyreállítás
 
-A 2026-12-20-i forrásalapú javítási terv megvalósítása külön `fix/server-capability-refresh` ágon. A kiinduló saját main ab853a3421e7984093cb886f0c59e08e2b342248, verziója0.6.3-RC1. A jelölt natív felhasználói elfogadásra vár.
+A 2026-12-20-i forrásalapú javítási terv megvalósítása külön `fix/server-capability-refresh` ágon. A kiinduló saját main ab853a3421e7984093cb886f0c59e08e2b342248, verziója0.6.3-RC1. A javítás a felhasználó által elfogadott0.7.0-RC1 kiadás része; az eredeti0.6.4 jelölt és bizonyítékai történetileg megőrzöttek. Részletes natív kliens-/szerverelfogadás külön.
 
 ## Megvalósított működés
 

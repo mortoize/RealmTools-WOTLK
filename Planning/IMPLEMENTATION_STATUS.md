@@ -1,6 +1,4 @@
-> 0.7.0-RC1: reusable Playerbot Spec/AI/gear workflow implemented; offline verification recorded by the candidate CI; native acceptance pending. See BOT_SPEC_GEAR_HU.md.
-
-Current candidate: **0.6.4-RC1**, `fix/server-capability-refresh`. Bounded read-only server capability recovery, preserved open/requested forms and unsupported stance removal are implemented. See [current behavior and acceptance](SERVER_CAPABILITY_RECOVERY_HU.md). Earlier ElvUI7/RC notes below are historical. Native client/server acceptance is pending.
+> Current release: **0.7.0-RC1**. The user accepted the installed Spec/AI/gear workflow and explicitly requested own-main integration and an RC release. It includes the capability recovery prerequisite. Offline source/installer and exact-commit CI evidence accompanies the release; detailed native client/server/ICC acceptance remains separate. See [Spec and equipment](BOT_SPEC_GEAR_HU.md) and [capability recovery](SERVER_CAPABILITY_RECOVERY_HU.md). Earlier candidate and ElvUI7/RC notes below are historical.
 
 # Implementation and acceptance: 0.6.0-RC1
 
