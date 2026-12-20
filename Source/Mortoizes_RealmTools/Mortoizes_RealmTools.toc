@@ -3,7 +3,7 @@
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dRealm Tools|r
 ## Notes: Modular GM, Playerbots, FastForward and Dungeon Master tools for original WotLK.
 ## Author: Mortoize
-## Version: 0.8.0-RC1
+## Version: 0.8.0-RC2
 ## Dependencies: ElvUI
 ## OptionalDeps: Mortoizes_RaidCooldowns, ElvUI_InspectData
 ## SavedVariables: MortoizesRealmToolsAccountDB
@@ -65,6 +65,7 @@ UI\BotControls.lua
 UI\BotSpecGear.lua
 UI\Playerbots.lua
 UI\TeamBuilder.lua
+UI\BotRoles.lua
 UI\ServerModules.lua
 UI\InspectAdapter.lua
 UI\FastForwardPlan.lua

@@ -107,6 +107,11 @@ function PB:ControlCommand(id,args)
     args=args or {}
     if self.simpleCommands[id] then return id end
     if id=="strategy" then
+        if args.engine=="co" and (args.change=="add" or args.change=="toggle") then
+            local role=({tank=true,heal=true,healer=true,dps=true,offheal=true,offdps=true})[args.strategy]
+            for _,presets in pairs(RT.BotSpecs) do for _,preset in ipairs(presets) do if preset[4]==args.strategy then role=true end end end
+            if role then return nil,"role_use_spec" end
+        end
         if not ({co=true,nc=true,de=true})[args.engine] or not ({add="+",remove="-",toggle="~"})[args.change] or not word(args.strategy) then return nil,"invalid_bot_command" end
         return args.engine.." "..({add="+",remove="-",toggle="~"})[args.change]..args.strategy
     elseif id=="equip" or id=="unequip" or id=="use" then

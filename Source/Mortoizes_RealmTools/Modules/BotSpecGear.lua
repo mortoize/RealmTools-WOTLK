@@ -15,26 +15,29 @@ local function equipment(record)
 end
 function PB:SpecNotify()
  if RT.window and RT.window:IsShown() and RT.uiModule=="bots" and RT.uiPage=="specgear" and RT.window.specSummary then
+  RT:RefreshSpecBot()
   local w=RT.window.specSummary;w.text:SetText(self:SpecSummary());w:SetHeight(math.max(95,w.text:GetStringHeight()+8));RT:ReflowSections()
  end
  RT:Changed()
+ if RT.UpdatePremadeProgress then RT:UpdatePremadeProgress() end
 end
 function PB:SpecSummary()
  local r=self.specFlow or self.lastSpecFlow
  if not r then return RT:Text("spec_idle") end
  return r.name.." · "..r.label.." · "..RT:Text("spec_role_"..r.role).."\n"..RT:Text("spec_"..r.state)..
   "\n"..RT:Text("spec_stage_"..(r.stage or "start"))..(r.error and "\n"..RT:Text(r.error) or "")..
-  "\n"..RT:Text(r.gearSent and "spec_gear_sent" or r.talentSent and "spec_talent_sent" or "spec_no_change")
+  "\n"..RT:Text(r.gearAcknowledged and "spec_gear_acknowledged" or r.gearSent and "spec_gear_sent" or r.talentSent and "spec_talent_sent" or "spec_no_change")
 end
 function PB:StopSpecGear(reason)
  local r=self.specFlow;if not r then return end
  r.state=reason=="spec_observed" and "observed" or "stopped";r.error=reason~="spec_observed" and (reason or "cancelled") or nil
  r.wait=nil;r.renewing=nil;self.lastSpecFlow=r;self.specFlow=nil
  RT:Record({action="bots.specgear"},r.state);self:BotWake();self:SpecNotify()
+ if r.complete then r.complete(r.state=="observed",r) end
 end
 function PB:SpecGuard(r)
  if r.identity~=RT:Identity() or RT.readOnly then return nil,"session_changed" end
- if not RT.window or not RT.window:IsShown() or RT.uiModule~="bots" or RT.uiPage~="specgear" then return nil,"cancelled" end
+ if not RT.window or not RT.window:IsShown() or RT.uiModule~="bots" or RT.uiPage~=(r.originPage or "specgear") then return nil,"cancelled" end
  if self.presence~="present" or RT.db.modules.playerbots==false then return nil,"unavailable" end
  local access=self.access;local permission=RT.Access.commands["playerbots bot"]
  if access and access.identity==r.identity and GetTime()-access.at<=RT.Access.ttl and
@@ -52,8 +55,9 @@ function PB:SpecGuard(r)
  local owner=RT.InspectAdapter:Owner();if not owner or owner~=r.owner then return nil,"inspect_missing" end
  return true
 end
-function PB:StartSpecGear(name,preset,limit)
- if self.specFlow or self.controlRun or self.query or self:IsTeamActive(self.teamJob) then return nil,"busy" end
+function PB:StartSpecGear(name,preset,limit,context)
+ local team=context and context.team
+ if self.specFlow or self.controlRun or self.query or self:IsTeamActive(self.teamJob) and (team~=self.teamJob or team.state~="role_configuring") then return nil,"busy" end
  name=V.Name(name);local u=name and self:UnitByName(name,false);local g=self:GroupSnapshot()
  if not u or not g or u.guid==UnitGUID("player") then return nil,"bot_unit_unknown" end
  if not self.records or not self.records[name] or self.records[name].class~=u.class or not self.records[name].online then return nil,"bot_roster_stale" end
@@ -65,7 +69,8 @@ function PB:StartSpecGear(name,preset,limit)
  local owner=RT.InspectAdapter:Owner();if not owner then return nil,"inspect_missing" end
  local r={name=name,guid=u.guid,class=u.class,preset=spec[1],label=spec[2],role=spec[3],ai=spec[4],limit=ilvl,
   groupStamp=g.stamp,kind=g.kind,difficulty=g.difficulty,instance=GetInstanceInfo and GetInstanceInfo(),identity=RT:Identity(),owner=owner,
-  state="running",stage="start",tree=spec[5],index=1,steps={},nextAt=GetTime(),deadline=GetTime()+150,presets={},presetCount=0}
+  state="running",stage="start",tree=spec[5],index=1,steps={},nextAt=GetTime(),deadline=GetTime()+150,presets={},presetCount=0,
+  originPage=context and context.page or "specgear",team=team,complete=context and context.complete}
  local ok,err=self:SpecGuard(r);if not ok then return nil,err end
  self:BuildSpecSteps(r);self.specFlow=r;self:InstallBotService();self:BotWake();self:SpecNotify();return r
 end
@@ -116,7 +121,7 @@ function PB:BuildSpecSteps(r)
   local slots={};for _,item in ipairs(row.items) do slots[item.slot]=true end
   for _,slot in ipairs({1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,18}) do if not slots[slot] then return false end end
   r.gearChanged=equipment(row)~=r.beforeGear
-  return r.gearChanged
+  return r.gearAcknowledged==true
  end)
  add("result","who","who",function(row) return who(row,true) and row.serverGearValue>0 end)
 end
@@ -136,6 +141,10 @@ function PB:ReceiveSpecGear(text,sender)
  elseif w.kind=="pick" then
   if text=="Picking "..r.preset then value=true
   elseif text:match("^Spec .- not found$") or text=="Unknown command." then self:StopSpecGear("spec_bad_preset");return end
+ elseif w.kind=="gear" then
+  if text:match("^I'm erasing my gear and regearing from scratch %(.+%)%.$") then value=true;r.gearAcknowledged=true
+  elseif text=="autogear command is not allowed, please check the configuration." or text=="You cannot use autogear on alt bots." then self:StopSpecGear("spec_gear_denied");return
+  elseif text=="Unknown command." then self:StopSpecGear("spec_gear_unknown");return end
  elseif w.kind=="presets" then
   local index,name,a,b,c=text:match("^(%d+)%. ([%w ]+) %((%d+)%-(%d+)%-(%d+)%)$")
   if index then
@@ -155,6 +164,7 @@ function PB:ReceiveSpecGear(text,sender)
  if not value then return end
  if w.accept and not w.accept(value) then self:StopSpecGear(w.kind=="who" and "spec_who_mismatch" or "spec_ai_mismatch");return end
  self:SpecAdvance(r)
+ if w.kind=="gear" then r.nextAt=GetTime()+2 end
 end
 function PB:SpecRefresh(r)
  if r.renewing then return true end
@@ -217,7 +227,7 @@ function PB:SpecTick()
   if not sent then self:StopSpecGear(errorCode);return end
   if step.kind=="pick" then r.talentSent=true end
   if step.kind=="gear" then r.gearSent=true end
-  if step.kind=="send" or step.kind=="gear" then self:SpecAdvance(r);if step.kind=="gear" then r.nextAt=now+2 end end
+  if step.kind=="send" then self:SpecAdvance(r) end
  end
  self:SpecNotify()
 end

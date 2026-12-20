@@ -101,16 +101,16 @@ class SimpleTeamContract:
   self.r.SyncOwnTeamTalent(self.r,self.d,True);self.assertEqual(self.d.ownSpec,'blood')
  def test_talent_change_between_review_and_send_is_rejected(self):
   p=self.plan();self.h.lua.globals().talentPoints=self.h.lua.table_from([0,71,0]);self.assertEqual(self.pb.StartTeam(self.pb,p)[1],'team_plan_changed')
- def test_ui_count_typing_updates_the_current_plan_without_focus_loss(self):
-  self.show();inputs=[w for w in self.widgets() if w.kind=='input' and w.inline]
-  self.assertTrue(inputs);first=inputs[0];first.edit.SetFocus(first.edit);first.edit.SetText(first.edit,'2');self.assertEqual(self.d.simpleRows[1].count,'2');self.assertTrue(first.edit.HasFocus(first.edit))
-  self.assertIsNone(self.pb.teamPlan);self.assertTrue(self.r.window.simpleTeamStart.disabled)
-  first.edit.SetText(first.edit,'1');self.assertIsNotNone(self.pb.teamPlan);self.assertTrue(first.edit.HasFocus(first.edit));self.assertEqual(len(self.h.lua.globals().sent),0)
+ def test_ui_is_one_bot_list_without_separate_count_roles_or_ff_controls(self):
+  self.show();widgets=self.widgets()
+  self.assertFalse(any(w.kind in ['check','input'] for w in widgets))
+  self.assertEqual(len([w for w in widgets if w.kind=='button']),5)
+  self.assertEqual(len(self.d.premadeSlots),9);self.assertEqual(len(self.h.lua.globals().sent),0)
  def test_ui_spec_selection_persists_after_render_and_paging(self):
   self.show();hunter=next(w for w in self.widgets() if w.kind=='select' and w.value=='marksmanship');hunter.callback('survival');self.assertEqual(self.d.simpleRows[1].spec,'survival')
   self.r.Render(self.r);self.assertEqual(self.counts(self.pb.teamPlan)[('hunter','survival')],1);self.assertEqual(len(self.h.lua.globals().sent),0)
  def test_size_switch_restores_each_edited_draft(self):
-  self.show();self.d.simpleRows[1].spec='survival'
+  self.show();self.d.premadeSlots[1].spec='survival';self.r.RebuildPremade(self.r,self.d)
   next(w for w in self.widgets() if w.kind=='button' and w.GetText(w)=='Party 5').callback()
   next(w for w in self.widgets() if w.kind=='button' and w.GetText(w)=='Raid 10').callback()
   self.assertEqual(self.d.simpleRows[1].spec,'survival')

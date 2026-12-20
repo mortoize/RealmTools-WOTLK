@@ -1,3 +1,12 @@
+# 0.8.0-RC2
+
+- Simplify Premade to group size, one named Class/Spec list, Assemble and Stop. Remove separate current/planned lists, editable count math and the FF toggle.
+- Selecting a current bot Spec immediately performs the full Talent/AI/gear rebuild. Assembly configures existing owned bots and each new recruit before reporting completion. Requires owned level80 bots and InspectData API3; human members are preserved.
+- Add Class-specific coupled role choices to original character context menus through an optional secure post-hook. Keep native menus/callbacks and the full Premade route when the hook is unavailable.
+- Require the native autogear reset acceptance response and a fresh verified complete equipment capture. Surface rejection/unknown command/timeout without retry; rebuilding may legitimately select identical items.
+- Route the existing Spec workspace selector through the same complete operation; block standalone main-role Strategy additions that would leave Talent/gear behind.
+- Preserve server authorization, optional peer ownership, settings and the native bounded-reply fixes. Native acceptance pending.
+
 # 0.8.0-RC1
 
 - Replace the multi-pane quota planner with direct Class/Spec/count rows and an immediately updated total. Keep edits across redraw and group-size switches; derive role totals from the chosen Specs.

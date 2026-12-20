@@ -3,6 +3,12 @@ local RT=ns.RT;local PB=RT.modules.playerbots
 function RT:RenderBotSpecGear(d)
  local s=self:Section(self:Text("spec_title"))
  self.window.specChoice=self:Choice(s,1,1,"Spec","botSpec",{},"")
+ self.window.specChoice.callback=function(value)
+  if PB.specFlow or PB:IsTeamActive(PB.teamJob) then self:ShowError("busy");return end
+  d.botSpec=value
+  if self:RenewBotIntent(function() self:Render();self:StartBotSpecGear() end) then return end
+  self:StartBotSpecGear()
+ end
  self:Field(s,2,1,self:Text("spec_limit"),"botSpecLimit","")
  self.window.specApply=self:Control(s,1,2,self:Text("spec_apply"),function()
    if self:RenewBotIntent(function() self:Render();self:StartBotSpecGear() end) then return end
@@ -25,8 +31,9 @@ function RT:RefreshSpecBot()
  end
  selected=selected or options[1];d.botSpec=selected and selected[1] or nil
  local w=self.window.specChoice;w.options=options;w.value=d.botSpec;w.menu:SetText(selected and selected[2] or self:Text("spec_choose"))
- w.tooltip=selected and selected[2] or self:Text("spec_choose");w.disabled=not selected
- if selected and PB.records and PB.records[name] and PB.records[name].online then self.window.specApply:Enable() else self.window.specApply:Disable() end
+ w.tooltip=selected and selected[2] or self:Text("spec_choose");w.disabled=not selected or PB.specFlow~=nil
+ if w.disabled then w.menu:Disable() else w.menu:Enable() end
+ if selected and not PB.specFlow and PB.records and PB.records[name] and PB.records[name].online then self.window.specApply:Enable() else self.window.specApply:Disable() end
 end
 function RT:StartBotSpecGear()
  local d=self.runtime.drafts.playerbots

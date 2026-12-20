@@ -1,4 +1,4 @@
-> Development candidate `0.8.0-RC1`: direct editable Class/Spec/count team planner, active own Talent recognition, requested nine-bot Raid10 suggestion, exact draft dispatch guards and world bot inventory navigation without self-Who whispers. Includes the native discovery/bounded reply fixes; native acceptance pending.
+> Candidate `0.8.0-RC2`: one Premade bot list; actual bot Spec selection automatically changes Talent, AI and gear together. New recruits receive full role setup before completion. Native character-menu shortcuts use the same flow. Gear reset requires native acceptance and fresh equipment verification. Native retest pending.
 
 > Playerbots / **Spec and equipment**: repeatable level80 PvE Spec + AI + gear rebuild for an owned group bot, including between raid bosses. Requires InspectData API3 for fresh Talent/equipment verification. Reset destroys worn gear; server limits apply. See [the workflow and limits](Planning/BOT_SPEC_GEAR_HU.md). Native acceptance pending.
 

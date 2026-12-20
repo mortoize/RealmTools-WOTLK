@@ -16,7 +16,7 @@ local recipes={
  [10]={{"paladin","tank"},{"dk","tank"},{"paladin","healer"},{"priest","healer"},{"druid","healer"},{"shaman","dps"},{"druid","dps"},{"warlock","dps"},{"hunter","dps"},{"mage","dps"}},
  [25]={{"paladin","tank"},{"dk","tank"},{"paladin","healer"},{"paladin","healer"},{"priest","healer"},{"druid","healer"},{"shaman","healer"},{"paladin","dps"},{"shaman","dps"},{"shaman","dps"},{"druid","dps"},{"priest","dps"},{"warlock","dps"},{"warlock","dps"},{"warlock","dps"},{"mage","dps"},{"mage","dps"},{"hunter","dps"},{"hunter","dps"},{"rogue","dps"},{"rogue","dps"},{"warrior","dps"},{"druid","dps"},{"dk","dps"},{"dk","dps"}}
 }
-local active={sending=true,waiting=true,checking=true,ff_specs=true,ff_preview=true,ff_apply=true,ff_waiting=true,ff_checking=true}
+local active={sending=true,waiting=true,checking=true,ff_specs=true,ff_preview=true,ff_apply=true,ff_waiting=true,ff_checking=true,role_configuring=true,reading_roles=true}
 local function profile(id) for _,p in ipairs(PB.teamProfiles) do if p.id==id then return p end end end
 local function number(n,a,b) return type(n)=="number" and V.Integer(n,a,b) end
 local function stamp(rows)
@@ -88,6 +88,8 @@ function PB:IsTeamActive(job) return job and active[job.state]==true end
 local talentSpecs={warrior={"arms","fury","protection"},paladin={"holy","protection","retribution"},hunter={"beast-mastery","marksmanship","survival"},rogue={"assassination","combat","subtlety"},priest={"discipline","holy","shadow"},dk={"blood","frost","unholy"},shaman={"elemental","enhancement","restoration"},mage={"arcane","fire","frost"},warlock={"affliction","demonology","destruction"},druid={"balance",false,"restoration"}}
 function PB:SpecRole(class,spec)
     for _,role in ipairs({"tank","healer","dps"}) do for _,token in ipairs(RT.PreparationSpecs[class] and RT.PreparationSpecs[class][role] or {}) do if token==spec then return role end end end
+    local preset=self.PresetForRole and self:PresetForRole(class,spec)
+    for _,p in ipairs(RT.BotSpecs[class] or {}) do if p[1]==preset then return p[3] end end
 end
 function PB:OwnTalentSpec()
     local _,class=UnitClass("player");class=nativeClass[class]
@@ -148,6 +150,19 @@ function PB:PlanExactTeam(d)
     if not plan then return nil,e end
     if plan.group.stamp~=group.stamp then self.teamPlan=nil;return nil,"team_roster_changed" end
     plan.slots=slots;plan.exactDraft=d;plan.draftSignature=self:ExactTeamSignature(d);plan.exactRevision=d.simpleRevision or 0
+    if d.premadeSlots then
+        local members={};for _,member in ipairs(group.rows) do members[member.guid]=member end
+        local seen={[ownGuid]=true}
+        for i,row in ipairs(d.premadeSlots) do
+            local slot=plan.slots[i+1];if not slot then return nil,"team_plan_changed" end
+            local member=row.guid and members[row.guid]
+            if row.guid and (not member or member.class~=slot.class or seen[row.guid]) then return nil,"team_roster_changed" end
+            slot.member=member;slot.state=member and "existing" or "needed";slot.draftSlot=row
+            if member then seen[member.guid]=true end
+        end
+        for guid in pairs(members) do if not seen[guid] then return nil,"team_roster_changed" end end
+        plan.enforceRoles=true
+    end
     plan.ownTalentSignature=not d.ownSpecManual and select(3,self:OwnTalentSpec()) or nil
     self:RefreshTeamSeal(plan);return plan
 end
@@ -219,7 +234,14 @@ function PB:TeamNotify(code)
 end
 function PB:TeamSummary()
     local job=self.teamJob;local text=self.teamMessage or RT:Text("team_note")
-    if job then text=text.."\n"..RT:Text("team_"..job.state).." · "..job.confirmed.." / "..job.plan.missing end
+    if job then
+        local done,total=job.confirmed,job.plan.missing
+        if job.plan.enforceRoles then
+            done=0;total=0
+            for _,slot in ipairs(job.plan.slots) do if not slot.member or slot.member.guid~=UnitGUID("player") and self.records and self.records[slot.member.name] then total=total+1;if slot.roleReady then done=done+1 end end end
+        end
+        text=text.."\n"..RT:Text("team_"..job.state).." · "..done.." / "..total
+    end
     if RT.db.teamRecovery then text=text.."\n"..RT:Text("team_recovery_required").." · "..tostring(RT.db.teamRecovery.class or "?") end
     return text
 end
@@ -246,6 +268,7 @@ end
 function PB:StopTeam(reason)
     local job=self.teamJob;if not job or not active[job.state] then return end
     job.state=reason or "stopped"
+    if self.specFlow and self.specFlow.team==job then self:StopSpecGear("cancelled") end
     if job.operation and job.operation.state=="pending" then RT.Broker:CancelQueued(job.operation) end
     self:TeamWake();self:TeamNotify("team_"..job.state)
 end
@@ -273,6 +296,7 @@ function PB:CheckTeamReadback(job)
     job.slot.member=member;job.slot.state="membership_confirmed";job.confirmed=job.confirmed+1;job.baseline=group
     if job.plan.exactDraft then
         local draft=job.plan.exactDraft;draft.memberSpecs=draft.memberSpecs or {};draft.memberSpecs[member.guid]=job.slot.spec
+        if job.slot.draftSlot then job.slot.draftSlot.guid=member.guid;job.slot.draftSlot.name=member.name end
         job.plan.draftSignature=self:ExactTeamSignature(draft)
     end
     -- Seal changes only for the one observed member; no build/gear/AI readiness is inferred.
@@ -295,9 +319,16 @@ function PB:NextTeamStep(job)
     if self:RenewTeamAccess(job,function() self:NextTeamStep(job) end) then return end
     local group=self:GroupSnapshot();local ok,err=self:TeamGuard(job.plan,group)
     if not ok or not group or group.stamp~=job.baseline.stamp then self:StopTeam("changed");return end
+    if job.plan.enforceRoles then
+        for _,entry in ipairs(job.plan.slots) do
+            if entry.member and entry.member.guid~=UnitGUID("player") and not entry.roleReady and self.records and self.records[entry.member.name] and self.records[entry.member.name].online then
+                self:PrepareTeamRole(job,entry);return
+            end
+        end
+    end
     local slot
     for _,s in ipairs(job.plan.slots) do if not s.member then slot=s;break end end
-    if not slot then job.state=job.plan.ff and "prepared_membership_complete" or "membership_complete";self:TeamWake();self:TeamNotify("team_"..job.state);return end
+    if not slot then job.state=job.plan.enforceRoles and "roles_complete" or job.plan.ff and "prepared_membership_complete" or "membership_complete";self:TeamWake();self:TeamNotify("team_"..job.state);return end
     job.slot=slot;job.state="sending";job.sent=nil;job.reads=0;job.readback=nil
     local operation,reason=RT:Prepare("bots.addclass",{class=slot.class})
     if not operation then self:StopTeam("changed");return end
@@ -341,9 +372,16 @@ function PB:RenewTeamAccess(job,resume)
     return true
 end
 function PB:StartTeam(plan)
+    if self.specFlow or self.controlRun or self.query then return nil,"busy" end
     if self.teamJob and active[self.teamJob.state] then return nil,"busy" end
     if RT.db.teamRecovery~=nil then return nil,"team_recovery_required" end
     if not plan or plan~=self.teamPlan or GetTime()-plan.at>30 then return nil,"team_plan_changed" end
+    if plan.enforceRoles then
+        if not RT.InspectAdapter:Owner() then return nil,"inspect_missing" end
+        for _,slot in ipairs(plan.slots) do if not slot.member or slot.member.guid~=UnitGUID("player") then
+            if not self:PresetForRole(slot.class,slot.spec) then return nil,"spec_bad_preset" end
+        end end
+    end
     local group=self:GroupSnapshot();local ok,err=self:TeamGuard(plan,group);if not ok then return nil,err end
     if group.stamp~=plan.group.stamp or RT.Broker.active or #RT.Broker.queue>0 then return nil,"team_plan_changed" end
     if plan.ff and plan.missing>0 then
@@ -352,7 +390,17 @@ function PB:StartTeam(plan)
         if count+plan.missing>32 then return nil,"ff_jobs_full" end
     end
     local job={plan=plan,baseline=group,confirmed=0,state="sending"};self.teamJob=job
-    self:InstallTeamService();self:NextTeamStep(job);return job
+    self:InstallTeamService()
+    if plan.enforceRoles then
+        job.state="reading_roles"
+        local read,e=self:ReadRoster(function(good)
+            if self.teamJob~=job or job.state~="reading_roles" then return end
+            if not good then self:StopTeam("role_failed");self:TeamNotify("bot_roster_stale");return end
+            job.state="sending";self:NextTeamStep(job)
+        end)
+        job.operation=read;if not read then self:StopTeam("role_failed");self:TeamNotify(e) end
+    else self:NextTeamStep(job) end
+    return job
 end
 function PB:TeamTick()
     local job=self.teamJob

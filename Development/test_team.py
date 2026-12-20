@@ -247,9 +247,14 @@ class TeamTests(unittest.TestCase):
         self.h.lua.execute('function GetTalentTabInfo(i) return "Talent", "icon", i==2 and 71 or 0 end')
         self.r.Open(self.r,'playerbots');self.r.runtime.drafts.playerbots.panel='team';self.r.Render(self.r)
         def button(key):return next(w for _,w in self.r.Widgets.active.items() if w.kind=='button' and w.GetText(w)==self.r.Text(self.r,key))
-        button('simple_reset').callback();self.assertEqual(len(self.h.lua.globals().sent),0)
-        button('simple_build').callback()
-        self.assertEqual(self.pb.teamPlan.missing,9);self.assertEqual(len(self.h.lua.globals().sent),1)
+        self.assertEqual(len(self.h.lua.globals().sent),0)
+        if not os.environ.get('REALMTOOLS_INSPECTDATA_CORE'):
+            from integration_contracts import prepare_peer
+            prepare_peer()
+        from pathlib import Path
+        self.h.lua.execute(Path(os.environ['REALMTOOLS_INSPECTDATA_CORE']).read_text(encoding='utf-8'))
+        button('simple_build').callback();self.assertEqual(self.r.Broker.active.action,'bots.list');self.h.reply('Bot roster: ')
+        self.assertEqual(self.pb.teamPlan.missing,9);self.assertEqual(len(self.h.lua.globals().sent),2)
         self.r.ShowDetails(self.r,'X'*5000)
         self.assertGreater(self.r.window.review.content.GetHeight(self.r.window.review.content),260)
-        self.assertEqual(len(self.h.lua.globals().sent),1)
+        self.assertEqual(len(self.h.lua.globals().sent),2)
