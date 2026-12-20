@@ -1,3 +1,10 @@
+# 0.7.1-RC2
+
+- Avoid the observed oversized native FastForward list reply: fetch list/history one record at a time and assemble up to20 UI rows, with bounded cursors and identity/navigation/Stop guards.
+- Handle native240-byte UTF-8 deferred PB/DM status and bot inventory/detail replies in either chat-event order. Only validated owned reads are suppressed; unverified held text returns to its chat owner on failure/timeout.
+- Keep successful background discovery and per-record FF reads out of user result/history; record one completed logical FF page.
+- Preserve server authorization, existing settings and the Spec/equipment workflow. Native retest pending; no server or client binary changes.
+
 # 0.7.1-RC1
 
 - Fix discovery of native fully qualified command paths (for example gm on and playerbots bot), restoring permission-gated GM, Playerbots, FastForward and Dungeon Master controls.

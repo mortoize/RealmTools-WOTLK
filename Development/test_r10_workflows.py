@@ -4,18 +4,20 @@ import os
 import unittest
 from harness import Harness
 from integration_contracts import prepare_peer
-from test_ff_management import job,listing
+from test_ff_management import job,listing,reply_pages
 
 
 class R10WorkflowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):prepare_peer()
     def setUp(self):self.h=Harness(os.environ.get('REALMTOOLS_TEST_SOURCE'));self.r=self.h.rt;self.h.connect();self.ff=self.r.modules.fastforward
-    def reply(self,data=None,final='o'):self.h.reply(json.dumps(data) if data is not None else '',final=final)
+    def reply(self,data=None,final='o'):
+        if data is None:self.h.reply('',final=final)
+        else:reply_pages(self.h,data,final)
     def control(self,key):return next(f for _,f in self.r.Widgets.active.items() if f.kind=='button' and f.GetText(f)==self.r.Text(self.r,key))
     def open_jobs(self):
         self.r.Open(self.r,'fastforward');self.r.Navigate(self.r,'ff','jobs')
-        self.assertEqual(self.r.Broker.active.command,'ff list --format json --limit 20')
+        self.assertEqual(self.r.Broker.active.command,'ff list --format json --limit 1')
     def selected(self,**changes):
         self.r.Open(self.r,'fastforward');self.r.runtime.drafts.fastforward.mode='jobs';self.r.uiPage='jobs';self.r.runtime.drafts.fastforward.serverDetail=True
         self.ff.ReadServerStatus(self.ff,17);self.reply(job(**changes))
@@ -71,9 +73,9 @@ class R10WorkflowTests(unittest.TestCase):
     def test_jobs_auto_read_all_once_and_filter_whole_server_pages(self):
         self.open_jobs();self.reply(listing([job(19,state='completed'),job(17,state='expired')]))
         cache=self.ff.ServerCache(self.ff);self.assertEqual(cache.total,2);self.assertEqual(len(cache.rows),2)
-        self.r.Render(self.r);self.r.Render(self.r);self.assertEqual(len(self.h.lua.globals().sent),1)
+        self.r.Render(self.r);self.r.Render(self.r);self.assertEqual(len(self.h.lua.globals().sent),2)
         d=self.r.runtime.drafts.fastforward;d.serverFilters.character='Other';self.control('r9_refresh').callback()
-        self.assertEqual(self.r.Broker.active.command,'ff list --format json --limit 20 --character Other')
+        self.assertEqual(self.r.Broker.active.command,'ff list --format json --limit 1 --character Other')
         self.reply(listing([]));self.assertEqual(len(cache.rows),0);self.assertEqual(cache.filters.character,'Other')
         self.assertFalse(any(f.GetText(f)==self.r.Text(self.r,'r9_local_jobs') for _,f in self.r.Widgets.active.items() if f.kind=='button'))
 
@@ -110,7 +112,7 @@ class R10WorkflowTests(unittest.TestCase):
         self.open_jobs();self.ff.ReadServerList(self.ff,self.h.table(state='all',character='Other'))
         self.ff.ReadServerList(self.ff,self.h.table(state='failed',character='Tester'))
         self.reply(listing([job()]))
-        self.assertEqual(self.r.Broker.active.command,'ff list --format json --limit 20 --state failed --character Tester')
+        self.assertEqual(self.r.Broker.active.command,'ff list --format json --limit 1 --state failed --character Tester')
         self.reply(listing([job(state='failed')]))
         self.assertEqual(self.ff.ServerCache(self.ff).filters.character,'Tester');self.assertEqual(len(self.h.lua.globals().sent),2)
         self.assertTrue(self.r.accountDB.ffJobs is None or len(self.r.accountDB.ffJobs)==0)

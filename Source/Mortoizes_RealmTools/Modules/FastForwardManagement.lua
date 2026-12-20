@@ -44,7 +44,7 @@ local function notify(c,err)
     c.error=err;RT:Changed();if RT.page=="fastforward" and RT.runtime.drafts.fastforward.mode=="jobs" then RT:RequestRender("fastforward") end
 end
 RT:RegisterAction("ff.list",{module="fastforward",discovery=true,build=function(a)
-    local command="ff list --format json --limit 20"
+    local command="ff list --format json --limit 1"
     if a.before then local id=V.Integer(a.before,1,4294967295);if not id then return nil,"invalid_integer" end;command=command.." --before "..id end
     for _,key in ipairs({"state","kind","class","account","character"}) do
         local value=a[key]
@@ -57,7 +57,7 @@ RT:RegisterAction("ff.list",{module="fastforward",discovery=true,build=function(
             command=command.." --"..key.." "..value
         end
     end
-    return command
+    return command,nil,a._readGuard,{internalRead=true}
 end})
 RT:RegisterAction("ff.server_status",{module="fastforward",discovery=true,build=function(a)
     local r=ref(a);if not r then return nil,"ff_unknown_job" end;return "ff status"..r.." --format json"
@@ -65,32 +65,46 @@ end})
 RT:RegisterAction("ff.server_history",{module="fastforward",discovery=true,build=function(a)
     local r=ref(a);if not r then return nil,"ff_unknown_job" end
     if a.before and not V.Integer(a.before,1,4294967295) then return nil,"invalid_integer" end
-    return "ff history"..r.." --format json --limit 20"..(a.before and " --before "..a.before or "")
+    return "ff history"..r.." --format json --limit 1"..(a.before and " --before "..a.before or ""),nil,a._readGuard,{internalRead=true}
 end})
+-- One record per native reply avoids the native client's fixed chat buffer.
+-- A logical UI page still contains up to20 rows. All requests are read-only.
 function FF:ReadServerList(filters,before,back)
     local c=self:ServerCache()
-    local args={};for k,v in pairs(filters or c.filters) do args[k]=v end;args.before=before
-    if c.listPending then
-        c.nextList={filters=args,before=before,back=back};c.serial=c.serial+1;return c.listPending
+    local args={};for k,v in pairs(filters or c.filters) do if k~="before" and k~="_readGuard" then args[k]=v end end
+    if c.listPending then c.nextList={filters=args,before=before,back=back};c.serial=c.serial+1;return c.listPending end
+    c.listAttempted=true;c.attemptAt=GetTime();c.serial=c.serial+1
+    local batch={serial=c.serial,identity=RT:Identity(),rows={},cursor=before,requests=0,context=RT:FeedbackContext(),shown=RT.window and RT.window:IsShown() and RT.uiModule=="ff" and RT.uiPage=="jobs",deadline=GetTime()+120}
+    c.listBatch=batch
+    local function live()
+        return self.server==c and c.listBatch==batch and c.serial==batch.serial and batch.identity==RT:Identity() and
+            GetTime()<batch.deadline and (not batch.shown or RT.window:IsShown() and RT:ContextMatches(batch.context)),"cancelled"
     end
-    c.listAttempted=true;c.attemptAt=GetTime()
-    c.serial=c.serial+1;local serial=c.serial;local identity=RT:Identity()
-    local op,err=RT:Run("ff.list",args,function(result)
-        c.listPending=nil;if identity~=RT:Identity() or self.server~=c then return end
-        local wanted=c.nextList;c.nextList=nil
-        if wanted then self:ReadServerList(wanted.filters,wanted.before,wanted.back);return end
-        if serial~=c.serial then return end
-        local data,e=parse(result)
-        local valid=data and data.ok and V.Integer(data.total,0,4294967295) and J.IsObject(data.states) and J.IsArray(data.jobs) and #data.jobs<=20 and data.limit==20 and type(data.hasMore)=="boolean"
-        local last=before or 4294967296;local seen={}
-        if valid then for _,row in ipairs(data.jobs) do if not self:ValidServerJob(row,false) or row.jobId>=last or seen[row.jobId] then valid=false;break end;seen[row.jobId]=true;last=row.jobId end end
-        if valid and data.hasMore and (#data.jobs==0 or data.nextBefore~=last) then valid=false end
-        if valid then for state,count in pairs(data.states) do if not states[state] or state=="open" or state=="all" or not V.Integer(count,0,4294967295) then valid=false;break end end end
-        if not valid then notify(c,e or "ff_invalid_response");return end
-        c.supported=true;c.rows=data.jobs;c.total=data.total;c.states=data.states;c.hasMore=data.hasMore;c.nextBefore=data.nextBefore~=J.null and data.nextBefore or nil
-        c.before=before;c.filters={};for k,v in pairs(args) do if k~="before" then c.filters[k]=v end end;c.back=back or {};c.loadedAt=GetTime();notify(c)
-    end)
-    c.listPending=op;if not op then notify(c,err) end;return op,err
+    local function request()
+        if not live() then c.listPending=nil;c.listBatch=nil;return end
+        batch.requests=batch.requests+1;if batch.requests>20 then c.listBatch=nil;notify(c,"ff_invalid_response");return end
+        local nextArgs={before=batch.cursor,_readGuard=live};for k,v in pairs(args) do nextArgs[k]=v end
+        local op,err=RT:Run("ff.list",nextArgs,function(result)
+            if self.server~=c or c.listBatch~=batch or batch.identity~=RT:Identity() then return end
+            c.listPending=nil
+            local wanted=c.nextList;c.nextList=nil
+            if wanted then c.listBatch=nil;self:ReadServerList(wanted.filters,wanted.before,wanted.back);return end
+            if not live() then c.listBatch=nil;return end
+            local data,e=parse(result)
+            local valid=data and data.ok and V.Integer(data.total,0,4294967295) and J.IsObject(data.states) and J.IsArray(data.jobs) and #data.jobs<=1 and data.limit==1 and type(data.hasMore)=="boolean"
+            local last=batch.cursor or 4294967296
+            if valid then for _,row in ipairs(data.jobs) do if not self:ValidServerJob(row,false) or row.jobId>=last then valid=false;break end;last=row.jobId end end
+            if valid and data.hasMore and (#data.jobs~=1 or data.nextBefore~=last) then valid=false end
+            if valid then for state,count in pairs(data.states) do if not states[state] or state=="open" or state=="all" or not V.Integer(count,0,4294967295) then valid=false;break end end end
+            if not valid then c.listBatch=nil;notify(c,e or "ff_invalid_response");return end
+            for _,row in ipairs(data.jobs) do batch.rows[#batch.rows+1]=row end
+            if data.hasMore and #batch.rows<20 then batch.cursor=data.nextBefore;request();return end
+            c.listBatch=nil;c.supported=true;c.rows=batch.rows;c.total=data.total;c.states=data.states;c.hasMore=data.hasMore;c.nextBefore=data.nextBefore~=J.null and data.nextBefore or nil
+            c.before=before;c.filters=args;c.back=back or {};c.loadedAt=GetTime();RT:Record({action="ff.list"},"handler_complete");notify(c)
+        end)
+        c.listPending=op;if not op then c.listBatch=nil;notify(c,err) end;return op,err
+    end
+    return request()
 end
 function FF:EnsureServerList()
     local c=self:ServerCache();local epoch=RT.runtime.viewEpoch or 0
@@ -108,21 +122,34 @@ function FF:ReadServerStatus(id,callback)
     if not op then notify(c,err) end;return op,err
 end
 function FF:ReadServerHistory(id,before,back)
-    local c=self:ServerCache();local identity=RT:Identity()
-    c.historySerial=(c.historySerial or 0)+1;local serial=c.historySerial
-    local op,err=RT:Run("ff.server_history",{id=id,before=before},function(result)
-        if identity~=RT:Identity() or self.server~=c or c.selected~=id or c.historySerial~=serial then return end
-        local data,e=parse(result);local valid=data and data.ok and data.jobId==id and J.IsArray(data.events) and #data.events<=20 and type(data.historyComplete)=="boolean" and self:ValidTimestamp(data.historyAvailableFrom) and type(data.hasMore)=="boolean"
-        local last=before or 4294967296
-        if valid then for _,event in ipairs(data.events) do
-            if not J.IsObject(event) or not number(event.eventId) or event.eventId>=last or not number(event.revision) or not V.Integer(event.attempt,0,4294967295) or not self:ValidTimestamp(event.at) then valid=false;break end
-            for _,k in ipairs({"event","from","to","actor","source","reason"}) do if not text(event[k]) then valid=false end end
-            last=event.eventId
-        end end
-        if valid and data.hasMore and (#data.events==0 or data.nextBefore~=last) then valid=false end
-        if valid then c.history=data;c.historyBefore=before;c.historyBack=back or {};notify(c) else notify(c,e or "ff_invalid_response") end
-    end)
-    if not op then notify(c,err) end;return op,err
+    local c=self:ServerCache();c.historySerial=(c.historySerial or 0)+1
+    local batch={serial=c.historySerial,identity=RT:Identity(),rows={},cursor=before,requests=0,deadline=GetTime()+120,context=RT:FeedbackContext(),shown=RT.window and RT.window:IsShown() and RT.uiModule=="ff" and RT.uiPage=="jobs"}
+    c.historyBatch=batch
+    local function live()
+        return self.server==c and c.historyBatch==batch and c.historySerial==batch.serial and batch.identity==RT:Identity() and c.selected==id and GetTime()<batch.deadline and
+            (not batch.shown or RT.window:IsShown() and RT:ContextMatches(batch.context)),"cancelled"
+    end
+    local function request()
+        if not live() then return end
+        batch.requests=batch.requests+1;if batch.requests>20 then c.historyBatch=nil;notify(c,"ff_invalid_response");return end
+        local op,err=RT:Run("ff.server_history",{id=id,before=batch.cursor,_readGuard=live},function(result)
+            if not live() then return end
+            local data,e=parse(result);local valid=data and data.ok and data.jobId==id and J.IsArray(data.events) and #data.events<=1 and type(data.historyComplete)=="boolean" and self:ValidTimestamp(data.historyAvailableFrom) and type(data.hasMore)=="boolean"
+            local last=batch.cursor or 4294967296
+            if valid then for _,event in ipairs(data.events) do
+                if not J.IsObject(event) or not number(event.eventId) or event.eventId>=last or not number(event.revision) or not V.Integer(event.attempt,0,4294967295) or not self:ValidTimestamp(event.at) then valid=false;break end
+                for _,k in ipairs({"event","from","to","actor","source","reason"}) do if not text(event[k]) then valid=false end end
+                last=event.eventId
+            end end
+            if valid and data.hasMore and (#data.events~=1 or data.nextBefore~=last) then valid=false end
+            if not valid then c.historyBatch=nil;notify(c,e or "ff_invalid_response");return end
+            for _,row in ipairs(data.events) do batch.rows[#batch.rows+1]=row end
+            if data.hasMore and #batch.rows<20 then batch.cursor=data.nextBefore;request();return end
+            c.historyBatch=nil;data.events=batch.rows;c.history=data;c.historyBefore=before;c.historyBack=back or {};RT:Record({action="ff.server_history"},"handler_complete");notify(c)
+        end)
+        if not op then c.historyBatch=nil;notify(c,err) end;return op,err
+    end
+    return request()
 end
 for _,kind in ipairs({"cancel","retry","restore"}) do
     local action=kind
@@ -178,5 +205,7 @@ function FF:ManageServer(action,reason)
 end
 function FF:StopManagement()
     local c=self.server;if not c then return end;c.actionIntent=nil
+    c.serial=c.serial+1;c.historySerial=(c.historySerial or 0)+1;c.listBatch=nil;c.historyBatch=nil;c.nextList=nil
+    local list=c.listPending;c.listPending=nil;if list then RT.Broker:CancelQueued(list) end
     local op=c.actionPending;c.actionPending=nil;if op then RT.Broker:CancelQueued(op) end
 end

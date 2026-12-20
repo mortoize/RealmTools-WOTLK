@@ -162,7 +162,7 @@ function A:Read(command,action,callback,descriptor)
  if not allowed then return nil,"unreviewed" end
  local identity=RT:Identity()
  local epoch=self.discoveryEpoch or 0
- local op={command=command,action=action,feature=action,background=true,sensitive=descriptor and descriptor.sensitive,
+ local op={command=command,action=action,feature=action,background=true,internalRead=true,sensitive=descriptor and descriptor.sensitive,
   suppressSensitivePopup=true,deferred=descriptor and descriptor.deferred,realmId=self.realmId,
   callback=function(result) if identity==RT:Identity() and epoch==(self.discoveryEpoch or 0) then callback(result) end end}
  return RT.Broker:Submit(op)

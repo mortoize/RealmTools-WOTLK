@@ -1,3 +1,5 @@
+`python -X utf8 -B -m unittest discover -s Development -p test_bounded_replies.py` runs24 Lua5.1/LuaJIT cases for the crash workaround: actual TOC-ordered Lua,20 synthetic jobs larger than15KB combined, exactly one native record per wire reply, unchanged20-row UI/cursors, empty/partial/malformed pages, navigation cancellation,20-event history aggregation,240-byte/UTF-8 boundary chunks, both event orders, unrelated system messages, per-chat-frame timeout replay, validated bot inventory and quiet background discovery. No native client or server is executed. See Planning/NATIVE_REPLY_FIX_HU.md.
+
 # Testing
 
 `python -X utf8 -B -m unittest discover -s Development -p test_native_discovery.py` runs36 Lua5.1/LuaJIT cases from cold discovery without Harness.connect(), using the corrected native full-path help fixture. It covers GM/PB/FF/DM visibility, explicit GM on dispatch, strict parent/leaf/ellipsis/denial guards, legacy short replies and matched own-status chat filtering on both event orders. The earlier short-only fixture was incorrect and missed the0.7.0 discovery defect; the corrected46 recovery cases also use full paths. See Planning/NATIVE_DISCOVERY_FIX_HU.md.

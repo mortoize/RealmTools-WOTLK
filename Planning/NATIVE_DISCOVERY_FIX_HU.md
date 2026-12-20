@@ -1,3 +1,5 @@
+> Az RC1 történeti javítása alább. A natív visszateszt crash-t és további chatüzeneteket jelzett; a folytatás0.7.1-RC2 és NATIVE_REPLY_FIX_HU.md. Az RC1 szűrése csak teljes üzenetet kezelt, a darabolt natív válaszhoz nem volt elég.
+
 # Natív parancsfelismerés javítása —0.7.1-RC1
 
 A felhasználó0.7.0-RC1 alatt nem látta a Playerbots/FF kezelést és a GM-kapcsolót. A képen a PB és DM saját hozzáférése Detected, a közölt JSON-ban ownAccess/gmBypass/runtimeReady igaz. A telepített72 runtime/licenc/asset byte-egyezett a kiadással; csak a korábbi candidate build-manifest tért el. Betöltési vagy telepítési hibára ebből nincs bizonyíték.

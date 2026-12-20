@@ -71,7 +71,7 @@ class NativeDiscoveryContract:
         driver=self.r.Broker.driver;driver.GetScript(driver,'OnEvent')(driver,'CHAT_MSG_SYSTEM',body)
         self.assertTrue(self.a.Use(self.a,'playerbots'))
         self.assertTrue(callback(None,'CHAT_MSG_SYSTEM',body));self.assertTrue(callback(None,'CHAT_MSG_SYSTEM',body))
-        self.h.lua.globals().clock=.01;self.assertFalse(callback(None,'CHAT_MSG_SYSTEM',body))
+        self.h.lua.globals().clock=1.01;self.assertFalse(callback(None,'CHAT_MSG_SYSTEM',body))
 
     def test_dm_status_is_also_consumed_without_chat_noise(self):
         callback=self.filter();body=self.own('dungeonmaster')
@@ -86,7 +86,7 @@ class NativeDiscoveryContract:
 
     def test_manual_status_without_an_owned_pending_read_is_visible(self):
         callback=self.filter();body=self.own();self.r.Deferred.Receive(self.r.Deferred,body)
-        self.h.lua.globals().clock=1;self.assertFalse(callback(None,'CHAT_MSG_SYSTEM',body))
+        self.h.lua.globals().clock=1.01;self.assertFalse(callback(None,'CHAT_MSG_SYSTEM',body))
         self.assertFalse(callback(None,'CHAT_MSG_SYSTEM','{"schemaVersion":1,"ok":true}'))
 
     def test_known_other_realm_or_account_reply_stays_visible_and_unaccepted(self):
