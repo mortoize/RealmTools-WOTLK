@@ -1,102 +1,133 @@
 local _,ns=...
 local RT=ns.RT;local W=RT.Widgets;local PB=RT.modules.playerbots
-function RT:PrepareUITeam(d)
- local plan,err=PB:PlanTeam(d.size,d.counts,d.roles,d.memberRoles,{enabled=d.teamFF,level=d.teamLevel or 80,gear=d.teamGear or "pre-raid"})
- if not plan then return nil,err end
- for i,s in ipairs(plan.slots) do local spec=d.specEdits and d.specEdits[i..":"..s.class..":"..s.role];if spec then local ok,e=PB:SetTeamSpec(plan,i,spec);if not ok then return nil,e end end end
- return plan
+local raidTen={{"hunter","marksmanship"},{"priest","shadow"},{"druid","balance"},{"paladin","protection"},{"paladin","retribution"},{"paladin","holy"},{"shaman","restoration"},{"warlock","demonology"},{"dk","blood"}}
+local function options(class)
+ local result={}
+ for _,role in ipairs({"tank","healer","dps"}) do for _,spec in ipairs(RT.PreparationSpecs[class] and RT.PreparationSpecs[class][role] or {}) do
+  result[#result+1]={spec,RT.modules.fastforward:SpecLabel(spec).." · "..RT.modules.fastforward:RoleLabel(role)}
+ end end
+ return result
 end
+function RT:SyncOwnTeamTalent(d,force)
+ local class,spec,signature=PB:OwnTalentSpec();local identity=self:Identity()
+ if force or d.ownIdentity~=identity or d.ownClass~=class then d.ownSpecManual=nil;d.ownTalentSignature=nil end
+ if not d.ownSpecManual and (force or signature~=d.ownTalentSignature or d.ownClass~=class or d.ownIdentity~=identity) then
+  d.ownSpec=spec;PB:TouchTeamDraft(d)
+ end
+ d.ownClass=class;d.ownIdentity=identity;d.ownTalentSignature=signature
+end
+function RT:PrepareUITeam(d) return PB:PlanExactTeam(d) end
 function RT:TeamSuggestion(d,id)
- local counts,roles,size=PB:DefaultRecipe(id,d.memberRoles)
- if not counts then self:ShowError(roles);return end
- d.profile=id;d.counts=counts;d.roles=roles;d.size=size;d.teamOffset=0;d.specEdits=nil;PB.teamPlan=nil
- local plan,err=self:PrepareUITeam(d);if not plan then self:ShowError(err) end
+ local size=id=="party5" and 5 or id=="raid25" and 25 or 10
+ PB:TouchTeamDraft(d);d.size=size;d.profile=id;d.simpleRows={};d.simpleOffset=0;d.memberSpecs={}
+ self:SyncOwnTeamTalent(d)
+ if size==10 then for _,pair in ipairs(raidTen) do d.simpleRows[#d.simpleRows+1]={class=pair[1],spec=pair[2],count=1} end
+ else
+  local group=PB:GroupSnapshot();local memberRoles={}
+  for _,member in ipairs(group and group.rows or {}) do if member.guid==UnitGUID("player") and d.ownSpec then memberRoles[member.guid]=PB:SpecRole(member.class,d.ownSpec) end end
+  local counts,roles=PB:DefaultRecipe(id,memberRoles)
+  local plan=counts and PB:PlanTeam(size,counts,roles,memberRoles)
+  if plan then
+   local byKey={}
+   for _,slot in ipairs(plan.slots) do if not slot.member or slot.member.guid~=UnitGUID("player") then
+    local key=slot.class..":"..slot.spec;local row=byKey[key]
+    if not row then row={class=slot.class,spec=slot.spec,count=0};byKey[key]=row;d.simpleRows[#d.simpleRows+1]=row end
+    row.count=row.count+1;if slot.member then d.memberSpecs[slot.member.guid]=slot.spec end
+   end end
+  end
+ end
+ PB.teamPlan=nil
+end
+function RT:UpdateUITeamSummary(d)
+ local plan,err=self:PrepareUITeam(d);local roles={tank=0,healer=0,dps=0};local total=1
+ for _,row in ipairs(d.simpleRows or {}) do total=total+(tonumber(row.count) or 0) end
+ local text=total.." / "..tostring(d.size).." · "..self:Text("simple_with_player")
+ if plan then
+  for _,slot in ipairs(plan.slots) do roles[slot.role]=roles[slot.role]+1 end
+  text=text.."\nTank "..roles.tank.." · Healer "..roles.healer.." · DPS "..roles.dps.." · "..self:Text("simple_to_recruit")..": "..plan.missing
+ else text=text.."\n"..self:Text(err) end
+ text=text.."\n"..self:Text(d.teamFF and "simple_prepare_on" or "simple_prepare_off")
+ local summary=self.window.simpleTeamSummary
+ if summary then summary.text:SetText(text);summary:SetHeight(math.max(W:FontSize()+8,summary.text:GetStringHeight()+3));self:ReflowSections();self.window.body:SetHeight(self.cursorY+10) end
+ if self.window.simpleTeamStart then if not plan or PB:IsTeamActive(PB.teamJob) then self.window.simpleTeamStart:Disable() else self.window.simpleTeamStart:Enable() end end
+ return plan,err
 end
 function RT:ReviewUITeam(d)
  if self:RenewBotIntent(function() self:ReviewUITeam(d) end,d.teamFF) then return end
  local plan,err=self:PrepareUITeam(d);if not plan then self:ShowError(err);return end
- local lines={self:Text("team_review"),self:Text("team_dm_unknown"),"Party / Raid "..plan.size.." · +"..plan.missing}
- if plan.ff then lines[#lines+1]=self:Text("team_ff_review").."\nLevel "..plan.ff.level.." / "..plan.ff.gear end
- for _,slot in ipairs(plan.slots) do if not slot.member then lines[#lines+1]=PB.classNames[slot.class].." / "..self.modules.fastforward:RoleLabel(slot.role).." / "..self.modules.fastforward:SpecLabel(slot.spec) end end
- self:ReviewLocal(table.concat(lines,"\n\n"),function() local job,e=PB:StartTeam(plan);if not job then self:ShowError(e) end end)
+ local lines={self:Text("team_review"),self:Text("team_dm_unknown"),"Party / Raid "..plan.size.." · +"..plan.missing,self:Text(d.teamFF and "simple_prepare_on" or "simple_prepare_off")}
+ if plan.ff then lines[#lines+1]="Level "..plan.ff.level.." / "..plan.ff.gear end
+ for _,slot in ipairs(plan.slots) do lines[#lines+1]=(slot.member and slot.member.name or self:Text("team_new")).." · "..PB.classNames[slot.class].." / "..self.modules.fastforward:SpecLabel(slot.spec) end
+ self:ReviewLocal(table.concat(lines,"\n"),function() local job,e=PB:StartTeam(plan);if not job then self:ShowError(e) end end)
 end
 function RT:RenderTeamBuilder(d)
- d.memberRoles=d.memberRoles or {};d.teamPane=d.teamPane or "plan";d.profile=d.profile or "party5"
- self:Strip({{5,"Party 5"},{10,"Raid 10"},{25,"Raid 25"}},d.size or 5,function(size) self:TeamSuggestion(d,size==5 and "party5" or size==10 and "raid10" or "raid25");d.teamPane="plan";self:Render() end)
- local profileOptions={};for _,p in ipairs(PB.teamProfiles) do profileOptions[#profileOptions+1]={p.id,p.label} end
- if not d.counts then self:TeamSuggestion(d,d.profile) end
- local tabs={{"plan",self:Text("r7_team_slots")},{"members",self:Text("r7_team_members")},{"edit",self:Text("r7_team_edit")}}
- if self.Access:Feature("pb.ff") then tabs[#tabs+1]={"ff",self:Text("team_preparation")}
- else
-  if d.teamPane=="ff" then d.teamPane="plan" end
+ PB:InstallTeamService();self:SyncOwnTeamTalent(d)
+ if not d.simpleRows then self:TeamSuggestion(d,d.size==5 and "party5" or d.size==25 and "raid25" or "raid10") end
+ local function changed(render) PB:TouchTeamDraft(d);if render then self:Render() else self:UpdateUITeamSummary(d) end end
+ self:Strip({{5,"Party 5"},{10,"Raid 10"},{25,"Raid 25"}},d.size,function(size)
+  if size==d.size then return end
+  d.simpleSaved=d.simpleSaved or {};d.simpleSaved[d.size]={rows=d.simpleRows,members=d.memberSpecs,offset=d.simpleOffset}
+  local saved=d.simpleSaved[size]
+  if saved then PB:TouchTeamDraft(d);d.size=size;d.simpleRows=saved.rows;d.memberSpecs=saved.members;d.simpleOffset=saved.offset
+  else self:TeamSuggestion(d,size==5 and "party5" or size==25 and "raid25" or "raid10") end
+  self:Render()
+ end)
+ local own=self:Section(self:Text("simple_player"));local ownWidth=(own:GetWidth()-27)/2
+ self:Cell(own,1,1,W:Label(own,(UnitName("player") or "?").." · "..(PB.classNames[d.ownClass] or "?"),ownWidth,W:RowHeight()))
+ local ownOptions=options(d.ownClass);table.insert(ownOptions,1,{"",self:Text("simple_choose_spec")})
+ self:Cell(own,2,1,W:InlineSelect(own,ownOptions,d.ownSpec or "",function(spec) d.ownSpec=spec;d.ownSpecManual=true;changed(true) end,ownWidth))
+ self:Note(own,2,self:Text(d.ownSpecManual and "simple_own_manual" or d.ownSpec and "simple_own_auto" or "simple_own_unknown"))
+ self:Control(own,1,3,self:Text("simple_read_talents"),function() self:SyncOwnTeamTalent(d,true);self:Render() end)
+ local group=PB:GroupSnapshot();local existing={}
+ local present={};for _,member in ipairs(group and group.rows or {}) do present[member.guid]=true end
+ for guid in pairs(d.memberSpecs or {}) do if not present[guid] then d.memberSpecs[guid]=nil end end
+ for _,member in ipairs(group and group.rows or {}) do if member.guid~=UnitGUID("player") then existing[#existing+1]=member end end
+ if #existing>0 then
+  local s=self:Section(self:Text("simple_existing"));d.memberSpecs=d.memberSpecs or {}
+  local limit=self:VisibleRows(160,6);local offset=tonumber(d.existingOffset) or 0;if offset>=#existing then offset=0 end
+  for i=1,math.min(limit,#existing-offset) do
+   local member=existing[offset+i];local choices=options(member.class);table.insert(choices,1,{"",self:Text("simple_choose_spec")});local y=-W:FontSize()-14-(i-1)*(W:RowHeight()+3)
+   self:Place(W:Label(s,member.name.." · "..PB.classNames[member.class],s:GetWidth()*.48,W:RowHeight()),s,9,y)
+   self:Place(W:InlineSelect(s,choices,d.memberSpecs[member.guid] or "",function(spec) d.memberSpecs[member.guid]=spec~="" and spec or nil;changed(true) end,s:GetWidth()*.47),s,s:GetWidth()*.51,y)
+  end
+  if #existing>limit then self:Pager(s,offset,#existing,limit,function(value) d.existingOffset=value;self:Render() end) end
+  self:Note(self:Section(""),1,self:Text("simple_existing_note"))
+ end
+ local s=self:Section(self:Text("simple_composition"));local usable=s:GetWidth()-18;local classWidth=(usable-105)*.43;local specWidth=usable-105-classWidth
+ local xClass,xSpec,xCount,xRemove=9,9+classWidth+6,usable-78,usable-21
+ local heading=-W:FontSize()-14
+ for _,column in ipairs({{xClass,classWidth,"Class"},{xSpec,specWidth,"Spec"},{xCount,50,self:Text("simple_count")}}) do self:Place(W:Label(s,column[3],column[2],W:RowHeight()),s,column[1],heading) end
+ local classes={};for _,class in ipairs(PB.classes) do classes[#classes+1]={class,PB.classNames[class]} end
+ local limit=self:VisibleRows(180,10);local offset=tonumber(d.simpleOffset) or 0;if offset>=#d.simpleRows then offset=0 end
+ for i=1,math.min(limit,#d.simpleRows-offset) do
+  local index=offset+i;local row=d.simpleRows[index];local y=heading-i*(W:RowHeight()+3)
+  self:Place(W:InlineSelect(s,classes,row.class,function(class) row.class=class;row.spec=options(class)[1][1];changed(true) end,classWidth),s,xClass,y)
+  self:Place(W:InlineSelect(s,options(row.class),row.spec,function(spec) row.spec=spec;changed(true) end,specWidth),s,xSpec,y)
+  local count=W:InlineInput(s,row.count,function(value) row.count=value;changed(false) end,48);count.edit:SetMaxLetters(2);self:Place(count,s,xCount,y)
+  local remove=W:Button(s,"X",function() table.remove(d.simpleRows,index);changed(true) end,24);remove.tooltip=self:Text("simple_remove");self:Place(remove,s,xRemove,y)
+ end
+ if #d.simpleRows>limit then self:Pager(s,offset,#d.simpleRows,limit,function(value) d.simpleOffset=value;self:Render() end,heading-(limit+1)*(W:RowHeight()+3)) end
+ local controls=self:Section("")
+ local add=self:Control(controls,1,1,self:Text("simple_add"),function() if #d.simpleRows<25 then d.simpleRows[#d.simpleRows+1]={class="mage",spec="fire",count=1};d.simpleOffset=math.floor((#d.simpleRows-1)/limit)*limit;changed(true) end end)
+ if #d.simpleRows>=25 then add:Disable() end
+ self:Control(controls,2,1,self:Text("simple_reset"),function() self:TeamSuggestion(d,d.size==5 and "party5" or d.size==25 and "raid25" or "raid10");self:Render() end)
+ if self.Access:Feature("pb.ff") then
+  local prep=self:Section(self:Text("team_preparation"))
+  self:Cell(prep,1,1,W:Check(prep,self:Text("simple_prepare"),d.teamFF==true,function(v) d.teamFF=v;changed(true) end,prep:GetWidth()-18),1)
   if d.teamFF then
-   local notice=self:Section(self:Text("status"));self:Note(notice,1,self:Text("r11_ff_lost"))
-   self:Control(notice,1,2,self:Text("r11_without_ff"),function() d.teamFF=false;PB.teamPlan=nil;self:Render() end)
+   self:Cell(prep,1,2,W:Select(prep,"Level",{{60,"60"},{70,"70"},{80,"80"}},d.teamLevel or 80,function(v) d.teamLevel=v;changed(true) end,(prep:GetWidth()-27)/2))
+   self:Cell(prep,2,2,W:Select(prep,self:Text("gear_profile"),{{"normal","Normal"},{"heroic","Heroic"},{"pre-raid","Pre-raid"}},d.teamGear or "pre-raid",function(v) d.teamGear=v;changed(true) end,(prep:GetWidth()-27)/2))
   end
+ elseif d.teamFF then
+  self:Note(self:Section(self:Text("status")),1,self:Text("r11_ff_lost"))
+  self:Control(controls,1,2,self:Text("r11_without_ff"),function() d.teamFF=false;changed(true) end)
  end
- self:Strip(tabs,d.teamPane,function(value) d.teamPane=value;self:Render() end)
- local group,err=PB:GroupSnapshot();if not group then self:Note(self:Section(self:Text("status")),1,self:Text(err));return end
- local function invalidate() PB.teamPlan=nil end
- if d.teamPane=="members" then
-  local s=self:Section(self:Text("r7_team_members").." · "..#group.rows);local limit=self:VisibleRows(130,10);local offset=tonumber(d.memberOffset) or 0;if offset>=#group.rows then offset=0 end
-  for i=1,math.min(limit,#group.rows-offset) do
-   local m=group.rows[offset+i];local choices={{"unknown",self:Text("unknown")}};for _,role in ipairs({"tank","healer","dps"}) do if PB.teamSpecs[m.class][role] then choices[#choices+1]={role,self.modules.fastforward:RoleLabel(role)} end end
-   local y=-W:FontSize()-14-(i-1)*(W:RowHeight()+3)
-   self:Place(W:Label(s,m.name.." · "..PB.classNames[m.class],s:GetWidth()*.58,W:RowHeight()),s,9,y)
-   local selector=W:InlineSelect(s,choices,d.memberRoles[m.guid] or "unknown",function(value) d.memberRoles[m.guid]=value;invalidate() end,s:GetWidth()*.36);self:Place(selector,s,s:GetWidth()*.62,y)
-  end
-  self:Pager(s,offset,#group.rows,limit,function(value) d.memberOffset=value;self:Render() end)
- elseif d.teamPane=="edit" then
-  local s=self:Section(self:Text("r7_team_edit"));local y=W:FontSize()+14;local width=(s:GetWidth()-30)/2
-  for i,class in ipairs(PB.classes) do
-   local col=(i-1)%2;local row=math.floor((i-1)/2);local x=9+col*(width+12)
-   self:Place(W:Label(s,PB.classNames[class],width-65,W:RowHeight()),s,x,-y-row*(W:RowHeight()+5))
-   self:Place(W:InlineInput(s,d.counts and d.counts[class] or 0,function(value) d.counts[class]=value;invalidate() end,52),s,x+width-52,-y-row*(W:RowHeight()+5))
-  end
-  y=y+5*(W:RowHeight()+5)+5;local span=(s:GetWidth()-36)/3
-  for i,role in ipairs({"tank","healer","dps"}) do self:Place(W:Input(s,self.modules.fastforward:RoleLabel(role),d.roles and d.roles[role] or 0,function(value) d.roles[role]=value;invalidate() end,span),s,9+(i-1)*(span+9),-y) end
- elseif d.teamPane=="ff" then
-  local s=self:Section(self:Text("team_preparation"))
-  self:Cell(s,1,1,W:Check(s,self:Text("r7_team_ff"),d.teamFF==true,function(value) d.teamFF=value;invalidate() end,s:GetWidth()-18),1)
-  local level=self:Choice(s,1,2,"Level","teamLevel",{{60,"60"},{70,"70"},{80,"80"}},80);level.callback=function(value) d.teamLevel=value;invalidate() end
-  local gear=self:Choice(s,2,2,self:Text("gear_profile"),"teamGear",{{"normal","Normal"},{"heroic","Heroic"},{"pre-raid","Pre-raid"}},"pre-raid");gear.callback=function(value) d.teamGear=value;invalidate() end
-  self:Control(s,1,3,self:Text("r7_details"),function() self:ShowDetails(self:Text("team_ff_note").."\n\n"..self:Text("team_profile_intent")) end)
- elseif d.teamPane=="slot" then
-  local plan=PB.teamPlan;local index=tonumber(d.teamSelected) or 1;local slot=plan and plan.slots[index]
-  if slot then
-   local s=self:Section(self:Text("r7_slot_edit").." · "..index);local classOptions={}
-   for _,class in ipairs(PB.classes) do if PB.teamSpecs[class][slot.role] then classOptions[#classOptions+1]={class,PB.classNames[class]} end end
-   local select=W:Select(s,"Class",classOptions,slot.class,function(value)
-    if slot.member then self:ShowError("team_plan_changed");return end
-    local old=slot.class;local oldPlan=PB.teamPlan;d.counts[old]=tonumber(d.counts[old])-1;d.counts[value]=tonumber(d.counts[value])+1
-    local changed,e=self:PrepareUITeam(d)
-    if not changed then d.counts[old]=d.counts[old]+1;d.counts[value]=d.counts[value]-1;PB.teamPlan=oldPlan;self:ShowError(e) else for i,row in ipairs(changed.slots) do if not row.member and row.class==value and row.role==slot.role then d.teamSelected=i;break end end;self:Render() end
-   end,(s:GetWidth()-27)/2);if slot.member then select.disabled=true;select.menu:Disable() end;self:Cell(s,1,1,select)
-   local options={};for _,token in ipairs(self.PreparationSpecs[slot.class][slot.role]) do options[#options+1]={token,self.modules.fastforward:SpecLabel(token)} end
-   self:Cell(s,2,1,W:Select(s,self.modules.fastforward:RoleLabel(slot.role).." / Spec",options,slot.spec,function(value)
-    local ok,e=PB:SetTeamSpec(plan,index,value);if not ok then self:ShowError(e);return end
-    d.specEdits=d.specEdits or {};d.specEdits[index..":"..slot.class..":"..slot.role]=value
-   end,(s:GetWidth()-27)/2))
-   self:Note(s,2,self:Text("r7_preserved"));self:Control(s,1,3,self:Text("r7_previous"),function() d.teamPane="plan";self:Render() end)
-   if slot.member and self.Access:Allowed("ff.apply") then self:Control(s,2,3,"FastForward",function() self.window.name.edit:SetText(slot.member.name);self:Open("fastforward") end) end
-  end
- else
-  local plan=PB.teamPlan
-  if plan then
-   local s=self:Section(self:Text("r7_team_slots").." · "..plan.size.." / +"..plan.missing);local limit=self:VisibleRows(150,10);local offset=tonumber(d.teamOffset) or 0;if offset>=#plan.slots then offset=0 end
-   for i=1,math.min(limit,#plan.slots-offset) do
-    local slot=plan.slots[offset+i];local title=(slot.member and slot.member.name or self:Text("team_new")).." · "..PB.classNames[slot.class].." / "..self.modules.fastforward:RoleLabel(slot.role).." / "..self.modules.fastforward:SpecLabel(slot.spec)
-    self:ListRow(s,i,title,function() d.teamSelected=offset+i;d.teamPane="slot";self:Render() end)
-   end
-   self:Pager(s,offset,#plan.slots,limit,function(value) d.teamOffset=value;self:Render() end)
-  else self:Note(self:Section(self:Text("comp_control")),1,self:Text("team_plan_changed")) end
- end
- local footer=self:Section("");local options=W:InlineSelect(footer,profileOptions,d.profile,function(value) self:TeamSuggestion(d,value);self:Render() end,math.max(180,footer:GetWidth()-310));self:Place(options,footer,0,0)
- self:Place(W:Button(footer,self:Text("team_suggest"),function() self:TeamSuggestion(d,d.profile);self:Render() end,120),footer,footer:GetWidth()-278,0)
- self:Place(W:Button(footer,self:Text("preview"),function() self:ReviewUITeam(d) end,148),footer,footer:GetWidth()-148,0)
+ local status=self:Section(self:Text("simple_summary"));self.window.simpleTeamSummary=self:Note(status,1,"")
+ self.window.simpleTeamStart=self:Control(status,1,2,self:Text("simple_build"),function() self:ReviewUITeam(d) end)
+ self:UpdateUITeamSummary(d)
  if PB.teamJob or self.db.teamRecovery then
-  local status=self:Section(self:Text("team_run"));self.window.teamSummary=self:Note(status,1,PB:TeamSummary())
-  self:Control(status,1,2,self:Text("team_readback"),function() local op,e=PB:RecoverTeam();if not op then self:ShowError(e) end end)
-  self:Control(status,2,2,self:Text("team_forget"),function() self:ReviewLocal(self:Text("team_forget_warning"),function() local ok,e=PB:ForgetTeamRecovery();if not ok then self:ShowError(e) else self:Render() end end) end)
+  local progress=self:Section(self:Text("team_run"));self.window.teamSummary=self:Note(progress,1,PB:TeamSummary())
+  self:Control(progress,1,2,self:Text("team_readback"),function() local op,e=PB:RecoverTeam();if not op then self:ShowError(e) end end)
+  self:Control(progress,2,2,self:Text("team_forget"),function() self:ReviewLocal(self:Text("team_forget_warning"),function() local ok,e=PB:ForgetTeamRecovery();if not ok then self:ShowError(e) else self:Render() end end) end)
  end
 end

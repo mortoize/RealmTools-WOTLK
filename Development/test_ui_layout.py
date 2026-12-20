@@ -38,7 +38,11 @@ class UILayoutTests(unittest.TestCase):
         for view in views:
             self.r.Navigate(self.r,'bots',view);self.assertEqual(draft.panel,view);self.assertEqual(draft.strategy,'frost')
         self.assertEqual(len(self.h.lua.globals().sent),0)
-        self.assertLess(len(self.h.lua.globals().frames),250)
+        peak=len(self.h.lua.globals().frames)
+        self.assertLess(peak,400)  # Includes native skin frames for both selectors in each exact row.
+        for _ in range(3):
+            for view in views:self.r.Navigate(self.r,'bots',view)
+        self.assertEqual(len(self.h.lua.globals().frames),peak)
 
     def test_long_notes_expand_sections_and_second_reflow_does_not_accumulate_height(self):
         self.r.Open(self.r,'overview');s=self.r.Section(self.r,'Long',100)

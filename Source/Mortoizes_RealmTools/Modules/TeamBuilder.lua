@@ -85,6 +85,72 @@ local function seal(plan)
 end
 function PB:RefreshTeamSeal(plan) plan.seal=seal(plan) end
 function PB:IsTeamActive(job) return job and active[job.state]==true end
+local talentSpecs={warrior={"arms","fury","protection"},paladin={"holy","protection","retribution"},hunter={"beast-mastery","marksmanship","survival"},rogue={"assassination","combat","subtlety"},priest={"discipline","holy","shadow"},dk={"blood","frost","unholy"},shaman={"elemental","enhancement","restoration"},mage={"arcane","fire","frost"},warlock={"affliction","demonology","destruction"},druid={"balance",false,"restoration"}}
+function PB:SpecRole(class,spec)
+    for _,role in ipairs({"tank","healer","dps"}) do for _,token in ipairs(RT.PreparationSpecs[class] and RT.PreparationSpecs[class][role] or {}) do if token==spec then return role end end end
+end
+function PB:OwnTalentSpec()
+    local _,class=UnitClass("player");class=nativeClass[class]
+    if not class or type(GetTalentTabInfo)~="function" then return class,nil,"unavailable" end
+    local group=1
+    if type(GetActiveTalentGroup)=="function" then local ok,value=pcall(GetActiveTalentGroup);if not ok or not V.Integer(value,1,2) then return class,nil,"unavailable" end;group=value end
+    local points,total,top,best,tied={},0,nil,-1,false
+    for i=1,3 do
+        local ok,_,_,value=pcall(GetTalentTabInfo,i,false,false,group)
+        if not ok or not V.Integer(value,0,71) then return class,nil,"unavailable" end
+        points[i]=value;total=total+value
+        if value>best then top=i;best=value;tied=false elseif value==best then tied=true end
+    end
+    if total>71 then return class,nil,"unavailable" end
+    local signature=class..":"..group..":"..table.concat(points,"/")
+    return class,total>0 and not tied and talentSpecs[class][top] or nil,signature
+end
+function PB:ExactTeamSignature(d)
+    local values={tostring(d.size),tostring(d.ownSpec),tostring(d.teamFF),tostring(d.teamLevel or 80),tostring(d.teamGear or "pre-raid")}
+    for _,row in ipairs(d.simpleRows or {}) do values[#values+1]=tostring(row.class)..":"..tostring(row.spec)..":"..tostring(row.count) end
+    local members={};for guid,spec in pairs(d.memberSpecs or {}) do members[#members+1]=guid..":"..tostring(spec) end;table.sort(members)
+    return table.concat(values,"|").."|"..table.concat(members,";")
+end
+function PB:TouchTeamDraft(d)
+    d.simpleRevision=(d.simpleRevision or 0)+1
+    if self:IsTeamActive(self.teamJob) then self:StopTeam("stopped") end
+    self.teamPlan=nil
+end
+function PB:PlanExactTeam(d)
+    local size=V.Integer(d.size,5,25);if size~=5 and size~=10 and size~=25 then return nil,"invalid_size" end
+    local group,err=self:GroupSnapshot();if not group then return nil,err end
+    if #group.rows>size then return nil,"roster_overfull" end
+    local ownGuid=UnitGUID("player");local own
+    for _,member in ipairs(group.rows) do if member.guid==ownGuid then own=member;break end end
+    if not own or not self:SpecRole(own.class,d.ownSpec) then return nil,"simple_own_unknown" end
+    if type(d.simpleRows)~="table" or #d.simpleRows>25 then return nil,"team_classes_invalid" end
+    local slots={{class=own.class,spec=d.ownSpec,role=self:SpecRole(own.class,d.ownSpec),member=own,state="existing"}}
+    for _,row in ipairs(d.simpleRows) do
+        local count=V.Integer(row.count,0,24);local role=self:SpecRole(row.class,row.spec)
+        if not count or not role then return nil,"team_classes_invalid" end
+        if #slots+count>size then return nil,"simple_size_mismatch" end
+        for _=1,count do slots[#slots+1]={class=row.class,spec=row.spec,role=role,state="needed"} end
+    end
+    if #slots~=size then return nil,"simple_size_mismatch" end
+    for _,member in ipairs(group.rows) do if member.guid~=ownGuid then
+        local chosen;local wanted=d.memberSpecs and d.memberSpecs[member.guid];local different=false
+        for _,slot in ipairs(slots) do if not slot.member and slot.class==member.class and (not wanted or wanted==slot.spec) then
+            if chosen and chosen.spec~=slot.spec then different=true end;chosen=chosen or slot
+        end end
+        if not chosen then return nil,"team_class_overflow" end
+        if different and not wanted then return nil,"simple_member_unknown" end
+        chosen.member=member;chosen.state="existing"
+    end end
+    local counts,roles,memberRoles={},{tank=0,healer=0,dps=0},{}
+    for _,class in ipairs(self.classes) do counts[class]=0 end
+    for _,slot in ipairs(slots) do counts[slot.class]=counts[slot.class]+1;roles[slot.role]=roles[slot.role]+1;if slot.member then memberRoles[slot.member.guid]=slot.role end end
+    local plan,e=self:PlanTeam(size,counts,roles,memberRoles,{enabled=d.teamFF,level=d.teamLevel or 80,gear=d.teamGear or "pre-raid"})
+    if not plan then return nil,e end
+    if plan.group.stamp~=group.stamp then self.teamPlan=nil;return nil,"team_roster_changed" end
+    plan.slots=slots;plan.exactDraft=d;plan.draftSignature=self:ExactTeamSignature(d);plan.exactRevision=d.simpleRevision or 0
+    plan.ownTalentSignature=not d.ownSpecManual and select(3,self:OwnTalentSpec()) or nil
+    self:RefreshTeamSeal(plan);return plan
+end
 function PB:PlanTeam(size,counts,roles,memberRoles,preparation)
     size=V.Integer(size,5,25);if size~=5 and size~=10 and size~=25 then return nil,"invalid_size" end
     local group,err=self:GroupSnapshot();if not group then return nil,err end
@@ -158,6 +224,8 @@ function PB:TeamSummary()
     return text
 end
 function PB:TeamGuard(plan,group)
+    if plan.exactDraft and (plan.exactRevision~=(plan.exactDraft.simpleRevision or 0) or plan.draftSignature~=self:ExactTeamSignature(plan.exactDraft)) then return false,"team_plan_changed" end
+    if plan.ownTalentSignature and plan.ownTalentSignature~=select(3,self:OwnTalentSpec()) then return false,"team_plan_changed" end
     if plan.ff and not RT.Access:Module("fastforward") then return false,"module_note" end
     if not RT.Access:Feature("pb.team") or plan.ff and not RT.Access:Feature("pb.ff") then return false,"r12_no_permission" end
     if RT.readOnly or self.presence~="present" or RT.db.modules.playerbots==false or RT.runtime.connection~="present" then return false,"unavailable" end
@@ -203,6 +271,10 @@ function PB:CheckTeamReadback(job)
     if not self.rosterValid or self.identity~=RT:Identity() or GetTime()-(self.rosterAt or 0)>5 or not self.roster[member.name] or not self.records[member.name] or self.records[member.name].class~=member.class then job.state="waiting";self:TeamWake();return end
     if group.raid~=(job.plan.size>5 and #group.rows>5 or job.baseline.raid) then self:StopTeam("changed");return end
     job.slot.member=member;job.slot.state="membership_confirmed";job.confirmed=job.confirmed+1;job.baseline=group
+    if job.plan.exactDraft then
+        local draft=job.plan.exactDraft;draft.memberSpecs=draft.memberSpecs or {};draft.memberSpecs[member.guid]=job.slot.spec
+        job.plan.draftSignature=self:ExactTeamSignature(draft)
+    end
     -- Seal changes only for the one observed member; no build/gear/AI readiness is inferred.
     job.plan.seal=seal(job.plan);RT.db.teamRecovery=nil
     if job.plan.ff then self:PrepareTeamBot(job) else self:NextTeamStep(job) end
@@ -293,8 +365,13 @@ end
 function PB:InstallTeamService()
     if self.teamDriver then return end
     self.teamDriver=CreateFrame("Frame")
-    for _,event in ipairs({"PARTY_MEMBERS_CHANGED","RAID_ROSTER_UPDATE","PLAYER_REGEN_DISABLED","PLAYER_ENTERING_WORLD"}) do self.teamDriver:RegisterEvent(event) end
+    for _,event in ipairs({"PARTY_MEMBERS_CHANGED","RAID_ROSTER_UPDATE","PLAYER_REGEN_DISABLED","PLAYER_ENTERING_WORLD","PLAYER_TALENT_UPDATE","ACTIVE_TALENT_GROUP_CHANGED","CHARACTER_POINTS_CHANGED"}) do self.teamDriver:RegisterEvent(event) end
     self.teamDriver:SetScript("OnEvent",function(_,event)
+        if event=="PLAYER_TALENT_UPDATE" or event=="ACTIVE_TALENT_GROUP_CHANGED" or event=="CHARACTER_POINTS_CHANGED" then
+            if PB:IsTeamActive(PB.teamJob) and PB.teamJob.plan.exactDraft then PB:StopTeam("stopped") end
+            if RT.window and RT.window:IsShown() and RT.uiModule=="bots" and RT.uiPage=="team" then RT:RequestRender("playerbots") end
+            return
+        end
         local job=PB.teamJob;if not job or not active[job.state] then return end
         if event=="PLAYER_REGEN_DISABLED" or job.plan.identity~=RT:Identity() then PB:StopTeam("uncertain")
         elseif job.state=="waiting" and not job.readback and job.reads<4 then PB:RequestTeamReadback(job) end

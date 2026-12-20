@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.7.1-RC2",
+  "version": "0.8.0-RC1",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {

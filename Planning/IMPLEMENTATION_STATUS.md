@@ -1,3 +1,5 @@
+> Current candidate0.8.0-RC1: simple exact Class/Spec/count team planner and own active Talent recognition; requested editable nine-bot Raid10 suggestion. World Bots opens native inventory; self bot queries rejected. Prerequisite0.7.1-RC2 fixes merged into the feature branch only. User acceptance/main merge/new Release pending. See SIMPLE_TEAM_PLANNER_HU.md.
+
 > Current candidate0.7.1-RC2 addresses the native crash trace while ChatFrame processed an approximately15.7KB FF list packet. Native one-record list/history reads retain20-row UI pages. Chunked owned JSON is validated before suppression, with failure replay and quiet background results. Source/ZIP and native retest evidence are separate; see NATIVE_REPLY_FIX_HU.md.
 
 > 0.7.1-RC1 fixes native full-path help discovery and matched own-status chat output after a user-reported0.7.0 regression. Candidate awaiting native retest; earlier acceptance/release statements below describe0.7.0.

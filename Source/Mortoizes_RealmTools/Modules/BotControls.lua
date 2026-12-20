@@ -63,6 +63,7 @@ function PB:Observe(name,query)
     if self.query then return nil,"busy" end
     if self.presence~="present" or RT.db.modules.playerbots==false then return nil,"unavailable" end
     local unit=self:UnitByName(name,query=="who");if not unit then return nil,"bot_unit_unknown" end
+    if name==UnitName("player") or unit.guid==UnitGUID("player") then return nil,"simple_who_self" end
     if query~="who" and (not self.rosterValid or not self.roster or not self.roster[name] or self.identity~=RT:Identity() or GetTime()-(self.rosterAt or 0)>30) then return nil,"bot_roster_stale" end
     local timeKey=name..":"..query;local previous=self.queryTimes[timeKey]
     if previous and GetTime()-previous<30 then return nil,"bot_query_cooldown" end

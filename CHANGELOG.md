@@ -1,3 +1,12 @@
+# 0.8.0-RC1
+
+- Replace the multi-pane quota planner with direct Class/Spec/count rows and an immediately updated total. Keep edits across redraw and group-size switches; derive role totals from the chosen Specs.
+- Recognize your own Class and active Talent tree through local original-WotLK APIs. Support an explicit planned override; ambiguous/zero/invalid/absent data requires a choice.
+- Load the requested editable Raid10 suggestion: MM Hunter, Shadow Priest, Balance Druid, Protection/Retribution/Holy Paladin, Restoration Shaman, Demonology Warlock, Blood DK, plus your character.
+- Bind the exact composition to recruitment/FastForward; edits and Talent changes stop unsent steps. Count existing members and require a planned Spec for ambiguous Class matches. Existing Talents/equipment are preserved.
+- World Bots opens the native bot inventory. Reject self-directed Who/strategy whispers. Keep the optional FastForward preparation explicit; recruitment alone does not apply Specs or gear.
+- Include0.7.1-RC2 discovery and bounded native reply fixes. Native retest pending.
+
 # 0.7.1-RC2
 
 - Avoid the observed oversized native FastForward list reply: fetch list/history one record at a time and assemble up to20 UI rows, with bounded cursors and identity/navigation/Stop guards.
