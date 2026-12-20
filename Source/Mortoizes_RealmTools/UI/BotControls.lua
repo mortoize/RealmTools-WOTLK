@@ -9,7 +9,7 @@ function RT:ReviewBotControl(id,d,args)
 end
 function RT:RenderBotControls(d,panel)
  if panel=="detail" then
-  local links={};for _,v in ipairs({{"detail",self:Text("r7_details")},{"advanced","Strategy"},{"inspect",self:Text("r7_equipment")},{"invite",self:Text("bot_invite")},{"control",self:Text("r7_more_controls")}}) do if self:PageAvailable("bots",v[1]) then links[#links+1]=v end end
+  local links={};for _,v in ipairs({{"detail",self:Text("r7_details")},{"specgear",self:Text("spec_title")},{"advanced","Strategy"},{"inspect",self:Text("r7_equipment")},{"invite",self:Text("bot_invite")},{"control",self:Text("r7_more_controls")}}) do if self:PageAvailable("bots",v[1]) then links[#links+1]=v end end
   self:Strip(links,nil,function(value) self:Navigate("bots",value) end)
   local s=self:Section(self.window.name.edit:GetText())
   self:Control(s,1,1,"Who",function() local ok,err=PB:Observe(self.window.name.edit:GetText(),"who");if not ok then self:ShowError(err) end end)

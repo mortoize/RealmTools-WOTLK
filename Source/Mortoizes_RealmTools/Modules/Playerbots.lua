@@ -67,6 +67,7 @@ end
 
 PB.simpleCommands={follow=true,stay=true,attack=true,flee=true,leave=true,summon=true,release=true,revive=true,ready=true,rebuff=true,["give leader"]=true,["reset botAI"]=true,repair=true,trainer=true,maintenance=true,autogear=true,["equip upgrade"]=true,["cancel tree form"]=true,["cancel travel form"]=true,["cancel bear form"]=true,["cancel dire bear form"]=true,["cancel cat form"]=true,["cancel moonkin form"]=true,["cancel aquatic form"]=true,eat=true,drink=true,spells=true,quests=true,stats=true,reputation=true,["pet attack"]=true}
 function PB:Whisper(name,command,structured)
+    if self.specFlow and not self.specWire then return nil,"busy" end
     name=V.Name(name)
     if not name or (not self.simpleCommands[command] and not structured) or type(command)~="string" or #command>230 or command:find("[%c]") or (not structured and command:find("|",1,true)) then return nil,"invalid_bot_command" end
     if self.presence~="present" or RT.db.modules.playerbots==false or RT.readOnly then return nil,"unavailable" end

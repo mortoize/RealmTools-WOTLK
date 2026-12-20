@@ -1,4 +1,6 @@
-> Current development candidate: `0.6.4-RC1`. Recovers expired server capabilities and initializing PB/DM tools, preserves the open form and removes the retired Playerbot `stance` command. Native client/server acceptance is pending. See [the implementation](Planning/SERVER_CAPABILITY_RECOVERY_HU.md).
+> Playerbots / **Spec and equipment**: repeatable level80 PvE Spec + AI + gear rebuild for an owned group bot, including between raid bosses. Requires InspectData API3 for fresh Talent/equipment verification. Reset destroys worn gear; server limits apply. See [the workflow and limits](Planning/BOT_SPEC_GEAR_HU.md). Native acceptance pending.
+
+> Current development candidate: `0.7.0-RC1`. Recovers expired server capabilities and initializing PB/DM tools, preserves the open form and removes the retired Playerbot `stance` command. Native client/server acceptance is pending. See [the implementation](Planning/SERVER_CAPABILITY_RECOVERY_HU.md).
 
 <p align="center"><img src="docs/branding/realm-tools.svg" width="640" alt="Mortoize's Realm Tools"></p>
 
@@ -13,7 +15,7 @@ The earlier JSON byte-scan and ElvUI7 compatibility changes are included. Requir
 [![Issues](https://img.shields.io/github/issues/mortoize/RealmTools-WOTLK)](https://github.com/mortoize/RealmTools-WOTLK/issues)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-ffdd00)](https://buymeacoffee.com/mortoize)
 
-One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.6.4-RC1** automatically shows tools supported by the installed modules and your server permissions. There is no role selector. Native game acceptance is still pending; the RC label does not disable Apply or the team builder.
+One modular **ElvUI addon for original WotLK 3.3.5a / build 12340**. Version **0.7.0-RC1** automatically shows tools supported by the installed modules and your server permissions. There is no role selector. Native game acceptance is still pending; the RC label does not disable Apply or the team builder.
 
 Includes an online/offline **Bot inventory**, four basic bot administration actions (login, logout, summon here, revive), and compact **PB/DM account access** management. Existing team controls remain separate from server-wide bot administration. See [the implemented behavior and native limits](Planning/R11_R12_IMPLEMENTATION_HU.md).
 

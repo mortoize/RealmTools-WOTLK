@@ -1,3 +1,10 @@
+# 0.7.0-RC1
+
+- Add reusable Playerbots Spec and equipment page for one owned level80 group bot, including raid instances between fights.
+- Verify exact native preset, actual Talent through InspectData API3 and combat AI before one destructive gear reset; inspect fresh changed equipment afterward.
+- Restore Follow/Stay and observed supported encounter strategies. Stop on uncertainty/combat/identity changes without mutation retries.
+- Include the 0.6.4 capability recovery prerequisite. Native acceptance pending.
+
 ## 0.6.4-RC1 - 2026-12-20
 
 - Refresh expired native capabilities on the open/requested page with one coalesced read-only batch. Preserve its draft/focus and block actions until current permissions return.

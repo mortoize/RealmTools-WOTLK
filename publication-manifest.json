@@ -19,7 +19,8 @@
     "Development/Fixtures/ff-native-blueprints.json",
     "Development/Fixtures/ff-client-plans.json",
     "Development/luajit_reference/JSON.lua",
-    "Development/Fixtures/server-capabilities-20261220.json"
+    "Development/Fixtures/server-capabilities-20261220.json",
+    "Development/Fixtures/bot-spec-gear.json"
   ],
   "excluded": [
     "Development/Build/**",

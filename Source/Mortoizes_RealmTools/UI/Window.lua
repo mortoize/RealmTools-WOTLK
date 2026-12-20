@@ -3,7 +3,7 @@ local RT=ns.RT;local W=RT.Widgets
 local top={{"gm","GM",true},{"bots","playerbots"},{"ff","fastforward",true},{"dm","dungeonmaster"},{"more","r7_more"}}
 local menus={
  gm={{"quick","r7_quick"},{"character","r7_character"},{"items","items"},{"skills","professions"},{"world","r7_world"},{"groups","r7_groups"},{"rights","r11_rights"},{"admin","r7_admin"},{"catalog","r7_diagnostics"}},
- bots={{"roster","r7_bots"},{"team","comp_control"},{"catalog","r11_bot_catalog"},{"advanced","bot_advanced"},{"world","bot_world"},{"accounts","r7_accounts",true}},
+ bots={{"roster","r7_bots"},{"specgear","spec_title"},{"team","comp_control"},{"catalog","r11_bot_catalog"},{"advanced","bot_advanced"},{"world","bot_world"},{"accounts","r7_accounts",true}},
  ff={{"apply","ff_existing"},{"reserve","ff_new"},{"jobs","ff_jobs"}},
  dm={{"player","r10_dm_current"},{"start","r10_dm_expedition",true},{"rogue","Roguelike",true},{"npc","r10_dm_npc"},{"gm","r7_admin",true}},
  more={{"instances","instancetools"},{"treasure","treasure",true},{"modules","modules"}}
@@ -57,6 +57,7 @@ function RT:SetGMView(value)
  self:Render()
 end
 function RT:Navigate(module,page,automatic)
+ if self.modules.playerbots.specFlow and (module~="bots" or page~="specgear") then self.modules.playerbots:StopSpecGear("cancelled") end
  if not automatic and not self:PageAvailable(module,page) and self:HoldAccessView(module,page,true) then return true end
  if not self:PageAvailable(module,page) then self:ShowError("r12_no_permission");return nil,"r12_no_permission" end
  self:CancelAccessView()
@@ -78,7 +79,7 @@ end
 function RT:RefreshStatus()
  local f=self.window;if not f then return end
  local active=self.Broker.active;local op=active and self:ContextMatches(active.context) and active or self.runtime.contextResults and self.runtime.contextResults[self:ContextKey()]
- local pb=self.modules.playerbots;local running=active or self.SelfTarget.pending or #self.Broker.queue>0 or pb:IsTeamActive(pb.teamJob) or pb.controlRun or self.Professions.job and not self.Professions.job.done
+ local pb=self.modules.playerbots;local running=active or self.SelfTarget.pending or #self.Broker.queue>0 or pb:IsTeamActive(pb.teamJob) or pb.controlRun or pb.specFlow or self.Professions.job and not self.Professions.job.done
  local text=self:ContextMatches(self.runtime.uiErrorScope) and self.runtime.uiError or nil
  text=text or (op and (op.businessError or op.presentationState and self:Text(op.presentationState) or op.businessState and self:Text("ff_"..op.businessState) or self:Text(op.state)).." · "..(op.feature or op.action) or self:Text("idle"))
  f.connectControl:SetText(self:Text(active and "flow_checking" or self.runtime.connection=="present" and "flow_connected" or "flow_connect"))
@@ -166,6 +167,7 @@ function RT:CreateWindow()
  f.context=CreateFrame("Frame",nil,f);f.context:SetHeight(32)
  self:CreateSelfRestore()
  f.name=W:InlineInput(f.context,UnitName("player"),function(value)
+  if self.RefreshSpecBot then self:RefreshSpecBot() end
   if self.RefreshQuickControls then self:RefreshQuickControls() end
   self.reviewOperation=nil;self.reviewLocal=nil;if f.review then f.review:Hide() end
   self.runtime.ffPreview=nil;self.runtime.ffPreviewSerial=(self.runtime.ffPreviewSerial or 0)+1
@@ -204,6 +206,7 @@ function RT:CreateWindow()
  review.cancel=W:Button(review,self:Text("cancel"),function() self.reviewOperation=nil;self.reviewLocal=nil;review:Hide() end,120);review.cancel:SetPoint("RIGHT",review.send,"LEFT",-8,0);W:Persist()
  review:SetScript("OnShow",function() shade:Show() end);review:SetScript("OnHide",function() shade:Hide() end);review:Hide()
  f:SetScript("OnHide",function()
+  self.modules.playerbots:StopSpecGear("cancelled")
   self.Access:StopRecovery()
   self.Admin:Stop()
   self.Professions:Stop("cancelled")
@@ -347,7 +350,7 @@ function RT:Render(page)
  if self.ClearSensitiveDrafts then self:ClearSensitiveDrafts() end
  W:ReleaseAll();for _,s in ipairs(self.window.sections) do s:Hide() end
  self.window.review:Hide();self.reviewOperation=nil;self.reviewLocal=nil
- for _,key in ipairs({"ffApply","ffChoice","ffClassNote","ffJobSummary","teamSummary","botSummary","inspectSummary","professionProgress"}) do self.window[key]=nil end
+ for _,key in ipairs({"ffApply","ffChoice","ffClassNote","ffJobSummary","teamSummary","botSummary","specSummary","specChoice","specApply","inspectSummary","professionProgress"}) do self.window[key]=nil end
  self.sectionIndex=0;self.cursorY=0
  self:RefreshWindowStrings();self:LayoutWindow(false)
  if self.page=="overview" then self:RenderAvailability()

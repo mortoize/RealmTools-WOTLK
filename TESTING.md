@@ -1,5 +1,7 @@
 # Testing
 
+`python -X utf8 -B -m unittest discover -s Development -p test_bot_spec_gear.py` runs 60 focused cases on Lua5.1/LuaJIT, including13 source-reviewed Class/role scenarios per engine through the actual InspectData API3 producer and actual addon flow. The independent grammar fixture describes modelled native replies, not captured server data. It covers ICC without FF, repeated Tank/DPS/Healer changes, canonical Holy Priest AI, 30s permission renewal, fresh capture/gear evidence, wrong preset/tree/master/AI, missing/returning owner, combat, Stop/close/navigation/reload and no foreign storage or raid-assignment writes. Client primitives and supplied inspect records remain models; real server/config/client/raid acceptance is separate.
+
 Python 3.11+ and `python -m pip install -r requirements-dev.txt` are required. Tests run client Lua5.1 and archived JSON fixtures; no C++ compiler, server build or database is used.
 
 For the ElvUI7 route checks, set `ELVUI7_CORE_PATH` to an isolated checkout of the exact reviewed CI peer `mortoize/ElvUI` commit `690863b950af8e8dbc40f799b5273ffed6795882`. The workflow pins this peer explicitly; a missing peer is a failed check. Existing reviewed installer peers in `Development/integration-lock.json` remain separate reproducibility inputs.

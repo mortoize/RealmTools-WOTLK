@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "source_commit": "1abb4fd2262c0923b241f63154d25470e6738c36",
+  "origin": "Independently transcribed ChangeTalentsAction / WhoAction / ChangeStrategyAction / AutoGearAction grammar. Talent point totals below are deliberate protocol scenarios, not a claim about live configuration.",
+  "presets": ["1. holy pve (51-5-15)", "2. prot pve (0-53-18)", "3. ret pve (5-11-55)", "Total 3 specs found"],
+  "pick": "Picking holy pve",
+  "before": "Human [M] Protection (0/53/18) Paladin (80 lvl), 232 GS (16), (Icecrown Citadel), playing with Tester",
+  "after": "Human [M] Holy (51/5/15) Paladin (80 lvl), 232 GS (16), (Icecrown Citadel), playing with Tester",
+  "before_ai": "Strategies: prot, tank assist, icc, flee",
+  "after_ai": "Strategies: holy, dps assist, icc, flee",
+  "follow": "Strategies: nc, follow, dps assist, food, chat",
+  "stay": "Strategies: nc, stay, dps assist, food, chat",
+  "gear_start": "I'm erasing my gear and regearing from scratch (epic, up to item level 232)."
+}

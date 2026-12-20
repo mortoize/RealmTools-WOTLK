@@ -56,6 +56,7 @@ function PB:BotNotify(code,name)
     RT:Changed()
 end
 function PB:Observe(name,query)
+    if self.specFlow then return nil,"busy" end
     if not RT.Access:Feature("pb.control") then return nil,"r12_no_permission" end
     name=V.Name(name)
     if not name or not ({who=true,co=true,nc=true,de=true})[query] then return nil,"invalid_bot_command" end
@@ -125,6 +126,7 @@ local function controlSeal(plan)
     return table.concat(out,"|")
 end
 function PB:PrepareControls(names,id,args)
+    if self.specFlow then return nil,"busy" end
     if not RT.Access:Feature("pb.control") then return nil,"r12_no_permission" end
     local command,err=self:ControlCommand(id,args);if not command then return nil,err end
     if type(names)~="table" or #names<1 or #names>40 then return nil,"invalid_bot_command" end
@@ -150,10 +152,12 @@ function PB:RunControls(plan)
     self:InstallBotService();self:BotTick();self:BotWake();return plan
 end
 function PB:StopControls()
+    if self.StopSpecGear then self:StopSpecGear("cancelled") end
     if self.controlRun then self.controlRun.state="stopped";self.lastControlRun=self.controlRun;self.controlRun=nil end
     self.query=nil;self:BotWake()
 end
 function PB:BotTick()
+    if self.specFlow then self:SpecTick() end
     if self.query and GetTime()>=self.query.deadline then local name=self.query.name;self.query=nil;self:BotNotify("timeout",name) end
     local run=self.controlRun
     if run and GetTime()>=run.nextAt then
@@ -174,13 +178,13 @@ function PB:BotTick()
     self:BotWake()
 end
 function PB:BotWake()
-    if self.botDriver then self.botDriver:SetScript("OnUpdate",(self.query or self.controlRun) and function() PB:BotTick() end or nil) end
+    if self.botDriver then self.botDriver:SetScript("OnUpdate",(self.query or self.controlRun or self.specFlow) and function() PB:BotTick() end or nil) end
 end
 function PB:InstallBotService()
     if self.botDriver then return end
     self.botDriver=CreateFrame("Frame");self.botDriver:RegisterEvent("CHAT_MSG_WHISPER");self.botDriver:RegisterEvent("PLAYER_ENTERING_WORLD")
     self.botDriver:SetScript("OnEvent",function(_,event,...)
-        if event=="CHAT_MSG_WHISPER" then PB:ReceiveObservation(...)
+        if event=="CHAT_MSG_WHISPER" then if PB.ReceiveSpecGear then PB:ReceiveSpecGear(...) end;PB:ReceiveObservation(...)
         else PB:InvalidateObservations();PB:StopControls() end
     end)
 end

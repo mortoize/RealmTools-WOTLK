@@ -90,6 +90,7 @@ function RT:RenderPlayerbots()
  if panel=="catalog" or panel=="adminDetail" then self:RenderAdminBots(d,panel=="adminDetail")
  elseif panel=="roster" then self:RenderBotRoster(d)
  elseif panel=="team" then self:RenderTeamBuilder(d)
+ elseif panel=="specgear" then self:RenderBotSpecGear(d)
  elseif panel=="inspect" then self:RenderInspectAdapter()
  elseif panel=="world" or panel=="accounts" then self:RenderWorldBots(panel)
  elseif panel=="recruit" then

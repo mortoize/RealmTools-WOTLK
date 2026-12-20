@@ -48,5 +48,157 @@
     "fixture_scope": "source-transcribed JSON, not actual wire captures"
   },
   "current_contract_reference": "Development/server-contracts.json",
-  "historical_snapshot_retained": true
+  "historical_snapshot_retained": true,
+  "bot_spec_gear_review": {
+    "schema": 1,
+    "module": "mortoize/mod-playerbots",
+    "reviewed_source_commit": "1abb4fd2262c0923b241f63154d25470e6738c36",
+    "previous_protocol_commit": "61f6a5f99c4cdc56a8f77a6f7f2b007991d64ece",
+    "live_runtime_verified": false,
+    "server_modified": false,
+    "files": {
+      "src/Ai/Base/Actions/ChangeTalentsAction.cpp": "e00c7fe5ea8af895d0b63a027e7051d3fc8589c4b40ebcfc9d6b42094ca13036",
+      "src/Ai/Base/Actions/TrainerAction.cpp": "31369fd6f4582104a58a1de2b107d20cb3e0f7e8ec7761ae0cc851b0a12126a2",
+      "src/Ai/Base/Actions/TrainerAction.h": "3dcacc126dfbc17641a01c47c3a5589608ec05b7d29edb3111f1b0a4f5f1f8fe",
+      "src/Bot/PlayerbotAI.cpp": "c54a28ba07538407e9222de79e814336a9f3548d5f7205489bef45270f9592fe",
+      "src/Bot/Factory/AiFactory.cpp": "d2f2e3f3e8ea1f116e66f58bb2dd6bc93d262d41e0d3c11622edde626b74661b",
+      "src/Bot/Factory/PlayerbotFactory.cpp": "ecf124ea4963e681e66638cd61b382cabf2e3e986ff5890b1a13d1b171a2f17c",
+      "src/Mgr/Item/StatsWeightCalculator.cpp": "f14b9739cb24ebbffbe0f67f7d0ab8f43607e24921cfc9abb7ce46ad6dc2cb48",
+      "src/Bot/Engine/Engine.cpp": "9ae496710e465d7fb156c8024d5d704bf1f03456e9436b12ff78afbbb364ed8b",
+      "src/Ai/Class/Priest/Strategy/HolyPriestStrategy.h": "b4bb1011e6b85b710d54ffdab45b23fe19a264795cdb070080de310e6081d606",
+      "conf/playerbots.conf.dist": "2c5e20714863388a5c66f72bd2ec75bba2cbac34484d87e38a418fe25b2681e6"
+    },
+    "checked_presets": [
+      [
+        "warrior",
+        "arms pve"
+      ],
+      [
+        "warrior",
+        "fury pve"
+      ],
+      [
+        "warrior",
+        "prot pve"
+      ],
+      [
+        "paladin",
+        "holy pve"
+      ],
+      [
+        "paladin",
+        "prot pve"
+      ],
+      [
+        "paladin",
+        "ret pve"
+      ],
+      [
+        "hunter",
+        "bm pve"
+      ],
+      [
+        "hunter",
+        "mm pve"
+      ],
+      [
+        "hunter",
+        "surv pve"
+      ],
+      [
+        "rogue",
+        "as pve"
+      ],
+      [
+        "rogue",
+        "combat pve"
+      ],
+      [
+        "priest",
+        "disc pve"
+      ],
+      [
+        "priest",
+        "holy pve"
+      ],
+      [
+        "priest",
+        "shadow pve"
+      ],
+      [
+        "dk",
+        "blood pve"
+      ],
+      [
+        "dk",
+        "frost pve"
+      ],
+      [
+        "dk",
+        "unholy pve"
+      ],
+      [
+        "dk",
+        "double aura blood pve"
+      ],
+      [
+        "shaman",
+        "ele pve"
+      ],
+      [
+        "shaman",
+        "enh pve"
+      ],
+      [
+        "shaman",
+        "resto pve"
+      ],
+      [
+        "mage",
+        "arcane pve"
+      ],
+      [
+        "mage",
+        "fire pve"
+      ],
+      [
+        "mage",
+        "frost pve"
+      ],
+      [
+        "mage",
+        "frostfire pve"
+      ],
+      [
+        "warlock",
+        "affli pve"
+      ],
+      [
+        "warlock",
+        "demo pve"
+      ],
+      [
+        "warlock",
+        "destro pve"
+      ],
+      [
+        "druid",
+        "balance pve"
+      ],
+      [
+        "druid",
+        "bear pve"
+      ],
+      [
+        "druid",
+        "resto pve"
+      ],
+      [
+        "druid",
+        "cat pve"
+      ]
+    ],
+    "canonical_priest_holy_strategy": "holy heal",
+    "raid_instance_restriction": "No instance prohibition in native Talent/AutoGear actions; addon deliberately requires all-group out of combat and fresh native inspect."
+  }
 }
