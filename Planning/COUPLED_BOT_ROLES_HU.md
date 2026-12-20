@@ -1,3 +1,5 @@
+> Elfogadás: a felhasználó minden korábbi RealmTools-módosítással együtt saját main merge-et és RC-kiadást kért. Az alábbi „elfogadásig” sor a jelölt készítésekor érvényes kaput írja le; a kért lezárás a teljes történetet megőrzi. Ez kódelfogadás, nem részletes natív raid/render/teljesítmény mérés.
+
 # Bot-szerep = Talent + AI + gear —0.8.0-RC2
 
 A felhasználó pontosítása: a csapattervező Spec-sorát használta, és szerepadáskor mindig elvárja a megfelelő Talentet és geart. Külön alkalmazógombot elutasított; a premade UI-t is túl bonyolultnak találta. Az RC1 tervezett Spec és opcionális FF-pipa nem teljesíti ezt az igényt.
