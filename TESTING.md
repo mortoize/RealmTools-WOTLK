@@ -1,5 +1,7 @@
 # Testing
 
+`python -X utf8 -B -m unittest discover -s Development -p test_native_discovery.py` runs36 Lua5.1/LuaJIT cases from cold discovery without Harness.connect(), using the corrected native full-path help fixture. It covers GM/PB/FF/DM visibility, explicit GM on dispatch, strict parent/leaf/ellipsis/denial guards, legacy short replies and matched own-status chat filtering on both event orders. The earlier short-only fixture was incorrect and missed the0.7.0 discovery defect; the corrected46 recovery cases also use full paths. See Planning/NATIVE_DISCOVERY_FIX_HU.md.
+
 `python -X utf8 -B -m unittest discover -s Development -p test_bot_spec_gear.py` runs 60 focused cases on Lua5.1/LuaJIT, including13 source-reviewed Class/role scenarios per engine through the actual InspectData API3 producer and actual addon flow. The independent grammar fixture describes modelled native replies, not captured server data. It covers ICC without FF, repeated Tank/DPS/Healer changes, canonical Holy Priest AI, 30s permission renewal, fresh capture/gear evidence, wrong preset/tree/master/AI, missing/returning owner, combat, Stop/close/navigation/reload and no foreign storage or raid-assignment writes. Client primitives and supplied inspect records remain models; real server/config/client/raid acceptance is separate.
 
 Python 3.11+ and `python -m pip install -r requirements-dev.txt` are required. Tests run client Lua5.1 and archived JSON fixtures; no C++ compiler, server build or database is used.

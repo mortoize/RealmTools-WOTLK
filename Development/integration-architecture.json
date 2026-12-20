@@ -202,6 +202,15 @@
           "freshness": "Identity/GUID/Class/group/instance/master and all-group combat guards. Single-flight whispers have no request ID and remain partial. Actual fresh verified Talent totals required before gear reset; fresh changed complete gear afterward. Each foreground owner request waits for a strictly newer timestamp. Read-only permissions/roster renewal only; Stop/close/navigation/reload never replay mutations.",
           "absence": "Missing/incompatible/replaced owner or stale/incomplete/mismatched capture blocks further steps. No NotifyInspect, foreign storage/score ownership or mutation retry.",
           "native_owner_return": "Explicit new action can use returned InspectData owner after fresh validation. Server gear/config limits remain authoritative; observed equipment does not prove optimal stats or combat performance."
+        },
+        "native_command_discovery": {
+          "producer": "Core ResolveNames + SendCommandHelp full _name and native LANG_SUBCMDS_LIST_ENTRY/ELLIPSIS; PB/DM own-status JSON",
+          "consumer": "Access parser -> availability/GM/PB/FF/DM controls; Deferred -> own-status chat filter",
+          "storage_owner": "RealmTools RAM command permissions and one frame-bound exact-text chat receipt only; no SavedVariables/schema change",
+          "capability": "Exact immediate child of requested parent; native branch ellipsis is not invoker permission. Consistent legacy short form remains supported. Optional native ChatFrame filter API absent means visible chat and unchanged status processing.",
+          "freshness": "Identity-bound existing30s permissions, latest native command/access state and before-wire guards. Own JSON hiding requires an acked matching read, envelope/module/account/realm validation, or its exact same-frame receipt. No arbitrary system text suppression.",
+          "absence": "Unknown/denied/invalid/mixed/out-of-parent replies never grant. Errors, manual/unrelated or incomplete JSON remain visible. Missing filter API does not disable discovery.",
+          "native_owner_return": "Core remains sole command authority and execution owner; no server changes, implicit rights, foreign SavedVariables, inspect/score or invitation takeover."
         }
       }
     }

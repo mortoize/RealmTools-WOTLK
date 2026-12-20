@@ -4,6 +4,7 @@ function RT:Initialize()
     if self.initialized then return end
     self:LoadSettings();self.runtime.connection="unknown";self.initialized=true;self.identity=self:Identity()
     self:InitializeGossip()
+    self.Deferred:InstallChatFilter()
     local frame=CreateFrame("Frame")
     self.Broker.driver=frame
     frame:RegisterEvent("ADDON_LOADED");frame:RegisterEvent("CHAT_MSG_ADDON");frame:RegisterEvent("CHAT_MSG_SYSTEM");frame:RegisterEvent("PARTY_MEMBERS_CHANGED");frame:RegisterEvent("RAID_ROSTER_UPDATE");frame:RegisterEvent("PLAYER_ENTERING_WORLD");frame:RegisterEvent("PLAYER_TARGET_CHANGED");frame:RegisterEvent("PLAYER_REGEN_ENABLED");frame:RegisterEvent("PLAYER_REGEN_DISABLED")

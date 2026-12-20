@@ -170,15 +170,23 @@ end
 function A:ParseHelp(parent,op)
  if op.state~="handler_complete" then self:Observe("commands",op.state=="timeout" and "timeout" or "connection_error");return false end
  local function invalid() self:Observe("commands","unsupported");return false end
- local values={};local count=0
+ local values={};local count=0;local entryStyle
  for _,line in ipairs(op.lines) do
-  local token,suffix=line:match("^|%- ([%w_-]+)(.*)$")
-  if token then
-   if suffix~="" and suffix~=" ..." then return invalid() end
-   token=key(token)
+  local body=line:match("^|%- (.+)$")
+  if body then
+   local branch=body:sub(-4)==" ...";if branch then body=body:sub(1,-5) end
+   body=body:lower()
+   local token,style
+   local prefix=parent.." "
+   -- Native ResolveNames expands every child to its full command path.
+   if parent~="" and body:sub(1,#prefix)==prefix then token=body:sub(#prefix+1);style="full"
+   elseif body:match("^[%w_-]+$") then token=body;style="short" end
+   if not token or not token:match("^[%w_-]+$") then return invalid() end
+   -- Retain older leaf-only replies, but never mix grammars in one response.
+   if entryStyle and entryStyle~=style then return invalid() end;entryStyle=style
    if self.tree[parent] and self.tree[parent][token] then
     if values[token]~=nil then return invalid() end
-    values[token]=suffix~=" ...";count=count+1
+    values[token]=not branch;count=count+1
    end
   end
  end

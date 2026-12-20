@@ -1,3 +1,10 @@
+# 0.7.1-RC1
+
+- Fix discovery of native fully qualified command paths (for example gm on and playerbots bot), restoring permission-gated GM, Playerbots, FastForward and Dungeon Master controls.
+- Correct the previously incomplete native help fixture and cold-discovery helper; keep consistent legacy short-path replies supported.
+- Hide only matched successful addon-owned PB/DM own-status JSON from normal chat, preserving capability processing, unrelated messages, errors and unverified chunks.
+- Preserve server authorization, existing settings and the Spec/equipment workflow. Native retest pending.
+
 # 0.7.0-RC1
 
 - Add reusable Playerbots Spec and equipment page for one owned level80 group bot, including raid instances between fights.
