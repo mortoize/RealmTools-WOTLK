@@ -169,7 +169,8 @@ end
 function PB:ReceiveSpecSystem(text)
  local r=self.specFlow;local w=r and r.wait
  if not w or w.kind~="gear" or GetTime()>=w.deadline then return end
- text=clean(text);local names,message=text and text:match("^([^:]+): (.+)$")
+ text=clean(text);local names,message
+ if text then names,message=text:match("^([^:]+): (.+)$") end
  if not names or (message~="autogear command is not allowed, please check the configuration." and message~="You cannot use autogear on alt bots.") then return end
  local count,found=0,false
  for name in (names..", "):gmatch("(.-), ") do
