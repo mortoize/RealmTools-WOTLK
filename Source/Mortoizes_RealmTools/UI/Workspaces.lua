@@ -27,6 +27,7 @@ function RT:Pager(s,offset,total,limit,callback,y)
 end
 function RT:RequestRender(page)
     if not self.window or not self.window:IsShown() or page and self.page~=page then return end
+    self.Access:RefreshVisibleCapabilities()
     if not self:PageAvailable(self.uiModule,self.uiPage) and self:HoldAccessView(self.uiModule,self.uiPage) then return end
     if self.rendering then self.runtime.uiPending=true;return end
     local busy=self.window.review:IsShown() or W.picker and W.picker.owner

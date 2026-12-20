@@ -337,6 +337,7 @@ function RT:Render(page)
   self.page=page
  end
  self.page=self.page or "playerbots";self.uiModule=self.uiModule or "bots";self.uiPage=self.uiPage or "roster"
+ self.Access:RefreshVisibleCapabilities()
  self.runtime.drafts[self.page]=self.runtime.drafts[self.page] or {}
  if not self:PageAvailable(self.uiModule,self.uiPage) then
   if self:HoldAccessView(self.uiModule,self.uiPage,page~=nil) then self.rendering=nil;return end

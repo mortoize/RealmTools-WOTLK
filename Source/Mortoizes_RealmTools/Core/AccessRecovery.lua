@@ -74,9 +74,18 @@ function A:RequestViewRefresh()
  if self.recoveryStopped then return nil end
  local now=GetTime()
  self.lastViewRefreshAt=now
- self.recovery={identity=RT:Identity(),stage="pending",deadline=now+120}
+ self.recovery={identity=RT:Identity(),stage="pending",requestedAt=now,deadline=now+120}
  RT.Broker:Wake()
  return self.recovery
+end
+function A:RefreshVisibleCapabilities()
+ local root=self.branches[""]
+ if shown() and not self.recoveryStopped and not self.recoveryBlocked and not self.recovery and self.lastProbeAt and
+  root and root.identity==RT:Identity() and GetTime()-self.lastProbeAt>self.ttl then self:RequestViewRefresh() end
+end
+function A:RootFresh()
+ local root=self.branches[""]
+ return root and root.identity==RT:Identity() and GetTime()-root.at<=self.ttl
 end
 function A:RecoveryWork()
  return self.recovery~=nil or self.readyRecovery~=nil
@@ -84,7 +93,7 @@ end
 function A:FinishRecovery(code)
  self.recovery=nil
  local ticket=RT.runtime.accessResume
- if code=="complete" and (not ticket or RT:PageAvailable(ticket.module,ticket.page)) then self.lastViewRefreshAt=nil;self.recoveryBlocked=nil
+ if code=="complete" and self:RootFresh() and (not ticket or RT:PageAvailable(ticket.module,ticket.page)) then self.lastViewRefreshAt=nil;self.recoveryBlocked=nil
  else self.recoveryBlocked=true end
  if code~="complete" then self:Observe("commands",code) end
  if RT.AccessRefreshComplete then RT:AccessRefreshComplete(code) end
@@ -97,6 +106,7 @@ function A:RecoveryTick()
   if now>=r.deadline then self:FinishRecovery("timeout")
   elseif idle() then
    if r.stage=="pending" then
+    if self.lastProbeAt and self.lastProbeAt>=r.requestedAt and self:RootFresh() then self:FinishRecovery("complete");return end
     r.stage="reading"
     if RT.runtime.connection=="present" then self:Probe()
     else

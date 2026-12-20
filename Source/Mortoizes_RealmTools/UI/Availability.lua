@@ -142,7 +142,7 @@ end
 function RT:RenderAvailability()
  local W=self.Widgets
  local s=self:Section(self:Text("r12_available_tools"))
- self:Note(s,1,self:Text((self.Broker.active or #self.Broker.queue>0 or not A.lastProbeAt) and "r12_checking" or "r12_no_tools"))
+ self:Note(s,1,self:Text((self.Broker.active or #self.Broker.queue>0 or A:RecoveryWork() or not A.lastProbeAt) and "r12_checking" or "r12_no_tools"))
  self:Control(s,1,2,self:Text("check"),function() self:CheckConnection() end)
  self:Control(s,2,2,self:Text("help"),function() self:OpenHelp() end)
  self:Note(s,3,A:DiagnosticText())

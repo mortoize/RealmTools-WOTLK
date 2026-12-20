@@ -89,6 +89,23 @@ class RecoveryContract:
             self.assertFalse(self.r.window.accessWait.IsShown(self.r.window.accessWait))
         self.assertFalse(any(c.startswith(('gm on', 'gm off', 'ff apply ', 'playerbots bot add')) for c in self.commands()))
 
+    def test_overview_and_history_also_refresh_expired_capability_tabs(self):
+        self.discover(); self.r.Open(self.r, 'overview')
+        self.h.lua.globals().clock = 31; self.r.Render(self.r)
+        self.assertIsNotNone(self.a.recovery)
+        self.drain()
+        self.assertTrue({'bots', 'ff', 'dm'} <= self.visible())
+        self.r.Navigate(self.r, 'history', 'history')
+        self.h.lua.globals().clock = 62; self.r.RequestRender(self.r); self.drain()
+        self.assertEqual(self.r.uiModule, 'history')
+        self.assertTrue({'bots', 'ff', 'dm'} <= self.visible())
+
+    def test_reopening_expired_window_does_not_duplicate_full_discovery(self):
+        self.discover(); self.r.Open(self.r, 'overview'); self.r.window.Hide(self.r.window)
+        self.h.lua.globals().clock = 31; self.r.Open(self.r, 'overview'); self.drain()
+        self.assertEqual(self.commands().count('commands'), 2)
+        self.assertEqual(self.commands().count('playerbots access status --format json'), 2)
+
     def test_expiry_preserves_focused_input_and_draft_while_refreshing(self):
         self.discover(); self.r.Open(self.r, 'items')
         edit = next(w.edit for _, w in self.r.Widgets.active.items() if w.kind == 'input')
