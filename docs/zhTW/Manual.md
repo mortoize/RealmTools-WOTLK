@@ -2,7 +2,7 @@
 
 ## 開始使用
 
-Realm Tools 0.8.0-RC2 為 WotLK3.3.5a/12340 提供精簡 ElvUI 工作區。以 /mrealm 或藍金色小地圖圖示開啟，右鍵開啟設定。登入時自動檢查一次連線與模組。GM mode 直接傳送 .gm on/off，由伺服器確認勾選。Apply/OK 不需二次確認即可執行。現有角色名稱手動輸入，新角色 Class 使用下拉選單。 模組與工具依伺服器權限自動顯示，沒有角色選擇器。關閉GM模式不會移除帳號權限。
+Realm Tools 0.8.1-RC1 為 WotLK3.3.5a/12340 提供精簡 ElvUI 工作區。以 /mrealm 或藍金色小地圖圖示開啟，右鍵開啟設定。登入時自動檢查一次連線與模組。GM mode 直接傳送 .gm on/off，由伺服器確認勾選。Apply/OK 不需二次確認即可執行。現有角色名稱手動輸入，新角色 Class 使用下拉選單。 模組與工具依伺服器權限自動顯示，沒有角色選擇器。關閉GM模式不會移除帳號權限。
 
 權限過期後透過唯讀請求更新，並保留已開啟的表單。PB/DM 模組初始化期間，只在視窗開啟時最多重試三次；關閉視窗或按下 Stop 會停止重試。模組診斷僅包含狀態代碼和觀測資料的經過時間。
 
@@ -16,7 +16,7 @@ Premade只有隊伍大小、一張姓名/Class/Spec列表、組隊和Stop。自�
 
 ## FastForward
 
-FastForward 0.8.0-RC2：既有名字或自己，選擇Level/裝備/Spec後Apply。新角色使用帳號/Class/Spec和Prepare；角色由你建立，首次符合條件的登入開始準備。預約不會過期。統一任務清單開啟時自動讀取所有狀態（有效期30秒），伺服器範圍篩選角色/狀態/Class/帳號/來源，每頁20列。Cancel/Retry/Restore需要時自動更新Status，再以唯一ID執行一次。Timeout不重送修改。舊過期記錄需明確Restore。保留UTC、修訂、嘗試和分頁歷程。本機最多32筆記錄；未確認請求以精確ID核對，Forget只刪除本機追蹤。新機器人保留Preview/GUID檢查。 FF Apply/查詢權限與管理員Reserve/Restore權限分開。缺少FF時Class組隊仍保留，但舊FF計畫停止。
+FastForward 0.8.1-RC1：既有名字或自己，選擇Level/裝備/Spec後Apply。新角色使用帳號/Class/Spec和Prepare；角色由你建立，首次符合條件的登入開始準備。預約不會過期。統一任務清單開啟時自動讀取所有狀態（有效期30秒），伺服器範圍篩選角色/狀態/Class/帳號/來源，每頁20列。Cancel/Retry/Restore需要時自動更新Status，再以唯一ID執行一次。Timeout不重送修改。舊過期記錄需明確Restore。保留UTC、修訂、嘗試和分頁歷程。本機最多32筆記錄；未確認請求以精確ID核對，Forget只刪除本機追蹤。新機器人保留Preview/GUID檢查。 FF Apply/查詢權限與管理員Reserve/Restore權限分開。缺少FF時Class組隊仍保留，但舊FF計畫停止。
 
 ## Dungeon Master與模組
 

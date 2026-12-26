@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "Mortoizes_RealmTools",
-  "version": "0.8.0-RC2",
+  "version": "0.8.1-RC1",
   "interface": 30300,
   "lua": "5.1",
   "runtime_mapping": {
@@ -93,8 +93,8 @@
   "assets": [
     "Media/RealmTools.tga"
   ],
-  "previous_version": "0.6.3-RC1",
-  "release_notes": "Recover expired server capabilities without losing the open form; coalesced read-only refresh, bounded Playerbots/DM initialization recovery and private-data-free diagnostics. Remove the retired Playerbot stance command. Preserve native FF/DM protocols and before-wire permission checks. Native client/server acceptance pending.",
+  "previous_version": "0.8.0-RC2",
+  "release_notes": "Hungarian localization repair: reviewed authored labels, original English game names, accurate operations and permissions. Adds regression checks for actual Lua 5.1/LuaJIT locale routes and, where applicable, rejected stale translation/extraction inputs. Native client rendering and live raid/server acceptance remain separate.",
   "compatibility": {
     "elvui_api": 1,
     "cohort": "2026.12.17-Mortoize-EC-RC1",

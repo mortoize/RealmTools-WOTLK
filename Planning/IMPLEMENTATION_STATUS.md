@@ -1,3 +1,5 @@
+> 0.8.1-RC1: Hungarian Item action terminology reviewed; locale-selection and user/native identity regressions added. No server/API/AI/gear behavior changes; native retest remains separate.
+
 > Current version **0.8.0-RC2**. The user accepted all accumulated RealmTools changes and requested own-main merge and an RC release. Scope includes native full-path discovery, bounded FF/deferred replies, simplified Premade/own Talent recognition, and mandatory coupled bot Talent/AI/gear assignment with native context-menu access. Numbered RC/prerelease status remains; detailed native client/server/raid acceptance is separate. Earlier candidate/pending-merge statements below are historical. See COUPLED_BOT_ROLES_HU.md.
 
 > Current candidate0.8.0-RC2 implements the user requirement that actual bot role assignment always includes Talent/AI/gear. Premade is one list; existing bot Spec selection runs immediately, assembly prepares all owned/new bots, original character menus reuse the same flow. Gear acknowledgement and fresh native capture required. Earlier RC1 plan-only/FF-checkbox statements are historical. See COUPLED_BOT_ROLES_HU.md.

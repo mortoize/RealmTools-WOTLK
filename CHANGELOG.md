@@ -1,5 +1,11 @@
 # 0.8.0-RC2
 
+## 0.8.1-RC1 — 2026-12-26
+
+- Repair audited Hungarian authoring text; preserve original English game names, technical tokens and user/native data.
+- Verify actual locale routes in Lua 5.1 and LuaJIT; reject stale reviewed translations and invalid extraction bindings where a catalog is used.
+- Native rendering and live raid/server acceptance remain separate.
+
 - Simplify Premade to group size, one named Class/Spec list, Assemble and Stop. Remove separate current/planned lists, editable count math and the FF toggle.
 - Selecting a current bot Spec immediately performs the full Talent/AI/gear rebuild. Assembly configures existing owned bots and each new recruit before reporting completion. Requires owned level80 bots and InspectData API3; human members are preserved.
 - Add Class-specific coupled role choices to original character context menus through an optional secure post-hook. Keep native menus/callbacks and the full Premade route when the hook is unavailable.

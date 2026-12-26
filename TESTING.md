@@ -55,3 +55,7 @@ Required compiler compatibility: the exact installer payload and inline XML scri
 Allocation-free byte scan of ordinary JSON string bytes; identical escape/surrogate/control/limit handling and null/container identities, no transport or action change.
 
 `python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.
+
+## Hungarian localization review — 2026-12-26
+
+Run `python -X utf8 -B -m unittest discover -s Development -p test_hungarian_review.py`. Both Lua 5.1 and LuaJIT backends are mandatory. The tests execute actual locale selection and presentation functions; native rendering/raid acceptance remains separate. The full regression runner also executes this suite against extracted installer source.

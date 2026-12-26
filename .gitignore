@@ -13,3 +13,6 @@ Package/
 !/Development/luajit_reference/JSON.lua
 
 !/Development/test_ec_navigation.py
+
+# Reviewed Hungarian localization regression inputs.
+!/Development\test_hungarian_review.py
